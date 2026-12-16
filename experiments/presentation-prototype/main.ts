@@ -11,7 +11,9 @@ import {Run,dimension} from './session';
 import {get,hud,instruments,timer} from './hud';
 
 type Page='home'|'garage'|'settings'|'controls'|'map'|'pause'|'race'|'end'|'loading';
-const ui=get('ui'),scene=graphics(get('game') as HTMLCanvasElement);
+const stage=(window as Window & {driveStage?:import('../strada-adoption/entry').Stage}).driveStage;
+const controls=stage?.controls;
+const ui=get('ui'),scene=graphics(get('game') as HTMLCanvasElement,stage?.native);
 const prefs={assist:true,weather:true,light:100,...levels,sound:true,cockpit:false,model:0};
 try{Object.assign(prefs,JSON.parse(localStorage.getItem('dr-presentation')??'{}'))}catch{}
 const save=()=>{try{localStorage.setItem('dr-presentation',JSON.stringify(prefs))}catch{}};
@@ -42,7 +44,7 @@ const back=()=>run?'pause':'home';
 function panel(title:string,body:string){
   return `<section class="modal"><div class="heading"><h2>${title}</h2><button data-go="close" title="Close">${icon('cross')}</button></div>${body}</section>`;
 }
-const controls=[
+const controlLabels=[
  ['W / ↑','Accelerate'],['S / ↓','Brake, then reverse'],['A D / ← →','Steer'],['Space','Handbrake / drift'],
  ['Shift','Nitro'],['1 – 4','Choose a road or portal'],['F','Toggle steering assist'],['L','Porsche lights'],['C','Switch camera'],
  ['V','Mute / unmute'],['M','Multiverse map'],['R','Recover on road'],['Esc','Pause / resume']
@@ -51,6 +53,7 @@ function toggle(label:string,key:string,on:boolean){
   return `<button class="option" data-go="${key}" aria-pressed="${on}">${label}<span>${on?'On':'Off'}</span></button>`;
 }
 function pageTo(to:Page){
+  controls?.clear();stage?.reset();
   audio?.state(to==='race'&&prefs.sound,to==='home'||to==='end');
   page=to;keys.clear();acc=0;previous=performance.now();
   document.body.dataset.page=page;
@@ -83,7 +86,7 @@ function pageTo(to:Page){
   }else if(page==='map'){
     ui.innerHTML=panel('Multiverse map',atlas(focus,run));
   }else if(page==='controls'){
-    ui.innerHTML=panel('Controls',controls.map(([key,label])=>`<div class="option">${label}<kbd>${key}</kbd></div>`).join('')+
+    ui.innerHTML=panel('Controls',controlLabels.map(([key,label])=>`<div class="option">${label}<kbd>${key}</kbd></div>`).join('')+
       '<p>Hold W with assist on to follow your selected route. Choose a diamond at a junction to cross dimensions and regain fuel.</p>');
   }else if(page==='settings'){
     ui.innerHTML=panel('Settings',toggle('Steering assist','assist',prefs.assist)+toggle('Cockpit camera','camera',prefs.cockpit)+
@@ -128,6 +131,7 @@ function action(key:string){
     return;
   }
   if(['camera','assist','weather','sound'].includes(key)){
+    if(key==='camera')stage?.reset();
     if(key==='camera')prefs.cockpit=!prefs.cockpit;
     if(key==='assist'){prefs.assist=!prefs.assist;if(run)run.d.assist=prefs.assist}
     if(key==='weather')prefs.weather=!prefs.weather;
@@ -155,24 +159,33 @@ ui.onpointerdown=e=>{
     button.onlostpointercapture=()=>keys.delete(button.dataset.key!);
   }
 };
+controls?.bind(ui);
+if(controls)document.addEventListener('visibilitychange',()=>{
+  stage?.reset();controls.clear();
+  if(document.hidden&&page==='race')pageTo('pause');
+});
 const canvas=get('game');
 let priorX=0;
 canvas.onpointerdown=e=>{if(page==='garage'){priorX=e.clientX;canvas.setPointerCapture(e.pointerId)}};
 canvas.onpointermove=e=>{
   if(canvas.hasPointerCapture(e.pointerId)){orbit+=(e.clientX-priorX)*.009;priorX=e.clientX}
 };
+function driveCommand(code:string){
+  if(code==='KeyR'){run?.d?.recover();snap=true;stage?.reset()}
+  if(code==='KeyF')action('assist');
+  if(code==='KeyV')action('sound');
+  if(code==='KeyC')action('camera');
+  if(code==='KeyL')scene.lights();
+  if(/^Digit[1-4]$/.test(code))run?.choose(+code.slice(-1)-1);
+}
 window.addEventListener('keydown',e=>{
   if(e.code==='Escape'&&page!=='home'){e.preventDefault();if(!e.repeat)action(page==='race'?'pause':'close');return}
   if(e.target instanceof HTMLInputElement||page==='loading')return;
   if(page==='race'){
-    e.preventDefault();keys.add(e.code);
+    e.preventDefault();
+    if(controls)controls.down(e);else keys.add(e.code);
     if(e.repeat)return;
-    if(e.code==='KeyR'){run?.d?.recover();snap=true}
-    if(e.code==='KeyF')action('assist');
-    if(e.code==='KeyV')action('sound');
-    if(e.code==='KeyC')action('camera');
-    if(e.code==='KeyL')scene.lights();
-    if(/^Digit[1-4]$/.test(e.code))run?.choose(+e.key-1);
+    driveCommand(e.code);
   }
   if(e.repeat)return;
   if(page==='home'||page==='garage'){
@@ -188,22 +201,30 @@ window.addEventListener('keydown',e=>{
   }
   if(e.code==='KeyM'&&['race','home','pause','map'].includes(page))action(page==='map'?'back':'map');
 });
-window.addEventListener('keyup',e=>keys.delete(e.code));
+window.addEventListener('keyup',e=>{controls?.up(e.code);keys.delete(e.code)});
 window.addEventListener('blur',()=>{if(page==='race')pageTo('pause')});
 const key=(a:string,b:string)=>Number(keys.has(a)||keys.has(b));
 
+const measure=stage&&location.search.includes('test');
 function frame(now:number){
-  const seconds=Math.min(.1,Math.max(0,now-previous)/1000);previous=now;
+  const elapsed=Math.max(0,now-previous)/1000;
+  const seconds=Math.min(.1,elapsed);previous=now;
   if(!run)scene.home (seconds,page==='garage',prefs.weather,prefs.light/100,orbit);
   else if(page==='race'){
-    const input={gas:key('KeyW','ArrowUp')-key('KeyS','ArrowDown'),turn:key('KeyA','ArrowLeft')-key('KeyD','ArrowRight'),slide:keys.has('Space')};
+    const input=controls?.read(driveCommand)??{gas:key('KeyW','ArrowUp')-key('KeyS','ArrowDown'),turn:key('KeyA','ArrowLeft')-key('KeyD','ArrowRight'),slide:keys.has('Space'),boost:!!key('ShiftLeft','ShiftRight')};
+    const start=measure?performance.now():0,before=run.d.tick;
     acc+=seconds;
     while(acc>=dt&&!run.transfer){
-      run.step(input,!!key('ShiftLeft','ShiftRight'));acc-=dt;
+      run.step(input,input.boost);acc-=dt;
     }
-    scene.drive(run.d,seconds,prefs.cockpit,run.boosting,prefs.weather,prefs.light/100,snap);snap=false;
+    const cost=measure?performance.now()-start:0;
+    const draw=stage?.present(now)??true;
+    scene.drive(run.d,seconds,prefs.cockpit,run.boosting,prefs.weather,prefs.light/100,snap,draw);snap=false;
+    if(measure)window.dispatchEvent(new CustomEvent('drive-frame',{detail:{
+      now,start,cost,before,tick:run.d.tick,draw,input,dropped:(elapsed-seconds)*1000
+    }}));
     audio?.update(run.d,run.motor,scene.camera,prefs.cockpit);
-    if(now-lastHud>35){renderHud();lastHud=now}
+    if(draw&&now-lastHud>35){renderHud();lastHud=now}
     if(run.transfer)void launch(dimension(run.transfer),run.transfer);
     else if(!run.fuel)pageTo('end');
   }else if(page==='settings')scene.drive(run.d,0,prefs.cockpit,false,prefs.weather,prefs.light/100,true);

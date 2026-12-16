@@ -61,7 +61,7 @@ function stage(scene:T.Scene,noise:T.Texture){
   }
 }
 
-export function graphics(canvas:HTMLCanvasElement){
+export function graphics(canvas:HTMLCanvasElement,native=false){
   const renderer=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
   const gl=renderer.getContext(),debug=gl.getExtension('WEBGL_debug_renderer_info');
   const gpu=debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):'unavailable';
@@ -113,7 +113,7 @@ export function graphics(canvas:HTMLCanvasElement){
     target.position.copy(at.at(0));target.rotation.y=Math.atan2(dir.x,dir.z);track.add(target,arrows);
   }
   function resize(){
-    renderer.setPixelRatio(Math.min(1,Math.sqrt(1280*720/(innerWidth*innerHeight))));
+    renderer.setPixelRatio(native?1:Math.min(1,Math.sqrt(1280*720/(innerWidth*innerHeight))));
     renderer.setSize(innerWidth,innerHeight,false);
     camera.aspect=innerWidth/innerHeight;
   }
@@ -142,7 +142,7 @@ export function graphics(canvas:HTMLCanvasElement){
     sky(camera.position,seconds,particles,level);
     renderer.render(menu,camera);
   }
-  function drive(d:Drive,seconds:number,cockpit:boolean,boost:boolean,particles:boolean,level:number,snap:boolean){
+  function drive(d:Drive,seconds:number,cockpit:boolean,boost:boolean,particles:boolean,level:number,snap:boolean,draw=true){
     const car=show(track),a=d.car,p=a.pose.p;
     const ease=1-Math.exp(-seconds*7);
     camYaw+=wrap(a.yaw-camYaw)*(snap?1:ease);
@@ -164,7 +164,7 @@ export function graphics(canvas:HTMLCanvasElement){
     arrows.position.copy(from);arrows.position.y+=.105;
     arrows.rotation.y=Math.atan2(to.x-from.x,to.z-from.z);
     weather(camera.position,seconds,particles,level);
-    renderer.render(track,camera);
+    if(draw)renderer.render(track,camera);
     car.root.visible=true;
   }
   return {camera,load,home,drive,select,gpu,prepare,lights:()=>detailed?.toggle(),
