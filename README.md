@@ -34,7 +34,13 @@ Open the local URL printed by Vite in a desktop browser with WebGL 2 support. A 
 
 Run `npm run build` to type-check and build the production files in `dist/`. Run `npm run preview` to serve that build locally.
 
-## Browser tests
+## Phase 2 route prototype
+
+With root dependencies installed, run `npm run dev:routes` and open [Route Lab](http://127.0.0.1:5194/?seed=2048). Select a junction and follow a road or portal. Change the seed to generate another network, switch to 3D to orbit, or export the graph as JSON. This experiment runs independently of the asset setup and production scene.
+
+Run `npm run test:routes` for strict type checking and graph tests without a browser. Run `npm run build:routes` for the standalone preview build. See [the route architecture](docs/ROUTE_GRAPH.md) for deterministic traversal, validation and the Rapier/Jolt benchmark boundary.
+
+## Automated tests
 
 Install Playwright's Chromium once after installing dependencies, then run the tests
 
@@ -43,7 +49,7 @@ npx playwright install chromium
 npm test
 ```
 
-`npm run test:headed` runs the same tests with a visible browser. Playwright starts and stops a local Vite server on port 4173, which must be available. The smoke test checks for a visible canvas, a WebGL draw call and browser errors. It is not a performance benchmark.
+`npm test` runs the graph checks and both Chromium tests. `npm run test:headed` runs just the browser tests with a visible browser. Playwright starts and stops a local Vite server on port 4173, which must be available. It checks the cube and route preview for rendering and browser errors, exercises route choices and compares a downloaded graph with the Node generator.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the project direction and provisional targets.
 
