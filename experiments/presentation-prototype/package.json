@@ -1,0 +1,12 @@
+{
+  "name": "dimension-racer-presentation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5200 --strictPort",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5201 --strictPort",
+    "test": "npm run build && playwright test",
+    "measure": "npm run build && node performance.mjs"
+  }
+}
