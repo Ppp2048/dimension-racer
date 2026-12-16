@@ -1,0 +1,65 @@
+{
+  "timestamp": "2026-12-16T14:05:20.692Z",
+  "os": "Windows 11 Home Single Language",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-1255U",
+  "ramGiB": 15.715263366699219,
+  "browser": "158.0.8127.108",
+  "rows": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "wall": 60027.8815,
+      "frames": 3604,
+      "fps": 59.99976692654357,
+      "mean": 16.66673140954495,
+      "p95": 16.900000000001455,
+      "p99": 17,
+      "max": 17.39999999999418,
+      "over25": 0,
+      "mainPercent": 22.730517318023292,
+      "simulationUs": 302.8579355981387,
+      "initial": {
+        "usedSize": 13216904,
+        "backingStorageSize": 16678698
+      },
+      "end": {
+        "usedSize": 13644348,
+        "backingStorageSize": 16678733
+      },
+      "ticks": 7208,
+      "distance": 913.8454594838511,
+      "junctions": 10,
+      "recoveries": 0,
+      "lastCrash": 0
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "wall": 60021.4454,
+      "frames": 3603,
+      "fps": 60.00009991690244,
+      "mean": 16.666638912017763,
+      "p95": 17,
+      "p99": 17.100000000000364,
+      "max": 17.5,
+      "over25": 0,
+      "mainPercent": 21.098625525602557,
+      "simulationUs": 303.81679396758386,
+      "initial": {
+        "usedSize": 13202576,
+        "backingStorageSize": 16678698
+      },
+      "end": {
+        "usedSize": 13637536,
+        "backingStorageSize": 16678733
+      },
+      "ticks": 7205,
+      "distance": 913.8451443821151,
+      "junctions": 10,
+      "recoveries": 0,
+      "lastCrash": 0
+    }
+  ]
+}

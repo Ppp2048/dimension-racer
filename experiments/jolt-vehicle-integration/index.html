@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dimension Racer · Circuit Drive</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="world" aria-label="Third-person driving view"></canvas>
+  <div class="shade"></div>
+  <header>
+    <div class="identity">
+      <div class="brand"><svg viewBox="0 0 44 32"><path fill="currentColor" d="M1 28 15 4h26l-4 7H19L9 28zm12 0 8-14h14l-4 7h-6l-4 7z"/></svg>DIMENSION RACER</div>
+      <div><b id="name"></b><span id="seed"></span></div>
+    </div>
+    <div class="top">
+      <button id="assist" title="Toggle steering and corner speed assistance (F)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 11h18M12 12v9M5 16l7-5 7 5"/></svg>Assist on</button>
+      <button id="pause" title="Pause and settings (Esc)" aria-label="Pause and settings"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg></button>
+    </div>
+  </header>
+  <section id="route">
+    <div id="next"><b></b><span></span></div>
+    <div id="choices"></div>
+  </section>
+  <div id="toast" role="status"></div>
+  <section class="mapbox">
+    <canvas id="map" width="540" height="320" aria-label="Current track with chosen route"></canvas>
+    <div><span id="leg"></span><b id="distance"></b></div>
+  </section>
+  <section id="speedo">
+    <div class="readout"><span id="gear">N</span><strong id="speed">0</strong><span>KM/H</span></div>
+    <div class="bar"><div id="fill"></div></div>
+    <div class="sub"><span id="status">READY</span><span id="fps"></span></div>
+  </section>
+  <div id="hint"><span><kbd>W</kbd><kbd>S</kbd> Drive</span><span><kbd>A</kbd><kbd>D</kbd> Steer</span><span><kbd>Space</kbd> Handbrake</span><span><kbd>R</kbd> Reset</span></div>
+  <dialog>
+    <h2>Drive paused</h2>
+    <p>Hold W to accelerate. S brakes, then reverses. Steer with A and D or the arrow keys. Tap Space with steering to slide.</p>
+    <p>Use 1–3 or click an exit before the junction. Assist steers toward it and slows for corners. F toggles full manual control. R recovers onto the current road.</p>
+    <form>
+      <label>Dimension<select name="world"></select></label>
+      <label>Route seed<input name="seed" required type="number" min="0" max="4294967295" step="1"></label>
+      <button>Load circuit</button>
+    </form>
+    <button id="resume">Resume drive</button>
+  </dialog>
+  <div id="loading">Preparing circuit…</div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
