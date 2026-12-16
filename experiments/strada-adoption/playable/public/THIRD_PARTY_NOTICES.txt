@@ -1,0 +1,47 @@
+Dimension Racer · Handling Lab
+The MIT notice below covers Strada's engine and sonic-power adaptations,
+input / touch, frame pacing and chassis adaptations. See PROVENANCE.md.
+No Strada sound recording or music is included.
+
+Strada · https://github.com/Leonxlnx/Strada
+49c6e860c5370dbeac152e8b1a59f57cb88c219a
+
+MIT License
+
+Copyright (c) 2026 Leonxlnx and Strada contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Porsche 911 Turbo S Coupé • browser adaptation for Dimension Racer
+
+The accompanying source README credits the retained and adapted mesh as follows.
+
+“Porsche 911 Turbo S 2020” by fewdd / SeKali, Sketchfab, distributed via Objaverse.
+https://sketchfab.com/3d-models/porsche-911-turbo-s-2020-68d8ef218d7e42adbd4425dc43629705
+Licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+
+The supplied 2026 reconstruction modifies the exterior panels, UV layout, shading,
+active flaps, LED optics, rear lighting, exhausts, diffuser, wheels, brakes, cabin
+and detailing of the base 992.1. The browser conversion omits the studio,
+evaluates modifiers, consolidates rigid groups, converts shader ramps to colour
+textures, approximates Cycles paint and glazing in glTF, and drives the original
+wheel pivots and lamp materials at runtime. Retain this credit with copies.
+No endorsement is implied. Names and emblems identify the subject.
+The supplied README does not state a separate licence for the 2026 additions.
