@@ -4,6 +4,9 @@ import { Drive } from './drive.ts';
 import { dt } from './vehicle.ts';
 import { course, short, clamp } from './track.ts';
 import { createView } from './view.ts';
+import { VehicleAudio, levels, prepareBank } from '../presentation-prototype/audio/mixer.ts';
+import { Powertrain } from '../presentation-prototype/audio/signal.ts';
+import { sliders } from '../presentation-prototype/audio/controls.ts';
 
 const get=(id:string)=>document.getElementById(id)!;
 const query=new URLSearchParams(location.search);
@@ -16,19 +19,36 @@ const engine=await create(track);
 const d=new Drive(track,engine);
 const keys=new Set<string>();
 const dialog=document.querySelector('dialog')!;
+const motor=new Powertrain();
+let audio:VehicleAudio|undefined;
+const mix={...levels,sound:true};
+try{Object.assign(mix,JSON.parse(localStorage.getItem('dr-circuit-audio')??'{}'))}catch{}
+if(mix.sound)void prepareBank();
+function volume(){
+  audio?.volumes(mix,mix.sound);
+  try{localStorage.setItem('dr-circuit-audio',JSON.stringify(mix))}catch{}
+}
+function ignition(){
+  if(mix.sound)audio??=new VehicleAudio();
+  volume();
+  audio?.state(mix.sound&&!dialog.open);
+}
 const select=document.querySelector('select')!;
 for(const id of dimensions)select.add(new Option(name(id),id,false,id===world));
 document.querySelector('input')!.value=String(track.seed);
+sliders(get('mix'),mix,volume);
+get('stopAudio').onclick=()=>audio?.state(false,true);
 get('name').textContent=name(world);
 get('seed').textContent='Seed '+track.seed;
 get('loading').remove();
 
 let previous=performance.now(),acc=0,snap=true;
 function pause(){
+  audio?.state(false);
   keys.clear();
   if(!dialog.open)dialog.showModal();
 }
-dialog.onclose=()=>{previous=performance.now();acc=0};
+dialog.onclose=()=>{previous=performance.now();acc=0;audio?.state(mix.sound)};
 get('pause').onclick=pause;
 get('resume').onclick=()=>dialog.close();
 window.addEventListener('blur',pause);
@@ -44,6 +64,8 @@ window.addEventListener('keydown',e=>{
   if(['Space','ArrowRight','ArrowLeft','ArrowDown','ArrowUp','Escape'].includes(e.code))e.preventDefault();
   keys.add(e.code);
   if(e.repeat)return;
+  if(e.code==='KeyV'){mix.sound=!mix.sound;ignition()}
+  if(!audio&&mix.sound&&['KeyW','ArrowUp','KeyS','ArrowDown'].includes(e.code))ignition();
   if(e.code==='Escape')pause();
   if(e.code==='KeyF')assist(!d.assist);
   if(e.code==='KeyR'){d.recover();snap=true}
@@ -111,7 +133,7 @@ function hud(seconds:number){
   set(get('next').lastElementChild!,Math.round(d.remaining)+' m');
   const speed=Math.abs(d.car.speed)*3.6;
   set(get('speed'),String(Math.round(speed)));
-  set(get('gear'),speed<1?'N':d.car.speed<0?'R':'D');
+  set(get('gear'),motor.gear<0?'R':String(motor.gear||'N'));
   set(get('distance'),d.distance<1000?Math.floor(d.distance)+' m':(d.distance/1000).toFixed(2)+' km');
   set(get('status'),keys.has('Space')?'HANDBRAKE':d.car.braking?'BRAKING':speed<1?'READY':'JOLT  /  120 HZ');
   set(get('toast'),d.lastCrash&&d.tick-d.lastCrash<180?'Barrier contact  ·  R to recover':'');
@@ -137,11 +159,12 @@ function frame(now:number){
       turn:key('KeyA','ArrowLeft')-key('KeyD','ArrowRight'),slide:keys.has('Space')};
     acc+=Math.min(seconds,.1);
     const start=performance.now(),before=d.tick;
-    while(acc>=dt){d.step(input);acc-=dt}
+    while(acc>=dt){d.step(input);motor.tick(d);acc-=dt}
     if(test&&intervals.length<30000){
       intervals.push(seconds*1000);steps.push(performance.now()-start,d.tick-before);
     }
     view.draw(d,seconds,snap);snap=false;hud(seconds);
+    audio?.update(d,motor,view.camera,false);
   }
   requestAnimationFrame(frame);
 }

@@ -167,6 +167,6 @@ export function graphics(canvas:HTMLCanvasElement){
     renderer.render(track,camera);
     car.root.visible=true;
   }
-  return {load,home,drive,select,gpu,prepare,lights:()=>detailed?.toggle(),
+  return {camera,load,home,drive,select,gpu,prepare,lights:()=>detailed?.toggle(),
     rig:()=>detailed&&current()===detailed?detailed.telemetry():null};
 }

@@ -67,6 +67,9 @@ body:not([data-page=home],[data-page=garage],[data-page=race]) #effects{backgrou
 .modal nav{width:100%}
 .option{width:100%;padding:9px 2px;min-height:40px;justify-content:space-between;font-size:14px;font-weight:600}
 .option span{color:#afbecf}
+.mix .option{display:grid;grid-template-columns:1fr minmax(72px,42%) 43px;gap:8px}
+.mix input{width:100%}
+.mix output{text-align:right;color:var(--lime);font-variant-numeric:tabular-nums}
 .option[aria-pressed=true] span{color:var(--lime)}
 input{accent-color:var(--lime);width:42%}
 p{font-size:13px;color:#c5d4e0;margin-bottom:0}

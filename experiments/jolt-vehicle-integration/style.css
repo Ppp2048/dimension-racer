@@ -54,6 +54,10 @@ form{display:grid;grid-template-columns:1fr 40%;gap:12px;margin:20px 0 12px}
 label{display:grid;gap:6px;font-size:13px}
 select,input{min-width:0;width:100%;font-size:14px}
 form button{grid-column:1/-1}
+details{margin:14px 0;font-size:14px}
+summary{cursor:pointer}
+#mix label{grid-template-columns:1fr 44% 40px;align-items:center}
+#mix input{width:100%;padding:0;accent-color:var(--mint)}
 #resume{width:100%}
 @media(max-width:965px){#hint{display:none}.identity>div+div{flex-direction:column;align-items:start;gap:2px}#seed{padding:0;border:none}}
 @media(max-width:760px){#route{top:100px}.mapbox{width:150px}.mapbox div{font-size:10px;padding:7px}#speedo{width:145px}.readout strong{font-size:49px}.readout{gap:5px}.readout span,.sub{font-size:10px}header{top:10px}.top{gap:5px}#assist{padding:0 7px}}

@@ -78,7 +78,7 @@ export function instruments(run:Run){
     set('score',String(run.score).padStart(6,'0'));
     set('distance',(run.distance/1000).toFixed(2)+' km');set('time',timer(run.elapsed));
     set('speed',String(Math.round(Math.abs(a.speed)*3.6)));
-    set('gear',Math.abs(a.speed)<.35?'N':a.speed<0?'R':String(1+Math.floor(a.speed/6.85)));
+    set('gear',run.motor.gear<0?'R':String(run.motor.gear||'N'));
     set('rpm',run.rpm+' RPM');get('rpms').style.width=run.rpm/80+'%';
     set('mode',run.boosting?'NITRO':a.braking?'BRAKING':d.assist?'ASSIST':'MANUAL');
     (get('fuel') as HTMLProgressElement).value=run.fuel;

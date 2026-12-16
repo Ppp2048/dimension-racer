@@ -185,7 +185,7 @@ export function createView(canvas:HTMLCanvasElement,c:Course) {
   const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');
   const gpu=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'unavailable';
   let yaw=0,slope=0;
-  return {gpu,draw(d:Drive,seconds:number,snap=false){
+  return {gpu,camera,draw(d:Drive,seconds:number,snap=false){
     const a=d.car,p=a.pose.p;
     if(detailed)detailed.update(a,seconds);
     else {car.update(a);car.roll(a.speed*seconds)}

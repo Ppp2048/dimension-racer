@@ -15,6 +15,8 @@ export class Drive {
   recoveries=0;
   distance=0;
   assist=true;
+  // Signed pedal after the optional assist. Telemetry only.
+  appliedGas=0;
   lastCrash=0;
   tick=0;
   constructor(course:Course,engine:Physics){
@@ -77,7 +79,9 @@ export class Drive {
     this.tick++;
     const car=this.car;
     const limit=.57/(1+.004*car.speed**2);
-    car.advance(this.guided({...input,turn:input.turn*limit}));
+    const applied=this.guided({...input,turn:input.turn*limit});
+    this.appliedGas=applied.gas;
+    car.advance(applied);
     const p=car.pose.p;
     if(car.impact>1)this.lastCrash=this.tick;
     this.distance+=car.pose.velocity.length()*dt;

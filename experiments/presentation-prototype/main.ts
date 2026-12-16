@@ -1,3 +1,5 @@
+import {VehicleAudio,levels,prepareBank} from './audio/mixer';
+import {sliders} from './audio/controls';
 import {dt} from '../jolt-vehicle-integration/vehicle';
 import {dimensions,type Dimension} from '../route-graph/graph';
 import {icon,mark} from './icons';
@@ -10,9 +12,10 @@ import {get,hud,instruments,timer} from './hud';
 
 type Page='home'|'garage'|'settings'|'controls'|'map'|'pause'|'race'|'end'|'loading';
 const ui=get('ui'),scene=graphics(get('game') as HTMLCanvasElement);
-const prefs={assist:true,weather:true,light:100,sound:false,cockpit:false,model:0};
+const prefs={assist:true,weather:true,light:100,...levels,sound:true,cockpit:false,model:0};
 try{Object.assign(prefs,JSON.parse(localStorage.getItem('dr-presentation')??'{}'))}catch{}
 const save=()=>{try{localStorage.setItem('dr-presentation',JSON.stringify(prefs))}catch{}};
+if(prefs.sound)void prepareBank();
 const available=await scene.prepare();
 if(!available)models.pop();
 if(available){
@@ -23,14 +26,11 @@ scene.select(prefs.model);
 let page:Page='home',focus:Dimension=dimensions[0],run:Run|undefined;
 let renderHud=()=>{},acc=0,previous=performance.now(),lastHud=0,snap=true,orbit=-.94;
 const keys=new Set<string>();
-let audio:AudioContext|undefined,amp:GainNode|undefined,osc:OscillatorNode|undefined;
+let audio:VehicleAudio|undefined;
 function sound(){
-  if(!prefs.sound)return;
-  if(!audio){
-    audio=new AudioContext();amp=audio.createGain();amp.gain.value=0;
-    osc=audio.createOscillator();osc.type='triangle';osc.connect(amp).connect(audio.destination);osc.start();
-  }
-  void audio.resume();
+  if(prefs.sound)audio??=new VehicleAudio();
+  audio?.volumes(prefs,prefs.sound);
+  audio?.state(prefs.sound&&page==='race');
 }
 const tools=()=>`<div class="tools">
   <button title="Toggle audio" data-go="sound">${icon(prefs.sound?'sound':'mute')}</button>
@@ -45,12 +45,13 @@ function panel(title:string,body:string){
 const controls=[
  ['W / ↑','Accelerate'],['S / ↓','Brake, then reverse'],['A D / ← →','Steer'],['Space','Handbrake / drift'],
  ['Shift','Nitro'],['1 – 4','Choose a road or portal'],['F','Toggle steering assist'],['L','Porsche lights'],['C','Switch camera'],
- ['M','Multiverse map'],['R','Recover on road'],['Esc','Pause / resume']
+ ['V','Mute / unmute'],['M','Multiverse map'],['R','Recover on road'],['Esc','Pause / resume']
 ];
 function toggle(label:string,key:string,on:boolean){
   return `<button class="option" data-go="${key}" aria-pressed="${on}">${label}<span>${on?'On':'Off'}</span></button>`;
 }
 function pageTo(to:Page){
+  audio?.state(to==='race'&&prefs.sound,to==='home'||to==='end');
   page=to;keys.clear();acc=0;previous=performance.now();
   document.body.dataset.page=page;
   document.body.classList.toggle('inside',!!run);
@@ -86,9 +87,10 @@ function pageTo(to:Page){
       '<p>Hold W with assist on to follow your selected route. Choose a diamond at a junction to cross dimensions and regain fuel.</p>');
   }else if(page==='settings'){
     ui.innerHTML=panel('Settings',toggle('Steering assist','assist',prefs.assist)+toggle('Cockpit camera','camera',prefs.cockpit)+
-      toggle('Weather particles','weather',prefs.weather)+toggle('Engine sound','sound',prefs.sound)+
-      `<label class="option">Ambient light<input type="range" min="45" max="135" value="${prefs.light}"></label><p>Preferences are saved on this device.</p>`);
+      toggle('Weather particles','weather',prefs.weather)+toggle('Vehicle audio','sound',prefs.sound)+
+      `<label class="option">Ambient light<input type="range" min="45" max="135" value="${prefs.light}"></label><div class="mix"></div><p>V toggles sound while driving. Preferences are saved on this device.</p>`);
     ui.querySelector('input')!.oninput=e=>{prefs.light=Number((e.target as HTMLInputElement).value);save()};
+    sliders(ui.querySelector('.mix')!,prefs,()=>{audio?.volumes(prefs,prefs.sound);save()});
   }else if(page==='end'&&run){
     ui.innerHTML=panel('Out of fuel',`<p>${timer(run.elapsed)} survived · ${(run.distance/1000).toFixed(2)} km · ${run.score} points</p>${primary('home','Main menu')}`);
   }else ui.innerHTML='<div class="crossing">Entering '+theme(focus).name+'</div>';
@@ -165,8 +167,9 @@ window.addEventListener('keydown',e=>{
   if(page==='race'){
     e.preventDefault();keys.add(e.code);
     if(e.repeat)return;
-    if(e.code==='KeyR'){run?.d.recover();snap=true}
+    if(e.code==='KeyR'){run?.d?.recover();snap=true}
     if(e.code==='KeyF')action('assist');
+    if(e.code==='KeyV')action('sound');
     if(e.code==='KeyC')action('camera');
     if(e.code==='KeyL')scene.lights();
     if(/^Digit[1-4]$/.test(e.code))run?.choose(+e.key-1);
@@ -191,10 +194,6 @@ const key=(a:string,b:string)=>Number(keys.has(a)||keys.has(b));
 
 function frame(now:number){
   const seconds=Math.min(.1,Math.max(0,now-previous)/1000);previous=now;
-  if(audio&&amp&&osc){
-    amp.gain.setTargetAtTime(prefs.sound&&page==='race'?.048:0,audio.currentTime,.05);
-    osc.frequency.setTargetAtTime((run?.rpm??900)/36,audio.currentTime,.06);
-  }
   if(!run)scene.home (seconds,page==='garage',prefs.weather,prefs.light/100,orbit);
   else if(page==='race'){
     const input={gas:key('KeyW','ArrowUp')-key('KeyS','ArrowDown'),turn:key('KeyA','ArrowLeft')-key('KeyD','ArrowRight'),slide:keys.has('Space')};
@@ -203,6 +202,7 @@ function frame(now:number){
       run.step(input,!!key('ShiftLeft','ShiftRight'));acc-=dt;
     }
     scene.drive(run.d,seconds,prefs.cockpit,run.boosting,prefs.weather,prefs.light/100,snap);snap=false;
+    audio?.update(run.d,run.motor,scene.camera,prefs.cockpit);
     if(now-lastHud>35){renderHud();lastHud=now}
     if(run.transfer)void launch(dimension(run.transfer),run.transfer);
     else if(!run.fuel)pageTo('end');
@@ -210,7 +210,7 @@ function frame(now:number){
   requestAnimationFrame(frame);
 }
 if(location.search.includes('test'))Object.assign(window,{probe:()=>({
-  gpu:scene.gpu,rig:scene.rig(),speed:run?.d.car.speed,world:run?.d.course.dimension,elapsed:run?.elapsed,
-  junctions:run?.d.junctions,position:run?.distance,score:run?.score,crash:run?.d.lastCrash
+  audio:audio?.inspect(),motor:run?.motor,gpu:scene.gpu,rig:scene.rig(),speed:run?.d?.car.speed,world:run?.d?.course.dimension,elapsed:run?.elapsed,
+  junctions:run?.d?.junctions,position:run?.distance,score:run?.score,crash:run?.d?.lastCrash
 })});
 pageTo('home');get('loading').remove();requestAnimationFrame(frame);

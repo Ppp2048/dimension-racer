@@ -2,6 +2,7 @@ import {generate,dimensions,type Dimension,type Portal} from '../route-graph/gra
 import {course,v} from '../jolt-vehicle-integration/track';
 import {Drive} from '../jolt-vehicle-integration/drive';
 import {dt,mass,type Input} from '../jolt-vehicle-integration/vehicle';
+import {Powertrain} from './audio/signal';
 import {create} from '../jolt-vehicle-integration/jolt';
 
 export const seed=2048;
@@ -10,6 +11,7 @@ export const portal=(id:Dimension)=>graph.edges.find((e):e is Portal=>e.kind==='
 export function dimension(node:string){return dimensions.find(id=>node.startsWith(id+'/'))!}
 export class Run{
   d!:Drive;
+  motor=new Powertrain();
   elapsed=0;
   distance=0;
   points=0;
@@ -26,6 +28,7 @@ export class Run{
     if(arrival)track.start=track.exits(arrival)[0];
     const world=await create(track);
     this.d?.car.engine.dispose();
+    this.motor=new Powertrain();
     this.d=new Drive(track,world);
     this.portalChosen=false;this.transfer=undefined;
     if(arrival){this.fuel=Math.min(100,this.fuel+32);this.points+=500}
@@ -33,10 +36,7 @@ export class Run{
   get target(){return portal(this.d.course.dimension)}
   get canWarp(){return this.target.from===this.d.lane.road.to}
   get score(){return Math.floor(this.distance+this.points)}
-  get rpm(){
-    const speed=Math.abs(this.d.car.speed);
-    return Math.round(950+(speed%6.85)/6.85*5900+(this.boosting?900:0));
-  }
+  get rpm(){return Math.round(this.motor.rpm)}
   choose(i:number){
     if(i===this.d.options.length&&this.canWarp)this.portalChosen=true;
     if(this.d.options[i]){this.portalChosen=false;this.d.choose(i)}
@@ -51,6 +51,7 @@ export class Run{
       this.nitro=Math.max(0,this.nitro-dt*24);
     }else if(!nitro)this.nitro=Math.min(100,this.nitro+dt*3);
     d.step(input);
+    this.motor.tick(d,this.boosting);
     this.elapsed+=dt;
     const travel=a.pose.velocity.length()*dt;
     this.distance+=travel;

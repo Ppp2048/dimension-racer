@@ -1,6 +1,8 @@
 # Circuit Drive · Phase 2 Jolt integration
 
-An isolated keyboard driving experiment. All five circuits use the existing [seeded generator](../route-graph/graph.ts). Choose a dimension at rest in the pause menu. There are no portal transfers, final assets, fuel or boost.
+An isolated keyboard driving experiment. All five circuits use the existing [seeded generator](../route-graph/graph.ts). Choose a dimension at rest in the pause menu. There are no portal transfers, final environments, fuel or boost.
+
+The Porsche and fallback coupe share [vehicle audio](../presentation-prototype/audio/README.md). Use W or S to start audio, V to mute, and Esc → Audio mixer for levels and the shutdown preview. Use the [presentation preview](../presentation-prototype/README.md) for the cockpit mix.
 
 ## Start
 
