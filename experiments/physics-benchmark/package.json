@@ -1,0 +1,16 @@
+{
+  "name": "dimension-racer-vehicle-benchmark",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5195 --strictPort",
+    "build": "tsc && vite build",
+    "test": "npm run build && node run.mjs --check",
+    "measure": "npm run build && node run.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 5196 --strictPort"
+  },
+  "devDependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "jolt-physics": "1.1.2"
+  }
+}
