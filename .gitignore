@@ -155,3 +155,51 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+# Playwright output
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+*.blend[0-9]*
+*.blend@
+*.autosave
+*.tmp
+*.temp
+*.swp
+*.bak
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+.codex/
+*.pem
+*.p12
+*.pfx
+*.key
+.npmrc
+/publication-receipts/
+
+# Local Blender files may contain OS profile paths. Publish reviewed *.shared.blend copies.
+*.blend
+!*.shared.blend
+
+# Reproducible working inputs and encoder caches
+/experiments/refinement/*/v2/Before.glb
+/experiments/refinement/cache/
+/experiments/refinement/living-wilds/textures/ktx2/
+/experiments/refinement/scans/asphalt_03/
+/experiments/refinement/living-wilds/textures/forest_ground_06/
+
+# Superseded draft scenes, render comparisons and discarded lighting variants.
+# Retain original final renders, scripts, review metrics and current comparisons.
+/experiments/environments/glitched-reality/review/first/
+/experiments/environments/glitched-reality/review/second/
+/experiments/environments/glitched-reality/review/Glitched.glb
+/experiments/environments/glitched-reality/review/*.jpg
+/experiments/environments/glitched-reality/review/second-glb.json
+/experiments/environments/celestial-divide/review/initial.png
+/experiments/refinement/*/v2/review/*/*.png
