@@ -1,0 +1,2028 @@
+{
+  "version": "a1be0e343b0eb34ef4eb39405d4a25f26993c048cfba329dae6fcb0f600199f3",
+  "files": [
+    "fixtures.ts",
+    "jolt.ts",
+    "tuned.ts",
+    "trial.mjs",
+    "reference.mjs",
+    "road.mjs",
+    "bench.mjs"
+  ],
+  "base": "9613cbd72e11a60f4082e999ca7b1c65e11ede8e",
+  "pin": "49c6e860c5370dbeac152e8b1a59f57cb88c219a",
+  "seed": 2048,
+  "dt": 0.008333333333,
+  "host": [
+    "win32",
+    "10.0.26300",
+    "12th Gen Intel(R) Core(TM) i7-1255U",
+    16874135550,
+    "v24.15.0"
+  ],
+  "jolt": "1.1.2",
+  "configs": {
+    "A": {
+      "mass": 1200,
+      "radius": 0.33,
+      "reach": 0.82,
+      "mounts": [
+        {
+          "x": -0.8,
+          "y": 0,
+          "z": -1.33
+        },
+        {
+          "x": 0.8,
+          "y": 0,
+          "z": -1.33
+        },
+        {
+          "x": -0.8,
+          "y": 0,
+          "z": 1.33
+        },
+        {
+          "x": 0.8,
+          "y": 0,
+          "z": 1.33
+        }
+      ]
+    },
+    "B": {
+      "extends": "A",
+      "tuning": {
+        "rise": 7.8,
+        "reverse": 11.2,
+        "release": 13.4,
+        "rack": 19.5,
+        "drive": 0.79,
+        "frontBrake": 0.78,
+        "rearBrake": 0.968,
+        "wetLoss": 0.1734693878,
+        "damper": 3964.967559
+      }
+    },
+    "C": "pin setup[0], road.mjs",
+    "C-limit": "C + radius governor"
+  },
+  "trace": "fixtures.ts request(name,tick), jolt.ts edge policy and recovery, reference.mjs adapter",
+  "passes": [
+    "90Hz jitter capped 30 (check only)",
+    "forward",
+    "reverse"
+  ],
+  "runs": [
+    {
+      "id": "A",
+      "fixture": "flat",
+      "ticks": 659,
+      "end": "stopped",
+      "splits": [
+        6.53139594,
+        12.4311484,
+        17.39827985,
+        14.1204523
+      ],
+      "peakYaw": 1.488253361e-7,
+      "peakSlipDeg": 0.000003277545651,
+      "peakOffset": 6.685505127e-8,
+      "peakTurnG": 1.929381562e-7,
+      "wetTicks": 0,
+      "peakLock": 0,
+      "brakeM": 10.54108548,
+      "brakeYaw": 1.488253361e-7,
+      "brakeOffset": 6.685505127e-8,
+      "minContact": 4,
+      "minRay": 0.7078068519,
+      "maxRay": 0.7686856306,
+      "minUp": 0.999738071,
+      "impact": 0,
+      "finalSpeed": 0.2548448365,
+      "resets": 0,
+      "rms": 3.437935497e-8,
+      "stateHash": "35f53cf57187073b4d574b71a02a88708da2f08afa1b45b399f4435fa9cfc109",
+      "inputHash": "0ab0a586b88c3eb85161152bac8d5cb0f55ebdb940beaa4280f4cb1771fa28d1",
+      "skips": 330,
+      "grip": {
+        "mean": 0.535138271,
+        "peak": 1
+      },
+      "us": [
+        [
+          121.6,
+          333.4,
+          643.5
+        ],
+        [
+          121.8,
+          277.6,
+          553.9
+        ]
+      ],
+      "repeatHashes": [
+        "35f53cf57187073b4d574b71a02a88708da2f08afa1b45b399f4435fa9cfc109",
+        "35f53cf57187073b4d574b71a02a88708da2f08afa1b45b399f4435fa9cfc109"
+      ]
+    },
+    {
+      "id": "B",
+      "fixture": "flat",
+      "ticks": 659,
+      "end": "stopped",
+      "splits": [
+        6.531397801,
+        12.4311519,
+        17.39828374,
+        14.12047746
+      ],
+      "peakYaw": 1.358031199e-7,
+      "peakSlipDeg": 0.000002947265635,
+      "peakOffset": 3.171414065e-8,
+      "peakTurnG": 1.64849511e-7,
+      "wetTicks": 0,
+      "peakLock": 0,
+      "brakeM": 10.54111795,
+      "brakeYaw": 1.358031199e-7,
+      "brakeOffset": 2.551475475e-8,
+      "minContact": 4,
+      "minRay": 0.7076628637,
+      "maxRay": 0.7688258064,
+      "minUp": 0.9997356085,
+      "impact": 0,
+      "finalSpeed": 0.2548620847,
+      "resets": 0,
+      "rms": 1.263778355e-8,
+      "stateHash": "c817128c8470ecc34f9aeb369e881b248e58757777c592bb3b42e4ed5be9a841",
+      "inputHash": "0ab0a586b88c3eb85161152bac8d5cb0f55ebdb940beaa4280f4cb1771fa28d1",
+      "skips": 330,
+      "grip": {
+        "mean": 0.5351500136,
+        "peak": 1
+      },
+      "us": [
+        [
+          149.2,
+          445.8,
+          726.9
+        ],
+        [
+          127.1,
+          329,
+          518.2
+        ]
+      ],
+      "repeatHashes": [
+        "c817128c8470ecc34f9aeb369e881b248e58757777c592bb3b42e4ed5be9a841",
+        "c817128c8470ecc34f9aeb369e881b248e58757777c592bb3b42e4ed5be9a841"
+      ]
+    },
+    {
+      "id": "C",
+      "fixture": "flat",
+      "ticks": 709,
+      "end": "stopped",
+      "splits": [
+        10.28353617,
+        20.37708965,
+        27.8580179,
+        26.84114261
+      ],
+      "peakYaw": 0,
+      "peakSlipDeg": 0,
+      "peakOffset": 0,
+      "peakTurnG": 0,
+      "wetTicks": 0,
+      "peakLock": 0,
+      "brakeM": 25.38953169,
+      "brakeYaw": 0,
+      "brakeOffset": 0,
+      "finalSpeed": 0.2230948298,
+      "peakUse": 1,
+      "rms": 0,
+      "stateHash": "932d7e51a902b4bceb87d144fe5af4f58dffe5937ccafc5871e0d04b99a20dd8",
+      "inputHash": "264bfe08f10cda71547c0a6e73b3b1fe4da64272d931ad62848b42b07bf14801",
+      "skips": 355,
+      "us": [
+        [
+          49.8,
+          126,
+          228.1
+        ],
+        [
+          48.3,
+          92.4,
+          271.8
+        ]
+      ],
+      "repeatHashes": [
+        "932d7e51a902b4bceb87d144fe5af4f58dffe5937ccafc5871e0d04b99a20dd8",
+        "932d7e51a902b4bceb87d144fe5af4f58dffe5937ccafc5871e0d04b99a20dd8"
+      ]
+    },
+    {
+      "id": "A",
+      "fixture": "up",
+      "ticks": 629,
+      "end": "stopped",
+      "splits": [
+        5.832848445,
+        11.24949905,
+        15.89645617,
+        12.36175644
+      ],
+      "peakYaw": 9.464361739e-8,
+      "peakSlipDeg": 0.000001729402976,
+      "peakOffset": 2.300174096e-8,
+      "peakTurnG": 1.116796855e-7,
+      "wetTicks": 0,
+      "peakLock": 0,
+      "brakeM": 7.735317252,
+      "brakeYaw": 4.743807835e-8,
+      "brakeOffset": 1.058835153e-8,
+      "minContact": 2,
+      "minRay": 0.6701964283,
+      "maxRay": 0.82,
+      "minUp": 0.9970652828,
+      "impact": 0,
+      "finalSpeed": 0.2934861,
+      "resets": 0,
+      "rms": 1.122499462e-8,
+      "stateHash": "75426d28d0a4db7e15e31012139f14e290a44dcb99f808c59b846befb412c555",
+      "inputHash": "ee302b63f6fce85125fc68dafd7f6ee974f780905a28eb23e0fb034ceece0371",
+      "skips": 315,
+      "grip": {
+        "mean": 0.5210585526,
+        "peak": 0.9999999625
+      },
+      "us": [
+        [
+          148.3,
+          360.8,
+          540.4
+        ],
+        [
+          134.1,
+          319.8,
+          634.4
+        ]
+      ],
+      "repeatHashes": [
+        "75426d28d0a4db7e15e31012139f14e290a44dcb99f808c59b846befb412c555",
+        "75426d28d0a4db7e15e31012139f14e290a44dcb99f808c59b846befb412c555"
+      ]
+    },
+    {
+      "id": "B",
+      "fixture": "up",
+      "ticks": 629,
+      "end": "stopped",
+      "splits": [
+        5.832850397,
+        11.24950194,
+        15.89645386,
+        12.36174185
+      ],
+      "peakYaw": 2.455618073e-7,
+      "peakSlipDeg": 0.000003960005198,
+      "peakOffset": 4.083120686e-8,
+      "peakTurnG": 1.903710511e-7,
+      "wetTicks": 0,
+      "peakLock": 0,
+      "brakeM": 7.735286919,
+      "brakeYaw": 2.455618073e-7,
+      "brakeOffset": 4.083120686e-8,
+      "minContact": 2,
+      "minRay": 0.6701964283,
+      "maxRay": 0.82,
+      "minUp": 0.9970155997,
+      "impact": 0,
+      "finalSpeed": 0.2934687734,
+      "resets": 0,
+      "rms": 2.40157624e-8,
+      "stateHash": "6ab4747d4073ad40a0535a704658cdb3d394ceaf3eea7883359f92b85375ebea",
+      "inputHash": "ee302b63f6fce85125fc68dafd7f6ee974f780905a28eb23e0fb034ceece0371",
+      "skips": 315,
+      "grip": {
+        "mean": 0.5212147854,
+        "peak": 0.9999999625
+      },
+      "us": [
+        [
+          147,
+          304.4,
+          365
+        ],
+        [
+          143.9,
+          441.4,
+          860.3
+        ]
+      ],
+      "repeatHashes": [
+        "6ab4747d4073ad40a0535a704658cdb3d394ceaf3eea7883359f92b85375ebea",
+        "6ab4747d4073ad40a0535a704658cdb3d394ceaf3eea7883359f92b85375ebea"
+      ]
+    },
+    {
+      "id": "C",
+      "fixture": "up",
+      "ticks": 687,
+      "end": "stopped",
+      "splits": [
+        9.802511308,
+        19.66503128,
+        26.67263477,
+        25.20758031
+      ],
+      "peakYaw": 0,
+      "peakSlipDeg": 0,
+      "peakOffset": 0,
+      "peakTurnG": 0,
+      "wetTicks": 0,
+      "peakLock": 0,
+      "brakeM": 21.67382995,
+      "brakeYaw": 0,
+      "brakeOffset": 0,
+      "finalSpeed": 0.2899793495,
+      "peakUse": 1,
+      "rms": 0,
+      "stateHash": "b8bbb56260cd5ef475292b7ee920e4c64337c8a155c20d668c0a7aa65c87a2ee",
+      "inputHash": "1219d0cf6f643aef49d77ee9d99567f3af4fc37d8a8691a4bcdadfbae0286476",
+      "skips": 344,
+      "us": [
+        [
+          30.8,
+          59,
+          86.8
+        ],
+        [
+          29,
+          66.9,
+          146.7
+        ]
+      ],
+      "repeatHashes": [
+        "b8bbb56260cd5ef475292b7ee920e4c64337c8a155c20d668c0a7aa65c87a2ee",
+        "b8bbb56260cd5ef475292b7ee920e4c64337c8a155c20d668c0a7aa65c87a2ee"
+      ]
+    },
+    {
+      "id": "A",
+      "fixture": "down",
+      "ticks": 689,
+      "end": "stopped",
+      "splits": [
+        6.966606864,
+        13.35238937,
+        18.67120608,
+        15.66900399
+      ],
+      "peakYaw": 6.790155993e-8,
+      "peakSlipDeg": 0.000003661142186,
+      "peakOffset": 3.630426093e-8,
+      "peakTurnG": 7.449238253e-8,
+      "wetTicks": 0,
+      "peakLock": 0,
+      "brakeM": 13.59590903,
+      "brakeYaw": 2.790475229e-8,
+      "brakeOffset": 3.630426093e-8,
+      "minContact": 2,
+      "minRay": 0.6701975036,
+      "maxRay": 0.82,
+      "minUp": 0.9966481467,
+      "impact": 0,
+      "finalSpeed": 0.2418630617,
+      "resets": 0,
+      "rms": 1.632200344e-8,
+      "stateHash": "1c1d3928ad06b061b4556a331485481274e783a49872e14530461647e01c945b",
+      "inputHash": "5f7e11bfefc436e4624b5a835d9c751e4a2406f2845f0829b6f2b4495dfef984",
+      "skips": 344,
+      "grip": {
+        "mean": 0.5483686911,
+        "peak": 1.000000017
+      },
+      "us": [
+        [
+          120.9,
+          264.5,
+          384.8
+        ],
+        [
+          99.4,
+          180.3,
+          261.5
+        ]
+      ],
+      "repeatHashes": [
+        "1c1d3928ad06b061b4556a331485481274e783a49872e14530461647e01c945b",
+        "1c1d3928ad06b061b4556a331485481274e783a49872e14530461647e01c945b"
+      ]
+    },
+    {
+      "id": "B",
+      "fixture": "down",
+      "ticks": 689,
+      "end": "stopped",
+      "splits": [
+        6.96660291,
+        13.35238647,
+        18.67120859,
+        15.6689929
+      ],
+      "peakYaw": 6.464600943e-8,
+      "peakSlipDeg": 0.000004340664386,
+      "peakOffset": 1.519155148e-7,
+      "peakTurnG": 1.11360991e-7,
+      "wetTicks": 0,
+      "peakLock": 0,
+      "brakeM": 13.59588569,
+      "brakeYaw": 5.022855376e-8,
+      "brakeOffset": 1.519155148e-7,
+      "minContact": 2,
+      "minRay": 0.6701975036,
+      "maxRay": 0.82,
+      "minUp": 0.9966394629,
+      "impact": 0,
+      "finalSpeed": 0.2418454784,
+      "resets": 0,
+      "rms": 9.365751896e-8,
+      "stateHash": "d487922add06af8b3bb4e4cbe17315cb173aa4a8e71e8db4a1326e991464df63",
+      "inputHash": "5f7e11bfefc436e4624b5a835d9c751e4a2406f2845f0829b6f2b4495dfef984",
+      "skips": 344,
+      "grip": {
+        "mean": 0.5484122796,
+        "peak": 1.000000017
+      },
+      "us": [
+        [
+          97.8,
+          199.6,
+          337.3
+        ],
+        [
+          98.6,
+          148.6,
+          260.5
+        ]
+      ],
+      "repeatHashes": [
+        "d487922add06af8b3bb4e4cbe17315cb173aa4a8e71e8db4a1326e991464df63",
+        "d487922add06af8b3bb4e4cbe17315cb173aa4a8e71e8db4a1326e991464df63"
+      ]
+    },
+    {
+      "id": "C",
+      "fixture": "down",
+      "ticks": 732,
+      "end": "stopped",
+      "splits": [
+        10.76720962,
+        21.16070713,
+        29.03935229,
+        28.51804098
+      ],
+      "peakYaw": 0,
+      "peakSlipDeg": 0,
+      "peakOffset": 0,
+      "peakTurnG": 0,
+      "wetTicks": 0,
+      "peakLock": 0,
+      "brakeM": 29.62333838,
+      "brakeYaw": 0,
+      "brakeOffset": 0,
+      "finalSpeed": 0.2568591377,
+      "peakUse": 1,
+      "rms": 0,
+      "stateHash": "ffcfa0133ddf73762c25c8087912b739963ab84473a8b341c42b11a3a5792879",
+      "inputHash": "c79040562d4619b06251e50cafd09117eba86594504e32ac46058562275f11ec",
+      "skips": 366,
+      "us": [
+        [
+          27,
+          38.7,
+          73.7
+        ],
+        [
+          27.6,
+          60.4,
+          109.7
+        ]
+      ],
+      "repeatHashes": [
+        "ffcfa0133ddf73762c25c8087912b739963ab84473a8b341c42b11a3a5792879",
+        "ffcfa0133ddf73762c25c8087912b739963ab84473a8b341c42b11a3a5792879"
+      ]
+    },
+    {
+      "id": "A",
+      "fixture": "pulse",
+      "ticks": 480,
+      "end": "duration",
+      "splits": [
+        6.53139594,
+        12.4311484,
+        16.55552999,
+        20.52070719
+      ],
+      "peakYaw": 0.721606791,
+      "peakSlipDeg": 1.423583341,
+      "peakOffset": 0.3152159154,
+      "peakTurnG": 1.207606429,
+      "wetTicks": 0,
+      "peakLock": 0.1623458047,
+      "minContact": 4,
+      "minRay": 0.692797873,
+      "maxRay": 0.7836945605,
+      "minUp": 0.9989596591,
+      "impact": 0,
+      "finalSpeed": 20.52070719,
+      "resets": 0,
+      "rms": 0.1117116189,
+      "stateHash": "55f64c0031c09e6b9a258600437790f5db2f6744809a672749e38b1bf5595386",
+      "inputHash": "df11c0934f060e6ff117258331f64b1c83c9f9c418e3c4096aeba24601432fda",
+      "skips": 240,
+      "grip": {
+        "mean": 0.5177764824,
+        "peak": 1
+      },
+      "us": [
+        [
+          87.8,
+          133,
+          272.1
+        ],
+        [
+          123.8,
+          365.8,
+          904.3
+        ]
+      ],
+      "repeatHashes": [
+        "55f64c0031c09e6b9a258600437790f5db2f6744809a672749e38b1bf5595386",
+        "55f64c0031c09e6b9a258600437790f5db2f6744809a672749e38b1bf5595386"
+      ]
+    },
+    {
+      "id": "B",
+      "fixture": "pulse",
+      "ticks": 480,
+      "end": "duration",
+      "splits": [
+        6.531397801,
+        12.4311519,
+        17.19895915,
+        21.16838162
+      ],
+      "peakYaw": 0.5395379663,
+      "peakSlipDeg": 0.9011805285,
+      "peakOffset": 0.1753001362,
+      "peakTurnG": 0.936195787,
+      "wetTicks": 0,
+      "peakLock": 0.1278841326,
+      "minContact": 4,
+      "minRay": 0.6943075979,
+      "maxRay": 0.7821810722,
+      "minUp": 0.9992051458,
+      "impact": 0,
+      "finalSpeed": 21.16838162,
+      "resets": 0,
+      "rms": 0.0605670447,
+      "stateHash": "954d508c95e529fc8c32406414560f308abd318a8674076897b603d5d2dcb6d8",
+      "inputHash": "df11c0934f060e6ff117258331f64b1c83c9f9c418e3c4096aeba24601432fda",
+      "skips": 240,
+      "grip": {
+        "mean": 0.4936772947,
+        "peak": 1
+      },
+      "us": [
+        [
+          148,
+          680.5,
+          1423.8
+        ],
+        [
+          153.8,
+          821.6,
+          2145.9
+        ]
+      ],
+      "repeatHashes": [
+        "954d508c95e529fc8c32406414560f308abd318a8674076897b603d5d2dcb6d8",
+        "954d508c95e529fc8c32406414560f308abd318a8674076897b603d5d2dcb6d8"
+      ]
+    },
+    {
+      "id": "C",
+      "fixture": "pulse",
+      "ticks": 480,
+      "end": "duration",
+      "splits": [
+        10.28353617,
+        20.37708965,
+        27.83016573,
+        33.05923392
+      ],
+      "peakYaw": 0.2840835485,
+      "peakSlipDeg": 1.035163015,
+      "peakOffset": 0.1054374102,
+      "peakTurnG": 0.7979060865,
+      "wetTicks": 0,
+      "peakLock": 0.0498986634,
+      "finalSpeed": 33.05923392,
+      "peakUse": 1,
+      "rms": 0.04465826083,
+      "stateHash": "dec16b34cd1ab9abef25a6c8c722130e5bfc82ea38a0bec4d2d4972b32a91d08",
+      "inputHash": "df11c0934f060e6ff117258331f64b1c83c9f9c418e3c4096aeba24601432fda",
+      "skips": 240,
+      "us": [
+        [
+          43.4,
+          121.2,
+          278
+        ],
+        [
+          40.1,
+          69.4,
+          129.4
+        ]
+      ],
+      "repeatHashes": [
+        "dec16b34cd1ab9abef25a6c8c722130e5bfc82ea38a0bec4d2d4972b32a91d08",
+        "dec16b34cd1ab9abef25a6c8c722130e5bfc82ea38a0bec4d2d4972b32a91d08"
+      ]
+    },
+    {
+      "id": "A",
+      "fixture": "dry",
+      "ticks": 848,
+      "end": "exit",
+      "splits": [
+        6.531395992,
+        12.4311484,
+        15.46281146,
+        15.37378567
+      ],
+      "peakYaw": 0.4347988069,
+      "peakSlipDeg": 0.6235366063,
+      "peakOffset": 0.24415899,
+      "peakTurnG": 0.6948263607,
+      "wetTicks": 0,
+      "peakLock": 0.07620980948,
+      "minContact": 4,
+      "minRay": 0.6935904431,
+      "maxRay": 0.7829020882,
+      "minUp": 0.9990067254,
+      "impact": 0,
+      "finalSpeed": 17.47122296,
+      "resets": 0,
+      "entry": 15.48162183,
+      "minCorner": 15.37367139,
+      "exit": 17.47122296,
+      "retention": 1.128513741,
+      "rms": 0.2039102061,
+      "stateHash": "62c4fafde667a67416b0c04603c0946bbe79a282f5d38aad61ad97d0baca3ee6",
+      "inputHash": "401a1795b5e11500a7a1f33fcbe76ec90cf0877a6a1a03e957666d1ff34f0997",
+      "skips": 424,
+      "grip": {
+        "mean": 0.557627107,
+        "peak": 1
+      },
+      "us": [
+        [
+          141.2,
+          300.1,
+          517.3
+        ],
+        [
+          108.5,
+          187.2,
+          274.6
+        ]
+      ],
+      "repeatHashes": [
+        "62c4fafde667a67416b0c04603c0946bbe79a282f5d38aad61ad97d0baca3ee6",
+        "62c4fafde667a67416b0c04603c0946bbe79a282f5d38aad61ad97d0baca3ee6"
+      ]
+    },
+    {
+      "id": "B",
+      "fixture": "dry",
+      "ticks": 849,
+      "end": "exit",
+      "splits": [
+        6.531397801,
+        12.43115191,
+        15.46283261,
+        15.36763624
+      ],
+      "peakYaw": 0.4410847723,
+      "peakSlipDeg": 0.3731758609,
+      "peakOffset": 0.1911050066,
+      "peakTurnG": 0.6919209462,
+      "wetTicks": 0,
+      "peakLock": 0.07762575048,
+      "minContact": 4,
+      "minRay": 0.692383064,
+      "maxRay": 0.7841055083,
+      "minUp": 0.9989991084,
+      "impact": 0,
+      "finalSpeed": 17.49052821,
+      "resets": 0,
+      "entry": 15.48179039,
+      "minCorner": 15.36761419,
+      "exit": 17.49052821,
+      "retention": 1.129748418,
+      "rms": 0.1577176832,
+      "stateHash": "115ce8feb857a0b6b75f82c8c19e4974aae052489858ba260b466f58678cd3a4",
+      "inputHash": "6c420652cabefed70d0139c01fc3e3e79364315f5d64214f5c3df51a79166214",
+      "skips": 424,
+      "grip": {
+        "mean": 0.5441819362,
+        "peak": 1
+      },
+      "us": [
+        [
+          137.3,
+          256.7,
+          443.4
+        ],
+        [
+          128.8,
+          236.8,
+          377.4
+        ]
+      ],
+      "repeatHashes": [
+        "115ce8feb857a0b6b75f82c8c19e4974aae052489858ba260b466f58678cd3a4",
+        "115ce8feb857a0b6b75f82c8c19e4974aae052489858ba260b466f58678cd3a4"
+      ]
+    },
+    {
+      "id": "C",
+      "fixture": "dry",
+      "ticks": 435,
+      "end": "departed",
+      "splits": [
+        10.44502048,
+        20.60672103,
+        26.43273856
+      ],
+      "peakYaw": 0.5904286966,
+      "peakSlipDeg": 4.663633947,
+      "peakOffset": 4.538700166,
+      "peakTurnG": 1.505491006,
+      "wetTicks": 0,
+      "peakLock": 0.1356686838,
+      "finalSpeed": 28.26893889,
+      "peakUse": 1,
+      "entry": 22.88158348,
+      "minCorner": 22.88158348,
+      "rms": 1.931148395,
+      "stateHash": "1e6d87c76966cdaf80417f0c766f77730f79af387b11490faa4fc25e11dc79cd",
+      "inputHash": "63f6c89a7a69dd9d2b162e409618a708620852d89b61929a0139d7a92ef56d3d",
+      "skips": 218,
+      "us": [
+        [
+          42.6,
+          62.4,
+          181.9
+        ],
+        [
+          39.6,
+          68,
+          124.6
+        ]
+      ],
+      "repeatHashes": [
+        "1e6d87c76966cdaf80417f0c766f77730f79af387b11490faa4fc25e11dc79cd",
+        "1e6d87c76966cdaf80417f0c766f77730f79af387b11490faa4fc25e11dc79cd"
+      ]
+    },
+    {
+      "id": "C-limit",
+      "fixture": "dry",
+      "ticks": 805,
+      "end": "exit",
+      "splits": [
+        10.44502048,
+        15.20938144,
+        15.18192723,
+        15.18407435
+      ],
+      "peakYaw": 0.4304764431,
+      "peakSlipDeg": 0.8359831435,
+      "peakOffset": 0.6025772226,
+      "peakTurnG": 0.6662036421,
+      "wetTicks": 0,
+      "peakLock": 0.07739620654,
+      "finalSpeed": 15.20550681,
+      "peakUse": 1,
+      "entry": 15.18529906,
+      "minCorner": 15.18154538,
+      "exit": 15.20550681,
+      "retention": 1.001330744,
+      "rms": 0.3754087927,
+      "stateHash": "d8412c13e81b4e1d573c1b7a85bf8212b9f95f9d8fa19f8607545c776d4fe283",
+      "inputHash": "50966fa334b5697a102b4ee18ae266547ef3433ff12007d17d88ca2185850a9d",
+      "skips": 402,
+      "us": [
+        [
+          46.5,
+          89.8,
+          170.9
+        ],
+        [
+          47.3,
+          91.3,
+          169
+        ]
+      ],
+      "repeatHashes": [
+        "d8412c13e81b4e1d573c1b7a85bf8212b9f95f9d8fa19f8607545c776d4fe283",
+        "d8412c13e81b4e1d573c1b7a85bf8212b9f95f9d8fa19f8607545c776d4fe283"
+      ]
+    },
+    {
+      "id": "A",
+      "fixture": "wet",
+      "ticks": 848,
+      "end": "exit",
+      "splits": [
+        6.531395992,
+        12.4311484,
+        15.46281146,
+        15.37378567
+      ],
+      "peakYaw": 0.4347988069,
+      "peakSlipDeg": 0.6235366063,
+      "peakOffset": 0.24415899,
+      "peakTurnG": 0.6948263607,
+      "wetTicks": 492,
+      "peakLock": 0.07620980948,
+      "minContact": 4,
+      "minRay": 0.6935904431,
+      "maxRay": 0.7829020882,
+      "minUp": 0.9990067254,
+      "impact": 0,
+      "finalSpeed": 17.47122296,
+      "resets": 0,
+      "entry": 15.48162183,
+      "minCorner": 15.37367139,
+      "exit": 17.47122296,
+      "retention": 1.128513741,
+      "rms": 0.2039102061,
+      "stateHash": "84990c2b157d6a8cbc117c55687abdc07bbae1caedb6ba50d6dd6f627da1933c",
+      "inputHash": "401a1795b5e11500a7a1f33fcbe76ec90cf0877a6a1a03e957666d1ff34f0997",
+      "skips": 424,
+      "grip": {
+        "mean": 0.557627107,
+        "peak": 1
+      },
+      "us": [
+        [
+          121,
+          209.5,
+          367.4
+        ],
+        [
+          148.5,
+          427.7,
+          1088.2
+        ]
+      ],
+      "repeatHashes": [
+        "84990c2b157d6a8cbc117c55687abdc07bbae1caedb6ba50d6dd6f627da1933c",
+        "84990c2b157d6a8cbc117c55687abdc07bbae1caedb6ba50d6dd6f627da1933c"
+      ]
+    },
+    {
+      "id": "B",
+      "fixture": "wet",
+      "ticks": 849,
+      "end": "exit",
+      "splits": [
+        6.531397801,
+        12.43115191,
+        15.46287329,
+        15.36333571
+      ],
+      "peakYaw": 0.4473347068,
+      "peakSlipDeg": 0.326593823,
+      "peakOffset": 0.1868323103,
+      "peakTurnG": 0.7005998658,
+      "wetTicks": 493,
+      "peakLock": 0.07937404262,
+      "minContact": 4,
+      "minRay": 0.6928437185,
+      "maxRay": 0.7836450005,
+      "minUp": 0.9989816403,
+      "impact": 0,
+      "finalSpeed": 17.39619954,
+      "resets": 0,
+      "entry": 15.48179039,
+      "minCorner": 15.36302821,
+      "exit": 17.39619954,
+      "retention": 1.12365554,
+      "rms": 0.1333608735,
+      "stateHash": "1d2e7bdc629bf203247c5c079a8c08dc265347ed5d4b91b1eb79b88ff59da693",
+      "inputHash": "6c420652cabefed70d0139c01fc3e3e79364315f5d64214f5c3df51a79166214",
+      "skips": 424,
+      "grip": {
+        "mean": 0.6047680698,
+        "peak": 1
+      },
+      "us": [
+        [
+          126.6,
+          265.2,
+          407.3
+        ],
+        [
+          122.6,
+          213,
+          242.4
+        ]
+      ],
+      "repeatHashes": [
+        "1d2e7bdc629bf203247c5c079a8c08dc265347ed5d4b91b1eb79b88ff59da693",
+        "1d2e7bdc629bf203247c5c079a8c08dc265347ed5d4b91b1eb79b88ff59da693"
+      ]
+    },
+    {
+      "id": "C",
+      "fixture": "wet",
+      "ticks": 410,
+      "end": "departed",
+      "splits": [
+        10.44502048,
+        20.60672103,
+        26.85347954
+      ],
+      "peakYaw": 0.6877382088,
+      "peakSlipDeg": 4.65677934,
+      "peakOffset": 4.50699032,
+      "peakTurnG": 1.997273167,
+      "wetTicks": 135,
+      "peakLock": 0.1158872685,
+      "finalSpeed": 28.48940122,
+      "peakUse": 1,
+      "entry": 22.88158348,
+      "minCorner": 22.88158348,
+      "rms": 1.917340892,
+      "stateHash": "97c2a46d696651679e0a75bd1dc6d03bbf13fe8cb0b0a088510b94b4b01e0630",
+      "inputHash": "7a30d1cfb02c25c696f6d2a705a86e9967f9ed993eb70a3b9710914ed706b1c2",
+      "skips": 205,
+      "us": [
+        [
+          29.3,
+          52.5,
+          76.4
+        ],
+        [
+          26.8,
+          33.2,
+          53.1
+        ]
+      ],
+      "repeatHashes": [
+        "97c2a46d696651679e0a75bd1dc6d03bbf13fe8cb0b0a088510b94b4b01e0630",
+        "97c2a46d696651679e0a75bd1dc6d03bbf13fe8cb0b0a088510b94b4b01e0630"
+      ]
+    },
+    {
+      "id": "C-limit",
+      "fixture": "wet",
+      "ticks": 807,
+      "end": "exit",
+      "splits": [
+        10.44502048,
+        15.20938144,
+        15.17366695,
+        15.17894004
+      ],
+      "peakYaw": 0.4422982855,
+      "peakSlipDeg": 1.269482992,
+      "peakOffset": 0.4421692999,
+      "peakTurnG": 0.6841275655,
+      "wetTicks": 503,
+      "peakLock": 0.08204997978,
+      "finalSpeed": 15.20496887,
+      "peakUse": 1,
+      "entry": 15.18529906,
+      "minCorner": 15.17348258,
+      "exit": 15.20496887,
+      "retention": 1.001295319,
+      "rms": 0.2742762282,
+      "stateHash": "6b11194f46e449a2262702764cb09d04208007b0cb111eb40502d8381cee2b72",
+      "inputHash": "561c9f3602a5438cc874d44bfcc85f14d1cacb2fbf2e08e51623a4f3013407bc",
+      "skips": 404,
+      "us": [
+        [
+          32.3,
+          69,
+          134
+        ],
+        [
+          29.2,
+          38.9,
+          78.4
+        ]
+      ],
+      "repeatHashes": [
+        "6b11194f46e449a2262702764cb09d04208007b0cb111eb40502d8381cee2b72",
+        "6b11194f46e449a2262702764cb09d04208007b0cb111eb40502d8381cee2b72"
+      ]
+    },
+    {
+      "id": "A",
+      "fixture": "bank",
+      "ticks": 848,
+      "end": "exit",
+      "splits": [
+        6.531395992,
+        12.4311484,
+        15.43422735,
+        15.37757616
+      ],
+      "peakYaw": 0.439565599,
+      "peakSlipDeg": 0.7638857368,
+      "peakOffset": 0.2760148556,
+      "peakTurnG": 0.7075733178,
+      "wetTicks": 0,
+      "peakLock": 0.07652640132,
+      "minContact": 3,
+      "minRay": 0.690113858,
+      "maxRay": 0.7866035509,
+      "minUp": 0.9991282962,
+      "impact": 0,
+      "finalSpeed": 17.45852467,
+      "resets": 0,
+      "entry": 15.44098461,
+      "minCorner": 15.37756463,
+      "exit": 17.45852467,
+      "retention": 1.13066136,
+      "rms": 0.2268879823,
+      "stateHash": "1684318a51a9eae88cbde8faec073718a46f81ed4555c2403e298a5a533cebb9",
+      "inputHash": "401a1795b5e11500a7a1f33fcbe76ec90cf0877a6a1a03e957666d1ff34f0997",
+      "skips": 424,
+      "grip": {
+        "mean": 0.5196614683,
+        "peak": 1.000000012
+      },
+      "us": [
+        [
+          158.5,
+          421.5,
+          628.9
+        ],
+        [
+          148.8,
+          325.8,
+          595
+        ]
+      ],
+      "repeatHashes": [
+        "1684318a51a9eae88cbde8faec073718a46f81ed4555c2403e298a5a533cebb9",
+        "1684318a51a9eae88cbde8faec073718a46f81ed4555c2403e298a5a533cebb9"
+      ]
+    },
+    {
+      "id": "B",
+      "fixture": "bank",
+      "ticks": 849,
+      "end": "exit",
+      "splits": [
+        6.531397801,
+        12.43115191,
+        15.43614844,
+        15.37407662
+      ],
+      "peakYaw": 0.4416620433,
+      "peakSlipDeg": 0.5757258331,
+      "peakOffset": 0.2292649184,
+      "peakTurnG": 0.6980636286,
+      "wetTicks": 0,
+      "peakLock": 0.07751410926,
+      "minContact": 3,
+      "minRay": 0.6887972903,
+      "maxRay": 0.7868035018,
+      "minUp": 0.999097294,
+      "impact": 0,
+      "finalSpeed": 17.47560757,
+      "resets": 0,
+      "entry": 15.4447306,
+      "minCorner": 15.37407662,
+      "exit": 17.47560757,
+      "retention": 1.131493194,
+      "rms": 0.1942186382,
+      "stateHash": "ab7b7e91da1e160dfb894edbc9faa5ce46562f9f5d7930a1187cfcf24d9d7e86",
+      "inputHash": "6c420652cabefed70d0139c01fc3e3e79364315f5d64214f5c3df51a79166214",
+      "skips": 424,
+      "grip": {
+        "mean": 0.5109174035,
+        "peak": 1.000000012
+      },
+      "us": [
+        [
+          134.9,
+          297.5,
+          390.9
+        ],
+        [
+          150.2,
+          262.2,
+          495.3
+        ]
+      ],
+      "repeatHashes": [
+        "ab7b7e91da1e160dfb894edbc9faa5ce46562f9f5d7930a1187cfcf24d9d7e86",
+        "ab7b7e91da1e160dfb894edbc9faa5ce46562f9f5d7930a1187cfcf24d9d7e86"
+      ]
+    },
+    {
+      "id": "C",
+      "fixture": "bank",
+      "ticks": 442,
+      "end": "departed",
+      "splits": [
+        10.44502048,
+        20.60672027,
+        26.43371515
+      ],
+      "peakYaw": 0.6073181965,
+      "peakSlipDeg": 4.574208533,
+      "peakOffset": 4.554051021,
+      "peakTurnG": 1.558149645,
+      "wetTicks": 0,
+      "peakLock": 0.1335562043,
+      "finalSpeed": 28.34341841,
+      "peakUse": 1,
+      "entry": 22.88538694,
+      "minCorner": 22.88538694,
+      "rms": 1.925273181,
+      "stateHash": "805c3d9b56f0a69a6f2c710451ef50a6966f8286deb13d6d2482aea1c907ddc0",
+      "inputHash": "64e47bdf232b6e20e175cb9ce4ab369c30e0d2aeb52f6dba46dcd67e1f3ae844",
+      "skips": 221,
+      "us": [
+        [
+          42.4,
+          92.5,
+          245.8
+        ],
+        [
+          47.1,
+          144.6,
+          212
+        ]
+      ],
+      "repeatHashes": [
+        "805c3d9b56f0a69a6f2c710451ef50a6966f8286deb13d6d2482aea1c907ddc0",
+        "805c3d9b56f0a69a6f2c710451ef50a6966f8286deb13d6d2482aea1c907ddc0"
+      ]
+    },
+    {
+      "id": "C-limit",
+      "fixture": "bank",
+      "ticks": 805,
+      "end": "exit",
+      "splits": [
+        10.44502048,
+        15.2093813,
+        15.18495452,
+        15.1881432
+      ],
+      "peakYaw": 0.4297152238,
+      "peakSlipDeg": 0.6242113413,
+      "peakOffset": 0.6574650842,
+      "peakTurnG": 0.6652822465,
+      "wetTicks": 0,
+      "peakLock": 0.0764952784,
+      "finalSpeed": 15.20605745,
+      "peakUse": 1,
+      "entry": 15.18881905,
+      "minCorner": 15.18486427,
+      "exit": 15.20605745,
+      "retention": 1.00113494,
+      "rms": 0.4126648203,
+      "stateHash": "f2e973b66b65f3448acbaa6ce037ac3f33982dd94233f57c0e6414ce749a68e3",
+      "inputHash": "50966fa334b5697a102b4ee18ae266547ef3433ff12007d17d88ca2185850a9d",
+      "skips": 402,
+      "us": [
+        [
+          41.7,
+          91.9,
+          155.8
+        ],
+        [
+          45.9,
+          143.9,
+          280.5
+        ]
+      ],
+      "repeatHashes": [
+        "f2e973b66b65f3448acbaa6ce037ac3f33982dd94233f57c0e6414ce749a68e3",
+        "f2e973b66b65f3448acbaa6ce037ac3f33982dd94233f57c0e6414ce749a68e3"
+      ]
+    },
+    {
+      "id": "A",
+      "fixture": "esses",
+      "ticks": 874,
+      "end": "exit",
+      "splits": [
+        6.531395988,
+        12.4311484,
+        14.67349862,
+        14.54630379
+      ],
+      "peakYaw": 0.4684429765,
+      "peakSlipDeg": 0.8048592611,
+      "peakOffset": 0.3144106172,
+      "peakTurnG": 0.711103891,
+      "wetTicks": 0,
+      "peakLock": 0.08678311005,
+      "minContact": 4,
+      "minRay": 0.6927740705,
+      "maxRay": 0.7837184608,
+      "minUp": 0.9989595088,
+      "impact": 0,
+      "finalSpeed": 16.71143296,
+      "resets": 0,
+      "entry": 14.6867713,
+      "minCorner": 14.54529109,
+      "exit": 16.71143296,
+      "retention": 1.137856144,
+      "rms": 0.238761788,
+      "stateHash": "a8a1b39866ff5a924c5619828666eb293db5d9c0b61946b1f6aa94537bd562fd",
+      "inputHash": "374a9e7faa1316db52f5f979c59d8ed7205a7741714450cad87130a2cdba7020",
+      "skips": 437,
+      "grip": {
+        "mean": 0.5337265138,
+        "peak": 1
+      },
+      "us": [
+        [
+          170.6,
+          556.5,
+          910.9
+        ],
+        [
+          131.4,
+          316.4,
+          518.7
+        ]
+      ],
+      "repeatHashes": [
+        "a8a1b39866ff5a924c5619828666eb293db5d9c0b61946b1f6aa94537bd562fd",
+        "a8a1b39866ff5a924c5619828666eb293db5d9c0b61946b1f6aa94537bd562fd"
+      ]
+    },
+    {
+      "id": "B",
+      "fixture": "esses",
+      "ticks": 875,
+      "end": "exit",
+      "splits": [
+        6.531397798,
+        12.43115192,
+        14.67350941,
+        14.53971208
+      ],
+      "peakYaw": 0.4744074941,
+      "peakSlipDeg": 0.5164487829,
+      "peakOffset": 0.2236010663,
+      "peakTurnG": 0.7031134932,
+      "wetTicks": 0,
+      "peakLock": 0.08826969642,
+      "minContact": 4,
+      "minRay": 0.6917946482,
+      "maxRay": 0.7846939731,
+      "minUp": 0.9989677953,
+      "impact": 0,
+      "finalSpeed": 16.72025736,
+      "resets": 0,
+      "entry": 14.68684263,
+      "minCorner": 14.53875024,
+      "exit": 16.72025736,
+      "retention": 1.138451455,
+      "rms": 0.1787588659,
+      "stateHash": "3947fae8ad2254ed27e2906a9c92c3cac333602858a35fe5c0d718c18d3922a4",
+      "inputHash": "dcfaa57db57925b18814f3953872580253e8d6af02dee96de92966c035de858f",
+      "skips": 438,
+      "grip": {
+        "mean": 0.5296800057,
+        "peak": 1
+      },
+      "us": [
+        [
+          142.7,
+          286.4,
+          428.3
+        ],
+        [
+          206.3,
+          869.6,
+          1493.3
+        ]
+      ],
+      "repeatHashes": [
+        "3947fae8ad2254ed27e2906a9c92c3cac333602858a35fe5c0d718c18d3922a4",
+        "3947fae8ad2254ed27e2906a9c92c3cac333602858a35fe5c0d718c18d3922a4"
+      ]
+    },
+    {
+      "id": "C",
+      "fixture": "esses",
+      "ticks": 418,
+      "end": "departed",
+      "splits": [
+        10.44502048,
+        20.60672103,
+        26.28209109
+      ],
+      "peakYaw": 0.6104375424,
+      "peakSlipDeg": 4.62086811,
+      "peakOffset": 4.545835292,
+      "peakTurnG": 1.634377803,
+      "wetTicks": 0,
+      "peakLock": 0.1380605428,
+      "finalSpeed": 27.70435607,
+      "peakUse": 1,
+      "entry": 22.87207088,
+      "minCorner": 22.87207088,
+      "rms": 1.944963335,
+      "stateHash": "d0ca7b05039d58336140965d718a66e609423247602e6cb9ecc15b8f19e912a6",
+      "inputHash": "31a4b2385da2470b80611853fd9c5db4c270e2cb8c5a99384cb98eb131ae4db7",
+      "skips": 209,
+      "us": [
+        [
+          38.6,
+          98,
+          214.8
+        ],
+        [
+          44,
+          274.4,
+          467.1
+        ]
+      ],
+      "repeatHashes": [
+        "d0ca7b05039d58336140965d718a66e609423247602e6cb9ecc15b8f19e912a6",
+        "d0ca7b05039d58336140965d718a66e609423247602e6cb9ecc15b8f19e912a6"
+      ]
+    },
+    {
+      "id": "C-limit",
+      "fixture": "esses",
+      "ticks": 848,
+      "end": "exit",
+      "splits": [
+        10.44502048,
+        14.34717356,
+        14.31576843,
+        14.31501804
+      ],
+      "peakYaw": 0.4545262424,
+      "peakSlipDeg": 1.139614603,
+      "peakOffset": 0.3584437576,
+      "peakTurnG": 0.6632052531,
+      "wetTicks": 0,
+      "peakLock": 0.08558341846,
+      "finalSpeed": 14.33699773,
+      "peakUse": 1,
+      "entry": 14.3158039,
+      "minCorner": 14.30761644,
+      "exit": 14.33699773,
+      "retention": 1.00148045,
+      "rms": 0.1903108096,
+      "stateHash": "3ee891631f914166de8e4af8ddf7daa6bfcea627fa1398712d65baf383c747d7",
+      "inputHash": "401a1795b5e11500a7a1f33fcbe76ec90cf0877a6a1a03e957666d1ff34f0997",
+      "skips": 424,
+      "us": [
+        [
+          37.4,
+          101.5,
+          252.7
+        ],
+        [
+          43.9,
+          226.6,
+          434.3
+        ]
+      ],
+      "repeatHashes": [
+        "3ee891631f914166de8e4af8ddf7daa6bfcea627fa1398712d65baf383c747d7",
+        "3ee891631f914166de8e4af8ddf7daa6bfcea627fa1398712d65baf383c747d7"
+      ]
+    },
+    {
+      "id": "A",
+      "fixture": "hairpin",
+      "ticks": 846,
+      "end": "exit",
+      "splits": [
+        6.531395942,
+        12.43114841,
+        9.546544276,
+        9.264239486
+      ],
+      "peakYaw": 0.8281678557,
+      "peakSlipDeg": 3.650314253,
+      "peakOffset": 0.6478256689,
+      "peakTurnG": 0.7879738295,
+      "wetTicks": 0,
+      "peakLock": 0.2336152928,
+      "minContact": 4,
+      "minRay": 0.6867668915,
+      "maxRay": 0.7897255909,
+      "minUp": 0.9987236297,
+      "impact": 0,
+      "finalSpeed": 11.75928784,
+      "resets": 0,
+      "entry": 9.381265507,
+      "minCorner": 9.249506834,
+      "exit": 11.75928784,
+      "retention": 1.253486305,
+      "rms": 0.5849026475,
+      "stateHash": "727570368f1d772e032d47b9af154cecec89a02cd58294b61bab90964a089df1",
+      "inputHash": "dac8230e04ecafc25bc947d9ccf1a9cf64f2aa41db402e26a11a868b4a957383",
+      "skips": 423,
+      "grip": {
+        "mean": 0.5844506944,
+        "peak": 1
+      },
+      "us": [
+        [
+          133.3,
+          302.3,
+          569.9
+        ],
+        [
+          102.2,
+          225.9,
+          386.8
+        ]
+      ],
+      "repeatHashes": [
+        "727570368f1d772e032d47b9af154cecec89a02cd58294b61bab90964a089df1",
+        "727570368f1d772e032d47b9af154cecec89a02cd58294b61bab90964a089df1"
+      ]
+    },
+    {
+      "id": "B",
+      "fixture": "hairpin",
+      "ticks": 849,
+      "end": "exit",
+      "splits": [
+        6.531397808,
+        12.43115192,
+        9.546890423,
+        9.255566416
+      ],
+      "peakYaw": 0.8189397454,
+      "peakSlipDeg": 3.132457506,
+      "peakOffset": 0.5607107111,
+      "peakTurnG": 0.8051940183,
+      "wetTicks": 0,
+      "peakLock": 0.2354445139,
+      "minContact": 4,
+      "minRay": 0.6853383493,
+      "maxRay": 0.7911504185,
+      "minUp": 0.9987487476,
+      "impact": 0,
+      "finalSpeed": 11.71414938,
+      "resets": 0,
+      "entry": 9.38081383,
+      "minCorner": 9.244288182,
+      "exit": 11.71414938,
+      "retention": 1.248734874,
+      "rms": 0.5105295995,
+      "stateHash": "94b0b2e49f02c1ee05c88f8f49e77c1273b7e42a5967ed63edaaa08a4d54cb43",
+      "inputHash": "6c420652cabefed70d0139c01fc3e3e79364315f5d64214f5c3df51a79166214",
+      "skips": 424,
+      "grip": {
+        "mean": 0.5749443586,
+        "peak": 1
+      },
+      "us": [
+        [
+          119,
+          292.1,
+          649.6
+        ],
+        [
+          143.5,
+          283.8,
+          516.1
+        ]
+      ],
+      "repeatHashes": [
+        "94b0b2e49f02c1ee05c88f8f49e77c1273b7e42a5967ed63edaaa08a4d54cb43",
+        "94b0b2e49f02c1ee05c88f8f49e77c1273b7e42a5967ed63edaaa08a4d54cb43"
+      ]
+    },
+    {
+      "id": "C",
+      "fixture": "hairpin",
+      "ticks": 350,
+      "end": "departed",
+      "splits": [
+        10.44502048,
+        20.60672103
+      ],
+      "peakYaw": 1.718221905,
+      "peakSlipDeg": 9.699126768,
+      "peakOffset": 4.515817742,
+      "peakTurnG": 4.315231885,
+      "wetTicks": 0,
+      "peakLock": 0.1639935903,
+      "finalSpeed": 24.34556848,
+      "peakUse": 1,
+      "entry": 22.8172825,
+      "minCorner": 22.8172825,
+      "rms": 2.212372707,
+      "stateHash": "3533d538809a17f516950b16c68d9225f4b03fcabdf3888ccec47c1da608dd98",
+      "inputHash": "5f59ace0469f809daf47544a002fdc87b21353fd4fa903070e4e497c63383451",
+      "skips": 175,
+      "us": [
+        [
+          35.6,
+          135.3,
+          263.7
+        ],
+        [
+          27.6,
+          133.3,
+          277
+        ]
+      ],
+      "repeatHashes": [
+        "3533d538809a17f516950b16c68d9225f4b03fcabdf3888ccec47c1da608dd98",
+        "3533d538809a17f516950b16c68d9225f4b03fcabdf3888ccec47c1da608dd98"
+      ]
+    },
+    {
+      "id": "C-limit",
+      "fixture": "hairpin",
+      "ticks": 935,
+      "end": "exit",
+      "splits": [
+        8.952173559,
+        8.767619422,
+        8.76706633,
+        8.747253036
+      ],
+      "peakYaw": 0.7462315749,
+      "peakSlipDeg": 2.740437019,
+      "peakOffset": 0.2607494263,
+      "peakTurnG": 0.6656577913,
+      "wetTicks": 0,
+      "peakLock": 0.2123888061,
+      "finalSpeed": 8.786724565,
+      "peakUse": 1,
+      "entry": 8.715004421,
+      "minCorner": 8.715004421,
+      "exit": 8.786724565,
+      "retention": 1.008229502,
+      "rms": 0.2303269397,
+      "stateHash": "8faaff451aa729a326e9625b0bd8dfefe2c5632bc92fcdefcc4d9aa8ea96f7d9",
+      "inputHash": "52c31cc1da086fcb481f79e20052708641bfea596df885bd920a1fe124989d0f",
+      "skips": 468,
+      "us": [
+        [
+          36.3,
+          160.2,
+          340.8
+        ],
+        [
+          26.9,
+          73.6,
+          213.7
+        ]
+      ],
+      "repeatHashes": [
+        "8faaff451aa729a326e9625b0bd8dfefe2c5632bc92fcdefcc4d9aa8ea96f7d9",
+        "8faaff451aa729a326e9625b0bd8dfefe2c5632bc92fcdefcc4d9aa8ea96f7d9"
+      ]
+    },
+    {
+      "id": "A",
+      "fixture": "wall",
+      "ticks": 720,
+      "end": "duration",
+      "splits": [
+        6.53139594,
+        12.4311484,
+        9.881529754,
+        7.637583067
+      ],
+      "peakYaw": 2.222832918,
+      "peakSlipDeg": 20.83596577,
+      "peakOffset": 3.602010965,
+      "peakTurnG": 2.243629573,
+      "wetTicks": 0,
+      "peakLock": 0.3436608923,
+      "minContact": 4,
+      "minRay": 0.6728060055,
+      "maxRay": 0.8036864769,
+      "minUp": 0.9967394926,
+      "impact": 4.492162508,
+      "finalSpeed": 12.4311484,
+      "resets": 1,
+      "overlap": 0.05166334266,
+      "hitTick": 334,
+      "beforeReset": [
+        7.637583067,
+        -0.00000841151541,
+        3.602010965
+      ],
+      "recoveryYaw": 1.581269338e-8,
+      "rms": 1.591799228,
+      "stateHash": "833cbadd9f01c79eec82800bfd3925ff056770a5b4af0073188b1b234d9451d0",
+      "inputHash": "b16c00d04d7ab670f836385481d86638dd63327edb5ac65aaa08b2101274b0fa",
+      "skips": 360,
+      "grip": {
+        "mean": 0.5678639873,
+        "peak": 1
+      },
+      "us": [
+        [
+          89.2,
+          147.1,
+          263.4
+        ],
+        [
+          73,
+          105.9,
+          149.6
+        ]
+      ],
+      "repeatHashes": [
+        "833cbadd9f01c79eec82800bfd3925ff056770a5b4af0073188b1b234d9451d0",
+        "833cbadd9f01c79eec82800bfd3925ff056770a5b4af0073188b1b234d9451d0"
+      ]
+    },
+    {
+      "id": "B",
+      "fixture": "wall",
+      "ticks": 720,
+      "end": "duration",
+      "splits": [
+        6.531397801,
+        12.4311519,
+        11.02978937,
+        8.523626093
+      ],
+      "peakYaw": 2.183090925,
+      "peakSlipDeg": 20.68249798,
+      "peakOffset": 3.590975046,
+      "peakTurnG": 2.509942281,
+      "wetTicks": 0,
+      "peakLock": 0.3186584055,
+      "minContact": 2,
+      "minRay": 0.6721861625,
+      "maxRay": 0.8043024588,
+      "minUp": 0.9971229513,
+      "impact": 4.136581138,
+      "finalSpeed": 12.43115191,
+      "resets": 1,
+      "overlap": 0.02027026162,
+      "hitTick": 336,
+      "beforeReset": [
+        8.523626093,
+        -0.001567112049,
+        3.588399649
+      ],
+      "recoveryYaw": 1.953332607e-8,
+      "rms": 1.593631083,
+      "stateHash": "82cc5a939054ab646987f518adf25a0d9e669b3e60684209ebcc4ea6bfee3ed8",
+      "inputHash": "b16c00d04d7ab670f836385481d86638dd63327edb5ac65aaa08b2101274b0fa",
+      "skips": 360,
+      "grip": {
+        "mean": 0.5576334984,
+        "peak": 1
+      },
+      "us": [
+        [
+          91.2,
+          172.1,
+          274.4
+        ],
+        [
+          86.7,
+          127.9,
+          167.7
+        ]
+      ],
+      "repeatHashes": [
+        "82cc5a939054ab646987f518adf25a0d9e669b3e60684209ebcc4ea6bfee3ed8",
+        "82cc5a939054ab646987f518adf25a0d9e669b3e60684209ebcc4ea6bfee3ed8"
+      ]
+    },
+    {
+      "id": "A",
+      "fixture": "loop",
+      "ticks": 7200,
+      "end": "duration",
+      "splits": [
+        6.567638088,
+        12.77184599,
+        18.03809534,
+        14.45254283
+      ],
+      "peakYaw": 0.6534856558,
+      "peakSlipDeg": 2.209604557,
+      "peakOffset": 2.998722583,
+      "peakTurnG": 0.801239171,
+      "wetTicks": 0,
+      "peakLock": 0.1577844767,
+      "minContact": 2,
+      "minRay": 0.6640022993,
+      "maxRay": 0.8187321615,
+      "minUp": 0.9903162605,
+      "impact": 0,
+      "finalSpeed": 15.20253143,
+      "resets": 0,
+      "path": [
+        "J2",
+        "J1",
+        "J8",
+        "J7",
+        "J6",
+        "J5",
+        "J4",
+        "J3",
+        "J2",
+        "J1",
+        "J8",
+        "J7",
+        "J6"
+      ],
+      "crossings": [
+        733,
+        1377,
+        1982,
+        2395,
+        2854,
+        3463,
+        4023,
+        4646,
+        5244,
+        5889,
+        6494,
+        6906
+      ],
+      "rms": 0.3522277864,
+      "stateHash": "a7373185cb67f78d1aa4434b93fe11420f11319d9bf204a0f9f9a50462e50eab",
+      "inputHash": "29b68e23ef1b5c55d75ebe4e26ae91aa476bad58883c862a80e22a8f70e7db9b",
+      "skips": 3600,
+      "grip": {
+        "mean": 0.3892176813,
+        "peak": 1.000000123
+      },
+      "us": [
+        [
+          71.2,
+          122.1,
+          244.9
+        ],
+        [
+          78.5,
+          150.6,
+          257.3
+        ]
+      ],
+      "repeatHashes": [
+        "a7373185cb67f78d1aa4434b93fe11420f11319d9bf204a0f9f9a50462e50eab",
+        "a7373185cb67f78d1aa4434b93fe11420f11319d9bf204a0f9f9a50462e50eab"
+      ]
+    },
+    {
+      "id": "B",
+      "fixture": "loop",
+      "ticks": 7200,
+      "end": "duration",
+      "splits": [
+        6.567644246,
+        12.77186214,
+        18.04768516,
+        14.46116793
+      ],
+      "peakYaw": 0.6507485509,
+      "peakSlipDeg": 1.876770412,
+      "peakOffset": 2.970684042,
+      "peakTurnG": 0.7993468495,
+      "wetTicks": 0,
+      "peakLock": 0.1615340533,
+      "minContact": 2,
+      "minRay": 0.6654598737,
+      "maxRay": 0.82,
+      "minUp": 0.9903728718,
+      "impact": 0,
+      "finalSpeed": 15.200887,
+      "resets": 0,
+      "path": [
+        "J2",
+        "J1",
+        "J8",
+        "J7",
+        "J6",
+        "J5",
+        "J4",
+        "J3",
+        "J2",
+        "J1",
+        "J8",
+        "J7",
+        "J6"
+      ],
+      "crossings": [
+        733,
+        1377,
+        1982,
+        2395,
+        2854,
+        3463,
+        4022,
+        4645,
+        5244,
+        5888,
+        6493,
+        6906
+      ],
+      "rms": 0.34436316,
+      "stateHash": "e225066570836eb7ab232c10098f37364c903afc2c097995f8e96f84e4ddc9f2",
+      "inputHash": "29b68e23ef1b5c55d75ebe4e26ae91aa476bad58883c862a80e22a8f70e7db9b",
+      "skips": 3600,
+      "grip": {
+        "mean": 0.3847623466,
+        "peak": 1.000000055
+      },
+      "us": [
+        [
+          121.9,
+          511.1,
+          1420.2
+        ],
+        [
+          98.5,
+          229.3,
+          383.9
+        ]
+      ],
+      "repeatHashes": [
+        "e225066570836eb7ab232c10098f37364c903afc2c097995f8e96f84e4ddc9f2",
+        "e225066570836eb7ab232c10098f37364c903afc2c097995f8e96f84e4ddc9f2"
+      ]
+    },
+    {
+      "id": "A",
+      "fixture": "fork",
+      "ticks": 7200,
+      "end": "duration",
+      "splits": [
+        6.567638088,
+        12.77184599,
+        18.03809534,
+        14.2365349
+      ],
+      "peakYaw": 1.030747771,
+      "peakSlipDeg": 14.26231915,
+      "peakOffset": 3.054194441,
+      "peakTurnG": 0.8024371672,
+      "wetTicks": 0,
+      "peakLock": 0.56,
+      "minContact": 2,
+      "minRay": 0.6666050339,
+      "maxRay": 0.8197474587,
+      "minUp": 0.990301826,
+      "impact": 0,
+      "finalSpeed": 20.4724131,
+      "resets": 0,
+      "path": [
+        "J2",
+        "J1",
+        "JX",
+        "J7",
+        "J6",
+        "J5",
+        "J4",
+        "J3",
+        "J2",
+        "J1",
+        "J8"
+      ],
+      "crossings": [
+        918,
+        2204,
+        3068,
+        3620,
+        4079,
+        4688,
+        5248,
+        5871,
+        6469,
+        7114
+      ],
+      "rms": 0.4701043883,
+      "stateHash": "c1a19d47f9374311cb15e723bb2928cc26e78446b38e0dd190aac27f3a6418b6",
+      "inputHash": "29b68e23ef1b5c55d75ebe4e26ae91aa476bad58883c862a80e22a8f70e7db9b",
+      "skips": 3600,
+      "grip": {
+        "mean": 0.4055967875,
+        "peak": 1.000000063
+      },
+      "us": [
+        [
+          70.2,
+          107.8,
+          185.7
+        ],
+        [
+          107.1,
+          226.2,
+          522.7
+        ]
+      ],
+      "repeatHashes": [
+        "c1a19d47f9374311cb15e723bb2928cc26e78446b38e0dd190aac27f3a6418b6",
+        "c1a19d47f9374311cb15e723bb2928cc26e78446b38e0dd190aac27f3a6418b6"
+      ]
+    },
+    {
+      "id": "B",
+      "fixture": "fork",
+      "ticks": 7200,
+      "end": "duration",
+      "splits": [
+        6.567644246,
+        12.77186214,
+        18.04768516,
+        14.2414645
+      ],
+      "peakYaw": 1.072630525,
+      "peakSlipDeg": 13.88559066,
+      "peakOffset": 3.061218713,
+      "peakTurnG": 0.8009071431,
+      "wetTicks": 0,
+      "peakLock": 0.56,
+      "minContact": 2,
+      "minRay": 0.6635817719,
+      "maxRay": 0.82,
+      "minUp": 0.9903499205,
+      "impact": 0,
+      "finalSpeed": 20.41755929,
+      "resets": 0,
+      "path": [
+        "J2",
+        "J1",
+        "JX",
+        "J7",
+        "J6",
+        "J5",
+        "J4",
+        "J3",
+        "J2",
+        "J1",
+        "J8"
+      ],
+      "crossings": [
+        923,
+        2213,
+        3082,
+        3634,
+        4094,
+        4703,
+        5262,
+        5885,
+        6484,
+        7128
+      ],
+      "rms": 0.4638946926,
+      "stateHash": "40bc9631edf844275cd1bc06564d718ea0ad6eeea7f80b2d73a7749064a74f64",
+      "inputHash": "29b68e23ef1b5c55d75ebe4e26ae91aa476bad58883c862a80e22a8f70e7db9b",
+      "skips": 3600,
+      "grip": {
+        "mean": 0.4025154592,
+        "peak": 1.000000055
+      },
+      "us": [
+        [
+          77.2,
+          126.4,
+          224.3
+        ],
+        [
+          109.2,
+          219.4,
+          318.9
+        ]
+      ],
+      "repeatHashes": [
+        "40bc9631edf844275cd1bc06564d718ea0ad6eeea7f80b2d73a7749064a74f64",
+        "40bc9631edf844275cd1bc06564d718ea0ad6eeea7f80b2d73a7749064a74f64"
+      ]
+    }
+  ]
+}

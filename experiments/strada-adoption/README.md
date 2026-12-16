@@ -30,6 +30,8 @@ Only the race draw and HUD publication are paced. Every racing callback samples 
 
 ## Source and provenance
 
+The separate [Stage 2 handling comparison](PHYSICS-REPORT.md) has its own [source ledger](physics/PROVENANCE.md) and [measurements](physics/results.json). The following table covers Stage 1.
+
 [Leonxlnx/Strada](https://github.com/Leonxlnx/Strada/tree/49c6e860c5370dbeac152e8b1a59f57cb88c219a) at `49c6e860c5370dbeac152e8b1a59f57cb88c219a`. Copyright 2026 Leonxlnx and Strada contributors. [MIT notice](public/THIRD_PARTY_NOTICES.txt) included in the static output.
 
 | Upstream file | Local use |
