@@ -13,6 +13,12 @@ const ui=get('ui'),scene=graphics(get('game') as HTMLCanvasElement);
 const prefs={assist:true,weather:true,light:100,sound:false,cockpit:false,model:0};
 try{Object.assign(prefs,JSON.parse(localStorage.getItem('dr-presentation')??'{}'))}catch{}
 const save=()=>{try{localStorage.setItem('dr-presentation',JSON.stringify(prefs))}catch{}};
+const available=await scene.prepare();
+if(!available)models.pop();
+if(available){
+  try{if(!localStorage.getItem('dr-presentation'))prefs.model=models.length-1}catch{}
+}
+if(!models[prefs.model])prefs.model=0;
 scene.select(prefs.model);
 let page:Page='home',focus:Dimension=dimensions[0],run:Run|undefined;
 let renderHud=()=>{},acc=0,previous=performance.now(),lastHud=0,snap=true,orbit=-.94;
@@ -38,7 +44,7 @@ function panel(title:string,body:string){
 }
 const controls=[
  ['W / ↑','Accelerate'],['S / ↓','Brake, then reverse'],['A D / ← →','Steer'],['Space','Handbrake / drift'],
- ['Shift','Nitro'],['1 – 4','Choose a road or portal'],['F','Toggle steering assist'],['C','Switch camera'],
+ ['Shift','Nitro'],['1 – 4','Choose a road or portal'],['F','Toggle steering assist'],['L','Porsche lights'],['C','Switch camera'],
  ['M','Multiverse map'],['R','Recover on road'],['Esc','Pause / resume']
 ];
 function toggle(label:string,key:string,on:boolean){
@@ -63,7 +69,7 @@ function pageTo(to:Page){
         `<button class="back" data-go="home">${icon('left')} Main menu</button><h2>Garage</h2>
         <nav>${models.map((m,i)=>`<button class="item model" data-car="${i}" aria-pressed="${i===prefs.model}"><i style="background:#${m.paint.toString(16).padStart(6,'0')}"></i>${m.name} ${i===prefs.model?'✓':''}</button>`).join('')}
         ${primary('enter','Enter game')}</nav>`}</section>
-      <footer><small>${home?'Seed 2048  &nbsp; / &nbsp;  05 dimensions':'Drag to rotate &nbsp; / &nbsp; ← → Change car'}</small>
+      <footer><small>${home?(scene.rig()?'<a href="/porsche/ATTRIBUTION.txt" target="_blank" rel="noopener">Vehicle credits ↗</a>':'Seed 2048  &nbsp; / &nbsp;  05 dimensions'):'Drag to rotate &nbsp; / &nbsp; ← → Change car'}</small>
         <div class="spec"><button title="Previous car" data-go="prev">${icon('left')}</button>
         <div><strong>${car.name}</strong><small>${car.type} &nbsp; / &nbsp; 0${prefs.model+1}</small></div>
         <button title="Next car" data-go="next">${icon('right')}</button></div></footer>`;
@@ -148,8 +154,11 @@ ui.onpointerdown=e=>{
   }
 };
 const canvas=get('game');
-canvas.onpointerdown=e=>{if(page==='garage')canvas.setPointerCapture(e.pointerId)};
-canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))orbit+=e.movementX*.012};
+let priorX=0;
+canvas.onpointerdown=e=>{if(page==='garage'){priorX=e.clientX;canvas.setPointerCapture(e.pointerId)}};
+canvas.onpointermove=e=>{
+  if(canvas.hasPointerCapture(e.pointerId)){orbit+=(e.clientX-priorX)*.009;priorX=e.clientX}
+};
 window.addEventListener('keydown',e=>{
   if(e.code==='Escape'&&page!=='home'){e.preventDefault();if(!e.repeat)action(page==='race'?'pause':'close');return}
   if(e.target instanceof HTMLInputElement||page==='loading')return;
@@ -159,6 +168,7 @@ window.addEventListener('keydown',e=>{
     if(e.code==='KeyR'){run?.d.recover();snap=true}
     if(e.code==='KeyF')action('assist');
     if(e.code==='KeyC')action('camera');
+    if(e.code==='KeyL')scene.lights();
     if(/^Digit[1-4]$/.test(e.code))run?.choose(+e.key-1);
   }
   if(e.repeat)return;
@@ -167,6 +177,7 @@ window.addEventListener('keydown',e=>{
     if(e.code==='ArrowLeft')action('prev');
     if(e.code==='Enter'&&!(e.target instanceof HTMLButtonElement))action('enter');
     if(e.code==='KeyG')action('garage');
+    if(e.code==='KeyL')scene.lights();
   }
   if(page==='home'||page==='pause'){
     if(e.code==='KeyS')action('settings');
@@ -199,7 +210,7 @@ function frame(now:number){
   requestAnimationFrame(frame);
 }
 if(location.search.includes('test'))Object.assign(window,{probe:()=>({
-  gpu:scene.gpu,speed:run?.d.car.speed,world:run?.d.course.dimension,elapsed:run?.elapsed,
+  gpu:scene.gpu,rig:scene.rig(),speed:run?.d.car.speed,world:run?.d.course.dimension,elapsed:run?.elapsed,
   junctions:run?.d.junctions,position:run?.distance,score:run?.score,crash:run?.d.lastCrash
 })});
 pageTo('home');get('loading').remove();requestAnimationFrame(frame);

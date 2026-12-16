@@ -2,7 +2,9 @@
 
 A local presentation experiment on the existing route graph and Jolt controller. The [Highvale reference](https://highvale.basicdough1.chatgpt.site/) informed the composition and hierarchy. The car geometry, UI, scenery and shaders here are authored for this prototype.
 
-![Title screen](evidence/menu.png)
+The [Porsche 911 follow-up](porsche/README.md) adds the supplied car to both previews. It is the default for a new player with Git LFS assets present. Press L to toggle its lights. The placeholder variants and original Phase 3A evidence remain available. Use the Porsche report for the latest performance readings.
+
+![Title screen](porsche/evidence/911-rear.png)
 
 ## Start
 
@@ -34,7 +36,7 @@ The session awards one point per metre, 100 per junction, 500 per portal and poi
 
 ## Validation
 
-`npm test` builds and runs the three Playwright tests on port 5202. `npm run measure` builds and runs two Chrome samples on 5203. Each saves new evidence to ignored test-results. The reviewed [garage](evidence/garage.png), [mobile menu](evidence/phone.png), [driving HUD](evidence/drive.png), [cockpit](evidence/cockpit.png) and [portal arrival](evidence/arrival.png) came from the automated tests.
+`npm test` builds and runs the three presentation and two Porsche Playwright tests on port 5202. `npm run measure` builds and runs two Chrome samples with the Porsche on 5203. Each saves new evidence to ignored test-results. The original [menu](evidence/menu.png), [garage](evidence/garage.png), [mobile menu](evidence/phone.png), [driving HUD](evidence/drive.png), [cockpit](evidence/cockpit.png) and [portal arrival](evidence/arrival.png) came from the first presentation tests.
 
 ### Measured on the laptop
 

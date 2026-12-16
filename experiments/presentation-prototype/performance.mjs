@@ -37,7 +37,7 @@ try{
     const usage=100000*((await cpu())-start)/wall;
     const data=await p.evaluate(()=>window.probe());
     await p.keyboard.up('w');
-    assert.ok(data.junctions>=2&&data.position>140&&!data.crash);
+    assert.ok(data.rig&&data.junctions>=2&&data.position>140&&!data.crash);
     assert.deepEqual(errors,[]);
     const mean=times.reduce((a,b)=>a+b,0)/times.length;
     const buffer=await p.locator('#game').evaluate(c=>[c.width,c.height]);

@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { v,type Course } from '../jolt-vehicle-integration/track';
 import { wrap,type Drive } from '../jolt-vehicle-integration/drive';
+import {porsche} from './porsche/visual';
 import { buildCar,models } from './motor';
 import { atmosphere,grain,reflection,roadScene,theme } from './world';
 
@@ -69,7 +70,18 @@ export function graphics(canvas:HTMLCanvasElement){
   menu.environment=reflectionMap;
   const sky=atmosphere(menu,grainMap,'living-wilds');
   stage(menu,grainMap);
-  const cars=models.map((_,i)=>buildCar(i));
+  const cars=models.slice(0,-1).map((_,i)=>buildCar(i));
+  let detailed:Awaited<ReturnType<typeof porsche>>|undefined;
+  const current=()=>cars[model]??detailed??cars[0];
+  async function prepare(){
+    try{
+      detailed=await porsche();
+      return true;
+    }catch(error){
+      console.warn('Porsche unavailable, continuing with the coupe.',error);
+      return false;
+    }
+  }
   const shade=new T.Mesh(new T.PlaneGeometry(4.2,6.1),new T.ShaderMaterial({
     transparent:true,depthWrite:false,
     vertexShader:'varying vec2 st;void main(){st=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -85,11 +97,11 @@ export function graphics(canvas:HTMLCanvasElement){
   }
   let model=0,time=0,angle=-.9,camYaw=0,tilt=0,hood=0,zoom=0;
   function select(i:number){
-    cars[model].root.removeFromParent();
+    current().root.removeFromParent();
     model=i;
   }
   function load(c:Course,portal:string){
-    shade.removeFromParent();arrows.removeFromParent();cars[model].root.removeFromParent();
+    shade.removeFromParent();arrows.removeFromParent();current().root.removeFromParent();
     track.traverse(obj=>{
       if(obj instanceof T.Mesh||obj instanceof T.Points){obj.geometry.dispose();obj.material.dispose()}
     });
@@ -107,19 +119,20 @@ export function graphics(canvas:HTMLCanvasElement){
   }
   window.addEventListener('resize',resize);resize();
   function show(scene:T.Scene){
-    const car=cars[model];
+    const car=current();
     if(car.root.parent!==scene)scene.add(car.root,shade);
     return car;
   }
   function home(seconds:number,garage:boolean,particles:boolean,level:number,orbit:number){
     const car=show(menu);
     time+=seconds;
-    car.root.position.set(0,.60,0);car.root.rotation.set(0,0,0);
+    if(car===detailed)detailed.parked();
+    car.root.position.set(0,car===detailed?0:.60,0);car.root.rotation.set(0,0,0);
     shade.position.set(0,.01,0);shade.rotation.set(-Math.PI/2,0,0);
     const portrait=innerWidth<760;
     const desired=garage?orbit:-.94+Math.sin(time*.15)*.045;
     angle+=wrap(desired-angle)*(1-Math.exp(-seconds*5));
-    const distance=portrait?Math.max(9.8,4.64/camera.aspect):Math.max(6.4,10.85/camera.aspect,3200/innerWidth*2.2);
+    const distance=(car===detailed?1.085:1)*(portrait?Math.max(9.8,4.64/camera.aspect):Math.max(6.4,10.85/camera.aspect,3200/innerWidth*2.2));
     camera.position.set(Math.sin(angle)*distance,1.28+.09*Math.cos(time*.18),-Math.cos(angle)*distance);
     camera.lookAt(0,.57,0);
     camera.fov=portrait?56:41;
@@ -154,5 +167,6 @@ export function graphics(canvas:HTMLCanvasElement){
     renderer.render(track,camera);
     car.root.visible=true;
   }
-  return {load,home,drive,select,gpu};
+  return {load,home,drive,select,gpu,prepare,lights:()=>detailed?.toggle(),
+    rig:()=>detailed&&current()===detailed?detailed.telemetry():null};
 }

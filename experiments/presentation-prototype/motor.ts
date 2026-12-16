@@ -6,6 +6,7 @@ export const models=[
   {name:'Vortex GT',type:'Track coupe',paint:0xff590c,wing:true},
   {name:'Apex RS',type:'Sport fastback',paint:0x10dccc,wing:false},
   {name:'Spectre R',type:'Widebody special',paint:0xb59bff,wing:true},
+  {name:'911 Turbo S',type:'Porsche · 2026',paint:0x858f99,wing:true},
 ];
 
 export function buildCar(index:number){

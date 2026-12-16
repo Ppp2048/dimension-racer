@@ -151,6 +151,18 @@ export function createView(canvas:HTMLCanvasElement,c:Course) {
   scene.add(sun,sun.target);
   scenery(scene,c);
   const car=coupe();scene.add(car.root);
+  // Optional visual replacement only. Keep the existing chassis, controller and camera.
+  let detailed:Awaited<ReturnType<typeof import('../presentation-prototype/porsche/visual.ts').porsche>>|undefined;
+  if(new URLSearchParams(location.search).get('car')!=='placeholder'){
+    void import('../presentation-prototype/porsche/visual.ts').then(m=>m.porsche()).then(visual=>{
+      detailed=visual;
+      scene.add(visual.root);
+      car.root.visible=false;
+      window.addEventListener('keydown',event=>{
+        if(event.code==='KeyL'&&!event.repeat)visual.toggle();
+      });
+    }).catch(error=>console.warn('Using placeholder coupe',error));
+  }
   // Navigation paint floats above the collision surface, never a physical gate.
   const guide=new T.Group();
   const glow=new T.MeshBasicMaterial({color:0x43ffcf});
@@ -175,7 +187,8 @@ export function createView(canvas:HTMLCanvasElement,c:Course) {
   let yaw=0,slope=0;
   return {gpu,draw(d:Drive,seconds:number,snap=false){
     const a=d.car,p=a.pose.p;
-    car.update(a);car.roll(a.speed*seconds);
+    if(detailed)detailed.update(a,seconds);
+    else {car.update(a);car.roll(a.speed*seconds)}
     const lane=d.next;
     const from=lane.at(6),to=lane.at(8);
     guide.position.copy(from);guide.position.y+=.1;
