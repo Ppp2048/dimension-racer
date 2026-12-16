@@ -1,0 +1,646 @@
+{
+  "living-wilds": {
+    "native": {
+      "path": "environments\\living-wilds\\blender\\Wilds.blend",
+      "sha256": "6d00308b03d01624f52647f10b25600160984fbf2b6f64bce137cdf34b50dd1b",
+      "objects": 294,
+      "unique_meshes": 179,
+      "triangles": 744282,
+      "uv_objects": 0,
+      "collections": 21,
+      "lights": [
+        [
+          "Dawn key",
+          "SUN",
+          3.1500000953674316
+        ],
+        [
+          "Cool fill",
+          "SUN",
+          0.44999998807907104
+        ]
+      ],
+      "cameras": 11,
+      "engine": "CYCLES",
+      "world": [
+        "BACKGROUND",
+        "OUTPUT_WORLD"
+      ],
+      "actions": [],
+      "animated": [],
+      "images": [],
+      "materials": {
+        "Basalt shadow": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Canopy 0": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Canopy 1": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Canopy 2": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Canopy 3": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Canopy 4": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Cut block": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Fern tips": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Fungus \u2022 amethyst": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Fungus \u2022 azure": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Heartwood": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Moss": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "River": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "River glass": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Sandstone 0": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Sandstone 1": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Sandstone 2": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Sandstone 3": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Teak": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Torrents": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Understory": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Weathered limestone": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Wet bark": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Wet ledge": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "White water": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ]
+      }
+    },
+    "glb": {
+      "path": "environments\\living-wilds\\exports\\Wilds.glb",
+      "sha256": "ea94d60912ca0e7d0727bfd63e9c3326036892a6d8295def3466140222d91c51",
+      "bytes": 21404400,
+      "triangles": 744282,
+      "meshes": 179,
+      "primitives": 1325,
+      "uv_primitives": 0,
+      "materials": 25,
+      "images": 0,
+      "animations": 0,
+      "extensions": [],
+      "maps": {
+        "baseColorTexture": 0,
+        "normalTexture": 0,
+        "metallicRoughnessTexture": 0,
+        "occlusionTexture": 0,
+        "emissiveTexture": 0
+      }
+    }
+  },
+  "celestial-divide": {
+    "native": {
+      "path": "environments\\celestial-divide\\Celestial.blend",
+      "sha256": "9e8df7070c418118ec2efc3ae89104e9c0af335fa8413d9c70a3a68594c8007f",
+      "objects": 183,
+      "unique_meshes": 97,
+      "triangles": 114266,
+      "uv_objects": 0,
+      "collections": 16,
+      "lights": [
+        [
+          "Dawn key",
+          "SUN",
+          3.799999952316284
+        ],
+        [
+          "Blue rim",
+          "SUN",
+          2.0999999046325684
+        ]
+      ],
+      "cameras": 7,
+      "engine": "CYCLES",
+      "world": [
+        "BACKGROUND",
+        "OUTPUT_WORLD"
+      ],
+      "actions": [],
+      "animated": [],
+      "images": [],
+      "materials": {
+        "Amethyst light": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Crag 0": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Crag 1": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Crag 2": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Crag 3": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Dusk silver": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Ice light": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Indigo": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Midnight deck": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Pearl stone": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Sage terraces": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Solar brass": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Spectrum 0": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Spectrum 1": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Spectrum 2": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Spectrum 3": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Spectrum 4": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Spectrum 5": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Spectrum 6": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ]
+      }
+    },
+    "glb": {
+      "path": "environments\\celestial-divide\\Celestial.glb",
+      "sha256": "c30bdc6dfe836ebbe42dda6bdd34f20d167a3435d4b79b4bab59dd9efb98dec3",
+      "bytes": 4845040,
+      "triangles": 114266,
+      "meshes": 97,
+      "primitives": 696,
+      "uv_primitives": 0,
+      "materials": 19,
+      "images": 0,
+      "animations": 0,
+      "extensions": [
+        "KHR_materials_emissive_strength"
+      ],
+      "maps": {
+        "baseColorTexture": 0,
+        "normalTexture": 0,
+        "metallicRoughnessTexture": 0,
+        "occlusionTexture": 0,
+        "emissiveTexture": 0
+      }
+    }
+  },
+  "unfinished-world": {
+    "native": {
+      "path": "environments\\unfinished-world\\Unfinished.blend",
+      "sha256": "d312845f5f903a23aaca510cca26e0719f123d7496a65202f04a697464f8393c",
+      "objects": 144,
+      "unique_meshes": 106,
+      "triangles": 233490,
+      "uv_objects": 0,
+      "collections": 17,
+      "lights": [
+        [
+          "Dawn key",
+          "SUN",
+          1.7000000476837158
+        ],
+        [
+          "Cool fill",
+          "SUN",
+          0.44999998807907104
+        ]
+      ],
+      "cameras": 10,
+      "engine": "CYCLES",
+      "world": [
+        "BACKGROUND",
+        "OUTPUT_WORLD"
+      ],
+      "actions": [],
+      "animated": [],
+      "images": [],
+      "materials": {
+        "Blue ruling": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Cedar pencil": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Drawing ink": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Graphite": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Ivory \u2022 page": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Kraft \u2022 exposed layers": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Margin red": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Paper \u2022 shadow": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "Soft pencil": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ],
+        "White \u2022 cut ends": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL"
+        ]
+      }
+    },
+    "glb": {
+      "path": "environments\\unfinished-world\\Unfinished.glb",
+      "sha256": "fe4ac9379032cc75f896cfe0a2b5a40ad175b102d688c7c68da842e219861d95",
+      "bytes": 10895364,
+      "triangles": 233490,
+      "meshes": 106,
+      "primitives": 597,
+      "uv_primitives": 0,
+      "materials": 10,
+      "images": 0,
+      "animations": 0,
+      "extensions": [],
+      "maps": {
+        "baseColorTexture": 0,
+        "normalTexture": 0,
+        "metallicRoughnessTexture": 0,
+        "occlusionTexture": 0,
+        "emissiveTexture": 0
+      }
+    }
+  },
+  "lost-ages": {
+    "native": {
+      "path": "lost-ages\\LostAges.blend",
+      "sha256": "dae61e0036d803ea077b853d4d0d3d627e4c489afff94cae99c6d3d62e0bfb16",
+      "objects": 68,
+      "unique_meshes": 68,
+      "triangles": 688770,
+      "uv_objects": 64,
+      "collections": 0,
+      "lights": [
+        [
+          "Sun",
+          "SUN",
+          3.0
+        ]
+      ],
+      "cameras": 0,
+      "engine": "BLENDER_EEVEE",
+      "world": [
+        "BACKGROUND",
+        "OUTPUT_WORLD"
+      ],
+      "actions": [],
+      "animated": [],
+      "images": [
+        {
+          "name": "Ashlar.png",
+          "packed": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "space": "sRGB",
+          "source": "FILE",
+          "missing": false
+        },
+        {
+          "name": "Escarpment.png",
+          "packed": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "space": "sRGB",
+          "source": "FILE",
+          "missing": false
+        },
+        {
+          "name": "Limestone.png",
+          "packed": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "space": "sRGB",
+          "source": "FILE",
+          "missing": false
+        }
+      ],
+      "materials": {
+        "Ashlar": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL",
+          "VERTEX_COLOR",
+          "TEX_IMAGE",
+          "MIX_RGB"
+        ],
+        "Escarpment": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL",
+          "VERTEX_COLOR",
+          "TEX_IMAGE",
+          "MIX_RGB"
+        ],
+        "Limestone": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL",
+          "VERTEX_COLOR",
+          "TEX_IMAGE",
+          "MIX_RGB"
+        ],
+        "Mineral": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL",
+          "VERTEX_COLOR"
+        ]
+      }
+    },
+    "glb": {
+      "path": "lost-ages\\LostAges.glb",
+      "sha256": "920f75ff488bcdbec231ff7fdb24b39e1e51c69fb792d57f1423736b58195f7b",
+      "bytes": 60178524,
+      "triangles": 688770,
+      "meshes": 68,
+      "primitives": 68,
+      "uv_primitives": 64,
+      "materials": 4,
+      "images": 3,
+      "animations": 0,
+      "extensions": [],
+      "maps": {
+        "baseColorTexture": 3,
+        "normalTexture": 0,
+        "metallicRoughnessTexture": 0,
+        "occlusionTexture": 0,
+        "emissiveTexture": 0
+      }
+    }
+  },
+  "glitched-reality": {
+    "native": {
+      "path": "environments\\glitched-reality\\Glitched.blend",
+      "sha256": "4e94e66adc282154187b5e633a49b96717d95f8e5ff3946b26b71036438a27cd",
+      "objects": 62,
+      "unique_meshes": 62,
+      "triangles": 275084,
+      "uv_objects": 39,
+      "collections": 22,
+      "lights": [
+        [
+          "Sun",
+          "SUN",
+          4.800000190734863
+        ],
+        [
+          "Sun.001",
+          "SUN",
+          1.2999999523162842
+        ],
+        [
+          "Sky bounce",
+          "SUN",
+          1.4800000190734863
+        ]
+      ],
+      "cameras": 7,
+      "engine": "CYCLES",
+      "world": [
+        "BACKGROUND",
+        "OUTPUT_WORLD",
+        "TEX_ENVIRONMENT",
+        "TEX_COORD",
+        "MAPPING"
+      ],
+      "actions": [],
+      "animated": [],
+      "images": [
+        {
+          "name": "Concrete.png",
+          "packed": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "space": "sRGB",
+          "source": "FILE",
+          "missing": false
+        },
+        {
+          "name": "Eventide.png",
+          "packed": true,
+          "size": [
+            3072,
+            1536
+          ],
+          "space": "sRGB",
+          "source": "FILE",
+          "missing": false
+        },
+        {
+          "name": "Gneiss.png",
+          "packed": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "space": "sRGB",
+          "source": "FILE",
+          "missing": false
+        },
+        {
+          "name": "Tarmac.png",
+          "packed": true,
+          "size": [
+            1024,
+            1024
+          ],
+          "space": "sRGB",
+          "source": "FILE",
+          "missing": false
+        }
+      ],
+      "materials": {
+        "Asphalt": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL",
+          "VERTEX_COLOR",
+          "TEX_IMAGE",
+          "MIX_RGB"
+        ],
+        "Basalt": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL",
+          "VERTEX_COLOR",
+          "TEX_IMAGE",
+          "MIX_RGB"
+        ],
+        "Concrete": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL",
+          "VERTEX_COLOR",
+          "TEX_IMAGE",
+          "MIX_RGB"
+        ],
+        "Metal": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL",
+          "VERTEX_COLOR"
+        ],
+        "Paint": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL",
+          "VERTEX_COLOR",
+          "TEX_IMAGE",
+          "MIX_RGB"
+        ],
+        "Prism": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL",
+          "VERTEX_COLOR"
+        ],
+        "Signal": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL",
+          "VERTEX_COLOR"
+        ],
+        "Water": [
+          "BSDF_PRINCIPLED",
+          "OUTPUT_MATERIAL",
+          "VERTEX_COLOR"
+        ]
+      }
+    },
+    "glb": {
+      "path": "environments\\glitched-reality\\Glitched.glb",
+      "sha256": "cb12ae0949f21f04872fa8780be71e91731d09e8a00cc921229d3f5e926f4414",
+      "bytes": 23839292,
+      "triangles": 275084,
+      "meshes": 62,
+      "primitives": 62,
+      "uv_primitives": 39,
+      "materials": 8,
+      "images": 3,
+      "animations": 0,
+      "extensions": [],
+      "maps": {
+        "baseColorTexture": 4,
+        "normalTexture": 0,
+        "metallicRoughnessTexture": 0,
+        "occlusionTexture": 0,
+        "emissiveTexture": 0
+      }
+    }
+  }
+}

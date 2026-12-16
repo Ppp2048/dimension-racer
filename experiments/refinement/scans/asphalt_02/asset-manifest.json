@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "provider": "Poly Haven",
+  "credit": "Powered by Poly Haven",
+  "license": "CC0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "source": "https://polyhaven.com/a/asphalt_02",
+  "assetId": "asphalt_02",
+  "assetType": "textures",
+  "resolution": "1k",
+  "status": "complete",
+  "files": [
+    {
+      "map": "diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg",
+      "size": 731707,
+      "md5": "fa19772d4817754c3efab708c651f5a8",
+      "file": "asphalt_02_diffuse_1k.jpg",
+      "colorSpace": "sRGB",
+      "path": "experiments/refinement/scans/asphalt_02/asphalt_02_diffuse_1k.jpg",
+      "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed"
+    },
+    {
+      "map": "roughness",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/asphalt_02/asphalt_02_rough_1k.png",
+      "size": 732747,
+      "md5": "7db5fbd81763e89539cc0d808a97449e",
+      "file": "asphalt_02_roughness_1k.png",
+      "colorSpace": "Non-Color",
+      "path": "experiments/refinement/scans/asphalt_02/asphalt_02_roughness_1k.png",
+      "sha256": "aa820bd79355a4b5a94e14915f275584080a071c45a218a13ca61c2840158300"
+    },
+    {
+      "map": "normal",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/asphalt_02/asphalt_02_nor_gl_1k.png",
+      "size": 2323825,
+      "md5": "910d4b3882858368622eaa1b973bb290",
+      "file": "asphalt_02_normal_1k.png",
+      "colorSpace": "Non-Color",
+      "normalConvention": "OpenGL",
+      "path": "experiments/refinement/scans/asphalt_02/asphalt_02_normal_1k.png",
+      "sha256": "b2069741070f0107c81d001eabfffd6d6644f249cd4ffdf52852e4b5e746a959"
+    }
+  ]
+}

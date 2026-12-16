@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "provider": "Poly Haven",
+  "credit": "Powered by Poly Haven",
+  "license": "CC0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "source": "https://polyhaven.com/a/old_sandstone_02",
+  "assetId": "old_sandstone_02",
+  "assetType": "textures",
+  "resolution": "1k",
+  "status": "complete",
+  "files": [
+    {
+      "map": "diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/old_sandstone_02/old_sandstone_02_diff_1k.jpg",
+      "size": 747284,
+      "md5": "45235f7669057df7cdbb24cac89beede",
+      "file": "old_sandstone_02_diffuse_1k.jpg",
+      "colorSpace": "sRGB",
+      "path": "experiments/refinement/scans/old_sandstone_02/old_sandstone_02_diffuse_1k.jpg",
+      "sha256": "a58111224570bb33eba3c348bc7e3207255b5efb07f9cf274209c56b71d6825c"
+    },
+    {
+      "map": "roughness",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/old_sandstone_02/old_sandstone_02_rough_1k.png",
+      "size": 2457957,
+      "md5": "0d4dd6e44971e0a273331905c17c4050",
+      "file": "old_sandstone_02_roughness_1k.png",
+      "colorSpace": "Non-Color",
+      "path": "experiments/refinement/scans/old_sandstone_02/old_sandstone_02_roughness_1k.png",
+      "sha256": "f7a8a7a69d26e6cf55ef91d7651c37d5ed51a66c7bf85754ce24e521b77c136e"
+    },
+    {
+      "map": "normal",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/old_sandstone_02/old_sandstone_02_nor_gl_1k.png",
+      "size": 5728970,
+      "md5": "22bffe68cd3e1905f668557d83c4dab2",
+      "file": "old_sandstone_02_normal_1k.png",
+      "colorSpace": "Non-Color",
+      "normalConvention": "OpenGL",
+      "path": "experiments/refinement/scans/old_sandstone_02/old_sandstone_02_normal_1k.png",
+      "sha256": "30ba8ed16b7fee1aadf369064f9d1c02d5b986d0ea4a48c18c28d4074d1cfdd1"
+    }
+  ]
+}

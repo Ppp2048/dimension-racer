@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "provider": "Poly Haven",
+  "credit": "Powered by Poly Haven",
+  "license": "CC0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "source": "https://polyhaven.com/a/blue_metal_plate",
+  "assetId": "blue_metal_plate",
+  "assetType": "textures",
+  "resolution": "1k",
+  "status": "complete",
+  "files": [
+    {
+      "map": "diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/blue_metal_plate/blue_metal_plate_diff_1k.jpg",
+      "size": 395923,
+      "md5": "a906d0e554596fb76c6969f2f644c5e6",
+      "file": "blue_metal_plate_diffuse_1k.jpg",
+      "colorSpace": "sRGB",
+      "path": "experiments/refinement/scans/blue_metal_plate/blue_metal_plate_diffuse_1k.jpg",
+      "sha256": "a0162bffce47d4a35613a12af22571b28c18412dc5805cbb69eac343554ef750"
+    },
+    {
+      "map": "roughness",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/blue_metal_plate/blue_metal_plate_rough_1k.png",
+      "size": 1694099,
+      "md5": "4508681759a8f3ef926c86c6ee2b3ce8",
+      "file": "blue_metal_plate_roughness_1k.png",
+      "colorSpace": "Non-Color",
+      "path": "experiments/refinement/scans/blue_metal_plate/blue_metal_plate_roughness_1k.png",
+      "sha256": "db0cee2879a04f6449f8abd4dbe51b9ba4be939052dc27dd8f8c2bcee8d2c402"
+    },
+    {
+      "map": "normal",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/blue_metal_plate/blue_metal_plate_nor_gl_1k.png",
+      "size": 4125323,
+      "md5": "6fcde97d9970fbccfa443c3efe9e53ae",
+      "file": "blue_metal_plate_normal_1k.png",
+      "colorSpace": "Non-Color",
+      "normalConvention": "OpenGL",
+      "path": "experiments/refinement/scans/blue_metal_plate/blue_metal_plate_normal_1k.png",
+      "sha256": "9f03852e15eadef3b0e6610ed6f040f2e8f0fd818ca31b76c94711e43b4c4e7a"
+    }
+  ]
+}

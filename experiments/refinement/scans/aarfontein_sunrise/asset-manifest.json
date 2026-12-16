@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "provider": "Poly Haven",
+  "credit": "Powered by Poly Haven",
+  "license": "CC0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "source": "https://polyhaven.com/a/aarfontein_sunrise",
+  "assetId": "aarfontein_sunrise",
+  "assetType": "hdris",
+  "resolution": "1k",
+  "status": "complete",
+  "files": [
+    {
+      "map": "hdri",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/aarfontein_sunrise_1k.hdr",
+      "size": 1586844,
+      "md5": "6a1acdf2bdea9ddce5b8f3fd0700bdcf",
+      "file": "aarfontein_sunrise_hdri_1k.hdr",
+      "colorSpace": "Linear",
+      "path": "experiments/refinement/scans/aarfontein_sunrise/aarfontein_sunrise_hdri_1k.hdr",
+      "sha256": "f20d5d171ce61d87a95b0d7c2871aba96892d1d38c85a9a3b4a0df4eed5e7329"
+    }
+  ]
+}

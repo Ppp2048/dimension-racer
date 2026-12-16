@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "provider": "Poly Haven",
+  "credit": "Powered by Poly Haven",
+  "license": "CC0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "source": "https://polyhaven.com/a/marble_cliff_01",
+  "assetId": "marble_cliff_01",
+  "assetType": "textures",
+  "resolution": "1k",
+  "status": "complete",
+  "files": [
+    {
+      "map": "diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_cliff_01/marble_cliff_01_diff_1k.jpg",
+      "size": 869247,
+      "md5": "1ab41940ad90d0b543730e4fba0bb01e",
+      "file": "marble_cliff_01_diffuse_1k.jpg",
+      "colorSpace": "sRGB",
+      "path": "experiments/refinement/scans/marble_cliff_01/marble_cliff_01_diffuse_1k.jpg",
+      "sha256": "5bc7718856cdd435feacae77afafe26d315b9e39d9f5d6731a3fe49d2c22c3aa"
+    },
+    {
+      "map": "roughness",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_01/marble_cliff_01_rough_1k.png",
+      "size": 1834140,
+      "md5": "06ce4a5b53bc1ce5b702ad2bfef4da48",
+      "file": "marble_cliff_01_roughness_1k.png",
+      "colorSpace": "Non-Color",
+      "path": "experiments/refinement/scans/marble_cliff_01/marble_cliff_01_roughness_1k.png",
+      "sha256": "8d29a1b1433e16e68c47fb22f0da064809429ce93c57f01398f00186fab36675"
+    },
+    {
+      "map": "normal",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_cliff_01/marble_cliff_01_nor_gl_1k.png",
+      "size": 5512270,
+      "md5": "8662d554055702da3a3ac1f49b76691b",
+      "file": "marble_cliff_01_normal_1k.png",
+      "colorSpace": "Non-Color",
+      "normalConvention": "OpenGL",
+      "path": "experiments/refinement/scans/marble_cliff_01/marble_cliff_01_normal_1k.png",
+      "sha256": "f17d5f90347e16e20d39e4fbeed71ae84aaa0fff71a431715c328da347f09fa9"
+    }
+  ]
+}

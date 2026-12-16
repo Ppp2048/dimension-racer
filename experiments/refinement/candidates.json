@@ -1,0 +1,726 @@
+[
+  {
+    "provider": "Poly Haven",
+    "credit": "Powered by Poly Haven",
+    "assetType": "models",
+    "query": "fern",
+    "assets": [
+      {
+        "id": "fern_02",
+        "name": "Fern 02",
+        "categories": [
+          "plants",
+          "nature",
+          "collection: smugglers_cove",
+          "collection: pine_forest"
+        ],
+        "page": "https://polyhaven.com/a/fern_02",
+        "score": 1
+      }
+    ],
+    "note": "Assets are CC0. Search metadata is descriptive; inspect materials at the intended scale. Download maps with blender_download_polyhaven_asset."
+  },
+  {
+    "provider": "Poly Haven",
+    "credit": "Powered by Poly Haven",
+    "assetType": "models",
+    "query": "tree",
+    "assets": [
+      {
+        "id": "bark_debris_01",
+        "name": "Bark Debris 01",
+        "categories": [
+          "nature",
+          "ground cover",
+          "plants",
+          "collection: namaqualand"
+        ],
+        "page": "https://polyhaven.com/a/bark_debris_01",
+        "score": 1
+      },
+      {
+        "id": "dead_quiver_trunk",
+        "name": "Dead Quiver Trunk",
+        "categories": [
+          "collection: namaqualand",
+          "nature",
+          "trees"
+        ],
+        "page": "https://polyhaven.com/a/dead_quiver_trunk",
+        "score": 1
+      },
+      {
+        "id": "dead_tree_trunk",
+        "name": "Dead Tree Trunk",
+        "categories": [
+          "nature",
+          "plants",
+          "ground cover",
+          "collection: pine_forest",
+          "collection: verdant_trail"
+        ],
+        "page": "https://polyhaven.com/a/dead_tree_trunk",
+        "score": 1
+      },
+      {
+        "id": "dead_tree_trunk_02",
+        "name": "Dead Tree Trunk 02",
+        "categories": [
+          "nature",
+          "plants",
+          "trees",
+          "collection: verdant_trail"
+        ],
+        "page": "https://polyhaven.com/a/dead_tree_trunk_02",
+        "score": 1
+      },
+      {
+        "id": "fir_sapling",
+        "name": "Fir Sapling",
+        "categories": [
+          "nature",
+          "plants",
+          "trees",
+          "collection: pine_forest"
+        ],
+        "page": "https://polyhaven.com/a/fir_sapling",
+        "score": 1
+      },
+      {
+        "id": "fir_sapling_medium",
+        "name": "Fir Sapling Medium",
+        "categories": [
+          "plants",
+          "nature",
+          "trees",
+          "collection: pine_forest"
+        ],
+        "page": "https://polyhaven.com/a/fir_sapling_medium",
+        "score": 1
+      },
+      {
+        "id": "fir_tree_01",
+        "name": "Fir Tree 01",
+        "categories": [
+          "nature",
+          "plants",
+          "trees",
+          "collection: pine_forest"
+        ],
+        "page": "https://polyhaven.com/a/fir_tree_01",
+        "score": 1
+      }
+    ],
+    "note": "Assets are CC0. Search metadata is descriptive; inspect materials at the intended scale. Download maps with blender_download_polyhaven_asset."
+  },
+  {
+    "provider": "Poly Haven",
+    "credit": "Powered by Poly Haven",
+    "assetType": "models",
+    "query": "ruins",
+    "assets": [],
+    "note": "Assets are CC0. Search metadata is descriptive; inspect materials at the intended scale. Download maps with blender_download_polyhaven_asset."
+  },
+  {
+    "provider": "Poly Haven",
+    "credit": "Powered by Poly Haven",
+    "assetType": "models",
+    "query": "rock",
+    "assets": [
+      {
+        "id": "boulder_01",
+        "name": "Boulder 01",
+        "categories": [
+          "rocks",
+          "nature",
+          "collection: verdant_trail"
+        ],
+        "page": "https://polyhaven.com/a/boulder_01",
+        "score": 1
+      },
+      {
+        "id": "coast_land_rocks_02",
+        "name": "Coast Land Rocks 02",
+        "categories": [
+          "nature",
+          "rocks",
+          "collection: smugglers_cove"
+        ],
+        "page": "https://polyhaven.com/a/coast_land_rocks_02",
+        "score": 1
+      },
+      {
+        "id": "coast_land_rocks_03",
+        "name": "Coast Land Rocks 03",
+        "categories": [
+          "nature",
+          "rocks",
+          "collection: smugglers_cove"
+        ],
+        "page": "https://polyhaven.com/a/coast_land_rocks_03",
+        "score": 1
+      },
+      {
+        "id": "coast_land_rocks_04",
+        "name": "Coast Land Rocks 04",
+        "categories": [
+          "nature",
+          "rocks",
+          "collection: smugglers_cove"
+        ],
+        "page": "https://polyhaven.com/a/coast_land_rocks_04",
+        "score": 1
+      },
+      {
+        "id": "coast_line_01",
+        "name": "Coast Line 01",
+        "categories": [
+          "nature",
+          "rocks",
+          "collection: smugglers_cove"
+        ],
+        "page": "https://polyhaven.com/a/coast_line_01",
+        "score": 1
+      },
+      {
+        "id": "coast_line_02",
+        "name": "Coast Line 02",
+        "categories": [
+          "nature",
+          "rocks",
+          "collection: smugglers_cove"
+        ],
+        "page": "https://polyhaven.com/a/coast_line_02",
+        "score": 1
+      },
+      {
+        "id": "coast_rocks_01",
+        "name": "Coast Rocks 01",
+        "categories": [
+          "nature",
+          "rocks",
+          "collection: smugglers_cove"
+        ],
+        "page": "https://polyhaven.com/a/coast_rocks_01",
+        "score": 1
+      }
+    ],
+    "note": "Assets are CC0. Search metadata is descriptive; inspect materials at the intended scale. Download maps with blender_download_polyhaven_asset."
+  },
+  {
+    "provider": "Poly Haven",
+    "credit": "Powered by Poly Haven",
+    "assetType": "textures",
+    "query": "sandstone",
+    "assets": [
+      {
+        "id": "concrete_brick_wall_001",
+        "name": "Concrete Brick Wall 001",
+        "categories": [
+          "sandstone",
+          "wall",
+          "man made",
+          "outdoor",
+          "indoor",
+          "brick"
+        ],
+        "page": "https://polyhaven.com/a/concrete_brick_wall_001",
+        "score": 1
+      },
+      {
+        "id": "large_sandstone_blocks",
+        "name": "Large Sandstone Blocks",
+        "categories": [
+          "wall",
+          "outdoor",
+          "sandstone",
+          "man made",
+          "dirty"
+        ],
+        "page": "https://polyhaven.com/a/large_sandstone_blocks",
+        "score": 1
+      },
+      {
+        "id": "large_sandstone_blocks_01",
+        "name": "Large Sandstone Blocks 01",
+        "categories": [
+          "wall",
+          "floor",
+          "man made",
+          "dirty",
+          "brick"
+        ],
+        "page": "https://polyhaven.com/a/large_sandstone_blocks_01",
+        "score": 1
+      },
+      {
+        "id": "medieval_blocks_02",
+        "name": "Medieval Blocks 02",
+        "categories": [
+          "wall",
+          "man made",
+          "dirty",
+          "outdoor",
+          "rock"
+        ],
+        "page": "https://polyhaven.com/a/medieval_blocks_02",
+        "score": 1
+      },
+      {
+        "id": "mossy_sandstone",
+        "name": "Mossy Sandstone",
+        "categories": [
+          "wall",
+          "man made",
+          "sandstone"
+        ],
+        "page": "https://polyhaven.com/a/mossy_sandstone",
+        "score": 1
+      },
+      {
+        "id": "old_sandstone_02",
+        "name": "Old Sandstone 02",
+        "categories": [
+          "outdoor",
+          "man made",
+          "sandstone",
+          "wall"
+        ],
+        "page": "https://polyhaven.com/a/old_sandstone_02",
+        "score": 1
+      },
+      {
+        "id": "red_sandstone_pavement",
+        "name": "Red Sandstone Pavement",
+        "categories": [
+          "outdoor",
+          "floor",
+          "sandstone",
+          "man made",
+          "rock"
+        ],
+        "page": "https://polyhaven.com/a/red_sandstone_pavement",
+        "score": 1
+      }
+    ],
+    "note": "Assets are CC0. Search metadata is descriptive; inspect materials at the intended scale. Download maps with blender_download_polyhaven_asset."
+  },
+  {
+    "provider": "Poly Haven",
+    "credit": "Powered by Poly Haven",
+    "assetType": "textures",
+    "query": "metal",
+    "assets": [
+      {
+        "id": "blue_metal_plate",
+        "name": "Blue Metal Plate",
+        "categories": [
+          "metal",
+          "industrial"
+        ],
+        "page": "https://polyhaven.com/a/blue_metal_plate",
+        "score": 1
+      },
+      {
+        "id": "box_profile_metal_sheet",
+        "name": "Box Profile Metal Sheet",
+        "categories": [
+          "wall",
+          "outdoor",
+          "roofing"
+        ],
+        "page": "https://polyhaven.com/a/box_profile_metal_sheet",
+        "score": 1
+      },
+      {
+        "id": "container_side",
+        "name": "Container Side",
+        "categories": [
+          "man made",
+          "metal"
+        ],
+        "page": "https://polyhaven.com/a/container_side",
+        "score": 1
+      },
+      {
+        "id": "corrugated_iron",
+        "name": "Corrugated Iron",
+        "categories": [
+          "man made",
+          "roofing",
+          "wall",
+          "metal"
+        ],
+        "page": "https://polyhaven.com/a/corrugated_iron",
+        "score": 1
+      },
+      {
+        "id": "corrugated_iron_02",
+        "name": "Corrugated Iron 02",
+        "categories": [
+          "man made",
+          "wall",
+          "metal"
+        ],
+        "page": "https://polyhaven.com/a/corrugated_iron_02",
+        "score": 1
+      },
+      {
+        "id": "corrugated_iron_03",
+        "name": "Corrugated Iron 03",
+        "categories": [
+          "wall",
+          "man made",
+          "metal"
+        ],
+        "page": "https://polyhaven.com/a/corrugated_iron_03",
+        "score": 1
+      },
+      {
+        "id": "factory_wall",
+        "name": "Factory Wall",
+        "categories": [
+          "metal",
+          "outdoor",
+          "wall",
+          "clean",
+          "roofing",
+          "man made"
+        ],
+        "page": "https://polyhaven.com/a/factory_wall",
+        "score": 1
+      }
+    ],
+    "note": "Assets are CC0. Search metadata is descriptive; inspect materials at the intended scale. Download maps with blender_download_polyhaven_asset."
+  },
+  {
+    "provider": "Poly Haven",
+    "credit": "Powered by Poly Haven",
+    "assetType": "textures",
+    "query": "paper",
+    "assets": [
+      {
+        "id": "decrepit_wallpaper",
+        "name": "Decrepit Wallpaper",
+        "categories": [
+          "wall",
+          "man made"
+        ],
+        "page": "https://polyhaven.com/a/decrepit_wallpaper",
+        "score": 1
+      }
+    ],
+    "note": "Assets are CC0. Search metadata is descriptive; inspect materials at the intended scale. Download maps with blender_download_polyhaven_asset."
+  },
+  {
+    "provider": "Poly Haven",
+    "credit": "Powered by Poly Haven",
+    "assetType": "textures",
+    "query": "marble",
+    "assets": [
+      {
+        "id": "floor_tiles_02",
+        "name": "Floor Tiles 02",
+        "categories": [
+          "floor",
+          "wall",
+          "outdoor",
+          "indoor",
+          "clean",
+          "man made"
+        ],
+        "page": "https://polyhaven.com/a/floor_tiles_02",
+        "score": 1
+      },
+      {
+        "id": "floor_tiles_04",
+        "name": "Floor Tiles 04",
+        "categories": [
+          "floor",
+          "wall",
+          "outdoor",
+          "indoor",
+          "clean",
+          "man made"
+        ],
+        "page": "https://polyhaven.com/a/floor_tiles_04",
+        "score": 1
+      },
+      {
+        "id": "floor_tiles_06",
+        "name": "Floor Tiles 06",
+        "categories": [
+          "floor",
+          "indoor",
+          "clean",
+          "man made"
+        ],
+        "page": "https://polyhaven.com/a/floor_tiles_06",
+        "score": 1
+      },
+      {
+        "id": "grey_cartago_01",
+        "name": "Grey Cartago 01",
+        "categories": [
+          "floor",
+          "tiles"
+        ],
+        "page": "https://polyhaven.com/a/grey_cartago_01",
+        "score": 1
+      },
+      {
+        "id": "grey_cartago_03",
+        "name": "Grey Cartago 03",
+        "categories": [
+          "floor",
+          "tiles"
+        ],
+        "page": "https://polyhaven.com/a/grey_cartago_03",
+        "score": 1
+      },
+      {
+        "id": "marble_01",
+        "name": "Marble 01",
+        "categories": [
+          "floor",
+          "man made",
+          "indoor",
+          "clean",
+          "wall"
+        ],
+        "page": "https://polyhaven.com/a/marble_01",
+        "score": 1
+      },
+      {
+        "id": "marble_cliff_01",
+        "name": "Marble Cliff 01",
+        "categories": [
+          "natural",
+          "rock",
+          "aerial"
+        ],
+        "page": "https://polyhaven.com/a/marble_cliff_01",
+        "score": 1
+      }
+    ],
+    "note": "Assets are CC0. Search metadata is descriptive; inspect materials at the intended scale. Download maps with blender_download_polyhaven_asset."
+  },
+  {
+    "provider": "Poly Haven",
+    "credit": "Powered by Poly Haven",
+    "assetType": "hdris",
+    "query": "sunrise",
+    "assets": [
+      {
+        "id": "aarfontein_dawn",
+        "name": "Aarfontein Dawn",
+        "categories": [
+          "outdoor",
+          "nature",
+          "natural light",
+          "medium contrast",
+          "clear",
+          "sunrise-sunset",
+          "skies"
+        ],
+        "page": "https://polyhaven.com/a/aarfontein_dawn",
+        "score": 1
+      },
+      {
+        "id": "aarfontein_dawn_2",
+        "name": "Aarfontein Dawn 2",
+        "categories": [
+          "outdoor",
+          "nature",
+          "natural light",
+          "low contrast",
+          "medium contrast",
+          "partly cloudy",
+          "sunrise-sunset"
+        ],
+        "page": "https://polyhaven.com/a/aarfontein_dawn_2",
+        "score": 1
+      },
+      {
+        "id": "aarfontein_dusk",
+        "name": "Aarfontein Dusk",
+        "categories": [
+          "outdoor",
+          "nature",
+          "natural light",
+          "low contrast",
+          "skies",
+          "overcast",
+          "sunrise-sunset"
+        ],
+        "page": "https://polyhaven.com/a/aarfontein_dusk",
+        "score": 1
+      },
+      {
+        "id": "aarfontein_pan",
+        "name": "Aarfontein Pan",
+        "categories": [
+          "outdoor",
+          "nature",
+          "natural light",
+          "medium contrast",
+          "clear",
+          "sunrise-sunset"
+        ],
+        "page": "https://polyhaven.com/a/aarfontein_pan",
+        "score": 1
+      },
+      {
+        "id": "aarfontein_sunrise",
+        "name": "Aarfontein Sunrise",
+        "categories": [
+          "outdoor",
+          "nature",
+          "natural light",
+          "high contrast",
+          "partly cloudy",
+          "sunrise-sunset"
+        ],
+        "page": "https://polyhaven.com/a/aarfontein_sunrise",
+        "score": 1
+      },
+      {
+        "id": "abandoned_tank_farm_05",
+        "name": "Abandoned Tank Farm 05",
+        "categories": [
+          "outdoor",
+          "nature",
+          "partly cloudy",
+          "natural light",
+          "skies",
+          "medium contrast",
+          "sunrise-sunset"
+        ],
+        "page": "https://polyhaven.com/a/abandoned_tank_farm_05",
+        "score": 1
+      },
+      {
+        "id": "abandoned_tiled_room",
+        "name": "Abandoned Tiled Room",
+        "categories": [
+          "indoor",
+          "urban",
+          "natural light",
+          "medium contrast",
+          "sunrise-sunset"
+        ],
+        "page": "https://polyhaven.com/a/abandoned_tiled_room",
+        "score": 1
+      }
+    ],
+    "note": "Assets are CC0. Search metadata is descriptive; inspect materials at the intended scale. Download maps with blender_download_polyhaven_asset."
+  },
+  {
+    "provider": "Poly Haven",
+    "credit": "Powered by Poly Haven",
+    "assetType": "hdris",
+    "query": "night",
+    "assets": [
+      {
+        "id": "blaubeuren_church_square",
+        "name": "Blaubeuren Church Square",
+        "categories": [
+          "outdoor",
+          "urban",
+          "night",
+          "overcast",
+          "medium contrast",
+          "artificial light"
+        ],
+        "page": "https://polyhaven.com/a/blaubeuren_church_square",
+        "score": 1
+      },
+      {
+        "id": "blaubeuren_night",
+        "name": "Blaubeuren Night",
+        "categories": [
+          "outdoor",
+          "urban",
+          "night",
+          "partly cloudy",
+          "high contrast",
+          "artificial light"
+        ],
+        "page": "https://polyhaven.com/a/blaubeuren_night",
+        "score": 1
+      },
+      {
+        "id": "blue_lagoon_night",
+        "name": "Blue Lagoon Night",
+        "categories": [
+          "outdoor",
+          "urban",
+          "night",
+          "partly cloudy",
+          "high contrast",
+          "artificial light"
+        ],
+        "page": "https://polyhaven.com/a/blue_lagoon_night",
+        "score": 1
+      },
+      {
+        "id": "christmas_photo_studio_01",
+        "name": "Christmas Photo Studio 01",
+        "categories": [
+          "indoor",
+          "urban",
+          "night",
+          "high contrast",
+          "artificial light",
+          "studio"
+        ],
+        "page": "https://polyhaven.com/a/christmas_photo_studio_01",
+        "score": 1
+      },
+      {
+        "id": "christmas_photo_studio_03",
+        "name": "Christmas Photo Studio 03",
+        "categories": [
+          "indoor",
+          "studio",
+          "urban",
+          "artificial light",
+          "medium contrast",
+          "night"
+        ],
+        "page": "https://polyhaven.com/a/christmas_photo_studio_03",
+        "score": 1
+      },
+      {
+        "id": "christmas_photo_studio_04",
+        "name": "Christmas Photo Studio 04",
+        "categories": [
+          "indoor",
+          "studio",
+          "urban",
+          "night",
+          "low contrast",
+          "artificial light"
+        ],
+        "page": "https://polyhaven.com/a/christmas_photo_studio_04",
+        "score": 1
+      },
+      {
+        "id": "clarens_night_01",
+        "name": "Clarens Night 01",
+        "categories": [
+          "natural light",
+          "nature",
+          "outdoor",
+          "partly cloudy",
+          "high contrast",
+          "skies",
+          "night"
+        ],
+        "page": "https://polyhaven.com/a/clarens_night_01",
+        "score": 1
+      }
+    ],
+    "note": "Assets are CC0. Search metadata is descriptive; inspect materials at the intended scale. Download maps with blender_download_polyhaven_asset."
+  }
+]

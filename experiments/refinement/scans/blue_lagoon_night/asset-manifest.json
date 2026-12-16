@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "provider": "Poly Haven",
+  "credit": "Powered by Poly Haven",
+  "license": "CC0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "source": "https://polyhaven.com/a/blue_lagoon_night",
+  "assetId": "blue_lagoon_night",
+  "assetType": "hdris",
+  "resolution": "1k",
+  "status": "complete",
+  "files": [
+    {
+      "map": "hdri",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/blue_lagoon_night_1k.hdr",
+      "size": 1596565,
+      "md5": "8c990c28e85d10d89202bca2bf870b71",
+      "file": "blue_lagoon_night_hdri_1k.hdr",
+      "colorSpace": "Linear",
+      "path": "experiments/refinement/scans/blue_lagoon_night/blue_lagoon_night_hdri_1k.hdr",
+      "sha256": "e30309e23ff196e839c46478e1db8bc1f750475098d964c93e15fca8116b9ee6"
+    }
+  ]
+}
