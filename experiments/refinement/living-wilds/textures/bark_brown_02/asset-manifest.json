@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "provider": "Poly Haven",
+  "credit": "Powered by Poly Haven",
+  "license": "CC0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "source": "https://polyhaven.com/a/bark_brown_02",
+  "assetId": "bark_brown_02",
+  "assetType": "textures",
+  "resolution": "1k",
+  "status": "complete",
+  "files": [
+    {
+      "map": "diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_diff_1k.jpg",
+      "size": 659592,
+      "md5": "6669cca520594bdca19f94084984ab72",
+      "file": "bark_brown_02_diffuse_1k.jpg",
+      "colorSpace": "sRGB",
+      "path": "experiments/refinement/living-wilds/textures/bark_brown_02/bark_brown_02_diffuse_1k.jpg",
+      "sha256": "920fa0bed0c9d78c1d530e99795113afd532d7db746de440f4a85d7c83ed0f1a"
+    },
+    {
+      "map": "roughness",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/bark_brown_02/bark_brown_02_rough_1k.png",
+      "size": 727782,
+      "md5": "cc053d79c8eedaa5a31223b2b62fb49c",
+      "file": "bark_brown_02_roughness_1k.png",
+      "colorSpace": "Non-Color",
+      "path": "experiments/refinement/living-wilds/textures/bark_brown_02/bark_brown_02_roughness_1k.png",
+      "sha256": "346e756131c7409fef357f6aa391f1d8b2db815fd965f0f5529fe76a2baf26ae"
+    },
+    {
+      "map": "normal",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/bark_brown_02/bark_brown_02_nor_gl_1k.png",
+      "size": 2436328,
+      "md5": "00616c5620413e714ea8a35848c6b2fc",
+      "file": "bark_brown_02_normal_1k.png",
+      "colorSpace": "Non-Color",
+      "normalConvention": "OpenGL",
+      "path": "experiments/refinement/living-wilds/textures/bark_brown_02/bark_brown_02_normal_1k.png",
+      "sha256": "45c632c61b642759ee935a4300b71aa1e6097d2b2d8aae42376c4661ecc518eb"
+    }
+  ]
+}

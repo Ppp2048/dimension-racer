@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "provider": "Poly Haven",
+  "credit": "Powered by Poly Haven",
+  "license": "CC0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "source": "https://polyhaven.com/a/cobblestone_03",
+  "assetId": "cobblestone_03",
+  "assetType": "textures",
+  "resolution": "1k",
+  "status": "complete",
+  "files": [
+    {
+      "map": "diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_03/cobblestone_03_diff_1k.jpg",
+      "size": 963227,
+      "md5": "b8628f730e819f80da9afdd88bebe2b8",
+      "file": "cobblestone_03_diffuse_1k.jpg",
+      "colorSpace": "sRGB",
+      "path": "experiments/refinement/living-wilds/textures/cobblestone_03/cobblestone_03_diffuse_1k.jpg",
+      "sha256": "1536fe2ac9596d50ca77beb3a7528ecd120662dfac0fa4ea3134e25d7af8b6aa"
+    },
+    {
+      "map": "roughness",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cobblestone_03/cobblestone_03_rough_1k.png",
+      "size": 2322120,
+      "md5": "824724f541fa83a4253aa26081411143",
+      "file": "cobblestone_03_roughness_1k.png",
+      "colorSpace": "Non-Color",
+      "path": "experiments/refinement/living-wilds/textures/cobblestone_03/cobblestone_03_roughness_1k.png",
+      "sha256": "f4b8668c12ecc6a52fc66bd4bdd88f62630696d4585f8e702bdb744afaa9a476"
+    },
+    {
+      "map": "normal",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cobblestone_03/cobblestone_03_nor_gl_1k.png",
+      "size": 5855752,
+      "md5": "5b818df2021411947611616fe3e388b3",
+      "file": "cobblestone_03_normal_1k.png",
+      "colorSpace": "Non-Color",
+      "normalConvention": "OpenGL",
+      "path": "experiments/refinement/living-wilds/textures/cobblestone_03/cobblestone_03_normal_1k.png",
+      "sha256": "2868f2d5be6222954ee56e3f6ca62f86e6551af90e219e6ba401315943464792"
+    }
+  ]
+}

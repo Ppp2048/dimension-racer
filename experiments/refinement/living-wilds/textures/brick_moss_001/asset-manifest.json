@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "provider": "Poly Haven",
+  "credit": "Powered by Poly Haven",
+  "license": "CC0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "source": "https://polyhaven.com/a/brick_moss_001",
+  "assetId": "brick_moss_001",
+  "assetType": "textures",
+  "resolution": "1k",
+  "status": "complete",
+  "files": [
+    {
+      "map": "diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_moss_001/brick_moss_001_diff_1k.jpg",
+      "size": 248015,
+      "md5": "c0d01bf4ad31e076a3edf705ec35ad68",
+      "file": "brick_moss_001_diffuse_1k.jpg",
+      "colorSpace": "sRGB",
+      "path": "experiments/refinement/living-wilds/textures/brick_moss_001/brick_moss_001_diffuse_1k.jpg",
+      "sha256": "c1f631043c4fd72851f3ede3894904371028c894bfcc80de991e6621a6660337"
+    },
+    {
+      "map": "roughness",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brick_moss_001/brick_moss_001_rough_1k.png",
+      "size": 1817522,
+      "md5": "676b828360dc13d0e4c21648153caf29",
+      "file": "brick_moss_001_roughness_1k.png",
+      "colorSpace": "Non-Color",
+      "path": "experiments/refinement/living-wilds/textures/brick_moss_001/brick_moss_001_roughness_1k.png",
+      "sha256": "6d2f61f981d7168c33ff384b7ec4c6b6b8cdd3db827ac1db1161857b09515b27"
+    },
+    {
+      "map": "normal",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/brick_moss_001/brick_moss_001_nor_gl_1k.png",
+      "size": 5659883,
+      "md5": "d57ec8c9004a47ce80f4f2ef9c7767c9",
+      "file": "brick_moss_001_normal_1k.png",
+      "colorSpace": "Non-Color",
+      "normalConvention": "OpenGL",
+      "path": "experiments/refinement/living-wilds/textures/brick_moss_001/brick_moss_001_normal_1k.png",
+      "sha256": "bdd5cd780ca51e2064fc0d8b5fa77273edc11590db48df2fc5244c5570190eb8"
+    }
+  ]
+}

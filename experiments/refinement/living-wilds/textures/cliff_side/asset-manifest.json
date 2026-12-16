@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "provider": "Poly Haven",
+  "credit": "Powered by Poly Haven",
+  "license": "CC0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "source": "https://polyhaven.com/a/cliff_side",
+  "assetId": "cliff_side",
+  "assetType": "textures",
+  "resolution": "1k",
+  "status": "complete",
+  "files": [
+    {
+      "map": "diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cliff_side/cliff_side_diff_1k.jpg",
+      "size": 859756,
+      "md5": "a64986e5f858e4f8df30f0394ededd78",
+      "file": "cliff_side_diffuse_1k.jpg",
+      "colorSpace": "sRGB",
+      "path": "experiments/refinement/living-wilds/textures/cliff_side/cliff_side_diffuse_1k.jpg",
+      "sha256": "5c6858541108fc34e5726ecf4d8d942d6301155c489e7341619260f2909570c5"
+    },
+    {
+      "map": "roughness",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cliff_side/cliff_side_rough_1k.png",
+      "size": 1719311,
+      "md5": "03253f0b57701f934429cf5b14888bd1",
+      "file": "cliff_side_roughness_1k.png",
+      "colorSpace": "Non-Color",
+      "path": "experiments/refinement/living-wilds/textures/cliff_side/cliff_side_roughness_1k.png",
+      "sha256": "4209e3dfe9a5872d2da8c20fe5c8818381ab17def9c62ac674b0756fd149e2e7"
+    },
+    {
+      "map": "normal",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/cliff_side/cliff_side_nor_gl_1k.png",
+      "size": 5658685,
+      "md5": "f25f9ba54ba35d00a83367b79e03b7ca",
+      "file": "cliff_side_normal_1k.png",
+      "colorSpace": "Non-Color",
+      "normalConvention": "OpenGL",
+      "path": "experiments/refinement/living-wilds/textures/cliff_side/cliff_side_normal_1k.png",
+      "sha256": "a55291598da38138d516c3701ff67a7ce30d4979930d30d6ab3c5e8667432f7e"
+    }
+  ]
+}

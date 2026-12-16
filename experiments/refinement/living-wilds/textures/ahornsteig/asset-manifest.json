@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "provider": "Poly Haven",
+  "credit": "Powered by Poly Haven",
+  "license": "CC0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "source": "https://polyhaven.com/a/ahornsteig",
+  "assetId": "ahornsteig",
+  "assetType": "hdris",
+  "resolution": "1k",
+  "status": "complete",
+  "files": [
+    {
+      "map": "hdri",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/ahornsteig_1k.hdr",
+      "size": 1851203,
+      "md5": "31e33ff9145aee5da0a23f605001b91e",
+      "file": "ahornsteig_hdri_1k.hdr",
+      "colorSpace": "Linear",
+      "path": "experiments/refinement/living-wilds/textures/ahornsteig/ahornsteig_hdri_1k.hdr",
+      "sha256": "84761982165f00ccc915ce6e0f8de51cf308380165cc23307e030be6988bf785"
+    }
+  ]
+}

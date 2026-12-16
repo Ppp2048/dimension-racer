@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "provider": "Poly Haven",
+  "credit": "Powered by Poly Haven",
+  "license": "CC0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "source": "https://polyhaven.com/a/forest_leaves_02",
+  "assetId": "forest_leaves_02",
+  "assetType": "textures",
+  "resolution": "1k",
+  "status": "complete",
+  "files": [
+    {
+      "map": "diffuse",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_leaves_02/forest_leaves_02_diffuse_1k.jpg",
+      "size": 437891,
+      "md5": "13e9bfac07cb72ca143e153cc2f589a8",
+      "file": "forest_leaves_02_diffuse_1k.jpg",
+      "colorSpace": "sRGB",
+      "path": "experiments/refinement/living-wilds/textures/forest_leaves_02/forest_leaves_02_diffuse_1k.jpg",
+      "sha256": "2bac85cdc76927fa7dc311037bbbc4dfa2633ea56eb0a24c9cabe163a68c9aa5"
+    },
+    {
+      "map": "roughness",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/forest_leaves_02/forest_leaves_02_rough_1k.png",
+      "size": 658041,
+      "md5": "32c34fe9a004a39c9dde2110a8fcec31",
+      "file": "forest_leaves_02_roughness_1k.png",
+      "colorSpace": "Non-Color",
+      "path": "experiments/refinement/living-wilds/textures/forest_leaves_02/forest_leaves_02_roughness_1k.png",
+      "sha256": "3b99db84fcd4d6a2035086de36e06d399a7ad1edcf214335ccd443edd998ad9b"
+    },
+    {
+      "map": "normal",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/forest_leaves_02/forest_leaves_02_nor_gl_1k.png",
+      "size": 2702900,
+      "md5": "bc9d39e13ec80f8db325f15e73372626",
+      "file": "forest_leaves_02_normal_1k.png",
+      "colorSpace": "Non-Color",
+      "normalConvention": "OpenGL",
+      "path": "experiments/refinement/living-wilds/textures/forest_leaves_02/forest_leaves_02_normal_1k.png",
+      "sha256": "e7c093e4bb65ed46b441b77fbe84e84d26587b2ac6989c4ebc21539386524c0c"
+    }
+  ]
+}
