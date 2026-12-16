@@ -1,0 +1,68 @@
+Aqueduct -176:372 238:91 -62:66 Ashlar
+Arch High pass105 -111:-101 173:153 5:30 Ashlar
+Arch Kingsway154 147:161 154:134 -3:22 Ashlar
+Arch Oasis80 -30:-13 -102:-119 -7:18 Ashlar
+Arch Pilgrim29 -6:14 11:-4 -3:22 Ashlar
+Arch Pilgrim94 -28:-8 67:56 1:26 Ashlar
+Arch Spine54 61:78 -5:-23 -2:23 Ashlar
+Arch Switchback186 -234:-214 -172:-187 -11:14 Ashlar
+Bluff 0 -77:75 296:165 -67:13 Escarpment
+Bluff 83 30:136 -45:-137 -66:-8 Escarpment
+Bluff 307 225:389 113:-33 -67:9 Escarpment
+Bluff -96 -152:-40 136:36 -67:-1 Escarpment
+Bluff -326 -420:-231 88:-82 -66:-5 Escarpment
+Bluff spillways -64:65 180:160 -66:11 Escarpment
+Cascades -115:70 174:-148 -61:10 Mineral
+Crags 00 -195:-88 283:177 -67:92 Escarpment
+Crags 01 55:189 278:163 -68:127 Escarpment
+Crags 02 -54:117 365:226 -68:156 Escarpment
+Crags 03 92:186 115:32 -67:59 Escarpment
+Crags 04 -178:-106 107:20 -67:42 Escarpment
+Crags 05 -138:-44 327:238 -67:118 Escarpment
+Crags 06 -153:-57 -37:-166 -68:119 Escarpment
+Crags 07 -218:-128 -34:-153 -67:66 Escarpment
+Crags 08 -251:-198 48:-4 -67:52 Escarpment
+Crags 09 201:295 14:-106 -67:92 Escarpment
+Crags 10 -87:25 -195:-278 -67:81 Escarpment
+Crags 11 -7:105 -210:-285 -67:41 Escarpment
+Crags 12 -6:27 -97:-134 -66:26 Escarpment
+Crags 13 15:122 108:29 -66:30 Escarpment
+Crags 14 133:253 -107:-207 -67:94 Escarpment
+Embers -232:154 169:-180 -5:13 Mineral
+Floodplain -34:209 6:-209 -65:8 Limestone
+Guardians -36:37 234:163 -63:101 Limestone
+High pass -229:-6 170:-2 -65:11 Limestone
+Junctions -193:212 137:-178 -65:7 Limestone
+Kingsway 7:218 159:23 -65:7 Limestone
+Mesa 00 307:493 259:-58 -74:175 Escarpment
+Mesa 01 158:410 448:129 -73:150 Escarpment
+Mesa 02 -30:287 522:294 -72:134 Escarpment
+Mesa 03 -254:51 504:286 -74:161 Escarpment
+Mesa 04 -413:-142 423:142 -73:158 Escarpment
+Mesa 05 -500:-303 271:-46 -74:176 Escarpment
+Mesa 06 -490:-295 62:-253 -72:178 Escarpment
+Mesa 07 -437:-154 -138:-417 -73:155 Escarpment
+Mesa 08 -277:36 -315:-514 -73:155 Escarpment
+Mesa 09 -57:268 -304:-502 -73:157 Escarpment
+Mesa 10 147:407 -148:-431 -73:125 Escarpment
+Mesa 11 291:508 33:-278 -73:172 Escarpment
+Oasis -47:18 -40:-161 -65:1 Limestone
+Obelisk 58 52:64 82:70 -65:34 Ashlar
+Obelisk 114 108:120 -102:-114 -65:34 Ashlar
+Obelisk 151 145:157 70:58 -65:34 Ashlar
+Obelisk -71 -77:-65 67:55 -65:34 Ashlar
+Obelisk -160 -166:-154 -101:-113 -65:34 Ashlar
+Palms -138:123 250:-117 -11:22 Mineral
+Pilgrim -26:18 120:-27 -65:7 Limestone
+Pool -900:900 900:-900 -68:-61 Mineral
+Processional steps -8:9 178:136 -64:10 Ashlar
+Quarry -177:3 6:-39 -65:2 Limestone
+Rubble -248:217 169:-216 -8:10 Ashlar
+Sanctuary 0 229 -65:65 287:171 -72:92 Ashlar
+Sanctuary 83 -91 42:124 -54:-128 -63:42 Ashlar
+Sanctuary 307 38 236:378 101:-25 -83:96 Ashlar
+Sanctuary -96 86 -140:-52 126:46 -59:53 Ashlar
+Sanctuary -326 2 -408:-244 75:-71 -110:97 Ashlar
+Spillway -116:71 180:-128 -12:12 Ashlar
+Spine 19:194 27:-39 -65:5 Limestone
+Switchback -249:-49 -17:-217 -65:2 Limestone

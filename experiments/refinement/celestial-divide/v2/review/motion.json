@@ -1,0 +1,37 @@
+[
+  {
+    "clip": "Zenith pendulum 00",
+    "target": "Zenith_pendulum_00",
+    "maxTransformDelta": 3.99835205078125
+  },
+  {
+    "clip": "Zenith pendulum 01",
+    "target": "Zenith_pendulum_01",
+    "maxTransformDelta": 4.398162841796875
+  },
+  {
+    "clip": "Zenith pendulum 02",
+    "target": "Zenith_pendulum_02",
+    "maxTransformDelta": 4.798065185546875
+  },
+  {
+    "clip": "Zenith pendulum 03",
+    "target": "Zenith_pendulum_03",
+    "maxTransformDelta": 5.19781494140625
+  },
+  {
+    "clip": "Zenith pendulum 04",
+    "target": "Zenith_pendulum_04",
+    "maxTransformDelta": 5.5977020263671875
+  },
+  {
+    "clip": "Zenith pendulum 05",
+    "target": "Zenith_pendulum_05",
+    "maxTransformDelta": 5.997528076171875
+  },
+  {
+    "clip": "Zenith pendulum 06",
+    "target": "Zenith_pendulum_06",
+    "maxTransformDelta": 6.3973388671875
+  }
+]

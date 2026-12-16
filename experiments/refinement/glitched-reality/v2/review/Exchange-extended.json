@@ -1,0 +1,303 @@
+{
+  "720": {
+    "version": "Exchange",
+    "loadMs": 696.9000000059605,
+    "instanceCount": 0,
+    "lods": 0,
+    "frames": 734,
+    "materials": 11,
+    "clips": [
+      [
+        "Packet swarm 00 0",
+        5.0416669845581055
+      ],
+      [
+        "Packet swarm 00 1",
+        5.0416669845581055
+      ],
+      [
+        "Packet swarm 01 0",
+        5.0416669845581055
+      ],
+      [
+        "Packet swarm 01 1",
+        5.0416669845581055
+      ],
+      [
+        "Packet swarm 02 0",
+        5.0416669845581055
+      ],
+      [
+        "Packet swarm 02 1",
+        5.0416669845581055
+      ],
+      [
+        "Packet swarm 03 0",
+        5.0416669845581055
+      ],
+      [
+        "Packet swarm 03 1",
+        5.0416669845581055
+      ],
+      [
+        "Packet swarm 04 0",
+        5.0416669845581055
+      ],
+      [
+        "Packet swarm 04 1",
+        5.0416669845581055
+      ],
+      [
+        "Packet swarm 05 0",
+        5.0416669845581055
+      ],
+      [
+        "Packet swarm 05 1",
+        5.0416669845581055
+      ]
+    ],
+    "maps": [
+      {
+        "name": "Gneiss",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "marble_cliff_01_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "marble_cliff_01_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Concrete",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "old_sandstone_02_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "old_sandstone_02_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "blue_metal_plate_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "blue_metal_plate_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Tarmac",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "asphalt_02_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "asphalt_02_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      }
+    ],
+    "calls": 92,
+    "triangles": 289724,
+    "geometries": 108,
+    "textures": 20,
+    "heap": 110294508,
+    "animationTime": 12.543700000000005,
+    "fps": 58.820069407681906,
+    "avg": 17.000999999999998,
+    "p95": 17.100000000000364,
+    "drawn": 300,
+    "advanced": true
+  },
+  "1080": {
+    "version": "Exchange",
+    "loadMs": 696.9000000059605,
+    "instanceCount": 0,
+    "lods": 0,
+    "frames": 371,
+    "materials": 11,
+    "clips": [
+      [
+        "Packet swarm 00 0",
+        5.0416669845581055
+      ],
+      [
+        "Packet swarm 00 1",
+        5.0416669845581055
+      ],
+      [
+        "Packet swarm 01 0",
+        5.0416669845581055
+      ],
+      [
+        "Packet swarm 01 1",
+        5.0416669845581055
+      ],
+      [
+        "Packet swarm 02 0",
+        5.0416669845581055
+      ],
+      [
+        "Packet swarm 02 1",
+        5.0416669845581055
+      ],
+      [
+        "Packet swarm 03 0",
+        5.0416669845581055
+      ],
+      [
+        "Packet swarm 03 1",
+        5.0416669845581055
+      ],
+      [
+        "Packet swarm 04 0",
+        5.0416669845581055
+      ],
+      [
+        "Packet swarm 04 1",
+        5.0416669845581055
+      ],
+      [
+        "Packet swarm 05 0",
+        5.0416669845581055
+      ],
+      [
+        "Packet swarm 05 1",
+        5.0416669845581055
+      ]
+    ],
+    "maps": [
+      {
+        "name": "Gneiss",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "marble_cliff_01_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "marble_cliff_01_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Concrete",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "old_sandstone_02_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "old_sandstone_02_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "blue_metal_plate_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "blue_metal_plate_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Tarmac",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "asphalt_02_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "asphalt_02_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      }
+    ],
+    "calls": 98,
+    "triangles": 292364,
+    "geometries": 108,
+    "textures": 20,
+    "heap": 109019752,
+    "animationTime": 6.32700000000001,
+    "fps": 59.79669124975085,
+    "avg": 16.723333333333333,
+    "p95": 16.900000000000546,
+    "drawn": 300,
+    "advanced": true
+  },
+  "browser": "158.0.8127.108",
+  "readyMs": 1849,
+  "primary": "Chase",
+  "errors": [],
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

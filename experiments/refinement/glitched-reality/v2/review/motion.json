@@ -1,0 +1,62 @@
+[
+  {
+    "clip": "Packet swarm 00 0",
+    "target": "Packet_swarm_00_0",
+    "maxTransformDelta": 0.9046624272691801
+  },
+  {
+    "clip": "Packet swarm 00 1",
+    "target": "Packet_swarm_00_1",
+    "maxTransformDelta": 0.9046646565085545
+  },
+  {
+    "clip": "Packet swarm 01 0",
+    "target": "Packet_swarm_01_0",
+    "maxTransformDelta": 1.0345246855381112
+  },
+  {
+    "clip": "Packet swarm 01 1",
+    "target": "Packet_swarm_01_1",
+    "maxTransformDelta": 1.0345336024899885
+  },
+  {
+    "clip": "Packet swarm 02 0",
+    "target": "Packet_swarm_02_0",
+    "maxTransformDelta": 2.120349517251535
+  },
+  {
+    "clip": "Packet swarm 02 1",
+    "target": "Packet_swarm_02_1",
+    "maxTransformDelta": 2.12034060026761
+  },
+  {
+    "clip": "Packet swarm 03 0",
+    "target": "Packet_swarm_03_0",
+    "maxTransformDelta": 2.99978321413464
+  },
+  {
+    "clip": "Packet swarm 03 1",
+    "target": "Packet_swarm_03_1",
+    "maxTransformDelta": 2.9997832141346565
+  },
+  {
+    "clip": "Packet swarm 04 0",
+    "target": "Packet_swarm_04_0",
+    "maxTransformDelta": 2.3575569734192707
+  },
+  {
+    "clip": "Packet swarm 04 1",
+    "target": "Packet_swarm_04_1",
+    "maxTransformDelta": 2.3575658904213
+  },
+  {
+    "clip": "Packet swarm 05 0",
+    "target": "Packet_swarm_05_0",
+    "maxTransformDelta": 0.9962121028457042
+  },
+  {
+    "clip": "Packet swarm 05 1",
+    "target": "Packet_swarm_05_1",
+    "maxTransformDelta": 0.9962143320919445
+  }
+]

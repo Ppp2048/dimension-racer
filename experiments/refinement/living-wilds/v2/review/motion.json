@@ -1,0 +1,32 @@
+[
+  {
+    "clip": "Plunge 00",
+    "target": "Plunge_00",
+    "maxTransformDelta": 0.23977343335600118
+  },
+  {
+    "clip": "Plunge 01",
+    "target": "Plunge_01",
+    "maxTransformDelta": 0.23314371883143745
+  },
+  {
+    "clip": "Plunge 02",
+    "target": "Plunge_02",
+    "maxTransformDelta": 0.29516601806971465
+  },
+  {
+    "clip": "Plunge 03",
+    "target": "Plunge_03",
+    "maxTransformDelta": 0.258956909266999
+  },
+  {
+    "clip": "Plunge 04",
+    "target": "Plunge_04",
+    "maxTransformDelta": 0.23942220217178237
+  },
+  {
+    "clip": "Plunge 05",
+    "target": "Plunge_05",
+    "maxTransformDelta": 0.2398316070952284
+  }
+]

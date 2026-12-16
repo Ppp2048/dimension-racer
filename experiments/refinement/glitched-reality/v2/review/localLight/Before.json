@@ -1,0 +1,93 @@
+{
+  "720": {
+    "version": "Before",
+    "loadMs": 419.2000000178814,
+    "instanceCount": 0,
+    "lods": 0,
+    "frames": 430,
+    "materials": 8,
+    "clips": [],
+    "maps": [
+      {
+        "name": "Gneiss",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Concrete",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Tarmac",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      }
+    ],
+    "calls": 67,
+    "triangles": 278316,
+    "geometries": 65,
+    "textures": 9,
+    "heap": 64833918,
+    "animationTime": 7.635400000000021,
+    "fps": 60.008001066808866,
+    "avg": 16.664444444444456,
+    "p95": 17,
+    "drawn": 90,
+    "advanced": true
+  },
+  "1080": {
+    "version": "Before",
+    "loadMs": 419.2000000178814,
+    "instanceCount": 0,
+    "lods": 0,
+    "frames": 122,
+    "materials": 8,
+    "clips": [],
+    "maps": [
+      {
+        "name": "Gneiss",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Concrete",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Tarmac",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      }
+    ],
+    "calls": 67,
+    "triangles": 278316,
+    "geometries": 65,
+    "textures": 9,
+    "heap": 62431415,
+    "animationTime": 2.352099999999999,
+    "fps": 60.00400026668446,
+    "avg": 16.665555555555553,
+    "p95": 17.09999999999991,
+    "drawn": 90,
+    "advanced": true
+  },
+  "browser": "158.0.8127.108",
+  "readyMs": 3139,
+  "primary": "Chase",
+  "errors": [],
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

@@ -1,0 +1,19 @@
+materials 21 images 8 clips 7
+{
+  joins: 18,
+  checks: 24109,
+  length: 3059.663628714682,
+  lowest: -13.573275549241206,
+  highest: 16.304426193961277,
+  maxGrade: 0.09728532866060768,
+  minRadius: 26.71220680443087,
+  graph: {
+    Dawn: [ 'Zenith', 'Lyra' ],
+    Lyra: [ 'Vesper', 'Vesper' ],
+    Vesper: [ 'Zenith' ],
+    Zenith: [ 'Atlas' ],
+    Atlas: [ 'Luna', 'Luna' ],
+    Luna: [ 'Dawn' ]
+  },
+  failed: 0
+}

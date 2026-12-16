@@ -1,0 +1,183 @@
+Atlas marker 1 -308:-304 156:152 -5:7 Solar brass/Ice light
+Atlas marker -1 -336:-332 156:152 -5:7 Solar brass/Ice light
+Aurora Edge -157:-5 226:-226 -1:17 Dusk silver/Pearl stone/Amethyst light/Solar brass/Ice light
+Aurora pier 00 -41:-28 -176:-218 -55:0 Dusk silver/Solar brass/Amethyst light
+Aurora pier 01 -98:-84 -138:-180 -52:4 Dusk silver/Solar brass/Amethyst light
+Aurora pier 02 -144:-130 -89:-131 -46:9 Dusk silver/Solar brass/Amethyst light
+Aurora pier 05 -120:-106 107:65 -42:14 Dusk silver/Solar brass/Amethyst light
+Aurora pier 06 -85:-71 166:124 -45:10 Dusk silver/Solar brass/Amethyst light
+Aurora pier 07 -39:-26 216:174 -48:8 Dusk silver/Solar brass/Amethyst light
+Aurora Spectrum -157:-113 76:-98 10:16 Spectrum 0/Spectrum 1/Spectrum 2/Spectrum 3/Spectrum 4/Spectrum 5/Spectrum 6/Indigo
+Aurora Stone -149:-5 226:-226 -16:15 Midnight deck/Indigo/Ice light/Dusk silver/Amethyst light
+Choir crystal 170:174 -7:-11 -1:11 Solar brass/Ice light
+Choir platform 140:204 30:-34 -7:-1 Pearl stone/Solar brass
+Chronos 396:400 774:770 182:184 Dusk silver/Solar brass
+Crag Atlas -345:-296 175:125 -45:-7 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Choir 133:209 39:-39 -59:-7 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Dawn -23:25 -211:-263 -39:-2 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Distant choir -660:-533 -29:-163 -75:9 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Distant sanctuary 316:448 251:114 -74:17 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 00 580:618 21:-18 -122:-81 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 01 584:626 118:79 -100:-34 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 02 420:448 201:174 11:39 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 03 474:544 297:229 25:72 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 04 443:467 349:325 -67:-21 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 05 368:427 447:390 -60:-26 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 06 286:327 467:427 -46:-5 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 07 158:189 487:459 -59:-30 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 08 64:124 561:508 0:30 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 09 -8:29 662:625 -37:35 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 10 -127:-70 573:517 -93:-56 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 11 -240:-198 606:566 1:41 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 12 -317:-266 535:485 -21:25 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 13 -378:-337 499:459 8:49 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 14 -417:-399 414:394 9:65 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 15 -490:-429 456:396 3:55 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 16 -553:-506 368:325 -172:-102 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 17 -567:-532 272:237 -7:58 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 18 -767:-733 165:131 -100:-35 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 19 -718:-690 62:32 -105:-37 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 20 -613:-592 -46:-65 -114:-84 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 21 -762:-713 -107:-155 2:63 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 22 -626:-556 -197:-266 -20:21 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 23 -673:-648 -285:-312 -47:13 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 24 -608:-566 -437:-479 -141:-90 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 25 -466:-446 -393:-414 -21:10 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 26 -460:-406 -480:-536 -1:36 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 27 -311:-241 -478:-547 -66:-25 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 28 -192:-170 -612:-634 18:67 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 29 -130:-71 -471:-527 -100:-40 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 30 -27:43 -525:-593 -20:48 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 31 92:132 -514:-556 -119:-49 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 32 182:215 -511:-542 -130:-74 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 33 218:282 -466:-530 39:68 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 34 368:397 -396:-425 -101:-49 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 35 398:420 -305:-331 -67:-21 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 36 490:512 -227:-248 -30:1 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 37 523:559 -193:-230 -14:54 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Drift 38 518:585 -56:-122 -117:-44 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag High court -94:68 89:-81 -107:2 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Luna -346:-294 -75:-129 -47:-10 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Lyra 120:173 -61:-109 -31:7 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Monastery -157:-90 303:232 -64:-16 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag North keep 47:151 428:327 -42:26 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Orrery -384:-278 80:-28 -81:-10 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag South watch -199:-109 -211:-301 -69:-11 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Vesper 119:172 111:59 -23:14 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Crag Zenith -24:23 262:210 -31:6 Crag 0/Crag 1/Crag 2/Crag 3/Sage terraces
+Dawn marker 1 12:16 -238:-242 0:12 Solar brass/Ice light
+Dawn marker -1 -16:-12 -238:-242 0:12 Solar brass/Ice light
+Distant choir hall -613:-579 -81:-115 15:50 Pearl stone/Solar brass/Indigo
+Distant choir platform -649:-543 -45:-151 9:15 Pearl stone/Solar brass
+Distant sanctuary crown 0 373:387 226:212 23:82 Pearl stone/Solar brass/Ice light
+Distant sanctuary crown 1 393:407 218:204 23:82 Pearl stone/Solar brass/Ice light
+Distant sanctuary crown 2 402:416 199:185 23:82 Pearl stone/Solar brass/Ice light
+Distant sanctuary crown -1 353:367 218:204 23:82 Pearl stone/Solar brass/Ice light
+Distant sanctuary crown -2 344:358 199:185 23:82 Pearl stone/Solar brass/Ice light
+Distant sanctuary platform 322:438 247:131 17:23 Pearl stone/Solar brass
+Distant sanctuary rotunda 363:397 189:155 23:58 Pearl stone/Solar brass/Indigo
+Dusk -180:-176 -876:-880 215:217 Dusk silver/Solar brass
+Eclipse Edge -315:-215 140:-93 -9:2 Dusk silver/Pearl stone/Amethyst light/Solar brass/Ice light
+Eclipse pier 00 -295:-282 136:94 -60:-5 Dusk silver/Solar brass/Amethyst light
+Eclipse pier 01 -245:-231 105:63 -57:-2 Dusk silver/Solar brass/Amethyst light
+Eclipse pier 03 -256:-242 -2:-44 -59:-4 Dusk silver/Solar brass/Amethyst light
+Eclipse pier 04 -297:-283 -45:-87 -63:-8 Dusk silver/Solar brass/Amethyst light
+Eclipse Spectrum -249:-215 88:-21 -3:1 Spectrum 0/Spectrum 1/Spectrum 2/Spectrum 3/Spectrum 4/Spectrum 5/Spectrum 6/Indigo
+Eclipse Stone -315:-233 140:-93 -24:-1 Midnight deck/Indigo/Ice light/Dusk silver/Amethyst light
+Halo Edge 151:248 76:-76 7:17 Dusk silver/Pearl stone/Amethyst light/Solar brass/Ice light
+Halo pier 00 173:186 -33:-75 -47:8 Dusk silver/Solar brass/Amethyst light
+Halo pier 01 223:237 -4:-46 -48:7 Dusk silver/Solar brass/Amethyst light
+Halo pier 02 225:238 49:7 -46:10 Dusk silver/Solar brass/Amethyst light
+Halo pier 03 173:187 75:33 -41:14 Dusk silver/Solar brass/Amethyst light
+Halo Stone 151:248 76:-76 -8:16 Midnight deck/Indigo/Ice light/Dusk silver/Amethyst light
+High court crown 0 -20:-6 44:30 8:67 Pearl stone/Solar brass/Ice light
+High court crown 1 3:17 36:22 8:67 Pearl stone/Solar brass/Ice light
+High court crown 2 14:28 14:0 8:67 Pearl stone/Solar brass/Ice light
+High court crown -1 -43:-29 36:22 8:67 Pearl stone/Solar brass/Ice light
+High court crown -2 -54:-40 14:0 8:67 Pearl stone/Solar brass/Ice light
+High court platform -81:55 71:-65 2:8 Pearl stone/Solar brass
+High court rotunda -30:4 0:-34 8:43 Pearl stone/Solar brass/Indigo
+Iris Edge 92:141 76:-76 8:17 Dusk silver/Pearl stone/Amethyst light/Solar brass/Ice light
+Iris Spectrum 92:131 64:-64 8:16 Spectrum 0/Spectrum 1/Spectrum 2/Spectrum 3/Spectrum 4/Spectrum 5/Spectrum 6/Indigo
+Iris Stone 120:141 76:-76 8:16 Midnight deck/Indigo/Ice light
+Junction Atlas -339:-301 169:131 -7:-4 Midnight deck/Dusk silver/Ice light/Solar brass/Indigo
+Junction Dawn -19:19 -217:-255 -2:1 Midnight deck/Dusk silver/Ice light/Solar brass/Indigo
+Junction Luna -339:-301 -84:-122 -10:-7 Midnight deck/Dusk silver/Ice light/Solar brass/Indigo
+Junction Lyra 127:165 -67:-105 7:10 Midnight deck/Dusk silver/Ice light/Solar brass/Indigo
+Junction Vesper 127:165 105:67 14:17 Midnight deck/Dusk silver/Ice light/Solar brass/Indigo
+Junction Zenith -19:19 255:217 6:9 Midnight deck/Dusk silver/Ice light/Solar brass/Indigo
+Luna marker 1 -308:-304 -105:-109 -8:4 Solar brass/Ice light
+Luna marker -1 -336:-332 -105:-109 -8:4 Solar brass/Ice light
+Lyra marker 1 158:162 -88:-92 9:21 Solar brass/Ice light
+Lyra marker -1 130:134 -88:-92 9:21 Solar brass/Ice light
+Lyre 0 184:198 5:-9 -1:58 Pearl stone/Solar brass/Ice light
+Lyre 1 181:195 14:0 -1:58 Pearl stone/Solar brass/Ice light
+Lyre 2 175:189 21:7 -1:58 Pearl stone/Solar brass/Ice light
+Lyre 3 165:179 24:10 -1:58 Pearl stone/Solar brass/Ice light
+Lyre 4 156:170 21:7 -1:58 Pearl stone/Solar brass/Ice light
+Lyre 5 149:163 14:0 -1:58 Pearl stone/Solar brass/Ice light
+Lyre 6 146:160 5:-9 -1:58 Pearl stone/Solar brass/Ice light
+Meridian Edge -327:7 372:168 -6:11 Dusk silver/Pearl stone/Amethyst light/Solar brass/Ice light
+Meridian pier 00 -10:3 310:268 -48:7 Dusk silver/Solar brass/Amethyst light
+Meridian pier 01 -50:-36 367:325 -47:8 Dusk silver/Solar brass/Amethyst light
+Meridian pier 04 -249:-235 344:302 -52:4 Dusk silver/Solar brass/Amethyst light
+Meridian pier 05 -294:-280 289:247 -57:-1 Dusk silver/Solar brass/Amethyst light
+Meridian pier 06 -322:-308 224:182 -60:-5 Dusk silver/Solar brass/Amethyst light
+Meridian Spectrum -207:-73 372:344 6:10 Spectrum 0/Spectrum 1/Spectrum 2/Spectrum 3/Spectrum 4/Spectrum 5/Spectrum 6/Indigo
+Meridian Stone -327:7 365:168 -21:10 Midnight deck/Indigo/Ice light/Dusk silver/Amethyst light
+Monastery hall -141:-107 287:253 -10:25 Pearl stone/Solar brass/Indigo
+Monastery platform -154:-94 300:240 -16:-10 Pearl stone/Solar brass
+Moon -716:-714 389:387 95:97 Indigo
+North keep crown 0 89:103 408:394 32:91 Pearl stone/Solar brass/Ice light
+North keep crown 1 103:117 403:389 32:91 Pearl stone/Solar brass/Ice light
+North keep crown 2 110:124 389:375 32:91 Pearl stone/Solar brass/Ice light
+North keep crown -1 75:89 403:389 32:91 Pearl stone/Solar brass/Ice light
+North keep crown -2 68:82 389:375 32:91 Pearl stone/Solar brass/Ice light
+North keep platform 54:138 422:338 26:32 Pearl stone/Solar brass
+North keep rotunda 79:113 385:351 32:67 Pearl stone/Solar brass/Indigo
+Orrery globe -355:-304 46:-2 -4:47 Pearl stone/Ice light/Solar brass
+Orrery platform -375:-285 67:-23 -10:-4 Pearl stone/Solar brass
+Return Edge -364:7 -121:-382 -9:2 Dusk silver/Pearl stone/Amethyst light/Solar brass/Ice light
+Return pier 00 -330:-317 -134:-176 -64:-9 Dusk silver/Solar brass/Amethyst light
+Return pier 01 -363:-350 -192:-234 -62:-7 Dusk silver/Solar brass/Amethyst light
+Return pier 02 -351:-338 -259:-301 -60:-5 Dusk silver/Solar brass/Amethyst light
+Return pier 03 -306:-292 -309:-351 -58:-3 Dusk silver/Solar brass/Amethyst light
+Return pier 04 -245:-232 -341:-383 -56:-1 Dusk silver/Solar brass/Amethyst light
+Return pier 05 -178:-165 -354:-396 -55:0 Dusk silver/Solar brass/Amethyst light
+Return pier 06 -110:-96 -349:-391 -55:0 Dusk silver/Solar brass/Amethyst light
+Return pier 07 -47:-33 -324:-366 -56:0 Dusk silver/Solar brass/Amethyst light
+Return pier 08 -10:3 -267:-309 -56:-1 Dusk silver/Solar brass/Amethyst light
+Return Stone -364:7 -121:-382 -24:1 Midnight deck/Indigo/Ice light/Dusk silver/Amethyst light
+Solstice Edge -440:-325 140:-93 -15:-4 Dusk silver/Pearl stone/Amethyst light/Solar brass/Ice light
+Solstice pier 00 -359:-345 133:91 -62:-6 Dusk silver/Solar brass/Amethyst light
+Solstice pier 01 -406:-393 90:48 -66:-11 Dusk silver/Solar brass/Amethyst light
+Solstice pier 02 -439:-425 36:-6 -69:-14 Dusk silver/Solar brass/Amethyst light
+Solstice pier 03 -420:-406 -21:-63 -68:-13 Dusk silver/Solar brass/Amethyst light
+Solstice pier 04 -361:-348 -46:-88 -65:-9 Dusk silver/Solar brass/Amethyst light
+Solstice Stone -440:-325 140:-93 -29:-5 Midnight deck/Indigo/Ice light/Dusk silver/Amethyst light
+South watch hall -173:-139 -241:-275 -5:30 Pearl stone/Solar brass/Indigo
+South watch platform -193:-119 -221:-295 -11:-5 Pearl stone/Solar brass
+Sunrise Edge 5:153 -104:-226 -1:10 Dusk silver/Pearl stone/Amethyst light/Solar brass/Ice light
+Sunrise pier 00 26:40 -177:-219 -55:0 Dusk silver/Solar brass/Amethyst light
+Sunrise pier 01 83:97 -149:-191 -51:4 Dusk silver/Solar brass/Amethyst light
+Sunrise pier 02 136:149 -115:-157 -48:8 Dusk silver/Solar brass/Amethyst light
+Sunrise Stone 5:153 -101:-226 -16:9 Midnight deck/Indigo/Ice light/Dusk silver/Amethyst light
+Twilight Edge 5:153 226:104 7:17 Dusk silver/Pearl stone/Amethyst light/Solar brass/Ice light
+Twilight pier 00 135:148 157:115 -41:15 Dusk silver/Solar brass/Amethyst light
+Twilight pier 01 85:98 194:152 -44:11 Dusk silver/Solar brass/Amethyst light
+Twilight pier 02 27:40 220:178 -47:8 Dusk silver/Solar brass/Amethyst light
+Twilight Stone 5:153 226:104 -8:16 Midnight deck/Indigo/Ice light/Dusk silver/Amethyst light
+Vesper marker 1 158:162 92:88 16:28 Solar brass/Ice light
+Vesper marker -1 130:134 92:88 16:28 Solar brass/Ice light
+Watch 00 592:606 7:-7 -81:-22 Pearl stone/Solar brass/Ice light
+Watch 04 448:462 345:331 -21:38 Pearl stone/Solar brass/Ice light
+Watch 08 86:100 542:528 30:89 Pearl stone/Solar brass/Ice light
+Watch 12 -296:-282 515:501 25:84 Pearl stone/Solar brass/Ice light
+Watch 16 -537:-523 353:339 -102:-43 Pearl stone/Solar brass/Ice light
+Watch 20 -609:-595 -48:-62 -84:-25 Pearl stone/Solar brass/Ice light
+Watch 24 -595:-581 -450:-464 -90:-31 Pearl stone/Solar brass/Ice light
+Watch 28 -187:-173 -616:-630 67:126 Pearl stone/Solar brass/Ice light
+Watch 32 191:205 -519:-533 -74:-15 Pearl stone/Solar brass/Ice light
+Watch 36 495:509 -231:-245 1:60 Pearl stone/Solar brass/Ice light
+Zenith marker 1 12:16 242:238 8:20 Solar brass/Ice light
+Zenith marker -1 -16:-12 242:238 8:20 Solar brass/Ice light

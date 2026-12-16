@@ -1,0 +1,2327 @@
+{
+  "Before": {
+    "bytes": 53317656,
+    "triangles": 965758,
+    "nodes": 446,
+    "meshes": 238,
+    "images": [
+      "cliff_side_normal_1k",
+      "cliff_side_diffuse_1k",
+      "cliff_side_roughness_1k",
+      "aerial_grass_rock_normal_1k",
+      "aerial_grass_rock_diffuse_1k",
+      "aerial_grass_rock_roughness_1k",
+      "crown",
+      "Ripple",
+      "brick_moss_001_normal_1k",
+      "brick_moss_001_diffuse_1k",
+      "brick_moss_001_roughness_1k",
+      "Paver_BASE_COLOR",
+      "Paver_ROUGHNESS",
+      "bark_brown_02_normal_1k",
+      "bark_brown_02_diffuse_1k",
+      "bark_brown_02_roughness_1k",
+      "forest_leaves_02_normal_1k",
+      "forest_leaves_02_diffuse_1k",
+      "forest_leaves_02_roughness_1k",
+      "cobblestone_03_normal_1k",
+      "cobblestone_03_diffuse_1k",
+      "cobblestone_03_roughness_1k",
+      "leaf"
+    ],
+    "materials": [
+      {
+        "doubleSided": true,
+        "name": "Basalt shadow",
+        "normalTexture": {
+          "index": 0,
+          "scale": 0.7900000214576721
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 1
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 2
+          },
+          "baseColorFactor": [
+            0.38,
+            0.63,
+            0.59,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Wet ledge",
+        "normalTexture": {
+          "index": 3,
+          "scale": 0.7900000214576721
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 4
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 5
+          },
+          "baseColorFactor": [
+            0.38,
+            0.63,
+            0.59,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Moss",
+        "normalTexture": {
+          "index": 6,
+          "scale": 0.4399999976158142
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 7
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 8
+          },
+          "baseColorFactor": [
+            0.44,
+            1,
+            0.52,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Understory",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 9
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Canopy 3",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 10
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574,
+          "baseColorFactor": [
+            0.56,
+            0.72,
+            0.5,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Fern tips",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.1939721703529358,
+            0.3250369727611542,
+            0.05637409910559654,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "River",
+        "normalTexture": {
+          "index": 11,
+          "scale": 0.6700000166893005
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.017000000923871994,
+            0.17499999701976776,
+            0.15399999916553497,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.14000000059604645
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Pinna • 2",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.1599999964237213,
+            0.33000001311302185,
+            0.03500000014901161,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7799999713897705
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Pinna • 0",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.014000000432133675,
+            0.08500000089406967,
+            0.03400000184774399,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7799999713897705
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Pinna • 1",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.06300000101327896,
+            0.23000000417232513,
+            0.04500000178813934,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7799999713897705
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Cut block",
+        "normalTexture": {
+          "index": 12,
+          "scale": 0.6200000047683716
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 13
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 14
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.019779408132000076,
+          0.12417633255922045,
+          0.09963553682784276
+        ],
+        "name": "River glass",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.08241420239210129,
+            0.517401397228241,
+            0.4151480793952942,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.2310527835943219,
+          0.13091254429388854,
+          0.7862609980443267
+        ],
+        "name": "Fungus • amethyst",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.288815975189209,
+            0.16364067792892456,
+            0.9828262329101562,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.0057626478323953845,
+          0.9916168878484299,
+          0.8385185098900365
+        ],
+        "name": "Fungus • azure",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.0041161770932376385,
+            0.7082977890968323,
+            0.5989418029785156,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Sandstone 1",
+        "normalTexture": {
+          "index": 15,
+          "scale": 0.47999998927116394
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 16
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 17
+          },
+          "baseColorFactor": [
+            0.79,
+            0.69,
+            0.49,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Sandstone 0",
+        "normalTexture": {
+          "index": 18,
+          "scale": 0.47999998927116394
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 19
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 20
+          },
+          "baseColorFactor": [
+            0.79,
+            0.69,
+            0.49,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Sandstone 3",
+        "normalTexture": {
+          "index": 21,
+          "scale": 0.47999998927116394
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 22
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 23
+          },
+          "baseColorFactor": [
+            0.79,
+            0.69,
+            0.49,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Sandstone 2",
+        "normalTexture": {
+          "index": 24,
+          "scale": 0.47999998927116394
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 25
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 26
+          },
+          "baseColorFactor": [
+            0.79,
+            0.69,
+            0.49,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Wet bark",
+        "normalTexture": {
+          "index": 27,
+          "scale": 0.7200000286102295
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 28
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 29
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Canopy 4",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 30
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574,
+          "baseColorFactor": [
+            0.56,
+            0.72,
+            0.5,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Canopy 0",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 31
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574,
+          "baseColorFactor": [
+            0.56,
+            0.72,
+            0.5,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Canopy 1",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 32
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574,
+          "baseColorFactor": [
+            0.56,
+            0.72,
+            0.5,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Liana",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.07500000298023224,
+            0.07699999958276749,
+            0.017999999225139618,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7799999713897705
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Pinna • 3",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.3100000023841858,
+            0.47999998927116394,
+            0.08399999886751175,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7799999713897705
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Torrents",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.3799999952316284,
+            0.7200000286102295,
+            0.7699999809265137,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.25
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.17707444727420807,
+          0.214793398976326,
+          0.19168590009212494
+        ],
+        "name": "White water",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.699999988079071,
+            0.949999988079071,
+            0.8899999856948853,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.38999998569488525
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Heartwood",
+        "normalTexture": {
+          "index": 33,
+          "scale": 0.7200000286102295
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 34
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 35
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Canopy 2",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 36
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574,
+          "baseColorFactor": [
+            0.56,
+            0.72,
+            0.5,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Teak",
+        "normalTexture": {
+          "index": 37,
+          "scale": 0.7200000286102295
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 38
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 39
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Forest litter Moss",
+        "normalTexture": {
+          "index": 40,
+          "scale": 0.4399999976158142
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 41
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 42
+          },
+          "baseColorFactor": [
+            0.44,
+            1,
+            0.52,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Forest litter Understory",
+        "normalTexture": {
+          "index": 43,
+          "scale": 0.6200000047683716
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 44
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 45
+          },
+          "baseColorFactor": [
+            0.44,
+            1,
+            0.52,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Forest litter Canopy 2",
+        "normalTexture": {
+          "index": 46,
+          "scale": 0.6200000047683716
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 47
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 48
+          },
+          "baseColorFactor": [
+            0.44,
+            1,
+            0.52,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Junction • cobbles",
+        "normalTexture": {
+          "index": 49,
+          "scale": 0.6200000047683716
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 50
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 51
+          }
+        }
+      },
+      {
+        "alphaMode": "MASK",
+        "doubleSided": true,
+        "name": "Foliage • 512 cutout",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 52
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.5
+        },
+        "alphaCutoff": 0.45
+      },
+      {
+        "doubleSided": true,
+        "name": "Rain-dark stone",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.08900000154972076,
+            0.08500000089406967,
+            0.052000001072883606,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7799999713897705
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Moss on cornices",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.44,
+            1,
+            0.52,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7799999713897705
+        }
+      }
+    ],
+    "animations": [
+      [
+        "Plunge 00",
+        [
+          "Plunge 00",
+          "translation"
+        ],
+        [
+          "Plunge 00",
+          "scale"
+        ]
+      ],
+      [
+        "Plunge 01",
+        [
+          "Plunge 01",
+          "translation"
+        ],
+        [
+          "Plunge 01",
+          "scale"
+        ]
+      ],
+      [
+        "Plunge 02",
+        [
+          "Plunge 02",
+          "translation"
+        ],
+        [
+          "Plunge 02",
+          "scale"
+        ]
+      ],
+      [
+        "Plunge 03",
+        [
+          "Plunge 03",
+          "translation"
+        ],
+        [
+          "Plunge 03",
+          "scale"
+        ]
+      ],
+      [
+        "Plunge 04",
+        [
+          "Plunge 04",
+          "translation"
+        ],
+        [
+          "Plunge 04",
+          "scale"
+        ]
+      ],
+      [
+        "Plunge 05",
+        [
+          "Plunge 05",
+          "translation"
+        ],
+        [
+          "Plunge 05",
+          "scale"
+        ]
+      ]
+    ],
+    "extensions": [
+      "EXT_meshopt_compression",
+      "KHR_texture_basisu"
+    ]
+  },
+  "Exchange": {
+    "bytes": 75268456,
+    "triangles": 1080046,
+    "nodes": 489,
+    "meshes": 281,
+    "images": [
+      "cliff_side_normal_1k",
+      "cliff_side_diffuse_1k",
+      "cliff_side_roughness_1k",
+      "aerial_grass_rock_normal_1k",
+      "aerial_grass_rock_diffuse_1k",
+      "aerial_grass_rock_roughness_1k",
+      "crown",
+      "leaf",
+      "Ripple",
+      "brick_moss_001_normal_1k",
+      "brick_moss_001_diffuse_1k",
+      "brick_moss_001_roughness_1k",
+      "Paver_BASE_COLOR",
+      "Paver_ROUGHNESS",
+      "bark_brown_02_normal_1k",
+      "bark_brown_02_diffuse_1k",
+      "bark_brown_02_roughness_1k",
+      "forest_leaves_02_normal_1k",
+      "forest_leaves_02_diffuse_1k",
+      "forest_leaves_02_roughness_1k",
+      "cobblestone_03_normal_1k",
+      "cobblestone_03_diffuse_1k",
+      "cobblestone_03_roughness_1k"
+    ],
+    "materials": [
+      {
+        "doubleSided": true,
+        "name": "Basalt shadow",
+        "normalTexture": {
+          "index": 0,
+          "scale": 0.7900000214576721
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 1
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 2
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Wet ledge",
+        "normalTexture": {
+          "index": 3,
+          "scale": 0.7900000214576721
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 4
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 5
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Moss",
+        "normalTexture": {
+          "index": 6,
+          "scale": 0.4399999976158142
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 7
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 8
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Understory",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 9
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Canopy 3",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 10
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Fern tips",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.1939721703529358,
+            0.3250369727611542,
+            0.05637409910559654,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "alphaMode": "BLEND",
+        "doubleSided": true,
+        "name": "Foliage • 512 cutout",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 11
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.5
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "River",
+        "normalTexture": {
+          "index": 12,
+          "scale": 0.6700000166893005
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.017000000923871994,
+            0.17499999701976776,
+            0.15399999916553497,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.14000000059604645
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Pinna • 2",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.1599999964237213,
+            0.33000001311302185,
+            0.03500000014901161,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7799999713897705
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Pinna • 0",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.014000000432133675,
+            0.08500000089406967,
+            0.03400000184774399,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7799999713897705
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Pinna • 1",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.06300000101327896,
+            0.23000000417232513,
+            0.04500000178813934,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7799999713897705
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Cut block",
+        "normalTexture": {
+          "index": 13,
+          "scale": 0.6200000047683716
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 14
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 15
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.019779408132000076,
+          0.12417633255922045,
+          0.09963553682784276
+        ],
+        "name": "River glass",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.08241420239210129,
+            0.517401397228241,
+            0.4151480793952942,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.2310527835943219,
+          0.13091254429388854,
+          0.7862609980443267
+        ],
+        "name": "Fungus • amethyst",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.288815975189209,
+            0.16364067792892456,
+            0.9828262329101562,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.0057626478323953845,
+          0.9916168878484299,
+          0.8385185098900365
+        ],
+        "name": "Fungus • azure",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.0041161770932376385,
+            0.7082977890968323,
+            0.5989418029785156,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Sandstone 1",
+        "normalTexture": {
+          "index": 16,
+          "scale": 0.47999998927116394
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 17
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 18
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Sandstone 0",
+        "normalTexture": {
+          "index": 19,
+          "scale": 0.47999998927116394
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 20
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 21
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Sandstone 3",
+        "normalTexture": {
+          "index": 22,
+          "scale": 0.47999998927116394
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 23
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 24
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Sandstone 2",
+        "normalTexture": {
+          "index": 25,
+          "scale": 0.47999998927116394
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 26
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 27
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Wet bark",
+        "normalTexture": {
+          "index": 28,
+          "scale": 0.7200000286102295
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 29
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 30
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Canopy 4",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 31
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Canopy 0",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 32
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Canopy 1",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 33
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Liana",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.07500000298023224,
+            0.07699999958276749,
+            0.017999999225139618,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7799999713897705
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Pinna • 3",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.3100000023841858,
+            0.47999998927116394,
+            0.08399999886751175,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7799999713897705
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Torrents",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.3799999952316284,
+            0.7200000286102295,
+            0.7699999809265137,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.25
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.17707444727420807,
+          0.214793398976326,
+          0.19168590009212494
+        ],
+        "name": "White water",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.699999988079071,
+            0.949999988079071,
+            0.8899999856948853,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.38999998569488525
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Heartwood",
+        "normalTexture": {
+          "index": 34,
+          "scale": 0.7200000286102295
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 35
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 36
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Canopy 2",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 37
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Teak",
+        "normalTexture": {
+          "index": 38,
+          "scale": 0.7200000286102295
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 39
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 40
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Forest litter Moss",
+        "normalTexture": {
+          "index": 41,
+          "scale": 0.4399999976158142
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 42
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 43
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Forest litter Understory",
+        "normalTexture": {
+          "index": 44,
+          "scale": 0.6200000047683716
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 45
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 46
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Forest litter Canopy 2",
+        "normalTexture": {
+          "index": 47,
+          "scale": 0.6200000047683716
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 48
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 49
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Junction • cobbles",
+        "normalTexture": {
+          "index": 50,
+          "scale": 0.6200000047683716
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 51
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 52
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "New growth",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.3400000035762787,
+            0.5099999904632568,
+            0.05999999865889549,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6200000047683716
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Heliconia",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.05400000140070915,
+            0.24799999594688416,
+            0.04600000008940697,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6200000047683716
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.11279999719262124,
+          0.02699999868124725,
+          0.004319999717473988
+        ],
+        "name": "Copper buds",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.9399999976158142,
+            0.22499999403953552,
+            0.035999998450279236,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.550000011920929
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Rain-dark stone",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.08900000154972076,
+            0.08500000089406967,
+            0.052000001072883606,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7799999713897705
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Moss on cornices",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.10999999940395355,
+            0.17000000178813934,
+            0.03700000047683716,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7799999713897705
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.10120000128746032,
+          0.1825999953389168,
+          0.17819999955892563
+        ],
+        "name": "Spindrift",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.46000000834465027,
+            0.8299999833106995,
+            0.8100000023841858,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.1899999976158142
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.3077999970436096,
+          0.364799987268448,
+          0.3799999952316284
+        ],
+        "name": "Lace foam",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.8100000023841858,
+            0.9599999785423279,
+            1,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.3199999928474426
+        }
+      }
+    ],
+    "animations": [
+      [
+        "Plunge 00",
+        [
+          "Plunge 00",
+          "translation"
+        ],
+        [
+          "Plunge 00",
+          "scale"
+        ]
+      ],
+      [
+        "Plunge 01",
+        [
+          "Plunge 01",
+          "translation"
+        ],
+        [
+          "Plunge 01",
+          "scale"
+        ]
+      ],
+      [
+        "Plunge 02",
+        [
+          "Plunge 02",
+          "translation"
+        ],
+        [
+          "Plunge 02",
+          "scale"
+        ]
+      ],
+      [
+        "Plunge 03",
+        [
+          "Plunge 03",
+          "translation"
+        ],
+        [
+          "Plunge 03",
+          "scale"
+        ]
+      ],
+      [
+        "Plunge 04",
+        [
+          "Plunge 04",
+          "translation"
+        ],
+        [
+          "Plunge 04",
+          "scale"
+        ]
+      ],
+      [
+        "Plunge 05",
+        [
+          "Plunge 05",
+          "translation"
+        ],
+        [
+          "Plunge 05",
+          "scale"
+        ]
+      ]
+    ],
+    "extensions": [
+      "EXT_meshopt_compression"
+    ]
+  },
+  "Web": {
+    "bytes": 57090596,
+    "triangles": 1080046,
+    "nodes": 489,
+    "meshes": 281,
+    "images": [
+      "cliff_side_normal_1k",
+      "cliff_side_diffuse_1k",
+      "cliff_side_roughness_1k",
+      "aerial_grass_rock_normal_1k",
+      "aerial_grass_rock_diffuse_1k",
+      "aerial_grass_rock_roughness_1k",
+      "crown",
+      "leaf",
+      "Ripple",
+      "brick_moss_001_normal_1k",
+      "brick_moss_001_diffuse_1k",
+      "brick_moss_001_roughness_1k",
+      "Paver_BASE_COLOR",
+      "Paver_ROUGHNESS",
+      "bark_brown_02_normal_1k",
+      "bark_brown_02_diffuse_1k",
+      "bark_brown_02_roughness_1k",
+      "forest_leaves_02_normal_1k",
+      "forest_leaves_02_diffuse_1k",
+      "forest_leaves_02_roughness_1k",
+      "cobblestone_03_normal_1k",
+      "cobblestone_03_diffuse_1k",
+      "cobblestone_03_roughness_1k"
+    ],
+    "materials": [
+      {
+        "doubleSided": true,
+        "name": "Basalt shadow",
+        "normalTexture": {
+          "index": 0,
+          "scale": 0.7900000214576721
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 1
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 2
+          },
+          "baseColorFactor": [
+            0.38,
+            0.63,
+            0.59,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Wet ledge",
+        "normalTexture": {
+          "index": 3,
+          "scale": 0.7900000214576721
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 4
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 5
+          },
+          "baseColorFactor": [
+            0.38,
+            0.63,
+            0.59,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Moss",
+        "normalTexture": {
+          "index": 6,
+          "scale": 0.4399999976158142
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 7
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 8
+          },
+          "baseColorFactor": [
+            0.44,
+            1,
+            0.52,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Understory",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 9
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Canopy 3",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 10
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574,
+          "baseColorFactor": [
+            0.56,
+            0.72,
+            0.5,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Fern tips",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.1939721703529358,
+            0.3250369727611542,
+            0.05637409910559654,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "alphaMode": "MASK",
+        "doubleSided": true,
+        "name": "Foliage • 512 cutout",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 11
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.5
+        },
+        "alphaCutoff": 0.45
+      },
+      {
+        "doubleSided": true,
+        "name": "River",
+        "normalTexture": {
+          "index": 12,
+          "scale": 0.6700000166893005
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.017000000923871994,
+            0.17499999701976776,
+            0.15399999916553497,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.14000000059604645
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Pinna • 2",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.1599999964237213,
+            0.33000001311302185,
+            0.03500000014901161,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7799999713897705
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Pinna • 0",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.014000000432133675,
+            0.08500000089406967,
+            0.03400000184774399,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7799999713897705
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Pinna • 1",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.06300000101327896,
+            0.23000000417232513,
+            0.04500000178813934,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7799999713897705
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Cut block",
+        "normalTexture": {
+          "index": 13,
+          "scale": 0.6200000047683716
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 14
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 15
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.019779408132000076,
+          0.12417633255922045,
+          0.09963553682784276
+        ],
+        "name": "River glass",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.08241420239210129,
+            0.517401397228241,
+            0.4151480793952942,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.2310527835943219,
+          0.13091254429388854,
+          0.7862609980443267
+        ],
+        "name": "Fungus • amethyst",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.288815975189209,
+            0.16364067792892456,
+            0.9828262329101562,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.0057626478323953845,
+          0.9916168878484299,
+          0.8385185098900365
+        ],
+        "name": "Fungus • azure",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.0041161770932376385,
+            0.7082977890968323,
+            0.5989418029785156,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Sandstone 1",
+        "normalTexture": {
+          "index": 16,
+          "scale": 0.47999998927116394
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 17
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 18
+          },
+          "baseColorFactor": [
+            0.79,
+            0.69,
+            0.49,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Sandstone 0",
+        "normalTexture": {
+          "index": 19,
+          "scale": 0.47999998927116394
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 20
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 21
+          },
+          "baseColorFactor": [
+            0.79,
+            0.69,
+            0.49,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Sandstone 3",
+        "normalTexture": {
+          "index": 22,
+          "scale": 0.47999998927116394
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 23
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 24
+          },
+          "baseColorFactor": [
+            0.79,
+            0.69,
+            0.49,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Sandstone 2",
+        "normalTexture": {
+          "index": 25,
+          "scale": 0.47999998927116394
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 26
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 27
+          },
+          "baseColorFactor": [
+            0.79,
+            0.69,
+            0.49,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Wet bark",
+        "normalTexture": {
+          "index": 28,
+          "scale": 0.7200000286102295
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 29
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 30
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Canopy 4",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 31
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574,
+          "baseColorFactor": [
+            0.56,
+            0.72,
+            0.5,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Canopy 0",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 32
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574,
+          "baseColorFactor": [
+            0.56,
+            0.72,
+            0.5,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Canopy 1",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 33
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574,
+          "baseColorFactor": [
+            0.56,
+            0.72,
+            0.5,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Liana",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.07500000298023224,
+            0.07699999958276749,
+            0.017999999225139618,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7799999713897705
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Pinna • 3",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.3100000023841858,
+            0.47999998927116394,
+            0.08399999886751175,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7799999713897705
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Torrents",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.3799999952316284,
+            0.7200000286102295,
+            0.7699999809265137,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.25
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.17707444727420807,
+          0.214793398976326,
+          0.19168590009212494
+        ],
+        "name": "White water",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.699999988079071,
+            0.949999988079071,
+            0.8899999856948853,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.38999998569488525
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Heartwood",
+        "normalTexture": {
+          "index": 34,
+          "scale": 0.7200000286102295
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 35
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 36
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Canopy 2",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 37
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574,
+          "baseColorFactor": [
+            0.56,
+            0.72,
+            0.5,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Teak",
+        "normalTexture": {
+          "index": 38,
+          "scale": 0.7200000286102295
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 39
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 40
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Forest litter Moss",
+        "normalTexture": {
+          "index": 41,
+          "scale": 0.4399999976158142
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 42
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 43
+          },
+          "baseColorFactor": [
+            0.44,
+            1,
+            0.52,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Forest litter Understory",
+        "normalTexture": {
+          "index": 44,
+          "scale": 0.6200000047683716
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 45
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 46
+          },
+          "baseColorFactor": [
+            0.44,
+            1,
+            0.52,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Forest litter Canopy 2",
+        "normalTexture": {
+          "index": 47,
+          "scale": 0.6200000047683716
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 48
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 49
+          },
+          "baseColorFactor": [
+            0.44,
+            1,
+            0.52,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Junction • cobbles",
+        "normalTexture": {
+          "index": 50,
+          "scale": 0.6200000047683716
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 51
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 52
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "New growth",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.3400000035762787,
+            0.5099999904632568,
+            0.05999999865889549,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6200000047683716
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Heliconia",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.05400000140070915,
+            0.24799999594688416,
+            0.04600000008940697,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6200000047683716
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.11279999719262124,
+          0.02699999868124725,
+          0.004319999717473988
+        ],
+        "name": "Copper buds",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.9399999976158142,
+            0.22499999403953552,
+            0.035999998450279236,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.550000011920929
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Rain-dark stone",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.08900000154972076,
+            0.08500000089406967,
+            0.052000001072883606,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7799999713897705
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Moss on cornices",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.44,
+            1,
+            0.52,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.7799999713897705
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.10120000128746032,
+          0.1825999953389168,
+          0.17819999955892563
+        ],
+        "name": "Spindrift",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.46000000834465027,
+            0.8299999833106995,
+            0.8100000023841858,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.1899999976158142
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.3077999970436096,
+          0.364799987268448,
+          0.3799999952316284
+        ],
+        "name": "Lace foam",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.8100000023841858,
+            0.9599999785423279,
+            1,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.3199999928474426
+        }
+      }
+    ],
+    "animations": [
+      [
+        "Plunge 00",
+        [
+          "Plunge 00",
+          "translation"
+        ],
+        [
+          "Plunge 00",
+          "scale"
+        ]
+      ],
+      [
+        "Plunge 01",
+        [
+          "Plunge 01",
+          "translation"
+        ],
+        [
+          "Plunge 01",
+          "scale"
+        ]
+      ],
+      [
+        "Plunge 02",
+        [
+          "Plunge 02",
+          "translation"
+        ],
+        [
+          "Plunge 02",
+          "scale"
+        ]
+      ],
+      [
+        "Plunge 03",
+        [
+          "Plunge 03",
+          "translation"
+        ],
+        [
+          "Plunge 03",
+          "scale"
+        ]
+      ],
+      [
+        "Plunge 04",
+        [
+          "Plunge 04",
+          "translation"
+        ],
+        [
+          "Plunge 04",
+          "scale"
+        ]
+      ],
+      [
+        "Plunge 05",
+        [
+          "Plunge 05",
+          "translation"
+        ],
+        [
+          "Plunge 05",
+          "scale"
+        ]
+      ]
+    ],
+    "extensions": [
+      "EXT_meshopt_compression",
+      "KHR_texture_basisu"
+    ]
+  }
+}

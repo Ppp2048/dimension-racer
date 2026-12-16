@@ -1,0 +1,27 @@
+materials 10 images 3 clips 6
+{
+  laps: 6,
+  crossings: [
+    {
+      name: 'Skyline',
+      other: 'Underlay',
+      verticalSeparation: 26.06164985111184
+    }
+  ],
+  joins: 18,
+  checks: 29303,
+  length: 3800.2243472326923,
+  lowest: -12.7380061711531,
+  highest: 20.960631189698553,
+  maxGrade: 0.10266389890719017,
+  minRadius: 34.80956294664108,
+  graph: {
+    Nib: [ 'Spire', 'Quill' ],
+    Quill: [ 'Crown', 'Spire' ],
+    Spire: [ 'Crown' ],
+    Crown: [ 'Mill' ],
+    Mill: [ 'Bind', 'Bind' ],
+    Bind: [ 'Nib' ]
+  },
+  failed: 0
+}

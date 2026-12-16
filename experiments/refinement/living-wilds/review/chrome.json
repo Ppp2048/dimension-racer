@@ -1,0 +1,36 @@
+{
+  "gpu": [
+    1100,
+    700,
+    "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  ],
+  "version": "158.0.8127.108",
+  "overview": {
+    "sprayMoved": true,
+    "frames": 90,
+    "ms": 1517.3000000000002,
+    "mean": 16.85888888888889,
+    "rate": 59.315890067883736,
+    "calls": 865,
+    "triangles": 738642,
+    "geometries": 767,
+    "textures": 26
+  },
+  "tests": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "frames": 120,
+      "ms": 2133.2999999999993,
+      "fps": 56.250878919983144
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "frames": 120,
+      "ms": 1999.9999999999982,
+      "fps": 60.00000000000006
+    }
+  ],
+  "errors": []
+}

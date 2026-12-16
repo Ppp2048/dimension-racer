@@ -1,0 +1,27 @@
+# Environment status • 16 December 2026
+
+All five have original studies, editable R2 sources, separate exchange and web assets, preview cameras and validation evidence. They remain experiments. The completed Living Wilds pilot predates R2. The [R2 report](../experiments/refinement/REFINEMENT_REPORT.md) supersedes the earlier Assistant connection status in the [pilot report](../experiments/refinement/REPORT.md).
+
+## Accepted visual baselines
+
+Links in the world column open sanitized editable R2 scenes. All counts and timings refer to Web.glb in the same folder. Each studio folder includes art.py and a review directory.
+
+| World | Camera | MB | Triangles | Clips | 1080p FPS | 720p FPS | Probes | Joins |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| [Living Wilds](../experiments/refinement/living-wilds/v2/Refined.shared.blend) | Fork | 57.09 | 1,080,046 | 6 | 59.80 | 60.00 | 30,193 | 24 |
+| [Celestial Divide](../experiments/refinement/celestial-divide/v2/Refined.shared.blend) | Causeway | 13.97 | 184,574 | 7 | 60.00 | 60.00 | 24,109 | 18 |
+| [Unfinished World](../experiments/refinement/unfinished-world/v2/Refined.shared.blend) | Fork | 14.83 | 291,888 | 6 | 60.00 | 60.00 | 29,303 | 18 |
+| [Lost Ages](../experiments/refinement/lost-ages/v2/Refined.shared.blend) | Avenue | 45.43 | 707,922 | 14 | 47.49 | 60.00 | 11,360 | 16 |
+| [Glitched Reality](../experiments/refinement/glitched-reality/v2/Refined.shared.blend) | Chase | 27.38 | 293,132 | 12 | 59.02 | 57.70 | 12,745 | 12 |
+
+The [extended observations](../experiments/refinement/EXTENDED.md) used local Chrome 158 on Windows with Iris Xe, fixed cameras, 60 warm-up frames and 300 measured intervals. The [90-frame comparisons](../experiments/refinement/MEASUREMENTS.md) include serious timing spikes. Treat both as preliminary. All five cleared 30 FPS at 720p in the extended samples. Lost Ages remains below 60 at 1080p. Full-game, driving and WebGPU performance are unmeasured.
+
+- All 107,710 R2 surface probes passed. Wilds has 12 laps. Celestial and Unfinished have six each. Unfinished has a 26.06 m overpass separation. The two older circuits use centreline and socket checks, with four and three independent bidirectional cycles respectively. Their joins are sampled socket matches. The first three worlds use explicit 1 mm mesh seam checks.
+- The archived Studio checks cover native and Exchange files. All five browser tests loaded, with no recorded page or console errors. The separate WebGPU viewer passed visual load inspection. The 45 clips move in the decoded exports. There are 52 embedded KTX2 images. Original lighting, runtime shaders, animated materials and renderer-specific effects need independent inspection. Proxy strips omit junctions and are unsuitable for gameplay in their present form.
+- The [pilot](../experiments/refinement/living-wilds/blender/Wilds_Pilot.shared.blend) introduced a weathering stack, scanned surfaces, UVs, vegetation, six spray clips and a 53.32 MB web export. R2 adds live canopy detail, planting exclusions and waterfall strands. The original planting failed 2,180 probes before correction. The new files passed. Check dominant polygon shapes, tree repetition and pool transitions next.
+- Celestial gained seven observatories, suspended crystals, verge lights and atmospheric layers. Improve distant crags, gilded detail visibility and cloud depth.
+- Unfinished gained procedural fibre maps, crosshatching, stroke reveals and moving folded paper. Check line shimmer, warm paper contrast and the distant cathedral.
+- Lost Ages gained gate relief, stone weathering and animated standards. Reduced occlusion sampling improved the long sample from 39.82 to 47.49 FPS. Investigate the full-screen effect, cliff repetition and falling water.
+- Glitched gained wafer swarms and tower details. The styled prism uses its custom reflection shader. Check timing variance, competing highlights and visual noise around the relics.
+
+Use the [refinement handoff](ENVIRONMENT_REFINEMENT_HANDOFF.md) and [progress log](../experiments/refinement/REFINEMENT_PROGRESS.md). The historical checks used the original native files. Publication removed the Blender file browser's saved Windows Documents path in copies only. The originals and published hashes are paired in [shared-blends.json](../tools/shared-blends.json).

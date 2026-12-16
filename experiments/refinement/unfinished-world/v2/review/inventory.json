@@ -1,0 +1,629 @@
+{
+  "Before": {
+    "bytes": 10895364,
+    "triangles": 233490,
+    "nodes": 146,
+    "meshes": 106,
+    "materials": [
+      {
+        "doubleSided": true,
+        "name": "Kraft • exposed layers",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.6940805315971375,
+            0.4819522500038147,
+            0.2715774178504944,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Drawing ink",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.025371277704834938,
+            0.020951131358742714,
+            0.017936432734131813,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Soft pencil",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.3157627582550049,
+            0.2590273320674896,
+            0.1904628723859787,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Graphite",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.11657577753067017,
+            0.09868919849395752,
+            0.07805658876895905,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Ivory • page",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            1,
+            0.9406006932258606,
+            0.8045591115951538,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Paper • shadow",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.7667436003684998,
+            0.6800203323364258,
+            0.5417983531951904,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "White • cut ends",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            1,
+            0.9913928508758545,
+            0.9239933490753174,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Margin red",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.5054324865341187,
+            0.1332085132598877,
+            0.09387587010860443,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Blue ruling",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.3250369727611542,
+            0.43681275844573975,
+            0.4478708505630493,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Cedar pencil",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.7518950700759888,
+            0.373615026473999,
+            0.06772459298372269,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      }
+    ]
+  },
+  "Exchange": {
+    "bytes": 16706996,
+    "triangles": 291888,
+    "nodes": 190,
+    "meshes": 150,
+    "images": [
+      "Tooth normal",
+      "Pulp roughness",
+      "Rag diffuse"
+    ],
+    "materials": [
+      {
+        "doubleSided": true,
+        "name": "Kraft • exposed layers",
+        "normalTexture": {
+          "index": 0,
+          "scale": 0.8199999928474426
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.6940805315971375,
+            0.4819522500038147,
+            0.2715774178504944,
+            1
+          ],
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 1
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Drawing ink",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.025371277704834938,
+            0.020951131358742714,
+            0.017936432734131813,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Soft pencil",
+        "normalTexture": {
+          "index": 2,
+          "scale": 0.8199999928474426
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.3157627582550049,
+            0.2590273320674896,
+            0.1904628723859787,
+            1
+          ],
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 3
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Graphite",
+        "normalTexture": {
+          "index": 4,
+          "scale": 0.8199999928474426
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.11657577753067017,
+            0.09868919849395752,
+            0.07805658876895905,
+            1
+          ],
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 5
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Ivory • page",
+        "normalTexture": {
+          "index": 6,
+          "scale": 0.8199999928474426
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 7
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 8
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Paper • shadow",
+        "normalTexture": {
+          "index": 9,
+          "scale": 0.8199999928474426
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.7667436003684998,
+            0.6800203323364258,
+            0.5417983531951904,
+            1
+          ],
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 10
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "White • cut ends",
+        "normalTexture": {
+          "index": 11,
+          "scale": 0.8199999928474426
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            1,
+            0.9913928508758545,
+            0.9239933490753174,
+            1
+          ],
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 12
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Margin red",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.5054324865341187,
+            0.1332085132598877,
+            0.09387587010860443,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Blue ruling",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.3250369727611542,
+            0.43681275844573975,
+            0.4478708505630493,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Cedar pencil",
+        "normalTexture": {
+          "index": 13,
+          "scale": 0.8199999928474426
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.7518950700759888,
+            0.373615026473999,
+            0.06772459298372269,
+            1
+          ],
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 14
+          }
+        }
+      }
+    ],
+    "animations": [
+      [
+        "Draft flight 00",
+        [
+          "Draft flight 00",
+          "translation"
+        ]
+      ],
+      [
+        "Draft flight 01",
+        [
+          "Draft flight 01",
+          "translation"
+        ]
+      ],
+      [
+        "Draft flight 02",
+        [
+          "Draft flight 02",
+          "translation"
+        ]
+      ],
+      [
+        "Draft flight 03",
+        [
+          "Draft flight 03",
+          "translation"
+        ]
+      ],
+      [
+        "Draft flight 04",
+        [
+          "Draft flight 04",
+          "translation"
+        ]
+      ],
+      [
+        "Draft flight 05",
+        [
+          "Draft flight 05",
+          "translation"
+        ]
+      ]
+    ],
+    "extensions": [
+      "EXT_meshopt_compression"
+    ]
+  },
+  "Web": {
+    "bytes": 14829872,
+    "triangles": 291888,
+    "nodes": 190,
+    "meshes": 150,
+    "images": [
+      "Tooth normal",
+      "Pulp roughness",
+      "Rag diffuse"
+    ],
+    "materials": [
+      {
+        "doubleSided": true,
+        "name": "Kraft • exposed layers",
+        "normalTexture": {
+          "index": 0,
+          "scale": 0.8199999928474426
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.6940805315971375,
+            0.4819522500038147,
+            0.2715774178504944,
+            1
+          ],
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 1
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Drawing ink",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.025371277704834938,
+            0.020951131358742714,
+            0.017936432734131813,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Soft pencil",
+        "normalTexture": {
+          "index": 2,
+          "scale": 0.8199999928474426
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.3157627582550049,
+            0.2590273320674896,
+            0.1904628723859787,
+            1
+          ],
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 3
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Graphite",
+        "normalTexture": {
+          "index": 4,
+          "scale": 0.8199999928474426
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.11657577753067017,
+            0.09868919849395752,
+            0.07805658876895905,
+            1
+          ],
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 5
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Ivory • page",
+        "normalTexture": {
+          "index": 6,
+          "scale": 0.8199999928474426
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 7
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 8
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Paper • shadow",
+        "normalTexture": {
+          "index": 9,
+          "scale": 0.8199999928474426
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.7667436003684998,
+            0.6800203323364258,
+            0.5417983531951904,
+            1
+          ],
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 10
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "White • cut ends",
+        "normalTexture": {
+          "index": 11,
+          "scale": 0.8199999928474426
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            1,
+            0.9913928508758545,
+            0.9239933490753174,
+            1
+          ],
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 12
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Margin red",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.5054324865341187,
+            0.1332085132598877,
+            0.09387587010860443,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Blue ruling",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.3250369727611542,
+            0.43681275844573975,
+            0.4478708505630493,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.9300000071525574
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Cedar pencil",
+        "normalTexture": {
+          "index": 13,
+          "scale": 0.8199999928474426
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.7518950700759888,
+            0.373615026473999,
+            0.06772459298372269,
+            1
+          ],
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 14
+          }
+        }
+      }
+    ],
+    "animations": [
+      [
+        "Draft flight 00",
+        [
+          "Draft flight 00",
+          "translation"
+        ]
+      ],
+      [
+        "Draft flight 01",
+        [
+          "Draft flight 01",
+          "translation"
+        ]
+      ],
+      [
+        "Draft flight 02",
+        [
+          "Draft flight 02",
+          "translation"
+        ]
+      ],
+      [
+        "Draft flight 03",
+        [
+          "Draft flight 03",
+          "translation"
+        ]
+      ],
+      [
+        "Draft flight 04",
+        [
+          "Draft flight 04",
+          "translation"
+        ]
+      ],
+      [
+        "Draft flight 05",
+        [
+          "Draft flight 05",
+          "translation"
+        ]
+      ]
+    ],
+    "extensions": [
+      "EXT_meshopt_compression",
+      "KHR_texture_basisu"
+    ]
+  }
+}

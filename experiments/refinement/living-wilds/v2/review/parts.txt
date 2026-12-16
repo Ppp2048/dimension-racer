@@ -1,0 +1,444 @@
+Basin abutment -377:-326 54:2 -30:-2 Basalt shadow/Wet ledge/Moss/Understory/Canopy 3/Fern tips
+Braided river and pools -828:828 828:-828 -17:-17 River
+Canopy • leaf fans -432:137 350:-370 49:179 Pinna • 2/Pinna • 0/Pinna • 1
+Cloud Deck -463:-342 228:38 -3:8 Wet ledge/Basalt shadow
+Cloud Edge -463:-344 226:38 -2:9 Wet ledge/Moss/Cut block
+Cloud glow 001 -360:-359 222:221 8:10 River glass/Fungus • amethyst/Fungus • azure
+Cloud glow 005 -368:-366 195:193 8:10 River glass/Fungus • amethyst/Fungus • azure
+Cloud glow 013 -413:-411 171:170 8:11 River glass/Fungus • amethyst/Fungus • azure
+Cloud glow 017 -442:-440 172:170 8:11 River glass/Fungus • amethyst/Fungus • azure
+Cloud glow 025 -464:-462 122:121 6:8 River glass/Fungus • amethyst/Fungus • azure
+Cloud glow 029 -439:-437 108:106 4:7 River glass/Fungus • amethyst/Fungus • azure
+Cloud glow 037 -408:-406 69:67 0:2 River glass/Fungus • amethyst/Fungus • azure
+Cloud glow 041 -388:-386 56:54 -2:1 River glass/Fungus • amethyst/Fungus • azure
+Cloud Paving -462:-343 227:39 -2:9 Sandstone 1/Sandstone 0/Sandstone 3/Moss/Sandstone 2/River glass
+Cloud Piers -461:-350 220:46 -61:7 Basalt shadow/Wet ledge
+Cloud verge -488:-326 232:28 -17:43 Basalt shadow/Understory/Canopy 3/Fern tips/Wet ledge/Moss/Wet bark/Canopy 4/Canopy 0/Canopy 1
+Cloud vine garden -443:-389 93:77 -43:26 Canopy 3/Fern tips/Understory/Basalt shadow/Moss
+Cloud • hanging leaves -426:-405 82:81 8:21 Liana/Pinna • 1/Pinna • 2/Pinna • 3
+Cove abutment -329:-276 -307:-359 -23:5 Basalt shadow/Wet ledge/Moss/Fern tips/Understory/Canopy 3
+Curtain 00 -188:-157 -37:-86 -18:72 Torrents/White water
+Curtain 01 219:243 19:-20 -18:90 Torrents/White water
+Curtain 02 -374:-356 154:123 -18:55 Torrents/White water
+Curtain 03 -187:-159 245:200 -18:74 Torrents/White water
+Curtain 04 -502:-483 -105:-137 -18:57 Torrents/White water
+Curtain 05 92:108 -81:-110 -18:46 Torrents/White water
+Delta abutment -25:26 -221:-272 -21:7 Basalt shadow/Wet ledge/Moss/Understory/Canopy 3/Fern tips
+Elder 00 -463:-270 -107:-287 -14:147 Wet bark/Moss/Heartwood/Canopy 4/Understory/Canopy 3/Canopy 2/Canopy 1
+Elder 01 -62:131 403:223 -4:157 Wet bark/Moss/Heartwood/Canopy 4/Understory/Canopy 3/Canopy 2/Canopy 1
+Elder 02 -450:-257 233:53 23:184 Wet bark/Moss/Heartwood/Canopy 4/Understory/Canopy 3/Canopy 2/Canopy 1
+Elder 03 -177:16 -225:-405 -19:142 Wet bark/Moss/Heartwood/Canopy 4/Understory/Canopy 3/Canopy 2/Canopy 1
+Escarpment 00 -243:-106 -12:-63 -51:73 Basalt shadow/Moss/Understory/Wet ledge
+Escarpment 01 184:282 42:1 -51:88 Wet ledge/Moss/Understory/Basalt shadow
+Escarpment 02 -402:-329 173:139 -51:58 Basalt shadow/Moss/Understory/Wet ledge
+Escarpment 03 -232:-115 268:222 -51:75 Wet ledge/Moss/Understory/Basalt shadow
+Escarpment 04 -529:-457 -85:-119 -51:59 Basalt shadow/Moss/Understory/Wet ledge
+Escarpment 05 69:128 -63:-92 -51:47 Basalt shadow/Moss/Understory/Wet ledge
+Estuary Deck 5:190 -134:-236 5:10 Wet ledge/Basalt shadow/Wet bark/Heartwood
+Estuary Edge 7:190 -134:-234 5:19 Wet ledge/Moss/Cut block/Wet bark/Heartwood
+Estuary glow 001 21:23 -229:-231 7:9 River glass/Fungus • amethyst/Fungus • azure
+Estuary glow 005 30:32 -201:-203 6:9 River glass/Fungus • amethyst/Fungus • azure
+Estuary glow 029 179:180 -176:-177 9:11 River glass/Fungus • amethyst/Fungus • azure
+Estuary Paving 6:189 -134:-235 6:10 Sandstone 1/Moss/Sandstone 3/Sandstone 0/River glass/Sandstone 2/Teak/Heartwood
+Estuary Piers 13:188 -143:-228 -52:9 Basalt shadow/Wet ledge
+Estuary verge 21:192 -136:-231 -9:12 Moss/Canopy 3/Fern tips/Understory/Wet ledge/Basalt shadow
+Fern Deck -335:-219 -109:-323 -5:5 Wet ledge/Basalt shadow
+Fern Edge -333:-219 -111:-323 -4:6 Wet ledge/Moss/Cut block
+Fern glow 001 -319:-317 -114:-116 -4:-2 River glass/Fungus • amethyst/Fungus • azure
+Fern glow 005 -301:-300 -129:-130 -4:-1 River glass/Fungus • amethyst/Fungus • azure
+Fern glow 013 -265:-263 -164:-165 -1:1 River glass/Fungus • amethyst/Fungus • azure
+Fern glow 017 -236:-234 -164:-166 0:3 River glass/Fungus • amethyst/Fungus • azure
+Fern glow 025 -234:-233 -214:-216 3:5 River glass/Fungus • amethyst/Fungus • azure
+Fern glow 029 -225:-224 -241:-243 4:6 River glass/Fungus • amethyst/Fungus • azure
+Fern glow 037 -265:-264 -273:-275 4:7 River glass/Fungus • amethyst/Fungus • azure
+Fern glow 041 -282:-280 -292:-293 5:7 River glass/Fungus • amethyst/Fungus • azure
+Fern Paving -334:-219 -110:-322 -4:5 Sandstone 1/Sandstone 2/Sandstone 0/Moss/Sandstone 3/River glass
+Fern Piers -327:-220 -117:-314 -63:4 Basalt shadow/Wet ledge
+Fern verge -319:-217 -101:-329 -20:45 Wet ledge/Fern tips/Understory/Canopy 3/Moss/Basalt shadow/Wet bark/Canopy 4/Canopy 1/Canopy 2
+Fern vine garden -263:-210 -164:-180 -43:26 Canopy 3/Fern tips/Understory/Basalt shadow/Moss
+Fern • hanging leaves -249:-225 -175:-176 7:21 Liana/Pinna • 2/Pinna • 1/Pinna • 3
+Fig Deck 109:193 109:-106 9:19 Wet ledge/Basalt shadow
+Fig Edge 109:193 109:-106 7:20 Wet ledge/Moss/Cut block/Heartwood
+Fig glow 001 171:173 -89:-90 10:12 River glass/Fungus • amethyst/Fungus • azure
+Fig glow 005 142:144 -85:-86 11:13 River glass/Fungus • amethyst/Fungus • azure
+Fig glow 013 124:126 -41:-42 15:18 River glass/Fungus • amethyst/Fungus • azure
+Fig glow 017 124:126 -19:-21 17:20 River glass/Fungus • amethyst/Fungus • azure
+Fig glow 025 126:128 31:29 19:22 River glass/Fungus • amethyst/Fungus • azure
+Fig glow 029 152:154 44:43 19:21 River glass/Fungus • amethyst/Fungus • azure
+Fig glow 037 167:169 93:91 18:20 River glass/Fungus • amethyst/Fungus • azure
+Fig Paving 110:192 108:-105 10:19 Sandstone 0/Sandstone 1/Moss/Sandstone 2/River glass/Sandstone 3
+Fig Piers 110:192 109:-106 -49:19 Basalt shadow/Wet ledge/Wet bark
+Fig verge 89:202 113:-98 -4:59 Moss/Canopy 3/Fern tips/Understory/Wet bark/Canopy 0/Canopy 1/Wet ledge/Basalt shadow/Canopy 4
+Fig vine garden 111:164 43:27 -25:44 Canopy 3/Fern tips/Understory/Basalt shadow/Moss
+Fig • hanging leaves 125:150 32:31 26:39 Liana/Pinna • 3/Pinna • 1/Pinna • 2
+First spring • ziggurat -15:59 35:-38 11:62 Wet ledge/Cut block/Moss/Sandstone 1/Basalt shadow/Understory
+Floodplain Deck -310:7 -264:-450 -1:7 Wet ledge/Basalt shadow
+Floodplain Edge -311:8 -264:-451 -3:8 Wet ledge/Moss/Cut block/Heartwood
+Floodplain glow 001 -296:-294 -359:-361 5:7 River glass/Fungus • amethyst/Fungus • azure
+Floodplain glow 005 -294:-292 -382:-384 4:7 River glass/Fungus • amethyst/Fungus • azure
+Floodplain glow 013 -284:-282 -432:-433 3:6 River glass/Fungus • amethyst/Fungus • azure
+Floodplain glow 017 -259:-257 -443:-445 2:5 River glass/Fungus • amethyst/Fungus • azure
+Floodplain glow 025 -209:-207 -434:-435 1:3 River glass/Fungus • amethyst/Fungus • azure
+Floodplain glow 029 -185:-183 -450:-452 0:3 River glass/Fungus • amethyst/Fungus • azure
+Floodplain glow 037 -134:-133 -444:-446 0:2 River glass/Fungus • amethyst/Fungus • azure
+Floodplain glow 041 -111:-109 -433:-434 0:3 River glass/Fungus • amethyst/Fungus • azure
+Floodplain glow 049 -71:-69 -404:-406 1:4 River glass/Fungus • amethyst/Fungus • azure
+Floodplain glow 053 -59:-57 -378:-380 2:5 River glass/Fungus • amethyst/Fungus • azure
+Floodplain glow 061 -23:-22 -350:-352 4:7 River glass/Fungus • amethyst/Fungus • azure
+Floodplain glow 065 1:2 -335:-337 5:8 River glass/Fungus • amethyst/Fungus • azure
+Floodplain glow 073 -9:-7 -284:-286 7:9 River glass/Fungus • amethyst/Fungus • azure
+Floodplain Paving -309:6 -264:-450 0:7 Sandstone 3/Sandstone 0/Sandstone 1/Moss/Sandstone 2/River glass
+Floodplain Piers -309:6 -263:-450 -59:7 Basalt shadow/Wet ledge/Wet bark
+Floodplain verge -344:27 -266:-471 -16:46 Wet bark/Canopy 3/Understory/Canopy 4/Basalt shadow/Fern tips/Wet ledge/Moss/Canopy 2/Canopy 1/Canopy 0
+Gorge Deck -487:-308 -109:-323 -5:9 Wet ledge/Basalt shadow/Wet bark/Heartwood
+Gorge Edge -487:-308 -111:-323 -4:19 Wet ledge/Moss/Cut block/Wet bark/Heartwood
+Gorge glow 001 -363:-361 -114:-116 -4:-2 River glass/Fungus • amethyst/Fungus • azure
+Gorge glow 005 -371:-370 -142:-143 -4:-1 River glass/Fungus • amethyst/Fungus • azure
+Gorge glow 013 -422:-420 -147:-149 0:2 River glass/Fungus • amethyst/Fungus • azure
+Gorge glow 017 -440:-438 -169:-171 2:5 River glass/Fungus • amethyst/Fungus • azure
+Gorge glow 049 -395:-394 -292:-294 7:10 River glass/Fungus • amethyst/Fungus • azure
+Gorge glow 053 -368:-367 -283:-285 6:9 River glass/Fungus • amethyst/Fungus • azure
+Gorge glow 061 -321:-320 -301:-303 5:7 River glass/Fungus • amethyst/Fungus • azure
+Gorge Paving -486:-309 -110:-322 -4:9 Sandstone 2/Sandstone 0/Sandstone 3/Sandstone 1/Moss/River glass/Heartwood/Teak
+Gorge Piers -449:-318 -117:-316 -63:9 Basalt shadow/Wet ledge
+Gorge verge -440:-301 -114:-331 -13:38 Moss/Fern tips/Understory/Canopy 3/Wet ledge/Wet bark/Canopy 2/Basalt shadow/Canopy 0/Canopy 1/Canopy 4
+Grotto Deck -347:-262 228:38 -3:8 Wet ledge/Basalt shadow
+Grotto Edge -347:-261 228:38 -5:9 Wet ledge/Moss/Cut block/Heartwood
+Grotto glow 001 -327:-326 212:210 8:10 River glass/Fungus • amethyst/Fungus • azure
+Grotto glow 005 -299:-297 207:205 7:9 River glass/Fungus • amethyst/Fungus • azure
+Grotto glow 013 -264:-262 168:167 2:5 River glass/Fungus • amethyst/Fungus • azure
+Grotto glow 017 -263:-261 141:139 0:3 River glass/Fungus • amethyst/Fungus • azure
+Grotto glow 025 -286:-284 94:92 -2:1 River glass/Fungus • amethyst/Fungus • azure
+Grotto glow 029 -303:-301 76:75 -2:0 River glass/Fungus • amethyst/Fungus • azure
+Grotto glow 037 -346:-345 50:48 -2:0 River glass/Fungus • amethyst/Fungus • azure
+Grotto karst tunnel -298:-249 161:99 -19:25 Wet ledge/Basalt shadow/Moss
+Grotto Paving -346:-262 227:39 -2:8 Sandstone 3/Sandstone 2/Sandstone 1/Sandstone 0/Moss/River glass
+Grotto Piers -346:-262 227:39 -61:7 Basalt shadow/Wet ledge/Wet bark
+Grotto verge -347:-244 234:41 -11:35 Basalt shadow/Fern tips/Understory/Canopy 3/Wet ledge/Moss/Wet bark/Canopy 4/Canopy 1/Canopy 2
+Hanging gardens 00 -236:-113 -21:-60 -37:73 Basalt shadow/Moss/Fern tips/Understory/Canopy 3/Wet ledge/Canopy 4/Canopy 2/Canopy 1
+Hanging gardens 01 184:279 34:-4 -34:91 Basalt shadow/Understory/Wet ledge/Moss/Fern tips/Canopy 3/Canopy 4/Canopy 1/Canopy 2
+Hanging gardens 02 -401:-327 172:130 -33:56 Basalt shadow/Moss/Wet ledge/Understory/Fern tips/Canopy 3/Canopy 4/Canopy 2/Canopy 1
+Hanging gardens 03 -227:-118 261:220 -36:75 Basalt shadow/Understory/Fern tips/Canopy 3/Wet ledge/Moss/Canopy 1/Canopy 4/Canopy 2
+Hanging gardens 04 -530:-455 -88:-128 -36:58 Basalt shadow/Understory/Moss/Fern tips/Canopy 3/Wet ledge/Canopy 2/Canopy 4/Canopy 1
+Hanging gardens 05 67:132 -68:-103 -34:47 Basalt shadow/Moss/Wet ledge/Understory/Fern tips/Canopy 3/Canopy 4/Canopy 1/Canopy 2
+Headwaters abutment -39:15 293:240 -5:23 Basalt shadow/Wet ledge/Moss/Canopy 3/Fern tips/Understory
+Hills 00 00 -828:-414 -414:-828 33:171 Basalt shadow/Forest litter Moss
+Hills 00 46 -828:-414 0:-414 -26:157 Basalt shadow/Forest litter Understory/Forest litter Canopy 2/Forest litter Moss/Wet ledge
+Hills 00 92 -828:-414 414:0 -21:165 Basalt shadow/Forest litter Understory/Forest litter Canopy 2/Forest litter Moss/Wet ledge
+Hills 00 138 -828:-414 828:414 32:167 Basalt shadow/Forest litter Moss
+Hills 46 00 -414:0 -414:-828 -26:162 Basalt shadow/Forest litter Understory/Forest litter Canopy 2/Forest litter Moss/Wet ledge
+Hills 46 46 -414:0 0:-414 -26:68 Basalt shadow/Forest litter Understory/Forest litter Canopy 2/Forest litter Moss/Wet ledge
+Hills 46 92 -414:0 414:0 -26:44 Basalt shadow/Forest litter Understory/Forest litter Canopy 2/Forest litter Moss/Wet ledge
+Hills 46 138 -414:0 828:414 -26:161 Basalt shadow/Forest litter Understory/Forest litter Canopy 2/Forest litter Moss/Wet ledge
+Hills 92 00 0:414 -414:-828 8:162 Basalt shadow/Forest litter Canopy 2/Forest litter Moss
+Hills 92 46 0:414 0:-414 -26:114 Basalt shadow/Forest litter Understory/Forest litter Canopy 2/Forest litter Moss/Wet ledge
+Hills 92 92 0:414 414:0 -26:84 Basalt shadow/Forest litter Understory/Forest litter Canopy 2/Forest litter Moss/Wet ledge
+Hills 92 138 0:414 828:414 9:170 Basalt shadow/Forest litter Canopy 2/Forest litter Moss
+Hills 138 00 414:828 -414:-828 21:173 Basalt shadow/Forest litter Canopy 2/Forest litter Moss
+Hills 138 46 414:828 0:-414 -26:168 Basalt shadow/Forest litter Understory/Forest litter Canopy 2/Forest litter Moss/Wet ledge
+Hills 138 92 414:828 414:0 22:166 Basalt shadow/Forest litter Canopy 2/Forest litter Moss
+Hills 138 138 414:828 828:414 37:168 Basalt shadow/Forest litter Moss
+Junction Basin -371:-333 47:9 -48:-1 Junction • cobbles/Wet ledge/Moss/Basalt shadow/River glass
+Junction Cove -322:-284 -314:-352 -41:6 Junction • cobbles/Wet ledge/Moss/Basalt shadow/River glass
+Junction Delta -19:19 -227:-265 -39:8 Junction • cobbles/Wet ledge/Moss/Basalt shadow/River glass
+Junction Headwaters -31:7 286:248 -23:24 Junction • cobbles/Wet ledge/Moss/Basalt shadow/River glass
+Junction Kapok -359:-321 -80:-118 -50:-3 Junction • cobbles/Wet ledge/Moss/Basalt shadow/River glass
+Junction Mist -356:-318 257:219 -38:9 Junction • cobbles/Wet ledge/Moss/Basalt shadow/River glass
+Junction Orchid 179:217 138:100 -28:19 Junction • cobbles/Wet ledge/Moss/Basalt shadow/River glass
+Junction Reed 164:202 -97:-135 -36:11 Junction • cobbles/Wet ledge/Moss/Basalt shadow/River glass
+Kapok abutment -367:-314 -74:-125 -32:-4 Basalt shadow/Wet ledge/Moss/Fern tips/Understory/Canopy 3
+Lagoon Deck 188:315 109:-106 5:18 Wet ledge/Basalt shadow/Wet bark/Heartwood
+Lagoon Edge 190:316 107:-104 5:22 Wet ledge/Moss/Cut block/Wet bark/Heartwood
+Lagoon glow 001 204:206 -99:-101 10:12 River glass/Fungus • amethyst/Fungus • azure
+Lagoon glow 005 211:213 -71:-73 9:12 River glass/Fungus • amethyst/Fungus • azure
+Lagoon glow 037 288:290 72:70 12:15 River glass/Fungus • amethyst/Fungus • azure
+Lagoon glow 041 259:261 67:65 14:17 River glass/Fungus • amethyst/Fungus • azure
+Lagoon glow 049 223:225 100:98 17:20 River glass/Fungus • amethyst/Fungus • azure
+Lagoon Paving 189:315 108:-105 7:18 Sandstone 2/Sandstone 3/Sandstone 1/Moss/Sandstone 0/River glass/Teak/Heartwood
+Lagoon Piers 196:304 101:-98 -50:17 Basalt shadow/Wet ledge
+Lagoon verge 191:338 110:-101 -18:20 Moss/Fern tips/Understory/Canopy 3/Basalt shadow/Wet ledge
+Leaf cluster 1 2 -485:-476 -319:-446 20:111 Foliage • 512 cutout
+Leaf cluster 1 4 -487:-474 -21:-130 -12:58 Foliage • 512 cutout
+Leaf cluster 1 6 -486:-475 227:183 49:58 Foliage • 512 cutout
+Leaf cluster 2 1 -416:-398 -476:-492 88:104 Foliage • 512 cutout
+Leaf cluster 2 2 -482:-315 -317:-479 5:134 Foliage • 512 cutout
+Leaf cluster 2 3 -481:-311 -151:-324 -14:103 Foliage • 512 cutout
+Leaf cluster 2 4 -484:-318 4:-167 -15:91 Foliage • 512 cutout
+Leaf cluster 2 5 -487:-312 170:-2 -15:118 Foliage • 512 cutout
+Leaf cluster 2 6 -485:-314 324:150 -11:114 Foliage • 512 cutout
+Leaf cluster 2 7 -481:-321 481:315 12:140 Foliage • 512 cutout
+Leaf cluster 2 8 -466:-332 495:475 90:150 Foliage • 512 cutout
+Leaf cluster 3 1 -289:-157 -475:-493 12:83 Foliage • 512 cutout
+Leaf cluster 3 2 -324:-186 -318:-479 -9:66 Foliage • 512 cutout
+Leaf cluster 3 3 -329:-163 -159:-323 -13:94 Foliage • 512 cutout
+Leaf cluster 3 4 -320:-158 4:-160 -15:97 Foliage • 512 cutout
+Leaf cluster 3 5 -329:-158 164:4 -15:107 Foliage • 512 cutout
+Leaf cluster 3 6 -318:-156 324:160 -14:98 Foliage • 512 cutout
+Leaf cluster 3 7 -309:-175 485:318 -14:82 Foliage • 512 cutout
+Leaf cluster 3 8 -256:-187 492:476 35:86 Foliage • 512 cutout
+Leaf cluster 4 1 -147:-45 -479:-495 17:78 Foliage • 512 cutout
+Leaf cluster 4 2 -142:3 -309:-474 -14:80 Foliage • 512 cutout
+Leaf cluster 4 3 -164:-9 -160:-329 -13:79 Foliage • 512 cutout
+Leaf cluster 4 4 -163:6 8:-159 -14:183 Foliage • 512 cutout
+Leaf cluster 4 5 -157:9 164:-9 -14:186 Foliage • 512 cutout
+Leaf cluster 4 6 -164:8 327:152 -10:163 Foliage • 512 cutout
+Leaf cluster 4 7 -154:9 484:315 -8:93 Foliage • 512 cutout
+Leaf cluster 4 8 -15:3 493:477 33:48 Foliage • 512 cutout
+Leaf cluster 5 1 9:157 -474:-495 25:99 Foliage • 512 cutout
+Leaf cluster 5 2 0:158 -315:-486 10:94 Foliage • 512 cutout
+Leaf cluster 5 3 0:162 -170:-324 -13:69 Foliage • 512 cutout
+Leaf cluster 5 4 -9:162 10:-158 -14:185 Foliage • 512 cutout
+Leaf cluster 5 5 -11:161 167:-8 -14:187 Foliage • 512 cutout
+Leaf cluster 5 6 -10:165 330:151 -3:159 Foliage • 512 cutout
+Leaf cluster 5 7 -8:164 482:309 2:96 Foliage • 512 cutout
+Leaf cluster 5 8 11:156 494:484 57:109 Foliage • 512 cutout
+Leaf cluster 6 1 168:193 -479:-496 61:82 Foliage • 512 cutout
+Leaf cluster 6 2 156:318 -314:-486 6:133 Foliage • 512 cutout
+Leaf cluster 6 3 160:324 -159:-324 -11:102 Foliage • 512 cutout
+Leaf cluster 6 4 170:251 2:-91 9:85 Foliage • 512 cutout
+Leaf cluster 6 5 160:316 161:-3 -12:114 Foliage • 512 cutout
+Leaf cluster 6 6 160:321 324:160 4:82 Foliage • 512 cutout
+Leaf cluster 6 7 157:322 482:317 5:141 Foliage • 512 cutout
+Leaf cluster 6 8 166:304 493:476 89:115 Foliage • 512 cutout
+Leaf cluster 7 1 321:351 -477:-489 96:110 Foliage • 512 cutout
+Leaf cluster 7 2 323:483 -316:-484 65:172 Foliage • 512 cutout
+Leaf cluster 7 3 317:478 -157:-321 -14:165 Foliage • 512 cutout
+Leaf cluster 7 4 338:485 6:-163 -10:123 Foliage • 512 cutout
+Leaf cluster 7 5 317:484 160:-1 10:147 Foliage • 512 cutout
+Leaf cluster 7 6 322:480 322:159 16:150 Foliage • 512 cutout
+Leaf cluster 7 7 313:457 483:318 72:185 Foliage • 512 cutout
+Leaf cluster 7 8 363:450 496:477 121:185 Foliage • 512 cutout
+Leaf cluster 8 5 476:486 35:25 97:107 Foliage • 512 cutout
+Lost terrace 00 -405:-331 -206:-279 3:54 Wet ledge/Cut block/Moss/Sandstone 1/Basalt shadow/Understory
+Lost terrace 01 -241:-167 345:272 2:53 Wet ledge/Cut block/Moss/Sandstone 1/Basalt shadow/Understory
+Mist abutment -362:-310 266:213 -20:8 Basalt shadow/Wet ledge/Moss/Understory/Canopy 3/Fern tips
+Narrows Deck -359:-333 10:-81 -5:-2 Wet ledge/Basalt shadow
+Narrows Edge -359:-333 7:-81 -4:-1 Wet ledge/Moss/Cut block
+Narrows glow 001 -360:-359 1:-1 -2:0 River glass/Fungus • amethyst/Fungus • azure
+Narrows glow 005 -342:-341 -21:-23 -2:1 River glass/Fungus • amethyst/Fungus • azure
+Narrows glow 013 -349:-347 -71:-73 -4:-2 River glass/Fungus • amethyst/Fungus • azure
+Narrows Paving -358:-334 10:-81 -4:-2 Sandstone 1/Sandstone 0/Moss/Sandstone 2/River glass/Sandstone 3
+Narrows Piers -357:-335 1:-72 -63:-3 Basalt shadow/Wet ledge
+Narrows verge -381:-315 24:-82 -13:38 Wet bark/Canopy 4/Understory/Basalt shadow/Canopy 3/Fern tips/Wet ledge/Moss
+Orchid abutment 175:223 144:93 -10:18 Basalt shadow/Wet ledge/Moss/Fern tips/Understory/Canopy 3
+Osmunda 000 -27:-24 -224:-228 7:8 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 001 -30:-27 -200:-204 7:9 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 002 -54:-51 -200:-204 8:9 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 003 -61:-57 -177:-181 9:10 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 004 -85:-82 -175:-179 10:11 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 005 -83:-79 -151:-155 11:12 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 006 -102:-99 -137:-141 13:14 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 007 -89:-86 -117:-121 14:15 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 008 -102:-99 -97:-101 16:17 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 009 -83:-80 -82:-86 17:18 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 010 -89:-86 -59:-63 19:20 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 011 -67:-64 -49:-53 20:21 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 012 -72:-69 -26:-29 21:22 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 013 -52:-48 -12:-16 22:23 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 014 -63:-60 9:5 23:24 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 015 -50:-46 28:25 24:25 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 016 -69:-66 43:39 24:25 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 017 -63:-60 66:62 25:26 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 018 -85:-81 77:73 25:26 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 019 -79:-76 100:96 25:26 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 020 -99:-95 114:110 25:26 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 021 -86:-83 134:130 24:26 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 022 -98:-95 155:151 24:25 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 023 -78:-75 169:165 24:25 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 024 -84:-81 192:188 24:25 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 025 -61:-58 200:196 23:25 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 026 -60:-57 223:220 23:24 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 027 -36:-33 228:224 23:24 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 028 -36:-32 252:248 23:24 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 029 166:169 -84:-88 10:11 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 030 142:145 -84:-87 11:12 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 031 136:139 -61:-64 13:14 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 032 112:116 -55:-59 14:15 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 033 122:125 -33:-37 16:17 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 034 109:112 -13:-17 18:19 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 035 128:132 1:-2 19:20 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 036 122:125 24:21 19:20 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 037 144:147 34:31 19:20 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 038 141:145 58:55 19:20 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 039 164:168 66:62 19:20 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 040 163:167 90:86 18:19 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 041 187:190 96:92 18:19 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 042 -314:-310 220:216 8:9 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 043 -310:-306 196:192 7:8 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 044 -285:-282 196:193 5:7 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 045 -283:-279 173:169 4:5 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 046 -264:-260 160:156 2:3 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 047 -279:-276 141:138 0:2 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 048 -271:-268 119:115 -1:0 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 049 -294:-290 111:107 -2:0 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 050 -295:-292 87:83 -2:-1 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 051 -319:-315 83:80 -2:-1 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 052 -321:-318 59:56 -2:-1 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 053 -345:-341 54:51 -2:-1 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 054 -317:-313 -117:-121 -4:-3 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 055 -311:-308 -140:-144 -3:-2 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 056 -287:-284 -137:-140 -3:-1 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 057 -276:-273 -158:-162 -2:0 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 058 -252:-249 -153:-157 0:1 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 059 -246:-243 -176:-179 1:2 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 060 -224:-220 -184:-188 2:3 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 061 -235:-232 -205:-209 3:4 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 062 -222:-219 -226:-229 4:5 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 063 -242:-239 -239:-242 4:5 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 064 -239:-236 -262:-266 4:6 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 065 -263:-259 -268:-272 5:6 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 066 -264:-261 -292:-296 5:6 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 067 -288:-284 -297:-301 5:6 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 068 -297:-294 -363:-367 5:6 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 069 -310:-307 -384:-387 5:6 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 070 -291:-288 -398:-402 4:5 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 071 -294:-291 -422:-426 4:5 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 072 -270:-267 -422:-426 3:4 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 073 -257:-254 -442:-446 3:4 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 074 -236:-233 -431:-435 2:3 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 075 -219:-215 -447:-451 1:2 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 076 -199:-195 -434:-438 1:2 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 077 -180:-177 -449:-453 0:1 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 078 -162:-159 -433:-437 0:1 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 079 -141:-137 -444:-448 0:1 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 080 -128:-125 -424:-427 0:1 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 081 -104:-101 -426:-430 0:1 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 082 -98:-94 -403:-407 1:2 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 083 -74:-70 -404:-408 1:3 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 084 -66:-62 -381:-385 2:3 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 085 -42:-38 -384:-388 3:4 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 086 -35:-32 -361:-365 4:5 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 087 -11:-8 -357:-361 5:6 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 088 -16:-13 -333:-337 5:7 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 089 2:6 -318:-322 6:7 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 090 -10:-7 -298:-302 7:8 Pinna • 1/Pinna • 2/Pinna • 3
+Osmunda 091 5:9 -279:-283 7:8 Pinna • 1/Pinna • 2/Pinna • 3
+Plunge 00 -202:-162 -69:-86 -17:-16 Torrents/White water
+Plunge 01 208:240 -2:-20 -17:-16 Torrents/White water
+Plunge 02 -383:-357 140:122 -17:-16 Torrents/White water
+Plunge 03 -200:-163 217:199 -17:-16 Torrents/White water
+Plunge 04 -511:-485 -120:-138 -17:-16 Torrents/White water
+Plunge 05 85:107 -92:-110 -18:-16 Torrents/White water
+Reed abutment 157:208 -89:-140 -18:10 Basalt shadow/Wet ledge/Moss/Canopy 3/Fern tips/Understory
+Ridge Deck -344:-5 396:256 7:23 Wet ledge/Basalt shadow
+Ridge Edge -344:-5 396:256 8:24 Wet ledge/Moss/Cut block
+Ridge glow 001 -5:-4 295:293 23:25 River glass/Fungus • amethyst/Fungus • azure
+Ridge glow 005 -7:-5 320:318 23:25 River glass/Fungus • amethyst/Fungus • azure
+Ridge glow 013 -35:-33 361:359 23:25 River glass/Fungus • amethyst/Fungus • azure
+Ridge glow 017 -49:-48 375:374 23:25 River glass/Fungus • amethyst/Fungus • azure
+Ridge glow 025 -92:-91 382:380 23:25 River glass/Fungus • amethyst/Fungus • azure
+Ridge glow 029 -118:-116 395:393 22:25 River glass/Fungus • amethyst/Fungus • azure
+Ridge glow 037 -163:-162 372:370 21:23 River glass/Fungus • amethyst/Fungus • azure
+Ridge glow 041 -191:-189 382:380 20:22 River glass/Fungus • amethyst/Fungus • azure
+Ridge glow 049 -237:-236 372:370 17:19 River glass/Fungus • amethyst/Fungus • azure
+Ridge glow 053 -260:-258 354:353 15:18 River glass/Fungus • amethyst/Fungus • azure
+Ridge glow 061 -311:-310 360:358 12:14 River glass/Fungus • amethyst/Fungus • azure
+Ridge glow 065 -332:-331 341:339 10:13 River glass/Fungus • amethyst/Fungus • azure
+Ridge glow 073 -345:-343 291:289 8:11 River glass/Fungus • amethyst/Fungus • azure
+Ridge glow 077 -346:-344 266:264 8:10 River glass/Fungus • amethyst/Fungus • azure
+Ridge karst tunnel -263:-201 387:342 -2:42 Wet ledge/Basalt shadow/Moss
+Ridge Paving -343:-6 395:256 8:23 Sandstone 0/Sandstone 3/Sandstone 1/Moss/Sandstone 2/River glass
+Ridge Piers -343:-6 395:266 -51:22 Basalt shadow/Wet ledge
+Ridge verge -363:15 417:255 -17:40 Basalt shadow/Canopy 3/Fern tips/Understory/Wet ledge/Moss/Wet bark/Canopy 1/Canopy 2/Canopy 4/Canopy 0
+River scrub 00 -552:379 449:-481 -25:29 Basalt shadow/Moss/Understory/Canopy 3/Fern tips/Canopy 1/Canopy 2
+River scrub 01 -537:380 432:-472 -24:31 Basalt shadow/Moss/Canopy 2/Understory/Canopy 1/Canopy 3/Fern tips
+River scrub 02 -562:384 458:-442 -24:30 Basalt shadow/Moss/Canopy 1/Understory/Canopy 2/Canopy 3/Fern tips
+River scrub 03 -572:374 455:-492 -25:32 Canopy 3/Understory/Canopy 2/Basalt shadow/Moss/Fern tips/Canopy 1
+Root vault Cloud -438:-394 92:79 -6:23 Wet bark/Heartwood/Moss/Understory/Fungus • amethyst
+Root vault Fern -258:-215 -165:-178 -6:23 Wet bark/Heartwood/Moss/Understory/Fungus • amethyst
+Root vault Fig 116:159 42:29 12:41 Wet bark/Heartwood/Moss/Understory/Fungus • amethyst
+Root vault Temple -109:-66 -70:-83 10:39 Wet bark/Heartwood/Moss/Understory/Fungus • amethyst
+Sentinel 00 -20:-8 -8:-20 17:46 Wet ledge/Cut block/Moss/Basalt shadow/River glass
+Sentinel 01 49:61 -8:-20 17:46 Wet ledge/Cut block/Moss/Basalt shadow/River glass
+Sentinel 02 -160:-148 -249:-261 -4:25 Wet ledge/Cut block/Moss/Basalt shadow/River glass
+Sentinel 03 -378:-366 -201:-213 2:31 Wet ledge/Cut block/Moss/Basalt shadow/River glass
+Sentinel 04 53:65 99:87 4:33 Wet ledge/Cut block/Moss/Basalt shadow/River glass
+Sentinel 05 -404:-392 20:8 -4:25 Wet ledge/Cut block/Moss/Basalt shadow/River glass
+Sentinel 06 -206:-194 322:310 0:29 Wet ledge/Cut block/Moss/Basalt shadow/River glass
+Sentinel 07 206:218 8:-4 71:100 Wet ledge/Cut block/Moss/Basalt shadow/River glass
+Sentinel 08 -126:-114 103:91 7:36 Wet ledge/Cut block/Moss/Basalt shadow/River glass
+Spring shrine • friezes -14:56 0:-36 19:70 Cut block/Rain-dark stone/Moss on cornices
+Stand 00 00 -781:-533 -547:-770 75:198 Wet bark/Canopy 0/Understory/Canopy 1/Canopy 3/Canopy 4/Canopy 2
+Stand 00 01 -770:-520 -268:-580 37:210 Wet bark/Canopy 4/Understory/Canopy 1/Canopy 2/Canopy 0/Canopy 3
+Stand 00 02 -783:-522 -22:-314 -27:169 Wet bark/Canopy 3/Understory/Canopy 4/Canopy 2/Canopy 1/Canopy 0
+Stand 00 03 -790:-532 260:-62 29:202 Wet bark/Canopy 2/Understory/Canopy 3/Canopy 0/Canopy 1/Canopy 4
+Stand 00 04 -790:-537 510:205 18:204 Wet bark/Canopy 3/Understory/Canopy 4/Canopy 2/Canopy 0/Canopy 1
+Stand 00 05 -787:-539 770:462 27:194 Wet bark/Canopy 3/Understory/Canopy 4/Canopy 1/Canopy 2/Canopy 0
+Stand 01 00 -589:-277 -543:-751 38:197 Wet bark/Canopy 4/Understory/Canopy 2/Canopy 3/Canopy 1/Canopy 0
+Stand 01 01 -578:-272 -303:-568 -4:224 Wet bark/Canopy 0/Understory/Canopy 1/Canopy 2/Canopy 3/Canopy 4
+Stand 01 02 -577:-283 -20:-306 -18:104 Wet bark/Canopy 3/Understory/Canopy 4/Canopy 0/Canopy 1/Canopy 2
+Stand 01 03 -585:-279 237:-39 -18:119 Wet bark/Canopy 1/Understory/Canopy 2/Canopy 3/Canopy 4/Canopy 0
+Stand 01 04 -573:-291 504:212 -7:175 Wet bark/Canopy 0/Understory/Canopy 1/Canopy 2/Canopy 3/Canopy 4
+Stand 01 05 -585:-274 745:461 14:218 Wet bark/Canopy 1/Understory/Canopy 2/Canopy 4/Canopy 3/Canopy 0
+Stand 02 00 -319:-13 -531:-773 -15:169 Wet bark/Canopy 3/Understory/Canopy 4/Canopy 1/Canopy 2/Canopy 0
+Stand 02 01 -300:-3 -277:-572 -22:128 Wet bark/Canopy 3/Understory/Canopy 4/Canopy 2/Canopy 1/Canopy 0
+Stand 02 02 -308:-35 -44:-302 -27:67 Wet bark/Canopy 2/Understory/Canopy 3/Canopy 1/Canopy 4/Canopy 0
+Stand 02 03 -302:-24 233:-51 -27:96 Wet bark/Canopy 3/Understory/Canopy 4/Canopy 2/Canopy 0/Canopy 1
+Stand 02 04 -294:-35 508:229 -27:98 Wet bark/Canopy 0/Understory/Canopy 1/Canopy 2/Canopy 3/Canopy 4
+Stand 02 05 -312:-6 772:463 -24:173 Wet bark/Canopy 4/Understory/Canopy 1/Canopy 2/Canopy 3/Canopy 0
+Stand 02 06 -266:-222 765:721 53:112 Wet bark/Canopy 0/Understory/Canopy 1
+Stand 03 00 -57:255 -542:-772 33:203 Wet bark/Canopy 3/Understory/Canopy 4/Canopy 0/Canopy 1/Canopy 2
+Stand 03 01 -9:243 -278:-566 -3:134 Wet bark/Canopy 1/Understory/Canopy 2/Canopy 4/Canopy 0/Canopy 3
+Stand 03 02 44:222 -61:-315 -12:76 Wet bark/Canopy 3/Understory/Canopy 4/Canopy 2/Canopy 1/Canopy 0
+Stand 03 03 -14:240 227:4 -10:118 Wet bark/Canopy 4/Understory/Canopy 2/Canopy 3/Canopy 1/Canopy 0
+Stand 03 04 -41:231 508:226 -10:116 Wet bark/Canopy 2/Understory/Canopy 3/Canopy 1/Canopy 4/Canopy 0
+Stand 03 05 -51:255 772:473 5:225 Wet bark/Canopy 3/Understory/Canopy 4/Canopy 2/Canopy 1/Canopy 0
+Stand 04 00 199:502 -526:-773 32:202 Wet bark/Canopy 1/Understory/Canopy 2/Canopy 3/Canopy 4/Canopy 0
+Stand 04 01 205:495 -271:-557 7:204 Wet bark/Canopy 1/Understory/Canopy 2/Canopy 3/Canopy 4/Canopy 0
+Stand 04 02 217:510 -5:-308 -18:122 Wet bark/Canopy 3/Understory/Canopy 4/Canopy 0/Canopy 1/Canopy 2
+Stand 04 03 229:483 240:-55 -7:128 Wet bark/Canopy 1/Understory/Canopy 2/Canopy 3/Canopy 4/Canopy 0
+Stand 04 04 209:482 495:214 -10:158 Wet bark/Canopy 4/Understory/Canopy 0/Canopy 1/Canopy 2/Canopy 3
+Stand 04 05 201:507 766:464 36:228 Wet bark/Canopy 3/Understory/Canopy 4/Canopy 0/Canopy 1/Canopy 2
+Stand 05 00 455:769 -526:-774 15:211 Wet bark/Canopy 4/Understory/Canopy 0/Canopy 1/Canopy 2/Canopy 3
+Stand 05 01 466:753 -276:-574 18:211 Wet bark/Canopy 0/Understory/Canopy 1/Canopy 4/Canopy 2/Canopy 3
+Stand 05 02 471:757 -9:-317 -25:181 Wet bark/Canopy 1/Understory/Canopy 2/Canopy 3/Canopy 4/Canopy 0
+Stand 05 03 454:757 247:-48 27:215 Wet bark/Canopy 0/Understory/Canopy 1/Canopy 4/Canopy 2/Canopy 3
+Stand 05 04 463:765 494:204 33:214 Wet bark/Canopy 4/Understory/Canopy 2/Canopy 3/Canopy 1/Canopy 0
+Stand 05 05 465:776 763:464 32:196 Wet bark/Canopy 0/Understory/Canopy 1/Canopy 2/Canopy 3/Canopy 4
+Stand 06 00 721:770 -552:-675 90:157 Wet bark/Canopy 1/Understory/Canopy 2/Canopy 4
+Stand 06 03 730:766 112:68 104:146 Wet bark/Canopy 2/Understory/Canopy 3/Canopy 0/Canopy 1
+Stand 06 04 729:771 270:228 103:156 Wet bark/Canopy 0/Understory/Canopy 1
+Stand 06 05 728:765 574:538 82:126 Wet bark/Canopy 1/Understory/Canopy 2/Canopy 0
+Summit Deck -7:205 257:137 17:26 Wet ledge/Basalt shadow
+Summit Edge -7:205 257:140 18:27 Wet ledge/Moss/Cut block
+Summit glow 001 205:206 147:146 18:20 River glass/Fungus • amethyst/Fungus • azure
+Summit glow 005 185:186 167:165 19:21 River glass/Fungus • amethyst/Fungus • azure
+Summit glow 013 154:156 193:191 23:25 River glass/Fungus • amethyst/Fungus • azure
+Summit glow 017 135:136 214:212 24:27 River glass/Fungus • amethyst/Fungus • azure
+Summit glow 025 87:88 222:220 25:28 River glass/Fungus • amethyst/Fungus • azure
+Summit glow 029 61:62 210:208 25:27 River glass/Fungus • amethyst/Fungus • azure
+Summit glow 037 13:14 228:226 23:26 River glass/Fungus • amethyst/Fungus • azure
+Summit glow 041 6:7 256:254 23:25 River glass/Fungus • amethyst/Fungus • azure
+Summit Paving -6:204 256:137 18:26 Sandstone 3/Sandstone 0/Sandstone 1/Moss/Sandstone 2/River glass
+Summit Piers 1:203 249:146 -41:25 Basalt shadow/Wet ledge
+Summit verge -10:221 265:136 -3:44 Basalt shadow/Canopy 3/Fern tips/Understory/Wet ledge/Moss/Wet bark/Canopy 1/Canopy 2
+Temple apron 00 -46:99 97:-69 -44:23 Basalt shadow/Understory/Canopy 2/Canopy 3/Fern tips/Moss
+Temple apron 01 -435:-313 -161:-282 -44:13 Basalt shadow/Moss/Understory/Canopy 3/Fern tips/Canopy 2
+Temple apron 02 -258:-164 353:256 -43:14 Basalt shadow/Understory/Canopy 3/Fern tips/Moss/Canopy 2
+Temple Deck -102:-5 257:-236 6:25 Wet ledge/Basalt shadow
+Temple Edge -102:-4 257:-236 4:26 Wet ledge/Moss/Cut block/Heartwood
+Temple glow 001 -11:-10 -219:-221 7:9 River glass/Fungus • amethyst/Fungus • azure
+Temple glow 005 -29:-27 -201:-203 7:10 River glass/Fungus • amethyst/Fungus • azure
+Temple glow 013 -67:-65 -171:-173 9:12 River glass/Fungus • amethyst/Fungus • azure
+Temple glow 017 -80:-78 -155:-156 11:13 River glass/Fungus • amethyst/Fungus • azure
+Temple glow 025 -103:-101 -111:-112 14:17 River glass/Fungus • amethyst/Fungus • azure
+Temple glow 029 -84:-82 -90:-91 16:19 River glass/Fungus • amethyst/Fungus • azure
+Temple glow 037 -78:-76 -40:-42 20:22 River glass/Fungus • amethyst/Fungus • azure
+Temple glow 041 -68:-67 -19:-21 21:24 River glass/Fungus • amethyst/Fungus • azure
+Temple glow 049 -48:-47 27:25 23:26 River glass/Fungus • amethyst/Fungus • azure
+Temple glow 053 -70:-68 46:44 24:27 River glass/Fungus • amethyst/Fungus • azure
+Temple glow 061 -76:-74 95:94 25:27 River glass/Fungus • amethyst/Fungus • azure
+Temple glow 065 -98:-96 114:112 24:27 River glass/Fungus • amethyst/Fungus • azure
+Temple glow 073 -79:-78 160:159 24:26 River glass/Fungus • amethyst/Fungus • azure
+Temple glow 077 -85:-83 188:187 23:26 River glass/Fungus • amethyst/Fungus • azure
+Temple glow 085 -54:-53 228:226 23:25 River glass/Fungus • amethyst/Fungus • azure
+Temple glow 089 -27:-25 236:235 23:25 River glass/Fungus • amethyst/Fungus • azure
+Temple Paving -101:-6 256:-235 7:25 Sandstone 1/Sandstone 3/Sandstone 2/Sandstone 0/Moss/River glass
+Temple Piers -101:-6 256:-235 -52:24 Basalt shadow/Wet ledge/Wet bark
+Temple terrace -42:85 86:-42 -39:24 Basalt shadow/Moss/Wet ledge
+Temple terrace.001 -407:-334 -200:-273 -47:16 Basalt shadow/Moss/Wet ledge
+Temple terrace.002 -242:-167 351:280 -48:15 Basalt shadow/Moss/Wet ledge
+Temple verge -116:-9 266:-236 -17:59 Moss/Fern tips/Understory/Canopy 3/Wet ledge/Basalt shadow/Wet bark/Canopy 0/Canopy 1/Canopy 2
+Temple vine garden -114:-60 -69:-85 -27:42 Canopy 3/Fern tips/Understory/Basalt shadow/Moss
+Temple • hanging leaves -99:-75 -80:-81 25:37 Liana/Pinna • 2/Pinna • 1/Pinna • 3
+World fig -73:120 156:-24 -5:156 Wet bark/Moss/Heartwood/Canopy 4/Understory/Canopy 3/Canopy 2/Canopy 1

@@ -1,0 +1,71 @@
+{
+  "nodes": {
+    "Crown": [
+      -34,
+      184,
+      7
+    ],
+    "Basin": [
+      0,
+      -198,
+      1
+    ],
+    "Stacks": [
+      -219,
+      46,
+      13
+    ],
+    "Relay": [
+      202,
+      66,
+      10
+    ]
+  },
+  "edges": [
+    {
+      "name": "Refraction",
+      "start": "Basin N",
+      "end": "Crown S",
+      "first": 0,
+      "last": 409
+    },
+    {
+      "name": "Drop",
+      "start": "Basin W",
+      "end": "Stacks S",
+      "first": 410,
+      "last": 836
+    },
+    {
+      "name": "Vault",
+      "start": "Stacks N",
+      "end": "Crown W",
+      "first": 837,
+      "last": 1154
+    },
+    {
+      "name": "Bypass",
+      "start": "Crown E",
+      "end": "Relay N",
+      "first": 1155,
+      "last": 1506
+    },
+    {
+      "name": "Shear",
+      "start": "Relay S",
+      "end": "Basin E",
+      "first": 1507,
+      "last": 1990
+    },
+    {
+      "name": "Overpass",
+      "start": "Stacks E",
+      "end": "Relay W",
+      "first": 1991,
+      "last": 2428
+    }
+  ],
+  "sockets": 12,
+  "independentCycles": 3,
+  "allSpansOnLoops": true
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "clip": "Saffron standard 00 1",
+    "target": "Saffron_standard_00_1",
+    "maxTransformDelta": 0.21604282324590407
+  },
+  {
+    "clip": "Saffron standard 00 -1",
+    "target": "Saffron_standard_00_-1",
+    "maxTransformDelta": 0.21604282324590407
+  },
+  {
+    "clip": "Saffron standard 01 1",
+    "target": "Saffron_standard_01_1",
+    "maxTransformDelta": 0.2196263706340457
+  },
+  {
+    "clip": "Saffron standard 01 -1",
+    "target": "Saffron_standard_01_-1",
+    "maxTransformDelta": 0.2196263706340457
+  },
+  {
+    "clip": "Saffron standard 02 1",
+    "target": "Saffron_standard_02_1",
+    "maxTransformDelta": 0.21199385264834641
+  },
+  {
+    "clip": "Saffron standard 02 -1",
+    "target": "Saffron_standard_02_-1",
+    "maxTransformDelta": 0.21199385264834641
+  },
+  {
+    "clip": "Saffron standard 03 1",
+    "target": "Saffron_standard_03_1",
+    "maxTransformDelta": 0.2178527315961624
+  },
+  {
+    "clip": "Saffron standard 03 -1",
+    "target": "Saffron_standard_03_-1",
+    "maxTransformDelta": 0.2178527315961624
+  },
+  {
+    "clip": "Saffron standard 04 1",
+    "target": "Saffron_standard_04_1",
+    "maxTransformDelta": 0.21182412723752322
+  },
+  {
+    "clip": "Saffron standard 04 -1",
+    "target": "Saffron_standard_04_-1",
+    "maxTransformDelta": 0.21182412723752322
+  },
+  {
+    "clip": "Saffron standard 05 1",
+    "target": "Saffron_standard_05_1",
+    "maxTransformDelta": 0.2191754713814638
+  },
+  {
+    "clip": "Saffron standard 05 -1",
+    "target": "Saffron_standard_05_-1",
+    "maxTransformDelta": 0.2191754713814638
+  },
+  {
+    "clip": "Saffron standard 06 1",
+    "target": "Saffron_standard_06_1",
+    "maxTransformDelta": 0.2286270885534912
+  },
+  {
+    "clip": "Saffron standard 06 -1",
+    "target": "Saffron_standard_06_-1",
+    "maxTransformDelta": 0.2286270885534912
+  }
+]

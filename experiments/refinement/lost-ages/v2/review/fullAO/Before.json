@@ -1,0 +1,93 @@
+{
+  "720": {
+    "version": "Before",
+    "loadMs": 735.8000000119209,
+    "instanceCount": 0,
+    "lods": 0,
+    "frames": 273,
+    "materials": 6,
+    "clips": [],
+    "maps": [
+      {
+        "name": "Ashlar",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Escarpment",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Limestone",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      }
+    ],
+    "calls": 1,
+    "triangles": 2,
+    "geometries": 68,
+    "textures": 11,
+    "heap": 137692992,
+    "animationTime": 7.1807000000000105,
+    "fps": 58.696928194091136,
+    "avg": 17.03666666666668,
+    "p95": 17.200000000000728,
+    "drawn": 90,
+    "advanced": true
+  },
+  "1080": {
+    "version": "Before",
+    "loadMs": 735.8000000119209,
+    "instanceCount": 0,
+    "lods": 0,
+    "frames": 118,
+    "materials": 6,
+    "clips": [],
+    "maps": [
+      {
+        "name": "Ashlar",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Escarpment",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Limestone",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      }
+    ],
+    "calls": 1,
+    "triangles": 2,
+    "geometries": 68,
+    "textures": 11,
+    "heap": 135797767,
+    "animationTime": 3.7209999999999996,
+    "fps": 33.9584198015319,
+    "avg": 29.44777777777778,
+    "p95": 33.80000000000018,
+    "drawn": 90,
+    "advanced": true
+  },
+  "browser": "158.0.8127.108",
+  "readyMs": 1515,
+  "primary": "Avenue",
+  "errors": [],
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

@@ -1,0 +1,1283 @@
+{
+  "Before": {
+    "bytes": 4845040,
+    "triangles": 114266,
+    "nodes": 185,
+    "meshes": 97,
+    "materials": [
+      {
+        "doubleSided": true,
+        "name": "Solar brass",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.8199636936187744,
+            0.4259052872657776,
+            0.09868919849395752,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.09868919849395752,
+          0.9322768449783325,
+          1
+        ],
+        "extensions": {
+          "KHR_materials_emissive_strength": {
+            "emissiveStrength": 1.649999976158142
+          }
+        },
+        "name": "Ice light",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.09868919849395752,
+            0.9322768449783325,
+            1,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Dusk silver",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.24680042266845703,
+            0.26317471265792847,
+            0.43134021759033203,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Pearl stone",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.7893137335777283,
+            0.6800203323364258,
+            0.5668097138404846,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.6120656132698059,
+          0.20471012592315674,
+          1
+        ],
+        "extensions": {
+          "KHR_materials_emissive_strength": {
+            "emissiveStrength": 1.2000000476837158
+          }
+        },
+        "name": "Amethyst light",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.6120656132698059,
+            0.20471012592315674,
+            1,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.949999988079071,
+          0.09145281349103307,
+          0.2014421802813482
+        ],
+        "name": "Spectrum 0",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            1,
+            0.09626612067222595,
+            0.21204440295696259,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.949999988079071,
+          0.3132425656350968,
+          0.06624073042300838
+        ],
+        "name": "Spectrum 1",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            1,
+            0.32972902059555054,
+            0.0697270855307579,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.949999988079071,
+          0.7073036820348477,
+          0.1647670866735096
+        ],
+        "name": "Spectrum 2",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            1,
+            0.744530200958252,
+            0.17343904078006744,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.16163145324422867,
+          0.8237787381752071,
+          0.5030470278319932
+        ],
+        "name": "Spectrum 3",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.1701383739709854,
+            0.8671355247497559,
+            0.5295231938362122,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.07013637670781891,
+          0.7073036820348477,
+          0.949999988079071
+        ],
+        "name": "Spectrum 4",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.07382776588201523,
+            0.744530200958252,
+            1,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.14350514380862656,
+          0.2870192059621157,
+          0.949999988079071
+        ],
+        "name": "Spectrum 5",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.15105804800987244,
+            0.302125483751297,
+            1,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.44691822117042257,
+          0.13207133023116047,
+          0.949999988079071
+        ],
+        "name": "Spectrum 6",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.47044023871421814,
+            0.13902245461940765,
+            1,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Indigo",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.06190747395157814,
+            0.05112205073237419,
+            0.16364067792892456,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Midnight deck",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.07805658876895905,
+            0.08241420239210129,
+            0.19751642644405365,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Crag 0",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.08241420239210129,
+            0.06003160774707794,
+            0.1939721703529358,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Crag 1",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.18698850274085999,
+            0.1701383739709854,
+            0.3440256714820862,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Crag 2",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.06190747395157814,
+            0.05112205073237419,
+            0.11657577753067017,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Crag 3",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.1332085132598877,
+            0.09387587010860443,
+            0.2195197194814682,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Sage terraces",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.11926401406526566,
+            0.3111805021762848,
+            0.288815975189209,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      }
+    ],
+    "extensions": [
+      "KHR_materials_emissive_strength"
+    ]
+  },
+  "Exchange": {
+    "bytes": 19839020,
+    "triangles": 184574,
+    "nodes": 208,
+    "meshes": 120,
+    "images": [
+      "blue_metal_plate_normal_1k",
+      "blue_metal_plate_roughness_1k",
+      "marble_01_normal_1k",
+      "marble_01_diffuse_1k",
+      "marble_01_roughness_1k",
+      "marble_cliff_01_normal_1k",
+      "marble_cliff_01_diffuse_1k",
+      "marble_cliff_01_roughness_1k"
+    ],
+    "materials": [
+      {
+        "doubleSided": true,
+        "name": "Solar brass",
+        "normalTexture": {
+          "index": 0,
+          "scale": 0.1599999964237213
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.8199636936187744,
+            0.4259052872657776,
+            0.09868919849395752,
+            1
+          ],
+          "metallicFactor": 0.7799999713897705,
+          "metallicRoughnessTexture": {
+            "index": 1
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.09868919849395752,
+          0.9322768449783325,
+          1
+        ],
+        "extensions": {
+          "KHR_materials_emissive_strength": {
+            "emissiveStrength": 1.649999976158142
+          }
+        },
+        "name": "Ice light",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.09868919849395752,
+            0.9322768449783325,
+            1,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Dusk silver",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.24680042266845703,
+            0.26317471265792847,
+            0.43134021759033203,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Pearl stone",
+        "normalTexture": {
+          "index": 2,
+          "scale": 0.33000001311302185
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 3
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 4
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.6120656132698059,
+          0.20471012592315674,
+          1
+        ],
+        "extensions": {
+          "KHR_materials_emissive_strength": {
+            "emissiveStrength": 1.2000000476837158
+          }
+        },
+        "name": "Amethyst light",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.6120656132698059,
+            0.20471012592315674,
+            1,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.949999988079071,
+          0.09145281349103307,
+          0.2014421802813482
+        ],
+        "name": "Spectrum 0",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            1,
+            0.09626612067222595,
+            0.21204440295696259,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.949999988079071,
+          0.3132425656350968,
+          0.06624073042300838
+        ],
+        "name": "Spectrum 1",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            1,
+            0.32972902059555054,
+            0.0697270855307579,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.949999988079071,
+          0.7073036820348477,
+          0.1647670866735096
+        ],
+        "name": "Spectrum 2",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            1,
+            0.744530200958252,
+            0.17343904078006744,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.16163145324422867,
+          0.8237787381752071,
+          0.5030470278319932
+        ],
+        "name": "Spectrum 3",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.1701383739709854,
+            0.8671355247497559,
+            0.5295231938362122,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.07013637670781891,
+          0.7073036820348477,
+          0.949999988079071
+        ],
+        "name": "Spectrum 4",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.07382776588201523,
+            0.744530200958252,
+            1,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.14350514380862656,
+          0.2870192059621157,
+          0.949999988079071
+        ],
+        "name": "Spectrum 5",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.15105804800987244,
+            0.302125483751297,
+            1,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.44691822117042257,
+          0.13207133023116047,
+          0.949999988079071
+        ],
+        "name": "Spectrum 6",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.47044023871421814,
+            0.13902245461940765,
+            1,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Indigo",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.06190747395157814,
+            0.05112205073237419,
+            0.16364067792892456,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Midnight deck",
+        "normalTexture": {
+          "index": 5,
+          "scale": 0.2199999988079071
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 6
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 7
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Crag 0",
+        "normalTexture": {
+          "index": 8,
+          "scale": 0.7200000286102295
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 9
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 10
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Crag 1",
+        "normalTexture": {
+          "index": 11,
+          "scale": 0.7200000286102295
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 12
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 13
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Crag 2",
+        "normalTexture": {
+          "index": 14,
+          "scale": 0.7200000286102295
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 15
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 16
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Crag 3",
+        "normalTexture": {
+          "index": 17,
+          "scale": 0.7200000286102295
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 18
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 19
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Sage terraces",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.11926401406526566,
+            0.3111805021762848,
+            0.288815975189209,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.2911999905586242,
+          0.07279999763965606,
+          0.48160001006126407
+        ],
+        "name": "Prismatic spinel",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.5199999809265137,
+            0.12999999523162842,
+            0.8600000143051147,
+            1
+          ],
+          "metallicFactor": 0.3400000035762787,
+          "roughnessFactor": 0.23000000417232513
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.15539999715089792,
+          0.24359998538494132,
+          0.41999998688697815
+        ],
+        "name": "Prismatic quartz",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.3700000047683716,
+            0.5799999833106995,
+            1,
+            1
+          ],
+          "metallicFactor": 0.47999998927116394,
+          "roughnessFactor": 0.14000000059604645
+        }
+      }
+    ],
+    "animations": [
+      [
+        "Zenith pendulum 00",
+        [
+          "Zenith pendulum 00",
+          "translation"
+        ]
+      ],
+      [
+        "Zenith pendulum 01",
+        [
+          "Zenith pendulum 01",
+          "translation"
+        ]
+      ],
+      [
+        "Zenith pendulum 02",
+        [
+          "Zenith pendulum 02",
+          "translation"
+        ]
+      ],
+      [
+        "Zenith pendulum 03",
+        [
+          "Zenith pendulum 03",
+          "translation"
+        ]
+      ],
+      [
+        "Zenith pendulum 04",
+        [
+          "Zenith pendulum 04",
+          "translation"
+        ]
+      ],
+      [
+        "Zenith pendulum 05",
+        [
+          "Zenith pendulum 05",
+          "translation"
+        ]
+      ],
+      [
+        "Zenith pendulum 06",
+        [
+          "Zenith pendulum 06",
+          "translation"
+        ]
+      ]
+    ],
+    "extensions": [
+      "EXT_meshopt_compression",
+      "KHR_materials_emissive_strength"
+    ]
+  },
+  "Web": {
+    "bytes": 13967252,
+    "triangles": 184574,
+    "nodes": 208,
+    "meshes": 120,
+    "images": [
+      "blue_metal_plate_normal_1k",
+      "blue_metal_plate_roughness_1k",
+      "marble_01_normal_1k",
+      "marble_01_diffuse_1k",
+      "marble_01_roughness_1k",
+      "marble_cliff_01_normal_1k",
+      "marble_cliff_01_diffuse_1k",
+      "marble_cliff_01_roughness_1k"
+    ],
+    "materials": [
+      {
+        "doubleSided": true,
+        "name": "Solar brass",
+        "normalTexture": {
+          "index": 0,
+          "scale": 0.1599999964237213
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.8199636936187744,
+            0.4259052872657776,
+            0.09868919849395752,
+            1
+          ],
+          "metallicFactor": 0.7799999713897705,
+          "metallicRoughnessTexture": {
+            "index": 1
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.09868919849395752,
+          0.9322768449783325,
+          1
+        ],
+        "extensions": {
+          "KHR_materials_emissive_strength": {
+            "emissiveStrength": 1.649999976158142
+          }
+        },
+        "name": "Ice light",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.09868919849395752,
+            0.9322768449783325,
+            1,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Dusk silver",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.24680042266845703,
+            0.26317471265792847,
+            0.43134021759033203,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Pearl stone",
+        "normalTexture": {
+          "index": 2,
+          "scale": 0.33000001311302185
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 3
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 4
+          },
+          "baseColorFactor": [
+            1,
+            0.87,
+            0.69,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.6120656132698059,
+          0.20471012592315674,
+          1
+        ],
+        "extensions": {
+          "KHR_materials_emissive_strength": {
+            "emissiveStrength": 1.2000000476837158
+          }
+        },
+        "name": "Amethyst light",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.6120656132698059,
+            0.20471012592315674,
+            1,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.949999988079071,
+          0.09145281349103307,
+          0.2014421802813482
+        ],
+        "name": "Spectrum 0",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            1,
+            0.09626612067222595,
+            0.21204440295696259,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.949999988079071,
+          0.3132425656350968,
+          0.06624073042300838
+        ],
+        "name": "Spectrum 1",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            1,
+            0.32972902059555054,
+            0.0697270855307579,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.949999988079071,
+          0.7073036820348477,
+          0.1647670866735096
+        ],
+        "name": "Spectrum 2",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            1,
+            0.744530200958252,
+            0.17343904078006744,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.16163145324422867,
+          0.8237787381752071,
+          0.5030470278319932
+        ],
+        "name": "Spectrum 3",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.1701383739709854,
+            0.8671355247497559,
+            0.5295231938362122,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.07013637670781891,
+          0.7073036820348477,
+          0.949999988079071
+        ],
+        "name": "Spectrum 4",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.07382776588201523,
+            0.744530200958252,
+            1,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.14350514380862656,
+          0.2870192059621157,
+          0.949999988079071
+        ],
+        "name": "Spectrum 5",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.15105804800987244,
+            0.302125483751297,
+            1,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.44691822117042257,
+          0.13207133023116047,
+          0.949999988079071
+        ],
+        "name": "Spectrum 6",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.47044023871421814,
+            0.13902245461940765,
+            1,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Indigo",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.06190747395157814,
+            0.05112205073237419,
+            0.16364067792892456,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Midnight deck",
+        "normalTexture": {
+          "index": 5,
+          "scale": 0.2199999988079071
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 6
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 7
+          },
+          "baseColorFactor": [
+            0.17,
+            0.18,
+            0.41,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Crag 0",
+        "normalTexture": {
+          "index": 8,
+          "scale": 0.7200000286102295
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 9
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 10
+          },
+          "baseColorFactor": [
+            0.26,
+            0.24,
+            0.43,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Crag 1",
+        "normalTexture": {
+          "index": 11,
+          "scale": 0.7200000286102295
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 12
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 13
+          },
+          "baseColorFactor": [
+            0.26,
+            0.24,
+            0.43,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Crag 2",
+        "normalTexture": {
+          "index": 14,
+          "scale": 0.7200000286102295
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 15
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 16
+          },
+          "baseColorFactor": [
+            0.26,
+            0.24,
+            0.43,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Crag 3",
+        "normalTexture": {
+          "index": 17,
+          "scale": 0.7200000286102295
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 18
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 19
+          },
+          "baseColorFactor": [
+            0.26,
+            0.24,
+            0.43,
+            1
+          ]
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Sage terraces",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.11926401406526566,
+            0.3111805021762848,
+            0.288815975189209,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.6499999761581421
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.2911999905586242,
+          0.07279999763965606,
+          0.48160001006126407
+        ],
+        "name": "Prismatic spinel",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.5199999809265137,
+            0.12999999523162842,
+            0.8600000143051147,
+            1
+          ],
+          "metallicFactor": 0.3400000035762787,
+          "roughnessFactor": 0.23000000417232513
+        }
+      },
+      {
+        "doubleSided": true,
+        "emissiveFactor": [
+          0.15539999715089792,
+          0.24359998538494132,
+          0.41999998688697815
+        ],
+        "name": "Prismatic quartz",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.3700000047683716,
+            0.5799999833106995,
+            1,
+            1
+          ],
+          "metallicFactor": 0.47999998927116394,
+          "roughnessFactor": 0.14000000059604645
+        }
+      }
+    ],
+    "animations": [
+      [
+        "Zenith pendulum 00",
+        [
+          "Zenith pendulum 00",
+          "translation"
+        ]
+      ],
+      [
+        "Zenith pendulum 01",
+        [
+          "Zenith pendulum 01",
+          "translation"
+        ]
+      ],
+      [
+        "Zenith pendulum 02",
+        [
+          "Zenith pendulum 02",
+          "translation"
+        ]
+      ],
+      [
+        "Zenith pendulum 03",
+        [
+          "Zenith pendulum 03",
+          "translation"
+        ]
+      ],
+      [
+        "Zenith pendulum 04",
+        [
+          "Zenith pendulum 04",
+          "translation"
+        ]
+      ],
+      [
+        "Zenith pendulum 05",
+        [
+          "Zenith pendulum 05",
+          "translation"
+        ]
+      ],
+      [
+        "Zenith pendulum 06",
+        [
+          "Zenith pendulum 06",
+          "translation"
+        ]
+      ]
+    ],
+    "extensions": [
+      "EXT_meshopt_compression",
+      "KHR_materials_emissive_strength",
+      "KHR_texture_basisu"
+    ]
+  }
+}

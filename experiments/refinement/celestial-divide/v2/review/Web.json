@@ -1,0 +1,221 @@
+{
+  "720": {
+    "version": "Web",
+    "loadMs": 1223.300000011921,
+    "instanceCount": 0,
+    "lods": 0,
+    "frames": 326,
+    "materials": 21,
+    "clips": [
+      [
+        "Zenith pendulum 00",
+        5.0416669845581055
+      ],
+      [
+        "Zenith pendulum 01",
+        5.0416669845581055
+      ],
+      [
+        "Zenith pendulum 02",
+        5.0416669845581055
+      ],
+      [
+        "Zenith pendulum 03",
+        5.0416669845581055
+      ],
+      [
+        "Zenith pendulum 04",
+        5.0416669845581055
+      ],
+      [
+        "Zenith pendulum 05",
+        5.0416669845581055
+      ],
+      [
+        "Zenith pendulum 06",
+        5.0416669845581055
+      ]
+    ],
+    "maps": [
+      {
+        "name": "blue_metal_plate_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "blue_metal_plate_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "marble_01_diffuse_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "marble_01_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "marble_01_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "marble_cliff_01_diffuse_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "marble_cliff_01_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "marble_cliff_01_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      }
+    ],
+    "calls": 299,
+    "triangles": 76100,
+    "geometries": 478,
+    "textures": 15,
+    "heap": 67515213,
+    "animationTime": 6.036900000000018,
+    "fps": 60,
+    "avg": 16.666666666666668,
+    "p95": 16.80000000000109,
+    "drawn": 90,
+    "advanced": true
+  },
+  "1080": {
+    "version": "Web",
+    "loadMs": 1223.300000011921,
+    "instanceCount": 0,
+    "lods": 0,
+    "frames": 145,
+    "materials": 21,
+    "clips": [
+      [
+        "Zenith pendulum 00",
+        5.0416669845581055
+      ],
+      [
+        "Zenith pendulum 01",
+        5.0416669845581055
+      ],
+      [
+        "Zenith pendulum 02",
+        5.0416669845581055
+      ],
+      [
+        "Zenith pendulum 03",
+        5.0416669845581055
+      ],
+      [
+        "Zenith pendulum 04",
+        5.0416669845581055
+      ],
+      [
+        "Zenith pendulum 05",
+        5.0416669845581055
+      ],
+      [
+        "Zenith pendulum 06",
+        5.0416669845581055
+      ]
+    ],
+    "maps": [
+      {
+        "name": "blue_metal_plate_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "blue_metal_plate_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "marble_01_diffuse_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "marble_01_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "marble_01_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "marble_cliff_01_diffuse_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "marble_cliff_01_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "marble_cliff_01_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      }
+    ],
+    "calls": 308,
+    "triangles": 89384,
+    "geometries": 478,
+    "textures": 15,
+    "heap": 68338120,
+    "animationTime": 2.806799999999999,
+    "fps": 60.01200240048011,
+    "avg": 16.66333333333333,
+    "p95": 16.800000000000182,
+    "drawn": 90,
+    "advanced": true
+  },
+  "browser": "158.0.8127.108",
+  "readyMs": 5964,
+  "primary": "Causeway",
+  "errors": [],
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

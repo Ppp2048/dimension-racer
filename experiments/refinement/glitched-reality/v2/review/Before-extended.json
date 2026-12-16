@@ -1,0 +1,93 @@
+{
+  "720": {
+    "version": "Before",
+    "loadMs": 438.40000000596046,
+    "instanceCount": 0,
+    "lods": 0,
+    "frames": 738,
+    "materials": 8,
+    "clips": [],
+    "maps": [
+      {
+        "name": "Gneiss",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Concrete",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Tarmac",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      }
+    ],
+    "calls": 65,
+    "triangles": 278060,
+    "geometries": 65,
+    "textures": 9,
+    "heap": 64705202,
+    "animationTime": 13.023400000000017,
+    "fps": 59.998800023999515,
+    "avg": 16.667,
+    "p95": 17,
+    "drawn": 300,
+    "advanced": true
+  },
+  "1080": {
+    "version": "Before",
+    "loadMs": 438.40000000596046,
+    "instanceCount": 0,
+    "lods": 0,
+    "frames": 373,
+    "materials": 8,
+    "clips": [],
+    "maps": [
+      {
+        "name": "Gneiss",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Concrete",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Tarmac",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      }
+    ],
+    "calls": 65,
+    "triangles": 278060,
+    "geometries": 65,
+    "textures": 9,
+    "heap": 65098407,
+    "animationTime": 6.860000000000012,
+    "fps": 56.78269263528476,
+    "avg": 17.611,
+    "p95": 33.30000000000018,
+    "drawn": 300,
+    "advanced": true
+  },
+  "browser": "158.0.8127.108",
+  "readyMs": 2186,
+  "primary": "Chase",
+  "errors": [],
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

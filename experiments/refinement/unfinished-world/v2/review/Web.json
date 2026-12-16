@@ -1,0 +1,143 @@
+{
+  "720": {
+    "version": "Web",
+    "loadMs": 1211.6000000238419,
+    "instanceCount": 0,
+    "lods": 0,
+    "frames": 364,
+    "materials": 10,
+    "clips": [
+      [
+        "Draft flight 00",
+        5.0416669845581055
+      ],
+      [
+        "Draft flight 01",
+        5.0416669845581055
+      ],
+      [
+        "Draft flight 02",
+        5.0416669845581055
+      ],
+      [
+        "Draft flight 03",
+        5.0416669845581055
+      ],
+      [
+        "Draft flight 04",
+        5.0416669845581055
+      ],
+      [
+        "Draft flight 05",
+        5.0416669845581055
+      ]
+    ],
+    "maps": [
+      {
+        "name": "Tooth normal",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "Pulp roughness",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "Rag diffuse",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      }
+    ],
+    "calls": 472,
+    "triangles": 228088,
+    "geometries": 505,
+    "textures": 6,
+    "heap": 61456649,
+    "animationTime": 7.526800000000018,
+    "fps": 59.33544303797464,
+    "avg": 16.853333333333346,
+    "p95": 17.399999999999636,
+    "drawn": 90,
+    "advanced": true
+  },
+  "1080": {
+    "version": "Web",
+    "loadMs": 1211.6000000238419,
+    "instanceCount": 0,
+    "lods": 0,
+    "frames": 138,
+    "materials": 10,
+    "clips": [
+      [
+        "Draft flight 00",
+        5.0416669845581055
+      ],
+      [
+        "Draft flight 01",
+        5.0416669845581055
+      ],
+      [
+        "Draft flight 02",
+        5.0416669845581055
+      ],
+      [
+        "Draft flight 03",
+        5.0416669845581055
+      ],
+      [
+        "Draft flight 04",
+        5.0416669845581055
+      ],
+      [
+        "Draft flight 05",
+        5.0416669845581055
+      ]
+    ],
+    "maps": [
+      {
+        "name": "Tooth normal",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "Pulp roughness",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "Rag diffuse",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      }
+    ],
+    "calls": 477,
+    "triangles": 231901,
+    "geometries": 505,
+    "textures": 6,
+    "heap": 59620112,
+    "animationTime": 3.0960000000000005,
+    "fps": 48.577751389863444,
+    "avg": 20.585555555555555,
+    "p95": 35.5,
+    "drawn": 90,
+    "advanced": true
+  },
+  "browser": "158.0.8127.108",
+  "readyMs": 3730,
+  "primary": "Fork",
+  "errors": [],
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

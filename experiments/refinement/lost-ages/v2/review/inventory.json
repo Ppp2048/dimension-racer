@@ -1,0 +1,539 @@
+{
+  "Before": {
+    "bytes": 60178524,
+    "triangles": 688770,
+    "nodes": 68,
+    "meshes": 68,
+    "images": [
+      "Ashlar",
+      "Escarpment",
+      "Limestone"
+    ],
+    "materials": [
+      {
+        "doubleSided": true,
+        "name": "Ashlar",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 0
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.5
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Escarpment",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 1
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.5
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Mineral",
+        "pbrMetallicRoughness": {
+          "metallicFactor": 0,
+          "roughnessFactor": 0.5
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Limestone",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 2
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.5
+        }
+      }
+    ]
+  },
+  "Exchange": {
+    "bytes": 53337028,
+    "triangles": 707922,
+    "nodes": 103,
+    "meshes": 103,
+    "images": [
+      "old_sandstone_02_normal_1k",
+      "Ashlar",
+      "old_sandstone_02_roughness_1k",
+      "marble_cliff_01_normal_1k",
+      "Escarpment",
+      "marble_cliff_01_roughness_1k",
+      "Limestone"
+    ],
+    "materials": [
+      {
+        "doubleSided": true,
+        "name": "Ashlar",
+        "normalTexture": {
+          "index": 0,
+          "scale": 0.47999998927116394
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 1
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 2
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Escarpment",
+        "normalTexture": {
+          "index": 3,
+          "scale": 0.6499999761581421
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 4
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 5
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Mineral",
+        "pbrMetallicRoughness": {
+          "metallicFactor": 0,
+          "roughnessFactor": 0.5
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Carved ivory",
+        "normalTexture": {
+          "index": 6,
+          "scale": 0.3799999952316284
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.6800000071525574,
+            0.4300000071525574,
+            0.2199999988079071,
+            1
+          ],
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 7
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Blue faience",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.023000000044703484,
+            0.20999999344348907,
+            0.2199999988079071,
+            1
+          ],
+          "metallicFactor": 0.25999999046325684,
+          "roughnessFactor": 0.2800000011920929
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Aged bronze",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.49000000953674316,
+            0.23000000417232513,
+            0.050999999046325684,
+            1
+          ],
+          "metallicFactor": 0.6100000143051147,
+          "roughnessFactor": 0.41999998688697815
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Limestone",
+        "normalTexture": {
+          "index": 8,
+          "scale": 0.3499999940395355
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 9
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 10
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Pennant",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.5400000214576721,
+            0.04100000113248825,
+            0.01600000075995922,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.8600000143051147
+        }
+      }
+    ],
+    "animations": [
+      [
+        "Saffron standard 00 1",
+        [
+          "Saffron standard 00 1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 00 -1",
+        [
+          "Saffron standard 00 -1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 01 1",
+        [
+          "Saffron standard 01 1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 01 -1",
+        [
+          "Saffron standard 01 -1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 02 1",
+        [
+          "Saffron standard 02 1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 02 -1",
+        [
+          "Saffron standard 02 -1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 03 1",
+        [
+          "Saffron standard 03 1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 03 -1",
+        [
+          "Saffron standard 03 -1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 04 1",
+        [
+          "Saffron standard 04 1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 04 -1",
+        [
+          "Saffron standard 04 -1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 05 1",
+        [
+          "Saffron standard 05 1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 05 -1",
+        [
+          "Saffron standard 05 -1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 06 1",
+        [
+          "Saffron standard 06 1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 06 -1",
+        [
+          "Saffron standard 06 -1",
+          "rotation"
+        ]
+      ]
+    ],
+    "extensions": [
+      "EXT_meshopt_compression"
+    ]
+  },
+  "Web": {
+    "bytes": 45430036,
+    "triangles": 707922,
+    "nodes": 103,
+    "meshes": 103,
+    "images": [
+      "old_sandstone_02_normal_1k",
+      "Ashlar",
+      "old_sandstone_02_roughness_1k",
+      "marble_cliff_01_normal_1k",
+      "Escarpment",
+      "marble_cliff_01_roughness_1k",
+      "Limestone"
+    ],
+    "materials": [
+      {
+        "doubleSided": true,
+        "name": "Ashlar",
+        "normalTexture": {
+          "index": 0,
+          "scale": 0.47999998927116394
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 1
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 2
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Escarpment",
+        "normalTexture": {
+          "index": 3,
+          "scale": 0.6499999761581421
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 4
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 5
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Mineral",
+        "pbrMetallicRoughness": {
+          "metallicFactor": 0,
+          "roughnessFactor": 0.5
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Carved ivory",
+        "normalTexture": {
+          "index": 6,
+          "scale": 0.3799999952316284
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.6800000071525574,
+            0.4300000071525574,
+            0.2199999988079071,
+            1
+          ],
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 7
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Blue faience",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.023000000044703484,
+            0.20999999344348907,
+            0.2199999988079071,
+            1
+          ],
+          "metallicFactor": 0.25999999046325684,
+          "roughnessFactor": 0.2800000011920929
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Aged bronze",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.49000000953674316,
+            0.23000000417232513,
+            0.050999999046325684,
+            1
+          ],
+          "metallicFactor": 0.6100000143051147,
+          "roughnessFactor": 0.41999998688697815
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Limestone",
+        "normalTexture": {
+          "index": 8,
+          "scale": 0.3499999940395355
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 9
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 10
+          }
+        }
+      },
+      {
+        "doubleSided": true,
+        "name": "Pennant",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.5400000214576721,
+            0.04100000113248825,
+            0.01600000075995922,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.8600000143051147
+        }
+      }
+    ],
+    "animations": [
+      [
+        "Saffron standard 00 1",
+        [
+          "Saffron standard 00 1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 00 -1",
+        [
+          "Saffron standard 00 -1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 01 1",
+        [
+          "Saffron standard 01 1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 01 -1",
+        [
+          "Saffron standard 01 -1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 02 1",
+        [
+          "Saffron standard 02 1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 02 -1",
+        [
+          "Saffron standard 02 -1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 03 1",
+        [
+          "Saffron standard 03 1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 03 -1",
+        [
+          "Saffron standard 03 -1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 04 1",
+        [
+          "Saffron standard 04 1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 04 -1",
+        [
+          "Saffron standard 04 -1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 05 1",
+        [
+          "Saffron standard 05 1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 05 -1",
+        [
+          "Saffron standard 05 -1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 06 1",
+        [
+          "Saffron standard 06 1",
+          "rotation"
+        ]
+      ],
+      [
+        "Saffron standard 06 -1",
+        [
+          "Saffron standard 06 -1",
+          "rotation"
+        ]
+      ]
+    ],
+    "extensions": [
+      "EXT_meshopt_compression",
+      "KHR_texture_basisu"
+    ]
+  }
+}

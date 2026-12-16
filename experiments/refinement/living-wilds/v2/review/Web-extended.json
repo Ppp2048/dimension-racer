@@ -1,0 +1,437 @@
+{
+  "720": {
+    "version": "Web",
+    "loadMs": 940.9000000059605,
+    "instanceCount": 297,
+    "lods": 36,
+    "frames": 744,
+    "materials": 41,
+    "clips": [
+      [
+        "Plunge 00",
+        3.0416669845581055
+      ],
+      [
+        "Plunge 01",
+        3.0416669845581055
+      ],
+      [
+        "Plunge 02",
+        3.0416669845581055
+      ],
+      [
+        "Plunge 03",
+        3.0416669845581055
+      ],
+      [
+        "Plunge 04",
+        3.0416669845581055
+      ],
+      [
+        "Plunge 05",
+        3.0416669845581055
+      ]
+    ],
+    "maps": [
+      {
+        "name": "cliff_side_diffuse_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "cliff_side_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "cliff_side_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "aerial_grass_rock_diffuse_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "aerial_grass_rock_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "aerial_grass_rock_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "crown",
+        "width": 512,
+        "height": 512,
+        "compressed": true,
+        "mipBytes": 349552
+      },
+      {
+        "name": "leaf",
+        "width": 512,
+        "height": 512,
+        "compressed": true,
+        "mipBytes": 349552
+      },
+      {
+        "name": "Ripple",
+        "width": 512,
+        "height": 512,
+        "compressed": true,
+        "mipBytes": 349552
+      },
+      {
+        "name": "",
+        "width": 1024,
+        "height": 512,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "brick_moss_001_diffuse_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "brick_moss_001_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "brick_moss_001_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "Paver_BASE_COLOR",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "Paver_ROUGHNESS",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "bark_brown_02_diffuse_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "bark_brown_02_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "bark_brown_02_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "forest_leaves_02_diffuse_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "forest_leaves_02_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "forest_leaves_02_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "cobblestone_03_diffuse_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "cobblestone_03_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "cobblestone_03_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      }
+    ],
+    "calls": 743,
+    "triangles": 667394,
+    "geometries": 902,
+    "textures": 30,
+    "heap": 183878940,
+    "animationTime": 12.890500000000014,
+    "fps": 60,
+    "avg": 16.666666666666668,
+    "p95": 16.80000000000109,
+    "drawn": 300,
+    "advanced": true
+  },
+  "1080": {
+    "version": "Web",
+    "loadMs": 940.9000000059605,
+    "instanceCount": 297,
+    "lods": 36,
+    "frames": 380,
+    "materials": 41,
+    "clips": [
+      [
+        "Plunge 00",
+        3.0416669845581055
+      ],
+      [
+        "Plunge 01",
+        3.0416669845581055
+      ],
+      [
+        "Plunge 02",
+        3.0416669845581055
+      ],
+      [
+        "Plunge 03",
+        3.0416669845581055
+      ],
+      [
+        "Plunge 04",
+        3.0416669845581055
+      ],
+      [
+        "Plunge 05",
+        3.0416669845581055
+      ]
+    ],
+    "maps": [
+      {
+        "name": "cliff_side_diffuse_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "cliff_side_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "cliff_side_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "aerial_grass_rock_diffuse_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "aerial_grass_rock_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "aerial_grass_rock_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "crown",
+        "width": 512,
+        "height": 512,
+        "compressed": true,
+        "mipBytes": 349552
+      },
+      {
+        "name": "leaf",
+        "width": 512,
+        "height": 512,
+        "compressed": true,
+        "mipBytes": 349552
+      },
+      {
+        "name": "Ripple",
+        "width": 512,
+        "height": 512,
+        "compressed": true,
+        "mipBytes": 349552
+      },
+      {
+        "name": "",
+        "width": 1024,
+        "height": 512,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "brick_moss_001_diffuse_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "brick_moss_001_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "brick_moss_001_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "Paver_BASE_COLOR",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "Paver_ROUGHNESS",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "bark_brown_02_diffuse_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "bark_brown_02_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "bark_brown_02_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "forest_leaves_02_diffuse_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "forest_leaves_02_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "forest_leaves_02_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "cobblestone_03_diffuse_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "cobblestone_03_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      },
+      {
+        "name": "cobblestone_03_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": true,
+        "mipBytes": 1398128
+      }
+    ],
+    "calls": 747,
+    "triangles": 673454,
+    "geometries": 902,
+    "textures": 30,
+    "heap": 180820200,
+    "animationTime": 6.790700000000004,
+    "fps": 59.80026710785975,
+    "avg": 16.72233333333333,
+    "p95": 16.900000000000546,
+    "drawn": 300,
+    "advanced": true
+  },
+  "browser": "158.0.8127.108",
+  "readyMs": 3198,
+  "primary": "Fork",
+  "errors": [],
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

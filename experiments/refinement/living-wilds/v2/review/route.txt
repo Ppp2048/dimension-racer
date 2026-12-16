@@ -1,0 +1,23 @@
+materials 41 images 23 clips 6
+{
+  laps: 12,
+  crossings: [],
+  joins: 24,
+  checks: 30193,
+  length: 3806.4723069957763,
+  lowest: -4,
+  highest: 25.78600890277124,
+  maxGrade: 0.09949184817960233,
+  minRadius: 29.605775543747157,
+  graph: {
+    Delta: [ 'Headwaters', 'Reed' ],
+    Reed: [ 'Orchid', 'Orchid' ],
+    Orchid: [ 'Headwaters' ],
+    Headwaters: [ 'Mist' ],
+    Mist: [ 'Basin', 'Basin' ],
+    Basin: [ 'Kapok' ],
+    Kapok: [ 'Cove', 'Cove' ],
+    Cove: [ 'Delta' ]
+  },
+  failed: 0
+}

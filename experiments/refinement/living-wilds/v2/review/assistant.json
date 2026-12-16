@@ -1,0 +1,17 @@
+{
+  "models": [
+    {
+      "id": "gpt-5.6-luna",
+      "name": "GPT-5.6-Luna",
+      "default": true,
+      "input_modalities": [
+        "text",
+        "image"
+      ]
+    }
+  ],
+  "status": "Ready",
+  "response": "Proposed restrained refinement (no changes applied): keep all existing layers and masks. Raise \u201cWater streaks\u201d layer opacity from 0.00 to 0.16, using its existing \u201cRunoff Trails\u201d mask, so rain paths read as darker, smoother wet granite without brown dominance. Raise \u201cBiological growth\u201d layer opacity from 0.113 to 0.15, preserving its existing \u201cWeathering Front\u201d mask, for sparse tropical lichen. Keep \u201cGranite substrate,\u201d \u201cWeathered surface,\u201d \u201cMicro scratches,\u201d \u201cImpact dents,\u201d \u201cSalt deposits,\u201d \u201cSoil,\u201d and \u201cDust\u201d unchanged; do not add layers or alter geometry.",
+  "mode": "EXPLAIN",
+  "sharing": true
+}

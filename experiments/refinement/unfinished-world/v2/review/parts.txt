@@ -1,0 +1,144 @@
+Bank Abbey -247:-117 108:-81 -78:2 Kraft • exposed layers/Drawing ink/Soft pencil/Graphite
+Bank Bind -376:-309 -72:-132 -78:-10 Kraft • exposed layers/Ivory • page/Drawing ink/Soft pencil/Graphite
+Bank Clay 289:476 221:87 -78:-16 Kraft • exposed layers/Ivory • page/Drawing ink/Soft pencil/Graphite
+Bank Crown -30:31 329:270 -78:5 Kraft • exposed layers/Ivory • page/Drawing ink/Soft pencil/Graphite
+Bank Draft 15:137 -91:-213 -78:-6 Kraft • exposed layers/Paper • shadow/Drawing ink/Soft pencil/Graphite
+Bank Dune 185:354 -156:-288 -78:-8 Kraft • exposed layers/Paper • shadow/Drawing ink/Soft pencil/Graphite
+Bank Folded -49:107 241:58 -78:-5 Kraft • exposed layers/Paper • shadow/Drawing ink/Soft pencil/Graphite
+Bank Grid 36:178 417:284 -78:-10 Kraft • exposed layers/Drawing ink/Soft pencil/Graphite
+Bank Index -458:-301 -140:-274 -78:-15 Kraft • exposed layers/Ivory • page/Drawing ink/Soft pencil/Graphite
+Bank Meadow -209:-123 -161:-288 -78:-12 Kraft • exposed layers/Drawing ink/Soft pencil/Graphite
+Bank Mill -348:-286 202:148 -78:-5 Kraft • exposed layers/Ivory • page/Drawing ink/Soft pencil/Graphite
+Bank Nib -28:30 -272:-328 -78:-1 Kraft • exposed layers/Paper • shadow/Drawing ink/Soft pencil/Graphite
+Bank Pond -105:-14 -267:-349 -78:-13 Kraft • exposed layers/Paper • shadow/Drawing ink/Soft pencil/Graphite
+Bank Portico -262:-79 369:215 -78:-3 Kraft • exposed layers/Ivory • page/Drawing ink/Soft pencil/Graphite
+Bank Press 119:290 74:-78 -78:5 Kraft • exposed layers/Ivory • page/Drawing ink/Soft pencil/Graphite
+Bank Quarry -92:-17 396:334 -78:-6 Kraft • exposed layers/Drawing ink/Soft pencil/Graphite
+Bank Quill 129:183 -129:-185 -78:2 Kraft • exposed layers/Paper • shadow/Drawing ink/Soft pencil/Graphite
+Bank Reed -145:-76 100:-7 -78:-25 Kraft • exposed layers/Drawing ink/Soft pencil/Graphite
+Bank South -251:-144 -252:-353 -78:-9 Kraft • exposed layers/Drawing ink/Soft pencil/Graphite
+Bank Spill -581:-454 -110:-241 -78:-22 Kraft • exposed layers/Paper • shadow/Drawing ink/Soft pencil/Graphite
+Bank Spire 121:187 185:127 -78:10 Kraft • exposed layers/Drawing ink/Soft pencil/Graphite
+Bank West -417:-313 96:-54 -78:-13 Kraft • exposed layers/Paper • shadow/Drawing ink/Soft pencil/Graphite
+Blank page -1800:1800 1800:-1800 -78:-78 White • cut ends
+Cathedral nave -199:-161 44:-12 1:56 Ivory • page/Drawing ink/Paper • shadow/Kraft • exposed layers/Graphite
+Cathedral tower 0 -190:-170 59:38 1:95 Ivory • page/Drawing ink/Kraft • exposed layers/Paper • shadow/Graphite
+Cathedral tower 1 -223:-202 4:-16 1:95 Ivory • page/Drawing ink/Kraft • exposed layers/Paper • shadow/Graphite
+Cathedral tower 2 -158:-137 4:-16 1:95 Ivory • page/Drawing ink/Kraft • exposed layers/Graphite
+Cathedral tower 3 -160:-140 48:27 1:95 Graphite/Drawing ink
+Chapter Kerb 5:161 290:174 5:12 Kraft • exposed layers/Drawing ink/Graphite/Soft pencil/White • cut ends/Paper • shadow/Margin red
+Chapter Page 5:161 290:174 5:11 Ivory • page/Paper • shadow
+Chapter Piers 20:157 275:192 -78:10 Graphite/Drawing ink
+Chapter Ruling 6:160 289:174 6:11 Blue ruling/Graphite/Soft pencil
+Derrick 00 146:218 25:19 4:89 Drawing ink/Kraft • exposed layers/Paper • shadow/Ivory • page
+Derrick 01 -182:-110 62:56 1:86 Drawing ink/Kraft • exposed layers/Paper • shadow/Ivory • page
+Derrick 02 -359:-287 33:27 -14:71 Drawing ink/Kraft • exposed layers/Paper • shadow/Ivory • page
+Derrick 03 -169:-97 -225:-231 -13:72 Drawing ink/Kraft • exposed layers/Paper • shadow/Ivory • page
+Derrick 04 203:275 -216:-222 -9:76 Drawing ink/Kraft • exposed layers/Paper • shadow/Ivory • page
+East arcade 322:560 -26:-38 -78:3 Kraft • exposed layers/Drawing ink/Graphite/Paper • shadow
+Flying graph paper 00 109:129 -49:-77 76:84 White • cut ends/Blue ruling/Drawing ink/Margin red
+Flying graph paper 01 -243:-223 -125:-153 64:72 White • cut ends/Blue ruling/Drawing ink/Margin red
+Flying graph paper 02 -296:-276 190:162 115:123 White • cut ends/Blue ruling/Drawing ink/Margin red
+Flying graph paper 03 244:264 130:102 87:95 White • cut ends/Blue ruling/Drawing ink/Margin red
+Flying graph paper 04 -105:-85 253:225 56:64 White • cut ends/Blue ruling/Drawing ink/Margin red
+Flying graph paper 05 -148:-128 -356:-384 54:62 White • cut ends/Blue ruling/Drawing ink/Margin red
+Flying graph paper 06 22:42 60:32 108:116 White • cut ends/Blue ruling/Drawing ink/Margin red
+Flying graph paper 07 -431:-411 71:43 45:53 White • cut ends/Blue ruling/Drawing ink/Margin red
+Flying graph paper 08 298:318 -140:-168 40:48 White • cut ends/Blue ruling/Drawing ink/Margin red
+Flying graph paper 09 -244:-224 -257:-285 24:32 White • cut ends/Blue ruling/Drawing ink/Margin red
+Fold cables -267:-54 431:353 -40:39 Graphite/Drawing ink
+Fold Kerb -322:7 430:193 -5:11 Kraft • exposed layers/Drawing ink/Graphite/Soft pencil/White • cut ends/Paper • shadow/Margin red
+Fold Page -322:7 430:193 -5:10 Ivory • page/Paper • shadow/White • cut ends
+Fold Piers -320:5 429:212 -88:9 Graphite/Drawing ink
+Fold Ruling -321:6 429:193 -4:10 Blue ruling/Graphite/Soft pencil/Paper • shadow
+Folio Kerb 159:337 146:-145 2:19 Kraft • exposed layers/Drawing ink/Graphite/Soft pencil/White • cut ends/Paper • shadow/Margin red
+Folio open truss 297:318 59:55 14:32 Drawing ink/Graphite
+Folio Page 159:337 146:-145 2:18 Ivory • page/Paper • shadow/White • cut ends
+Folio Piers 173:334 131:-131 -81:18 Graphite/Drawing ink
+Folio Ruling 161:336 143:-144 3:18 Blue ruling/Graphite/Soft pencil/Paper • shadow
+Junction Bind -362:-324 -83:-121 -11:-8 Ivory • page/Paper • shadow/Drawing ink/Kraft • exposed layers/Graphite
+Junction Crown -19:19 319:281 4:7 Ivory • page/Paper • shadow/Drawing ink/Kraft • exposed layers/Graphite
+Junction Mill -334:-296 194:156 -6:-3 Ivory • page/Paper • shadow/Drawing ink/Kraft • exposed layers/Graphite
+Junction Nib -19:19 -281:-319 -2:1 Ivory • page/Paper • shadow/Drawing ink/Kraft • exposed layers/Graphite
+Junction Quill 137:175 -136:-174 1:4 Ivory • page/Paper • shadow/Drawing ink/Kraft • exposed layers/Graphite
+Junction Spire 135:173 175:137 9:12 Ivory • page/Paper • shadow/Drawing ink/Kraft • exposed layers/Graphite
+Margin bluff 00 496:768 140:-156 -78:10 Paper • shadow/Kraft • exposed layers/Drawing ink/Soft pencil/Graphite
+Margin bluff 01 467:716 267:60 -78:-5 Paper • shadow/Kraft • exposed layers/Drawing ink/Soft pencil/Graphite
+Margin bluff 02 454:635 468:186 -78:5 Paper • shadow/Drawing ink/Soft pencil/Graphite
+Margin bluff 03 271:583 585:319 -78:-17 Paper • shadow/Drawing ink/Soft pencil/Graphite
+Margin bluff 04 133:445 645:470 -78:-9 Paper • shadow/Kraft • exposed layers/Drawing ink/Soft pencil/Graphite
+Margin bluff 05 -26:264 746:489 -78:-9 Paper • shadow/Ivory • page/Drawing ink/Soft pencil/Graphite
+Margin bluff 06 -161:36 773:501 -78:-18 Paper • shadow/Kraft • exposed layers/Drawing ink/Soft pencil/Graphite
+Margin bluff 07 -386:-105 786:453 -78:-21 Paper • shadow/Ivory • page/Drawing ink/Soft pencil/Graphite
+Margin bluff 08 -495:-318 646:472 -78:-7 Paper • shadow/Kraft • exposed layers/Drawing ink/Soft pencil/Graphite
+Margin bluff 09 -704:-418 593:336 -78:15 Paper • shadow/Ivory • page/Drawing ink/Soft pencil/Graphite
+Margin bluff 10 -765:-565 427:207 -78:-14 Paper • shadow/Ivory • page/Drawing ink/Soft pencil/Graphite
+Margin bluff 11 -900:-569 312:10 -78:23 Paper • shadow/Ivory • page/Drawing ink/Soft pencil/Graphite
+Margin bluff 12 -860:-618 107:-110 -78:12 Paper • shadow/Ivory • page/Drawing ink/Soft pencil/Graphite
+Margin bluff 13 -831:-633 -52:-253 -78:5 Paper • shadow/Kraft • exposed layers/Drawing ink/Soft pencil/Graphite
+Margin bluff 14 -814:-504 -194:-422 -78:-20 Paper • shadow/Kraft • exposed layers/Drawing ink/Soft pencil/Graphite
+Margin bluff 15 -653:-439 -332:-556 -78:15 Paper • shadow/Kraft • exposed layers/Drawing ink/Soft pencil/Graphite
+Margin bluff 16 -560:-273 -429:-691 -78:12 Paper • shadow/Ivory • page/Drawing ink/Soft pencil/Graphite
+Margin bluff 17 -341:-140 -473:-749 -78:1 Paper • shadow/Ivory • page/Drawing ink/Soft pencil/Graphite
+Margin bluff 18 -165:22 -520:-755 -78:-23 Paper • shadow/Kraft • exposed layers/Drawing ink/Soft pencil/Graphite
+Margin bluff 19 26:200 -546:-713 -78:10 Paper • shadow/Ivory • page/Drawing ink/Soft pencil/Graphite
+Margin bluff 20 117:414 -478:-639 -78:6 Paper • shadow/Drawing ink/Soft pencil/Graphite
+Margin bluff 21 333:507 -365:-531 -78:-22 Paper • shadow/Kraft • exposed layers/Drawing ink/Soft pencil/Graphite
+Margin bluff 22 377:664 -240:-412 -78:-13 Paper • shadow/Ivory • page/Drawing ink/Soft pencil/Graphite
+Margin bluff 23 485:712 -56:-270 -78:13 Paper • shadow/Drawing ink/Soft pencil/Graphite
+Margin Kerb 5:163 -173:-290 -1:4 Kraft • exposed layers/Drawing ink/Graphite/Soft pencil/White • cut ends/Paper • shadow/Margin red
+Margin Page 5:163 -173:-290 -1:3 Ivory • page/Paper • shadow
+Margin Piers 19:159 -190:-274 -84:2 Graphite/Drawing ink
+Margin Ruling 6:162 -174:-289 0:3 Blue ruling/Graphite/Soft pencil
+Minute hand tower 17:41 158:134 -7:88 Ivory • page/Drawing ink/Kraft • exposed layers/Paper • shadow/Graphite
+North arcade 51:289 488:476 -78:3 Kraft • exposed layers/Drawing ink/Graphite/Paper • shadow
+Origami 00 -90:-64 -45:-78 93:100 White • cut ends/Drawing ink/Paper • shadow
+Origami 01 -49:-23 -27:-60 87:94 White • cut ends/Drawing ink/Paper • shadow
+Origami 02 130:156 196:163 110:117 White • cut ends/Drawing ink/Paper • shadow
+Origami 03 -365:-339 -68:-101 79:86 White • cut ends/Drawing ink/Paper • shadow
+Origami 04 33:59 -287:-320 81:88 White • cut ends/Drawing ink/Paper • shadow
+Paper fall 00 -198:-186 -57:-73 -89:1 Ivory • page/Graphite/White • cut ends/Soft pencil/Drawing ink
+Paper fall 01 -115:-103 -226:-242 -103:-13 Ivory • page/Graphite/White • cut ends/Soft pencil/Drawing ink
+Paper fall 02 192:204 -62:-78 -86:4 Ivory • page/Graphite/White • cut ends/Soft pencil/Drawing ink
+Paper fall 03 -177:-165 239:223 -94:-4 Ivory • page/Graphite/White • cut ends/Soft pencil/Drawing ink
+Paper fall 04 40:52 72:56 -96:-6 Ivory • page/Graphite/White • cut ends/Soft pencil/Drawing ink
+Paper fall 05 -368:-356 -38:-54 -104:-14 Ivory • page/Graphite/White • cut ends/Soft pencil/Drawing ink
+Pencil 00 -90:-82 -285:-293 -12:76 Drawing ink/Paper • shadow/Cedar pencil/Soft pencil/Margin red
+Pencil 01 221:229 32:24 32:120 Drawing ink/Paper • shadow/Cedar pencil/Soft pencil/Margin red
+Pencil 02 -177:-169 245:237 39:127 Drawing ink/Paper • shadow/Cedar pencil/Soft pencil/Margin red
+Pencil 03 -401:-393 -189:-197 -16:72 Drawing ink/Paper • shadow/Cedar pencil/Soft pencil/Margin red
+Pencil 04 34:42 -130:-138 -6:82 Drawing ink/Paper • shadow/Cedar pencil/Soft pencil/Margin red
+Skyline cables -89:86 78:-76 -31:51 Graphite/Drawing ink
+Skyline Kerb -126:149 146:-290 -1:22 Kraft • exposed layers/Drawing ink/Graphite/Soft pencil/White • cut ends/Paper • shadow/Margin red
+Skyline open truss -129:-108 -168:-171 8:25 Drawing ink/Graphite
+Skyline Page -126:149 146:-290 -1:21 Ivory • page/Paper • shadow/White • cut ends
+Skyline Piers -124:136 130:-275 -84:20 Graphite/Drawing ink
+Skyline Ruling -125:147 143:-289 0:21 Blue ruling/Graphite/Soft pencil/Paper • shadow
+Solitary arch 00 -189:-153 294:284 -4:27 Kraft • exposed layers/Drawing ink/Graphite
+Solitary arch 01 58:94 -149:-159 -7:24 Kraft • exposed layers/Drawing ink/Graphite
+Solitary arch 02 -218:-182 -296:-306 -10:21 Kraft • exposed layers/Drawing ink/Graphite
+Solitary arch 03 90:126 347:337 -11:20 Kraft • exposed layers/Drawing ink/Graphite
+Solitary arch 04 -389:-353 20:10 -14:17 Kraft • exposed layers/Drawing ink/Graphite
+Spiral Kerb -338:-257 165:-92 -14:-3 Kraft • exposed layers/Drawing ink/Graphite/Soft pencil/White • cut ends/Paper • shadow/Margin red
+Spiral open truss -276:-256 58:54 -15:3 Drawing ink/Graphite
+Spiral Page -338:-257 165:-92 -14:-4 Ivory • page/Paper • shadow/White • cut ends
+Spiral Piers -325:-258 148:-75 -96:-5 Graphite/Drawing ink
+Spiral Ruling -336:-258 164:-89 -13:-4 Blue ruling/Graphite/Soft pencil/Paper • shadow
+Tail Kerb -350:7 -120:-416 -10:6 Kraft • exposed layers/Drawing ink/Graphite/Soft pencil/White • cut ends/Paper • shadow/Margin red
+Tail open truss -299:-278 -229:-233 -7:10 Drawing ink/Graphite
+Tail Page -350:7 -120:-416 -10:5 Ivory • page/Paper • shadow/White • cut ends
+Tail Piers -346:5 -137:-414 -93:4 Graphite/Drawing ink
+Tail Ruling -349:6 -120:-415 -9:5 Blue ruling/Graphite/Soft pencil/Paper • shadow
+Unbuilt companion 45:65 175:155 -6:88 Graphite/Drawing ink
+Unbuilt library 182:228 7:-25 4:86 Paper • shadow/Drawing ink/Kraft • exposed layers/Graphite/Soft pencil
+Underlay Kerb -119:151 290:-145 -8:7 Kraft • exposed layers/Drawing ink/Graphite/Soft pencil/White • cut ends/Paper • shadow/Margin red
+Underlay open truss -90:-69 56:53 -11:7 Drawing ink/Graphite
+Underlay Page -119:151 290:-145 -8:6 Ivory • page/Paper • shadow/White • cut ends
+Underlay Piers -117:138 275:-129 -91:5 Graphite/Drawing ink
+Underlay Ruling -118:150 287:-144 -8:6 Blue ruling/Graphite/Soft pencil/Paper • shadow
+Viaduct Kerb -483:-320 165:-92 -10:2 Kraft • exposed layers/Drawing ink/Graphite/Soft pencil/White • cut ends/Paper • shadow/Margin red
+Viaduct Page -483:-320 165:-92 -10:1 Ivory • page/Paper • shadow
+Viaduct Piers -479:-336 150:-78 -93:0 Graphite/Drawing ink
+Viaduct Ruling -482:-321 164:-91 -9:1 Blue ruling/Graphite/Soft pencil
+West arcade -680:-442 125:113 -78:3 Kraft • exposed layers/Drawing ink/Graphite/Paper • shadow
+West drafting table -424:-378 58:26 -14:68 Paper • shadow/Drawing ink/Kraft • exposed layers/Graphite/Soft pencil

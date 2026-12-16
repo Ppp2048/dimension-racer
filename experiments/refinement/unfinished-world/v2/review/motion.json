@@ -1,0 +1,32 @@
+[
+  {
+    "clip": "Draft flight 00",
+    "target": "Draft_flight_00",
+    "maxTransformDelta": 3.6339281172033346
+  },
+  {
+    "clip": "Draft flight 01",
+    "target": "Draft_flight_01",
+    "maxTransformDelta": 4.3623137793738165
+  },
+  {
+    "clip": "Draft flight 02",
+    "target": "Draft_flight_02",
+    "maxTransformDelta": 5.231782842036051
+  },
+  {
+    "clip": "Draft flight 03",
+    "target": "Draft_flight_03",
+    "maxTransformDelta": 5.014486609589908
+  },
+  {
+    "clip": "Draft flight 04",
+    "target": "Draft_flight_04",
+    "maxTransformDelta": 4.163792847124918
+  },
+  {
+    "clip": "Draft flight 05",
+    "target": "Draft_flight_05",
+    "maxTransformDelta": 4.379527008367936
+  }
+]

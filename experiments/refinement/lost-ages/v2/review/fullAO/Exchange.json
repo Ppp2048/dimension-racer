@@ -1,0 +1,263 @@
+{
+  "720": {
+    "version": "Exchange",
+    "loadMs": 842.9000000059605,
+    "instanceCount": 0,
+    "lods": 0,
+    "frames": 264,
+    "materials": 10,
+    "clips": [
+      [
+        "Saffron standard 00 1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 00 -1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 01 1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 01 -1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 02 1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 02 -1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 03 1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 03 -1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 04 1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 04 -1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 05 1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 05 -1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 06 1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 06 -1",
+        5.0416669845581055
+      ]
+    ],
+    "maps": [
+      {
+        "name": "Ashlar",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "old_sandstone_02_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "old_sandstone_02_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Escarpment",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "marble_cliff_01_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "marble_cliff_01_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Limestone",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      }
+    ],
+    "calls": 1,
+    "triangles": 2,
+    "geometries": 147,
+    "textures": 18,
+    "heap": 155410125,
+    "animationTime": 6.850400000000009,
+    "fps": 59.35109469796889,
+    "avg": 16.848888888888887,
+    "p95": 17.099999999999454,
+    "drawn": 90,
+    "advanced": true
+  },
+  "1080": {
+    "version": "Exchange",
+    "loadMs": 842.9000000059605,
+    "instanceCount": 0,
+    "lods": 0,
+    "frames": 117,
+    "materials": 10,
+    "clips": [
+      [
+        "Saffron standard 00 1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 00 -1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 01 1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 01 -1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 02 1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 02 -1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 03 1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 03 -1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 04 1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 04 -1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 05 1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 05 -1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 06 1",
+        5.0416669845581055
+      ],
+      [
+        "Saffron standard 06 -1",
+        5.0416669845581055
+      ]
+    ],
+    "maps": [
+      {
+        "name": "Ashlar",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "old_sandstone_02_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "old_sandstone_02_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Escarpment",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "marble_cliff_01_normal_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "marble_cliff_01_roughness_1k",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Limestone",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      }
+    ],
+    "calls": 1,
+    "triangles": 2,
+    "geometries": 147,
+    "textures": 18,
+    "heap": 213657432,
+    "animationTime": 3.7070000000000003,
+    "fps": 32.52385082393755,
+    "avg": 30.74666666666667,
+    "p95": 33.90000000000009,
+    "drawn": 90,
+    "advanced": true
+  },
+  "browser": "158.0.8127.108",
+  "readyMs": 2126,
+  "primary": "Avenue",
+  "errors": [],
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

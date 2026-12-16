@@ -1,0 +1,20 @@
+{
+  "texture_set": "Monsoon granite",
+  "material": "GRANITE",
+  "environment": "TROPICAL",
+  "years": 55.0,
+  "assignments": 1,
+  "layers": {
+    "Material Aging": 0,
+    "Granite substrate": 0,
+    "Weathered surface": 1,
+    "Micro scratches": 2,
+    "Impact dents": 1,
+    "Water streaks": 1,
+    "Salt deposits": 2,
+    "Biological growth": 1,
+    "Soil": 2,
+    "Dust": 1
+  },
+  "director_registered": true
+}

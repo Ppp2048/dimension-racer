@@ -1,0 +1,90 @@
+{
+  "nodes": {
+    "Sun": [
+      0,
+      128,
+      6
+    ],
+    "West": [
+      -184,
+      -10,
+      1
+    ],
+    "Delta": [
+      -41,
+      -169,
+      -4
+    ],
+    "East": [
+      203,
+      14,
+      3
+    ],
+    "Well": [
+      12,
+      -33,
+      0
+    ]
+  },
+  "edges": [
+    {
+      "name": "Pilgrim",
+      "start": "Well N",
+      "end": "Sun S",
+      "first": 0,
+      "last": 155
+    },
+    {
+      "name": "Quarry",
+      "start": "West E",
+      "end": "Well W",
+      "first": 156,
+      "last": 342
+    },
+    {
+      "name": "Oasis",
+      "start": "Well S",
+      "end": "Delta N",
+      "first": 343,
+      "last": 478
+    },
+    {
+      "name": "High pass",
+      "start": "Sun W",
+      "end": "West N",
+      "first": 479,
+      "last": 842
+    },
+    {
+      "name": "Kingsway",
+      "start": "Sun E",
+      "end": "East N",
+      "first": 843,
+      "last": 1174
+    },
+    {
+      "name": "Switchback",
+      "start": "West S",
+      "end": "Delta W",
+      "first": 1175,
+      "last": 1557
+    },
+    {
+      "name": "Floodplain",
+      "start": "Delta E",
+      "end": "East S",
+      "first": 1558,
+      "last": 1920
+    },
+    {
+      "name": "Spine",
+      "start": "Well E",
+      "end": "East W",
+      "first": 1921,
+      "last": 2111
+    }
+  ],
+  "sockets": 16,
+  "independentCycles": 4,
+  "allSpansOnLoops": true
+}

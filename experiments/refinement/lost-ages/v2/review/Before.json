@@ -1,0 +1,93 @@
+{
+  "720": {
+    "version": "Before",
+    "loadMs": 532.8999999761581,
+    "instanceCount": 0,
+    "lods": 0,
+    "frames": 266,
+    "materials": 6,
+    "clips": [],
+    "maps": [
+      {
+        "name": "Ashlar",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Escarpment",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Limestone",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      }
+    ],
+    "calls": 1,
+    "triangles": 2,
+    "geometries": 68,
+    "textures": 11,
+    "heap": 137078432,
+    "animationTime": 6.37990000000001,
+    "fps": 60.00400026668446,
+    "avg": 16.665555555555553,
+    "p95": 16.899999999999636,
+    "drawn": 90,
+    "advanced": true
+  },
+  "1080": {
+    "version": "Before",
+    "loadMs": 532.8999999761581,
+    "instanceCount": 0,
+    "lods": 0,
+    "frames": 121,
+    "materials": 6,
+    "clips": [],
+    "maps": [
+      {
+        "name": "Ashlar",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Escarpment",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      },
+      {
+        "name": "Limestone",
+        "width": 1024,
+        "height": 1024,
+        "compressed": false,
+        "mipBytes": 0
+      }
+    ],
+    "calls": 1,
+    "triangles": 2,
+    "geometries": 68,
+    "textures": 11,
+    "heap": 135492983,
+    "animationTime": 3.5038,
+    "fps": 36.48155654641265,
+    "avg": 27.41111111111111,
+    "p95": 33.70000000000027,
+    "drawn": 90,
+    "advanced": true
+  },
+  "browser": "158.0.8127.108",
+  "readyMs": 1304,
+  "primary": "Avenue",
+  "errors": [],
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

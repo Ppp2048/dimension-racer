@@ -1,0 +1,62 @@
+Beacon Basalt -108:-73 25:-6 39:55 Basalt
+Beacon Concrete -104:-82 19:-3 -33:34 Concrete
+Beacon Metal -99:-87 17:-1 -31:27 Metal
+Bypass Asphalt -25:208 245:75 7:15 Asphalt
+Bypass Concrete -25:208 245:75 6:15 Concrete
+Bypass Metal -25:208 245:75 4:16 Metal
+Bypass Paint -25:207 244:75 7:15 Paint
+Bypass Signal -25:207 244:83 8:16 Signal
+Drift field Basalt -282:313 274:-287 -101:-20 Basalt
+Drop Asphalt -264:-9 37:-204 -1:13 Asphalt
+Drop Concrete -264:-9 37:-204 -2:13 Concrete
+Drop Metal -264:-9 37:-204 -4:14 Metal
+Drop Paint -264:-9 37:-203 -1:13 Paint
+Drop Signal -264:-9 32:-203 0:14 Signal
+Endplates Basalt -71:82 337:207 -69:60 Basalt
+Exchanges Asphalt -228:211 193:-207 0:13 Asphalt
+Exchanges Concrete -228:211 193:-207 1:13 Concrete
+Exchanges Metal -228:211 193:-207 1:14 Metal
+Hanging gardens Basalt -166:193 172:-140 -87:68 Basalt
+Horizon Basalt -515:548 550:-525 -158:36 Basalt
+Overpass Asphalt -210:193 129:40 10:20 Asphalt
+Overpass Concrete -210:193 129:40 9:20 Concrete
+Overpass Metal -210:193 129:40 7:21 Metal
+Overpass Paint -210:193 128:41 10:20 Paint
+Overpass Signal -210:188 129:41 11:21 Signal
+Pylon gardens Basalt -273:-153 187:80 -64:65 Basalt
+Pylon gardens Concrete -291:-68 184:58 -37:72 Concrete
+Refraction Asphalt -59:48 175:-189 0:7 Asphalt
+Refraction Concrete -59:48 175:-189 0:7 Concrete
+Refraction Metal -59:48 175:-189 -2:8 Metal
+Refraction Paint -59:47 175:-189 0:7 Paint
+Refraction Signal -59:47 164:-189 1:8 Signal
+Relics Basalt -202:112 197:-189 0:61 Basalt
+Relics Prism -148:215 107:-150 -39:81 Prism
+Relics Signal -148:74 107:-37 17:81 Signal
+Residuals Basalt -345:342 314:-276 -136:113 Basalt
+Shards Basalt -77:246 173:-150 -9:77 Basalt
+Shards Signal -72:240 147:-147 -8:69 Signal
+Shear Asphalt 9:258 57:-224 1:10 Asphalt
+Shear Concrete 9:258 57:-224 0:10 Concrete
+Shear Metal 9:258 57:-224 -2:11 Metal
+Shear Paint 9:257 57:-224 1:10 Paint
+Shear Signal 14:258 57:-224 2:11 Signal
+Spandrels Concrete -268:-81 98:85 -10:74 Concrete
+Spandrels Metal -263:-85 95:89 -9:70 Metal
+Spire Basalt 117:149 -64:-98 55:71 Basalt
+Spire Concrete 122:144 -69:-91 -33:50 Concrete
+Spire Metal 127:139 -70:-90 -31:43 Metal
+Splinters Basalt -67:152 82:-72 -24:68 Basalt
+Stack Basalt 65:91 187:162 43:59 Basalt
+Stack Concrete 67:85 183:165 -33:38 Concrete
+Stack Metal 71:81 182:166 -31:31 Metal
+Vault Asphalt -225:-43 224:55 7:15 Asphalt
+Vault Concrete -225:-43 224:55 6:15 Concrete
+Vault Metal -225:-43 224:55 4:16 Metal
+Vault Paint -224:-43 224:55 7:15 Paint
+Vault Signal -225:-54 224:55 8:16 Signal
+Water Water -169:153 124:-147 -84:51 Water
+West Citadel Basalt -181:-122 171:117 -79:12 Basalt
+West Citadel Concrete -273:-73 160:34 -42:78 Concrete
+West Citadel Metal -269:-77 158:88 -39:71 Metal
+West Citadel Prism -161:-139 155:135 76:114 Prism
