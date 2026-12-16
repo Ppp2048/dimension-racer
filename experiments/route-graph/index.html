@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c1019">
+  <title>Route Lab · Dimension Racer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M1 28 15 4h26l-4 7H19L9 28zm12 0 8-14h14l-4 7h-6l-4 7z" fill="currentColor"/></svg>DIMENSION RACER</div>
+    <h1>Route Lab</h1>
+    <form id="seeding">
+      <label>Seed <input id="seed" aria-label="Seed" type="text" inputmode="numeric" required maxlength="10" pattern="[0-9]+" value="2048"></label>
+      <button type="button" id="shuffle" title="Random seed" aria-label="Random seed" data-icon="dice"></button>
+      <button class="action" data-icon="refresh">Generate</button>
+    </form>
+  </header>
+  <main>
+    <section id="map" aria-label="Network map">
+      <div id="viewport"></div>
+      <div class="switch"><button id="plan" data-icon="plan" aria-pressed="true">2D</button><button id="orbit" data-icon="cube" aria-pressed="false">3D</button></div>
+      <div id="zoom">
+        <button id="plus" title="Zoom in" aria-label="Zoom in" data-icon="plus"></button>
+        <button id="minus" title="Zoom out" aria-label="Zoom out" data-icon="minus"></button>
+        <button id="fit" title="Fit network" aria-label="Fit network" data-icon="fit"></button>
+      </div>
+      <div class="legend"><span><i class="line"></i>Road</span><span><i class="dot"></i>Junction</span><span><i class="dash"></i>Portal</span><span><i class="ring"></i>Selected</span></div>
+      <button id="motion" title="Pause flow" aria-label="Pause flow" data-icon="pause"></button>
+    </section>
+    <aside>
+      <div class="summary">
+        <div class="row"><h2>Network</h2><span id="valid" role="status"></span></div>
+        <div id="stats"></div>
+      </div>
+      <div class="worlds"><h3>Dimensions</h3><div id="worlds"></div></div>
+      <div id="selection" aria-live="polite"></div>
+      <button id="export" data-icon="export">Export graph JSON</button>
+    </aside>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

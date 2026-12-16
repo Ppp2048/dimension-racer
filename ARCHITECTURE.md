@@ -12,7 +12,7 @@ The initial experience targets single-player gameplay. Phone-based companion con
 - Language: TypeScript
 - Build tool: Vite
 - 3D rendering: Three.js
-- Physics: Rapier 3D (under evaluation)
+- Physics: Rapier and Jolt (under evaluation)
 - 3D authoring: Blender
 - Asset format: GLB / glTF
 - Geometry optimization: Meshopt
@@ -57,6 +57,8 @@ Performance objectives:
 These are provisional targets and must be validated through Phase 2.
 
 ## 6. Project Structure
+
+The following is the proposed production layout. The isolated [Phase 2 graph](docs/ROUTE_GRAPH.md) lives under `experiments/route-graph/`. Its plain TypeScript data flows into the Three.js viewer and can supply identical replay inputs to future physics adapters.
 
 src/
 - app/

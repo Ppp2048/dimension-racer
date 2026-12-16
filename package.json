@@ -6,7 +6,10 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "playwright test",
+    "test": "npm run test:routes && playwright test",
+    "test:routes": "tsc -p experiments/route-graph && node --test experiments/route-graph/graph.test.mjs",
+    "dev:routes": "vite --config experiments/route-graph/vite.config.mjs --host 127.0.0.1 --port 5194 --strictPort",
+    "build:routes": "tsc -p experiments/route-graph && vite build --config experiments/route-graph/vite.config.mjs",
     "test:headed": "playwright test --headed",
     "assets:setup": "node tools/setup-assets.mjs",
     "assets:check": "node tools/check-assets.mjs"
