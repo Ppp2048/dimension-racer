@@ -1,0 +1,36 @@
+{
+  "collections": {
+    "01 Roads / Skyline": 4,
+    "01 Roads / Margin": 4,
+    "01 Roads / Underlay": 4,
+    "01 Roads / Folio": 4,
+    "01 Roads / Chapter": 4,
+    "01 Roads / Fold": 4,
+    "01 Roads / Viaduct": 4,
+    "01 Roads / Spiral": 4,
+    "01 Roads / Tail": 4,
+    "02 Junctions": 6,
+    "03 Bridge kits": 7,
+    "04 Cut paper canyon": 47,
+    "05 Architecture": 14,
+    "06 Loose paper and pencils": 26,
+    "07 Works in progress": 8,
+    "08 Reserve guides": 2,
+    "09 Views and lights": 12
+  },
+  "meshes": 144,
+  "sharedMeshes": [
+    "Cathedral tower 0",
+    "Derrick 00",
+    "Flying graph paper 00",
+    "Origami 00",
+    "Paper fall 00",
+    "Pencil 00",
+    "Skyline open truss",
+    "Solitary arch 00",
+    "Unbuilt library",
+    "West arcade"
+  ],
+  "maxBoundsDeltaMetres": 3.0517578125e-05,
+  "materialDifferences": []
+}

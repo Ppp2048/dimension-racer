@@ -1,0 +1,4743 @@
+{
+  "actions": [],
+  "blender": {
+    "background": true,
+    "build_hash": "5f2fd03c4701",
+    "version": "5.2.5 LTS",
+    "version_tuple": [
+      5,
+      2,
+      5
+    ]
+  },
+  "hard_gate_pass": true,
+  "input": "experiments/environments/glitched-reality/Glitched.glb",
+  "issues": [],
+  "material_details": [
+    {
+      "image_texture_nodes": 1,
+      "images": [
+        "Tarmac"
+      ],
+      "name": "Asphalt",
+      "node_count": 5,
+      "use_nodes": true
+    },
+    {
+      "image_texture_nodes": 1,
+      "images": [
+        "Gneiss"
+      ],
+      "name": "Basalt",
+      "node_count": 5,
+      "use_nodes": true
+    },
+    {
+      "image_texture_nodes": 1,
+      "images": [
+        "Concrete"
+      ],
+      "name": "Concrete",
+      "node_count": 5,
+      "use_nodes": true
+    },
+    {
+      "image_texture_nodes": 0,
+      "images": [],
+      "name": "Metal",
+      "node_count": 3,
+      "use_nodes": true
+    },
+    {
+      "image_texture_nodes": 1,
+      "images": [
+        "Tarmac"
+      ],
+      "name": "Paint",
+      "node_count": 5,
+      "use_nodes": true
+    },
+    {
+      "image_texture_nodes": 0,
+      "images": [],
+      "name": "Prism",
+      "node_count": 4,
+      "use_nodes": true
+    },
+    {
+      "image_texture_nodes": 0,
+      "images": [],
+      "name": "Signal",
+      "node_count": 3,
+      "use_nodes": true
+    },
+    {
+      "image_texture_nodes": 0,
+      "images": [],
+      "name": "Water",
+      "node_count": 4,
+      "use_nodes": true
+    }
+  ],
+  "materials": [
+    "Asphalt",
+    "Basalt",
+    "Concrete",
+    "Metal",
+    "Paint",
+    "Prism",
+    "Signal",
+    "Water"
+  ],
+  "meshes": [
+    {
+      "boundary_edges": 312,
+      "connected_components": 78,
+      "data_name": "Beacon Basalt",
+      "degenerate_faces": 0,
+      "edges": 390,
+      "flat_polygons": 152,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Basalt"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Beacon Basalt",
+      "non_manifold_edges": 312,
+      "polygons": 156,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.025641,
+      "smooth_polygons": 4,
+      "source_polygons": 156,
+      "source_vertices": 312,
+      "triangles": 156,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 312,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -108.487694,
+          -5.716176,
+          38.525002
+        ],
+        [
+          -73.213631,
+          24.768568,
+          54.715
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 3360,
+      "connected_components": 780,
+      "data_name": "Beacon Concrete",
+      "degenerate_faces": 0,
+      "edges": 4380,
+      "flat_polygons": 1504,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Concrete"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Beacon Concrete",
+      "non_manifold_edges": 3360,
+      "polygons": 1800,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.164444,
+      "smooth_polygons": 296,
+      "source_polygons": 1800,
+      "source_vertices": 3360,
+      "triangles": 1800,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 3360,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -103.620003,
+          -2.62,
+          -32.615002
+        ],
+        [
+          -82.379997,
+          18.620001,
+          34.084999
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 768,
+      "connected_components": 192,
+      "data_name": "Beacon Metal",
+      "degenerate_faces": 0,
+      "edges": 960,
+      "flat_polygons": 384,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Metal"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Beacon Metal",
+      "non_manifold_edges": 768,
+      "polygons": 384,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.0,
+      "smooth_polygons": 0,
+      "source_polygons": 384,
+      "source_vertices": 768,
+      "triangles": 384,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 768,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -98.580002,
+          -1.38,
+          -31.040001
+        ],
+        [
+          -87.419998,
+          17.379999,
+          27.040001
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 492,
+      "connected_components": 123,
+      "data_name": "Bypass Asphalt",
+      "degenerate_faces": 0,
+      "edges": 615,
+      "flat_polygons": 34,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Asphalt"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Bypass Asphalt",
+      "non_manifold_edges": 492,
+      "polygons": 246,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.861789,
+      "smooth_polygons": 212,
+      "source_polygons": 246,
+      "source_vertices": 492,
+      "triangles": 246,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 492,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -25.0,
+          75.0,
+          7.0
+        ],
+        [
+          207.899994,
+          244.94928,
+          14.585426
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 2952,
+      "connected_components": 738,
+      "data_name": "Bypass Concrete",
+      "degenerate_faces": 0,
+      "edges": 3690,
+      "flat_polygons": 1263,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Concrete"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Bypass Concrete",
+      "non_manifold_edges": 2952,
+      "polygons": 1476,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.144309,
+      "smooth_polygons": 213,
+      "source_polygons": 1476,
+      "source_vertices": 2952,
+      "triangles": 1476,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 2952,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -25.0,
+          75.0,
+          6.28
+        ],
+        [
+          208.0,
+          245.049286,
+          14.835426
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 26988,
+      "connected_components": 6747,
+      "data_name": "Bypass Metal",
+      "degenerate_faces": 0,
+      "edges": 33735,
+      "flat_polygons": 12593,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Metal"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Bypass Metal",
+      "non_manifold_edges": 26988,
+      "polygons": 13494,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.06677,
+      "smooth_polygons": 901,
+      "source_polygons": 13494,
+      "source_vertices": 26988,
+      "triangles": 13494,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 26988,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -25.105,
+          74.951851,
+          4.285
+        ],
+        [
+          208.0,
+          245.049286,
+          15.680465
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 2132,
+      "connected_components": 533,
+      "data_name": "Bypass Paint",
+      "degenerate_faces": 0,
+      "edges": 2665,
+      "flat_polygons": 684,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Paint"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Bypass Paint",
+      "non_manifold_edges": 2132,
+      "polygons": 1066,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.358349,
+      "smooth_polygons": 382,
+      "source_polygons": 1066,
+      "source_vertices": 2132,
+      "triangles": 1066,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 2132,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -25.0,
+          75.0,
+          7.013
+        ],
+        [
+          207.279999,
+          244.329285,
+          14.603427
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 1488,
+      "connected_components": 372,
+      "data_name": "Bypass Signal",
+      "degenerate_faces": 0,
+      "edges": 1860,
+      "flat_polygons": 744,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Signal"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Bypass Signal",
+      "non_manifold_edges": 1488,
+      "polygons": 744,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.0,
+      "smooth_polygons": 0,
+      "source_polygons": 744,
+      "source_vertices": 1488,
+      "triangles": 744,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 1488,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -25.038483,
+          83.087585,
+          7.890004
+        ],
+        [
+          207.276611,
+          244.471085,
+          15.562669
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 5152,
+      "connected_components": 1196,
+      "data_name": "Drift field Basalt",
+      "degenerate_faces": 0,
+      "edges": 6716,
+      "flat_polygons": 2640,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Basalt"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Drift field Basalt",
+      "non_manifold_edges": 5152,
+      "polygons": 2760,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.043478,
+      "smooth_polygons": 120,
+      "source_polygons": 2760,
+      "source_vertices": 5152,
+      "triangles": 2760,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 5152,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -281.875244,
+          -286.905426,
+          -101.199699
+        ],
+        [
+          312.885529,
+          274.10788,
+          -20.192291
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 600,
+      "connected_components": 150,
+      "data_name": "Drop Asphalt",
+      "degenerate_faces": 0,
+      "edges": 750,
+      "flat_polygons": 82,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Asphalt"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Drop Asphalt",
+      "non_manifold_edges": 600,
+      "polygons": 300,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.726667,
+      "smooth_polygons": 218,
+      "source_polygons": 300,
+      "source_vertices": 600,
+      "triangles": 300,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 600,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -264.153534,
+          -203.899994,
+          -1.185128
+        ],
+        [
+          -9.0,
+          37.0,
+          13.0
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 3600,
+      "connected_components": 900,
+      "data_name": "Drop Concrete",
+      "degenerate_faces": 0,
+      "edges": 4500,
+      "flat_polygons": 1573,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Concrete"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Drop Concrete",
+      "non_manifold_edges": 3600,
+      "polygons": 1800,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.126111,
+      "smooth_polygons": 227,
+      "source_polygons": 1800,
+      "source_vertices": 3600,
+      "triangles": 1800,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 3600,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -264.25351,
+          -204.0,
+          -1.905128
+        ],
+        [
+          -9.0,
+          37.0,
+          13.25
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 32880,
+      "connected_components": 8220,
+      "data_name": "Drop Metal",
+      "degenerate_faces": 0,
+      "edges": 41100,
+      "flat_polygons": 15400,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Metal"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Drop Metal",
+      "non_manifold_edges": 32880,
+      "polygons": 16440,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.06326,
+      "smooth_polygons": 1040,
+      "source_polygons": 16440,
+      "source_vertices": 32880,
+      "triangles": 16440,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 32880,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -264.25351,
+          -204.0,
+          -3.900128
+        ],
+        [
+          -8.895,
+          37.048363,
+          14.090596
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 2600,
+      "connected_components": 650,
+      "data_name": "Drop Paint",
+      "degenerate_faces": 0,
+      "edges": 3250,
+      "flat_polygons": 894,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Paint"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Drop Paint",
+      "non_manifold_edges": 2600,
+      "polygons": 1300,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.312308,
+      "smooth_polygons": 406,
+      "source_polygons": 1300,
+      "source_vertices": 2600,
+      "triangles": 1300,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 2600,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -263.5336,
+          -203.279999,
+          -1.172128
+        ],
+        [
+          -9.0,
+          37.0,
+          13.018
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 1824,
+      "connected_components": 456,
+      "data_name": "Drop Signal",
+      "degenerate_faces": 0,
+      "edges": 2280,
+      "flat_polygons": 912,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Signal"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Drop Signal",
+      "non_manifold_edges": 1824,
+      "polygons": 912,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.0,
+      "smooth_polygons": 0,
+      "source_polygons": 912,
+      "source_vertices": 1824,
+      "triangles": 912,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 1824,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -263.804871,
+          -203.494476,
+          -0.289832
+        ],
+        [
+          -8.960161,
+          31.674351,
+          13.971902
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 11760,
+      "connected_components": 2730,
+      "data_name": "Endplates Basalt",
+      "degenerate_faces": 0,
+      "edges": 15330,
+      "flat_polygons": 4597,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Basalt"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Endplates Basalt",
+      "non_manifold_edges": 11760,
+      "polygons": 6300,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.270317,
+      "smooth_polygons": 1703,
+      "source_polygons": 6300,
+      "source_vertices": 11760,
+      "triangles": 6300,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 11760,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -71.084129,
+          206.950729,
+          -68.625732
+        ],
+        [
+          81.911003,
+          336.845032,
+          60.142689
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 96,
+      "connected_components": 24,
+      "data_name": "Exchanges Asphalt",
+      "degenerate_faces": 0,
+      "edges": 120,
+      "flat_polygons": 48,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Asphalt"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Exchanges Asphalt",
+      "non_manifold_edges": 96,
+      "polygons": 48,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.0,
+      "smooth_polygons": 0,
+      "source_polygons": 48,
+      "source_vertices": 96,
+      "triangles": 48,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 96,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -228.0,
+          -207.0,
+          0.18
+        ],
+        [
+          211.0,
+          193.0,
+          13.0
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 672,
+      "connected_components": 168,
+      "data_name": "Exchanges Concrete",
+      "degenerate_faces": 0,
+      "edges": 840,
+      "flat_polygons": 336,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Concrete"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Exchanges Concrete",
+      "non_manifold_edges": 672,
+      "polygons": 336,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.0,
+      "smooth_polygons": 0,
+      "source_polygons": 336,
+      "source_vertices": 672,
+      "triangles": 336,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 672,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -228.0,
+          -207.0,
+          0.99
+        ],
+        [
+          211.0,
+          193.0,
+          13.45
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 672,
+      "connected_components": 168,
+      "data_name": "Exchanges Metal",
+      "degenerate_faces": 0,
+      "edges": 840,
+      "flat_polygons": 336,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Metal"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Exchanges Metal",
+      "non_manifold_edges": 672,
+      "polygons": 336,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.0,
+      "smooth_polygons": 0,
+      "source_polygons": 336,
+      "source_vertices": 672,
+      "triangles": 336,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 672,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -228.0,
+          -207.0,
+          1.44
+        ],
+        [
+          211.0,
+          193.0,
+          14.1
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 56592,
+      "connected_components": 13230,
+      "data_name": "Hanging gardens Basalt",
+      "degenerate_faces": 0,
+      "edges": 73494,
+      "flat_polygons": 25111,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Basalt"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Hanging gardens Basalt",
+      "non_manifold_edges": 56592,
+      "polygons": 30132,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.166633,
+      "smooth_polygons": 5021,
+      "source_polygons": 30132,
+      "source_vertices": 56592,
+      "triangles": 30132,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 56592,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -165.851089,
+          -139.543823,
+          -86.85215
+        ],
+        [
+          192.576187,
+          172.347794,
+          67.929291
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 24640,
+      "connected_components": 5720,
+      "data_name": "Horizon Basalt",
+      "degenerate_faces": 0,
+      "edges": 32120,
+      "flat_polygons": 9369,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Basalt"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Horizon Basalt",
+      "non_manifold_edges": 24640,
+      "polygons": 13200,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.290227,
+      "smooth_polygons": 3831,
+      "source_polygons": 13200,
+      "source_vertices": 24640,
+      "triangles": 13200,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 24640,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -514.779968,
+          -524.859131,
+          -158.344101
+        ],
+        [
+          548.480896,
+          550.41394,
+          35.854721
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 616,
+      "connected_components": 154,
+      "data_name": "Overpass Asphalt",
+      "degenerate_faces": 0,
+      "edges": 770,
+      "flat_polygons": 88,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Asphalt"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Overpass Asphalt",
+      "non_manifold_edges": 616,
+      "polygons": 308,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.714286,
+      "smooth_polygons": 220,
+      "source_polygons": 308,
+      "source_vertices": 616,
+      "triangles": 308,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 616,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -210.0,
+          40.099998,
+          10.0
+        ],
+        [
+          193.0,
+          128.946152,
+          19.563627
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 3696,
+      "connected_components": 924,
+      "data_name": "Overpass Concrete",
+      "degenerate_faces": 0,
+      "edges": 4620,
+      "flat_polygons": 1597,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Concrete"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Overpass Concrete",
+      "non_manifold_edges": 3696,
+      "polygons": 1848,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.135823,
+      "smooth_polygons": 251,
+      "source_polygons": 1848,
+      "source_vertices": 3696,
+      "triangles": 1848,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 3696,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -210.0,
+          40.0,
+          9.28
+        ],
+        [
+          193.0,
+          129.046143,
+          19.813627
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 33764,
+      "connected_components": 8441,
+      "data_name": "Overpass Metal",
+      "degenerate_faces": 0,
+      "edges": 42205,
+      "flat_polygons": 15861,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Metal"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Overpass Metal",
+      "non_manifold_edges": 33764,
+      "polygons": 16882,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.060479,
+      "smooth_polygons": 1021,
+      "source_polygons": 16882,
+      "source_vertices": 33764,
+      "triangles": 16882,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 33764,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -210.104996,
+          40.0,
+          7.285
+        ],
+        [
+          193.046097,
+          129.046143,
+          20.65855
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 2672,
+      "connected_components": 668,
+      "data_name": "Overpass Paint",
+      "degenerate_faces": 0,
+      "edges": 3340,
+      "flat_polygons": 924,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Paint"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Overpass Paint",
+      "non_manifold_edges": 2672,
+      "polygons": 1336,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.308383,
+      "smooth_polygons": 412,
+      "source_polygons": 1336,
+      "source_vertices": 2672,
+      "triangles": 1336,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 2672,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -210.0,
+          40.720001,
+          10.013
+        ],
+        [
+          193.0,
+          128.326141,
+          19.581629
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 1872,
+      "connected_components": 468,
+      "data_name": "Overpass Signal",
+      "degenerate_faces": 0,
+      "edges": 2340,
+      "flat_polygons": 936,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Signal"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Overpass Signal",
+      "non_manifold_edges": 1872,
+      "polygons": 936,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.0,
+      "smooth_polygons": 0,
+      "source_polygons": 936,
+      "source_vertices": 1872,
+      "triangles": 936,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 1872,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -210.055939,
+          40.505863,
+          10.9044
+        ],
+        [
+          187.503952,
+          128.54097,
+          20.553064
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 18864,
+      "connected_components": 4410,
+      "data_name": "Pylon gardens Basalt",
+      "degenerate_faces": 0,
+      "edges": 24498,
+      "flat_polygons": 7555,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Basalt"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Pylon gardens Basalt",
+      "non_manifold_edges": 18864,
+      "polygons": 10044,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.24781,
+      "smooth_polygons": 2489,
+      "source_polygons": 10044,
+      "source_vertices": 18864,
+      "triangles": 10044,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 18864,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -273.266266,
+          80.010162,
+          -63.801727
+        ],
+        [
+          -153.376892,
+          186.849808,
+          64.869949
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 10976,
+      "connected_components": 2548,
+      "data_name": "Pylon gardens Concrete",
+      "degenerate_faces": 0,
+      "edges": 14308,
+      "flat_polygons": 5798,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Concrete"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Pylon gardens Concrete",
+      "non_manifold_edges": 10976,
+      "polygons": 5880,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.013946,
+      "smooth_polygons": 82,
+      "source_polygons": 5880,
+      "source_vertices": 10976,
+      "triangles": 5880,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 10976,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -290.772064,
+          57.773285,
+          -36.532719
+        ],
+        [
+          -67.573891,
+          184.5,
+          71.849998
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 576,
+      "connected_components": 144,
+      "data_name": "Refraction Asphalt",
+      "degenerate_faces": 0,
+      "edges": 720,
+      "flat_polygons": 151,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Asphalt"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Refraction Asphalt",
+      "non_manifold_edges": 576,
+      "polygons": 288,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.475694,
+      "smooth_polygons": 137,
+      "source_polygons": 288,
+      "source_vertices": 576,
+      "triangles": 288,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 576,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -59.127522,
+          -189.0,
+          0.305447
+        ],
+        [
+          47.889347,
+          175.0,
+          7.0
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 3456,
+      "connected_components": 864,
+      "data_name": "Refraction Concrete",
+      "degenerate_faces": 0,
+      "edges": 4320,
+      "flat_polygons": 1577,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Concrete"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Refraction Concrete",
+      "non_manifold_edges": 3456,
+      "polygons": 1728,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.087384,
+      "smooth_polygons": 151,
+      "source_polygons": 1728,
+      "source_vertices": 3456,
+      "triangles": 1728,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 3456,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -59.227512,
+          -189.0,
+          -0.414553
+        ],
+        [
+          47.98933,
+          175.0,
+          7.25
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 31560,
+      "connected_components": 7890,
+      "data_name": "Refraction Metal",
+      "degenerate_faces": 0,
+      "edges": 39450,
+      "flat_polygons": 15097,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Metal"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Refraction Metal",
+      "non_manifold_edges": 31560,
+      "polygons": 15780,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.043283,
+      "smooth_polygons": 683,
+      "source_polygons": 15780,
+      "source_vertices": 31560,
+      "triangles": 15780,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 31560,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -59.227512,
+          -189.104996,
+          -2.409553
+        ],
+        [
+          47.98933,
+          175.048721,
+          8.092835
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 2496,
+      "connected_components": 624,
+      "data_name": "Refraction Paint",
+      "degenerate_faces": 0,
+      "edges": 3120,
+      "flat_polygons": 1024,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Paint"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Refraction Paint",
+      "non_manifold_edges": 2496,
+      "polygons": 1248,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.179487,
+      "smooth_polygons": 224,
+      "source_polygons": 1248,
+      "source_vertices": 2496,
+      "triangles": 1248,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 2496,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -58.507584,
+          -189.0,
+          0.318447
+        ],
+        [
+          47.269432,
+          175.0,
+          7.018
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 1728,
+      "connected_components": 432,
+      "data_name": "Refraction Signal",
+      "degenerate_faces": 0,
+      "edges": 2160,
+      "flat_polygons": 864,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Signal"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Refraction Signal",
+      "non_manifold_edges": 1728,
+      "polygons": 864,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.0,
+      "smooth_polygons": 0,
+      "source_polygons": 864,
+      "source_vertices": 1728,
+      "triangles": 864,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 1728,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -58.778988,
+          -188.980042,
+          1.195525
+        ],
+        [
+          47.432056,
+          164.395935,
+          7.954089
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 4032,
+      "connected_components": 936,
+      "data_name": "Relics Basalt",
+      "degenerate_faces": 0,
+      "edges": 5256,
+      "flat_polygons": 1642,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Basalt"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Relics Basalt",
+      "non_manifold_edges": 4032,
+      "polygons": 2160,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.239815,
+      "smooth_polygons": 518,
+      "source_polygons": 2160,
+      "source_vertices": 4032,
+      "triangles": 2160,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 4032,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -202.0755,
+          -188.907379,
+          -0.286561
+        ],
+        [
+          111.606827,
+          197.401627,
+          61.116386
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 492,
+      "connected_components": 140,
+      "data_name": "Relics Prism",
+      "degenerate_faces": 0,
+      "edges": 564,
+      "flat_polygons": 128,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Prism"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Relics Prism",
+      "non_manifold_edges": 492,
+      "polygons": 212,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.396226,
+      "smooth_polygons": 84,
+      "source_polygons": 212,
+      "source_vertices": 492,
+      "triangles": 212,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 492,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -147.627396,
+          -149.660248,
+          -39.0
+        ],
+        [
+          215.0,
+          106.964272,
+          81.0
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 1440,
+      "connected_components": 360,
+      "data_name": "Relics Signal",
+      "degenerate_faces": 0,
+      "edges": 1800,
+      "flat_polygons": 670,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Signal"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Relics Signal",
+      "non_manifold_edges": 1440,
+      "polygons": 720,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.069444,
+      "smooth_polygons": 50,
+      "source_polygons": 720,
+      "source_vertices": 1440,
+      "triangles": 720,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 1440,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -147.657166,
+          -36.997543,
+          17.429974
+        ],
+        [
+          73.71373,
+          106.992592,
+          81.012894
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 39240,
+      "connected_components": 9576,
+      "data_name": "Residuals Basalt",
+      "degenerate_faces": 0,
+      "edges": 49752,
+      "flat_polygons": 19170,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Basalt"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Residuals Basalt",
+      "non_manifold_edges": 39240,
+      "polygons": 20088,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.045699,
+      "smooth_polygons": 918,
+      "source_polygons": 20088,
+      "source_vertices": 39240,
+      "triangles": 20088,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 39240,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -345.374695,
+          -276.026184,
+          -136.153748
+        ],
+        [
+          342.459991,
+          313.505524,
+          113.014397
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 5376,
+      "connected_components": 1248,
+      "data_name": "Shards Basalt",
+      "degenerate_faces": 0,
+      "edges": 7008,
+      "flat_polygons": 2728,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Basalt"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Shards Basalt",
+      "non_manifold_edges": 5376,
+      "polygons": 2880,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.052778,
+      "smooth_polygons": 152,
+      "source_polygons": 2880,
+      "source_vertices": 5376,
+      "triangles": 2880,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 5376,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -77.062714,
+          -150.25679,
+          -9.209
+        ],
+        [
+          246.426865,
+          172.664261,
+          76.758667
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 288,
+      "connected_components": 72,
+      "data_name": "Shards Signal",
+      "degenerate_faces": 0,
+      "edges": 360,
+      "flat_polygons": 144,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Signal"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Shards Signal",
+      "non_manifold_edges": 288,
+      "polygons": 144,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.0,
+      "smooth_polygons": 0,
+      "source_polygons": 144,
+      "source_vertices": 288,
+      "triangles": 144,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 288,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -72.0653,
+          -146.811005,
+          -8.065
+        ],
+        [
+          240.43187,
+          146.561996,
+          68.731667
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 680,
+      "connected_components": 170,
+      "data_name": "Shear Asphalt",
+      "degenerate_faces": 0,
+      "edges": 850,
+      "flat_polygons": 133,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Asphalt"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Shear Asphalt",
+      "non_manifold_edges": 680,
+      "polygons": 340,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.608824,
+      "smooth_polygons": 207,
+      "source_polygons": 340,
+      "source_vertices": 680,
+      "triangles": 340,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 680,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          9.0,
+          -224.16124,
+          0.89624
+        ],
+        [
+          257.939026,
+          57.0,
+          10.0
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 4080,
+      "connected_components": 1020,
+      "data_name": "Shear Concrete",
+      "degenerate_faces": 0,
+      "edges": 5100,
+      "flat_polygons": 1902,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Concrete"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Shear Concrete",
+      "non_manifold_edges": 4080,
+      "polygons": 2040,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.067647,
+      "smooth_polygons": 138,
+      "source_polygons": 2040,
+      "source_vertices": 4080,
+      "triangles": 2040,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 4080,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          9.0,
+          -224.26123,
+          0.17624
+        ],
+        [
+          258.039001,
+          57.0,
+          10.25
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 37264,
+      "connected_components": 9316,
+      "data_name": "Shear Metal",
+      "degenerate_faces": 0,
+      "edges": 46580,
+      "flat_polygons": 17699,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Metal"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Shear Metal",
+      "non_manifold_edges": 37264,
+      "polygons": 18632,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.050075,
+      "smooth_polygons": 933,
+      "source_polygons": 18632,
+      "source_vertices": 37264,
+      "triangles": 18632,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 37264,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          8.952014,
+          -224.26123,
+          -1.81876
+        ],
+        [
+          258.039001,
+          57.105,
+          11.094998
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 2948,
+      "connected_components": 737,
+      "data_name": "Shear Paint",
+      "degenerate_faces": 0,
+      "edges": 3685,
+      "flat_polygons": 1288,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Paint"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Shear Paint",
+      "non_manifold_edges": 2948,
+      "polygons": 1474,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.126187,
+      "smooth_polygons": 186,
+      "source_polygons": 1474,
+      "source_vertices": 2948,
+      "triangles": 1474,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 2948,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          9.0,
+          -223.54126,
+          0.90924
+        ],
+        [
+          257.319214,
+          57.0,
+          10.018
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 2064,
+      "connected_components": 516,
+      "data_name": "Shear Signal",
+      "degenerate_faces": 0,
+      "edges": 2580,
+      "flat_polygons": 1032,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Signal"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Shear Signal",
+      "non_manifold_edges": 2064,
+      "polygons": 1032,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.0,
+      "smooth_polygons": 0,
+      "source_polygons": 1032,
+      "source_vertices": 2064,
+      "triangles": 1032,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 2064,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          14.282757,
+          -223.751923,
+          1.786347
+        ],
+        [
+          257.591492,
+          56.991428,
+          10.989999
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 384,
+      "connected_components": 90,
+      "data_name": "Spandrels Concrete",
+      "degenerate_faces": 0,
+      "edges": 498,
+      "flat_polygons": 200,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Concrete"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Spandrels Concrete",
+      "non_manifold_edges": 384,
+      "polygons": 204,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.019608,
+      "smooth_polygons": 4,
+      "source_polygons": 204,
+      "source_vertices": 384,
+      "triangles": 204,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 384,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -268.5,
+          85.5,
+          -9.50001
+        ],
+        [
+          -81.5,
+          98.5,
+          73.500008
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 6144,
+      "connected_components": 1536,
+      "data_name": "Spandrels Metal",
+      "degenerate_faces": 0,
+      "edges": 7680,
+      "flat_polygons": 3072,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Metal"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Spandrels Metal",
+      "non_manifold_edges": 6144,
+      "polygons": 3072,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.0,
+      "smooth_polygons": 0,
+      "source_polygons": 3072,
+      "source_vertices": 6144,
+      "triangles": 3072,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 6144,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -263.056976,
+          88.879997,
+          -9.105618
+        ],
+        [
+          -84.943039,
+          95.120003,
+          70.105621
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 312,
+      "connected_components": 78,
+      "data_name": "Spire Basalt",
+      "degenerate_faces": 0,
+      "edges": 390,
+      "flat_polygons": 155,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Basalt"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Spire Basalt",
+      "non_manifold_edges": 312,
+      "polygons": 156,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.00641,
+      "smooth_polygons": 1,
+      "source_polygons": 156,
+      "source_vertices": 312,
+      "triangles": 156,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 312,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          117.08342,
+          -98.011589,
+          54.525002
+        ],
+        [
+          148.592926,
+          -63.811768,
+          70.714996
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 3360,
+      "connected_components": 780,
+      "data_name": "Spire Concrete",
+      "degenerate_faces": 0,
+      "edges": 4380,
+      "flat_polygons": 1466,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Concrete"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Spire Concrete",
+      "non_manifold_edges": 3360,
+      "polygons": 1800,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.185556,
+      "smooth_polygons": 334,
+      "source_polygons": 1800,
+      "source_vertices": 3360,
+      "triangles": 1800,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 3360,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          121.790001,
+          -91.209999,
+          -32.615002
+        ],
+        [
+          144.210007,
+          -68.790001,
+          50.084999
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 768,
+      "connected_components": 192,
+      "data_name": "Spire Metal",
+      "degenerate_faces": 0,
+      "edges": 960,
+      "flat_polygons": 384,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Metal"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Spire Metal",
+      "non_manifold_edges": 768,
+      "polygons": 384,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.0,
+      "smooth_polygons": 0,
+      "source_polygons": 384,
+      "source_vertices": 768,
+      "triangles": 384,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 768,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          127.110001,
+          -89.889999,
+          -30.784
+        ],
+        [
+          138.889999,
+          -70.110001,
+          42.784
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 55552,
+      "connected_components": 12896,
+      "data_name": "Splinters Basalt",
+      "degenerate_faces": 0,
+      "edges": 72416,
+      "flat_polygons": 21057,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Basalt"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Splinters Basalt",
+      "non_manifold_edges": 55552,
+      "polygons": 29760,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.29244,
+      "smooth_polygons": 8703,
+      "source_polygons": 29760,
+      "source_vertices": 55552,
+      "triangles": 29760,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 55552,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -67.069122,
+          -72.11335,
+          -24.181976
+        ],
+        [
+          152.315628,
+          82.478439,
+          67.726814
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 312,
+      "connected_components": 78,
+      "data_name": "Stack Basalt",
+      "degenerate_faces": 0,
+      "edges": 390,
+      "flat_polygons": 152,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Basalt"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Stack Basalt",
+      "non_manifold_edges": 312,
+      "polygons": 156,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.025641,
+      "smooth_polygons": 4,
+      "source_polygons": 156,
+      "source_vertices": 312,
+      "triangles": 156,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 312,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          64.703949,
+          162.11557,
+          42.525002
+        ],
+        [
+          91.077744,
+          187.257202,
+          58.715
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 3360,
+      "connected_components": 780,
+      "data_name": "Stack Concrete",
+      "degenerate_faces": 0,
+      "edges": 4380,
+      "flat_polygons": 1525,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Concrete"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Stack Concrete",
+      "non_manifold_edges": 3360,
+      "polygons": 1800,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.152778,
+      "smooth_polygons": 275,
+      "source_polygons": 1800,
+      "source_vertices": 3360,
+      "triangles": 1800,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 3360,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          67.150002,
+          165.149994,
+          -32.615002
+        ],
+        [
+          84.849998,
+          182.850006,
+          38.084999
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 768,
+      "connected_components": 192,
+      "data_name": "Stack Metal",
+      "degenerate_faces": 0,
+      "edges": 960,
+      "flat_polygons": 384,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Metal"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Stack Metal",
+      "non_manifold_edges": 768,
+      "polygons": 384,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.0,
+      "smooth_polygons": 0,
+      "source_polygons": 384,
+      "source_vertices": 768,
+      "triangles": 384,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 768,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          71.349998,
+          166.149994,
+          -30.976
+        ],
+        [
+          80.650002,
+          181.850006,
+          30.976
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 448,
+      "connected_components": 112,
+      "data_name": "Vault Asphalt",
+      "degenerate_faces": 0,
+      "edges": 560,
+      "flat_polygons": 93,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Asphalt"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Vault Asphalt",
+      "non_manifold_edges": 448,
+      "polygons": 224,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.584821,
+      "smooth_polygons": 131,
+      "source_polygons": 224,
+      "source_vertices": 448,
+      "triangles": 224,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 448,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -224.912277,
+          55.0,
+          7.0
+        ],
+        [
+          -43.0,
+          224.396332,
+          14.517161
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 2688,
+      "connected_components": 672,
+      "data_name": "Vault Concrete",
+      "degenerate_faces": 0,
+      "edges": 3360,
+      "flat_polygons": 1193,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Concrete"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Vault Concrete",
+      "non_manifold_edges": 2688,
+      "polygons": 1344,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.112351,
+      "smooth_polygons": 151,
+      "source_polygons": 1344,
+      "source_vertices": 2688,
+      "triangles": 1344,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 2688,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -225.012283,
+          55.0,
+          6.28
+        ],
+        [
+          -43.0,
+          224.496323,
+          14.767161
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 24548,
+      "connected_components": 6137,
+      "data_name": "Vault Metal",
+      "degenerate_faces": 0,
+      "edges": 30685,
+      "flat_polygons": 11564,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Metal"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Vault Metal",
+      "non_manifold_edges": 24548,
+      "polygons": 12274,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.057846,
+      "smooth_polygons": 710,
+      "source_polygons": 12274,
+      "source_vertices": 24548,
+      "triangles": 12274,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 24548,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -225.012283,
+          54.895,
+          4.285
+        ],
+        [
+          -42.951687,
+          224.496323,
+          15.612123
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 1944,
+      "connected_components": 486,
+      "data_name": "Vault Paint",
+      "degenerate_faces": 0,
+      "edges": 2430,
+      "flat_polygons": 663,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Paint"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Vault Paint",
+      "non_manifold_edges": 1944,
+      "polygons": 972,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.317901,
+      "smooth_polygons": 309,
+      "source_polygons": 972,
+      "source_vertices": 1944,
+      "triangles": 972,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 1944,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -224.292282,
+          55.0,
+          7.013
+        ],
+        [
+          -43.0,
+          223.776413,
+          14.535162
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 1344,
+      "connected_components": 336,
+      "data_name": "Vault Signal",
+      "degenerate_faces": 0,
+      "edges": 1680,
+      "flat_polygons": 672,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Signal"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Vault Signal",
+      "non_manifold_edges": 1344,
+      "polygons": 672,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.0,
+      "smooth_polygons": 0,
+      "source_polygons": 672,
+      "source_vertices": 1344,
+      "triangles": 672,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 1344,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -224.559418,
+          55.044029,
+          7.961541
+        ],
+        [
+          -53.635426,
+          223.992722,
+          15.502997
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 16836,
+      "connected_components": 4206,
+      "data_name": "Water Water",
+      "degenerate_faces": 0,
+      "edges": 21054,
+      "flat_polygons": 8187,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Water"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "Water Water",
+      "non_manifold_edges": 16836,
+      "polygons": 8424,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.028134,
+      "smooth_polygons": 237,
+      "source_polygons": 8424,
+      "source_vertices": 16836,
+      "triangles": 8424,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 16836,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -168.694443,
+          -147.407761,
+          -83.739998
+        ],
+        [
+          152.952133,
+          123.530273,
+          51.259998
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 6288,
+      "connected_components": 1470,
+      "data_name": "West Citadel Basalt",
+      "degenerate_faces": 0,
+      "edges": 8166,
+      "flat_polygons": 2680,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Basalt"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "West Citadel Basalt",
+      "non_manifold_edges": 6288,
+      "polygons": 3348,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.199522,
+      "smooth_polygons": 668,
+      "source_polygons": 3348,
+      "source_vertices": 6288,
+      "triangles": 3348,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 6288,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -180.635208,
+          117.166046,
+          -78.608429
+        ],
+        [
+          -121.825676,
+          170.616104,
+          12.34394
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 15824,
+      "connected_components": 3694,
+      "data_name": "West Citadel Concrete",
+      "degenerate_faces": 0,
+      "edges": 20566,
+      "flat_polygons": 7119,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Concrete"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "West Citadel Concrete",
+      "non_manifold_edges": 15824,
+      "polygons": 8436,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.156117,
+      "smooth_polygons": 1317,
+      "source_polygons": 8436,
+      "source_vertices": 15824,
+      "triangles": 8436,
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "vertices": 15824,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -273.440002,
+          34.5,
+          -41.615002
+        ],
+        [
+          -72.559998,
+          159.75,
+          78.084999
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 3072,
+      "connected_components": 768,
+      "data_name": "West Citadel Metal",
+      "degenerate_faces": 0,
+      "edges": 3840,
+      "flat_polygons": 1536,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Metal"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "West Citadel Metal",
+      "non_manifold_edges": 3072,
+      "polygons": 1536,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.0,
+      "smooth_polygons": 0,
+      "source_polygons": 1536,
+      "source_vertices": 3072,
+      "triangles": 1536,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 3072,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -268.959991,
+          87.639999,
+          -39.352001
+        ],
+        [
+          -77.040001,
+          157.949997,
+          70.720001
+        ]
+      ],
+      "zero_length_edges": 0
+    },
+    {
+      "boundary_edges": 84,
+      "connected_components": 20,
+      "data_name": "West Citadel Prism",
+      "degenerate_faces": 0,
+      "edges": 108,
+      "flat_polygons": 17,
+      "invalid_vertices": 0,
+      "isolated_vertices": 0,
+      "material_slots": [
+        "Prism"
+      ],
+      "missing_material_faces": 0,
+      "modifiers": [],
+      "name": "West Citadel Prism",
+      "non_manifold_edges": 84,
+      "polygons": 44,
+      "refinement_modifiers": [],
+      "shape_keys": 0,
+      "smooth_polygon_ratio": 0.613636,
+      "smooth_polygons": 27,
+      "source_polygons": 44,
+      "source_vertices": 84,
+      "triangles": 44,
+      "uv_layers": 0,
+      "vertex_groups": 0,
+      "vertices": 84,
+      "weighted_vertices": 0,
+      "wire_edges": 0,
+      "world_bounds": [
+        [
+          -161.0,
+          135.473724,
+          76.0
+        ],
+        [
+          -139.0,
+          154.526276,
+          114.0
+        ]
+      ],
+      "zero_length_edges": 0
+    }
+  ],
+  "objects": [
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        35.274063,
+        30.484743,
+        16.189999
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Beacon Basalt",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        21.240005,
+        21.240002,
+        66.699997
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Beacon Concrete",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        11.160004,
+        18.759998,
+        58.080002
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Beacon Metal",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        232.899994,
+        169.94928,
+        7.585426
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Bypass Asphalt",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        233.0,
+        170.049286,
+        8.555426
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Bypass Concrete",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        233.104996,
+        170.097443,
+        11.395465
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Bypass Metal",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        232.279999,
+        169.329285,
+        7.590427
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Bypass Paint",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        232.315094,
+        161.383499,
+        7.672665
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Bypass Signal",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        594.760742,
+        561.013306,
+        81.007408
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Drift field Basalt",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        255.153534,
+        240.899994,
+        14.185128
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Drop Asphalt",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        255.25351,
+        241.0,
+        15.155128
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Drop Concrete",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        255.358505,
+        241.04837,
+        17.990725
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Drop Metal",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        254.5336,
+        240.279999,
+        14.190127
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Drop Paint",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        254.844711,
+        235.168823,
+        14.261734
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Drop Signal",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        152.995132,
+        129.894302,
+        128.768417
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Endplates Basalt",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        439.0,
+        400.0,
+        12.82
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Exchanges Asphalt",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        439.0,
+        400.0,
+        12.46
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Exchanges Concrete",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        439.0,
+        400.0,
+        12.66
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Exchanges Metal",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        358.427277,
+        311.891602,
+        154.781433
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Hanging gardens Basalt",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        1063.260864,
+        1075.273071,
+        194.198822
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Horizon Basalt",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        403.0,
+        88.846153,
+        9.563627
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Overpass Asphalt",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        403.0,
+        89.046143,
+        10.533628
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Overpass Concrete",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        403.151093,
+        89.046143,
+        13.37355
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Overpass Metal",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        403.0,
+        87.60614,
+        9.568629
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Overpass Paint",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        397.559875,
+        88.03511,
+        9.648664
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Overpass Signal",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        119.889374,
+        106.839645,
+        128.671677
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Pylon gardens Basalt",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        223.198181,
+        126.726715,
+        108.382721
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Pylon gardens Concrete",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        107.016869,
+        364.0,
+        6.694553
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Refraction Asphalt",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        107.216843,
+        364.0,
+        7.664553
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Refraction Concrete",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        107.216843,
+        364.153717,
+        10.502389
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Refraction Metal",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        105.777016,
+        364.0,
+        6.699553
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Refraction Paint",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        106.211044,
+        353.375977,
+        6.758564
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Refraction Signal",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        313.682312,
+        386.309021,
+        61.402946
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Relics Basalt",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        362.62738,
+        256.624512,
+        120.0
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Relics Prism",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        221.370895,
+        143.990143,
+        63.58292
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Relics Signal",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        687.834717,
+        589.531738,
+        249.168152
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Residuals Basalt",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        323.489563,
+        322.921051,
+        85.967667
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Shards Basalt",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        312.497162,
+        293.372986,
+        76.796669
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Shards Signal",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        248.939026,
+        281.161255,
+        9.10376
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Shear Asphalt",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        249.039001,
+        281.26123,
+        10.07376
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Shear Concrete",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        249.08699,
+        281.366241,
+        12.913758
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Shear Metal",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        248.319214,
+        280.54126,
+        9.108759
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Shear Paint",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        243.308731,
+        280.743347,
+        9.203652
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Shear Signal",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        187.0,
+        13.0,
+        83.000015
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Spandrels Concrete",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        178.113937,
+        6.240005,
+        79.211243
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Spandrels Metal",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        31.509506,
+        34.199821,
+        16.189995
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Spire Basalt",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        22.420006,
+        22.419998,
+        82.699997
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Spire Concrete",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        11.779999,
+        19.779999,
+        73.568001
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Spire Metal",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        219.38475,
+        154.591797,
+        91.908791
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Splinters Basalt",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        26.373795,
+        25.141632,
+        16.189999
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Stack Basalt",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        17.699997,
+        17.700012,
+        70.699997
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Stack Concrete",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        9.300003,
+        15.700012,
+        61.952
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Stack Metal",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        181.912277,
+        169.396332,
+        7.517161
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Vault Asphalt",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        182.012283,
+        169.496323,
+        8.487162
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Vault Concrete",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        182.060593,
+        169.601318,
+        11.327124
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Vault Metal",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        181.292282,
+        168.776413,
+        7.522162
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Vault Paint",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        170.923996,
+        168.9487,
+        7.541457
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Vault Signal",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        321.646576,
+        270.938049,
+        135.0
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Water Water",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        58.809532,
+        53.450058,
+        90.95237
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "West Citadel Basalt",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        200.880005,
+        125.25,
+        119.699997
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "West Citadel Concrete",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        191.919983,
+        70.309998,
+        110.072006
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "West Citadel Metal",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    },
+    {
+      "action": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "dimensions": [
+        22.0,
+        19.052551,
+        38.0
+      ],
+      "hidden_render": false,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "West Citadel Prism",
+      "parent": null,
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_is_finite": true,
+      "type": "MESH"
+    }
+  ],
+  "scene": {
+    "bounds": {
+      "dimensions": [
+        1063.260864,
+        1075.273071,
+        272.344101
+      ],
+      "max": [
+        548.480896,
+        550.41394,
+        114.0
+      ],
+      "min": [
+        -514.779968,
+        -524.859131,
+        -158.344101
+      ]
+    },
+    "fps": 24.0,
+    "frame_end": 250,
+    "frame_start": 1,
+    "name": "Scene"
+  },
+  "schema_version": 3,
+  "totals": {
+    "actions": 0,
+    "armatures": 0,
+    "bones": 0,
+    "boundary_edges": 533796,
+    "cameras": 0,
+    "constraints": 0,
+    "degenerate_faces": 0,
+    "edges": 679524,
+    "flat_polygons": 238783,
+    "geometry_nodes_modifiers": 0,
+    "images": 3,
+    "invalid_vertices": 0,
+    "isolated_vertices": 0,
+    "lights": 0,
+    "materials": 8,
+    "mesh_objects": 62,
+    "missing_material_faces": 0,
+    "node_materials": 8,
+    "non_manifold_edges": 533796,
+    "objects": 62,
+    "polygons": 275084,
+    "refinement_modifiers": 0,
+    "rigid_body_objects": 0,
+    "shape_keys": 0,
+    "simulation_modifiers": 0,
+    "smooth_polygons": 36301,
+    "textured_materials": 4,
+    "triangles": 275084,
+    "uv_mapped_meshes": 39,
+    "vertices": 533796,
+    "weighted_meshes": 0,
+    "wire_edges": 0,
+    "zero_length_edges": 0
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "collections": {
+    "01 Roads / Temple": 4,
+    "01 Roads / Estuary": 4,
+    "01 Roads / Fig": 4,
+    "01 Roads / Lagoon": 4,
+    "01 Roads / Summit": 4,
+    "01 Roads / Ridge": 4,
+    "01 Roads / Cloud": 4,
+    "01 Roads / Grotto": 4,
+    "01 Roads / Narrows": 4,
+    "01 Roads / Gorge": 4,
+    "01 Roads / Fern": 4,
+    "01 Roads / Floodplain": 4,
+    "02 Junctions": 8,
+    "03 Watershed": 25,
+    "04 Cliffs and falls": 26,
+    "05 Sanctuary": 18,
+    "06 Strangler figs": 9,
+    "07 Forest patches": 45,
+    "08 Understory": 115,
+    "09 Reserve guides": 2,
+    "10 Views and lights": 13
+  },
+  "meshes": 294,
+  "sharedMeshes": [
+    "First spring \u2022 ziggurat",
+    "Root vault Temple",
+    "Sentinel 00",
+    "Temple glow 001",
+    "World fig"
+  ],
+  "maxBoundsDeltaMetres": 3.0517578125e-05,
+  "unusedSlotsInSource": {
+    "Hills 00 00": [
+      "Canopy 2",
+      "Understory",
+      "Wet ledge"
+    ],
+    "Hills 92 00": [
+      "Understory",
+      "Wet ledge"
+    ],
+    "Hills 138 00": [
+      "Understory",
+      "Wet ledge"
+    ],
+    "Hills 138 92": [
+      "Understory",
+      "Wet ledge"
+    ],
+    "Hills 00 138": [
+      "Canopy 2",
+      "Understory",
+      "Wet ledge"
+    ],
+    "Hills 92 138": [
+      "Understory",
+      "Wet ledge"
+    ],
+    "Hills 138 138": [
+      "Canopy 2",
+      "Understory",
+      "Wet ledge"
+    ]
+  },
+  "materialDifferences": []
+}
