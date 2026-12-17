@@ -1,0 +1,7 @@
+node_modules/
+dist/
+captures/
+art/source/
+__pycache__/
+*.blend[0-9]
+.DS_Store
