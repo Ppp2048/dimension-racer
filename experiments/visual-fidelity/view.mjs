@@ -1,0 +1,175 @@
+import * as T from 'three'
+import {Renderer} from './work/env/renderer.js'
+import {profiles,pixelBudget} from './work/env/fidelity.js'
+import {resolutionPlan,nextScale,WorkTimer} from './work/env/driving-resolution.js'
+import {warmDevice} from './work/env/warmup.js'
+import {roadPoint,heading,grade,bank} from './work/env/route.js'
+
+const q=new URLSearchParams(location.search),native=q.has('native'),studio=q.has('studio')&&q.has('test')
+const field=k=>document.getElementById(k).value
+
+export function createView(scene,r,camera,cameras,car,shade,lights){
+ r.setPixelRatio(1)
+ const g=new Renderer(r,camera,scene)
+ g.car=car
+ // The body-flow mask is alpha, not transparency. Only attach it to opaque Porsche finishes.
+ const originals=new Map()
+ function tagBody(){
+   car.traverse(o=>{
+     const m=o.material
+     if(!m?.isMeshStandardMaterial||m.transparent||originals.has(m))return
+     originals.set(m,[m.onBeforeCompile,m.customProgramCacheKey])
+     m.onBeforeCompile=function(shader,renderer){
+       originals.get(m)[0].call(this,shader,renderer)
+       shader.uniforms.valdoraCube=g.u.probe
+       shader.fragmentShader='uniform samplerCube valdoraCube;\n'+shader.fragmentShader
+         .replace('#include <opaque_fragment>',`
+           vec3 reflected=inverseTransformDirection(reflect(-normalize(vViewPosition),normal),viewMatrix);
+           vec3 wetEnvironment=textureLod(valdoraCube,reflected,roughnessFactor*5.).rgb;
+           outgoingLight=mix(outgoingLight,wetEnvironment,.29*metalnessFactor*(1.-roughnessFactor));
+           #include <opaque_fragment>
+           gl_FragColor.a=.04;`)
+     }
+     m.customProgramCacheKey=()=> 'valdora-flow'
+     m.needsUpdate=true
+   })
+ }
+ // Standard glTF body consumes the same sun and ambient values as the shader kit.
+ const key=new T.DirectionalLight(),fill=new T.HemisphereLight()
+ scene.add(key,fill,car,shade)
+ const preset=Number(field('quality')),adapt=!native&&!preset
+ const timer=new WorkTimer(r.getContext())
+ let station=0,edge='',clock=0,disposed=false,plan,scale,readyMs=0,warmMs=0,last=0
+ const cpu={shadow:[],mirror:[],reflections:[]}
+ for(const name of Object.keys(cpu)){
+   const fn=g[name].bind(g)
+   g[name]=arg=>{
+     const visible=car.visible
+     if(name==='reflections')car.visible=false
+     const begin=performance.now()
+     try{return fn(arg)}finally{
+       if(q.has('test')&&cpu[name].length<12000)cpu[name].push(performance.now()-begin)
+       car.visible=visible
+     }
+   }
+ }
+ function budget(value){
+    scale=value
+    const b=pixelBudget(preset,value,false,adapt)
+    g.setFidelity(b.view,native?1:b.scale,studio?.712:b.mirrorScale,adapt)
+ }
+ function resize(){
+    if(!g.mainTarget)return
+    plan=resolutionPlan(profiles[preset],innerWidth,innerHeight,devicePixelRatio,45)
+    // Iris Xe: stay within the source's interleaved reflection budget for the Auto preset.
+    if(adapt){
+      const pixels=Math.min(innerWidth*innerHeight*devicePixelRatio**2,profiles[0].pixels)
+      plan.maxScale=Math.max(plan.floor,Math.min(.925,Math.sqrt(780000/pixels)))
+      plan.initial=Math.min(plan.initial,plan.maxScale)
+    }
+    budget(plan.initial)
+ }
+ const begin=performance.now()
+ const ready=(async()=>{
+    await g.prepare(preset,()=>g.force=true)
+    g.rig.style=field('sky')
+    g.rig.weather=Number(field('weather'))
+    g.force=true
+    resize()
+    if(studio)g.nature.density=1
+    camera.far=6600
+    tagBody()
+    const start=performance.now()
+    await warmDevice(g,()=>{})
+    warmMs=performance.now()-start
+    readyMs=performance.now()-begin
+ })()
+ const sample={seconds:0,steady:0,fast:0,lag:0}
+ function draw(s){
+    const u=g.u
+    g.rig.update(s.d,clock)
+    key.position.copy(u.sun.value)
+    key.color.setRGB(...u.keyLight.value.toArray())
+    key.intensity=2.4*(1-.93*u.under.value)
+    fill.color.setRGB(...u.bounce.value.toArray())
+    fill.groundColor.copy(fill.color).multiplyScalar(.63)
+    fill.intensity=2.05*(1-.61*u.under.value)
+    const measured=adapt&&timer.begin()
+    try{g.draw(s,clock)}finally{if(measured)timer.end()}
+    if(!adapt)return
+    const now=performance.now(),dt=(now-last)/1000
+    last=now
+    if(dt>.157||!dt)return
+    sample.seconds+=dt;sample.steady++
+    if(dt<.025)sample.fast++
+    if(dt>.03)sample.lag++
+    if(sample.seconds>.7){
+      const next=nextScale(scale,plan,sample,45,timer.cost())
+      if(next!==scale)budget(next)
+      sample.seconds=sample.steady=sample.fast=sample.lag=0
+    }
+ }
+ function frame(at,a,seconds,snap,present){
+   clock+=seconds
+   station=at.station;edge=at.edge
+   g.force||=snap||g.camIndex!==cameras.index
+   g.camIndex=cameras.index
+   g.look.cut=g.look.enabled!==cameras.look.enabled
+   g.look.enabled=cameras.look.enabled
+   if(!present)return
+   draw({d:station,yaw:Math.atan2(-a.pose.q.y, a.pose.q.w)*2-heading(station),vel:a.speed,brake:Number(a.braking),lamps:Number(lights())})
+   if(studio){
+     window.studioReady=true
+     window.scenic=(d,style,weather)=>{
+       g.rig.style=style;g.rig.weather=weather
+       g.camIndex=3
+       camera.clearViewOffset()
+       const a=heading(d)
+       camera.position.copy(roadPoint(d,0,.009))
+       camera.position.x+=Math.sin(a)*2.34
+       camera.position.z-=Math.cos(a)*2.34
+       camera.position.y+=.76+grade(d)*2.34
+       camera.rotation.set(Math.atan(grade(d))-.038,-a-.04*(heading(d+12)-a),bank(d)*.48,'YXZ')
+       camera.fov=65;camera.near=.222;camera.updateProjectionMatrix();camera.updateMatrixWorld()
+       car.visible=shade.visible=false;car.position.copy(roadPoint(d))
+       g.force=true
+       for(let i=0;i<2;i++)draw({d,yaw:0,vel:0,lamps:0,brake:0})
+     }
+   }
+ }
+ function inspect(){
+   return {station,edge,readyMs,warmMs,retired:disposed,geometries:r.info.memory.geometries,
+    textures:r.info.memory.textures,programs:r.info.programs.length,worker:!!g.landscape.worker,
+    pending:g.landscape.next.length,busy:!!g.landscape.busy,misses:g.landscape.misses||0,
+    chunks:[...g.keys],size:[g.mainTarget?.width,g.mainTarget?.height],scale:g.scale}
+ }
+ if(q.has('test'))window.passCosts=()=>cpu
+ function dispose(){
+    if(disposed)return
+    disposed=true
+    car.removeFromParent();shade.removeFromParent()
+    for(const [m,[onCompile,key]] of originals){
+      m.onBeforeCompile=onCompile;m.customProgramCacheKey=key;m.needsUpdate=true
+    }
+    originals.clear()
+    g.landscape?.worker?.terminate()
+    if(g.landscape){g.landscape.worker=null;g.landscape.next=[];g.landscape.busy=false}
+    for(const {query} of timer.queue)timer.gl.deleteQuery(query)
+    const keep=new Set([r,scene.environment,camera,car,r.domElement]),seen=new Set()
+    function visit(x){
+      if(!x||typeof x!=='object'||seen.has(x)||keep.has(x)||ArrayBuffer.isView(x))return
+      seen.add(x)
+      if(x.isWebGLRenderTarget||x.isRenderTarget||x.isTexture||x.isBufferGeometry){x.dispose();return}
+      if(x.isObject3D){visit(x.geometry);visit(x.material);x.children.forEach(visit);if(x.isInstancedMesh)x.dispose();return}
+      if(x.isMaterial){visit(x.uniforms);x.dispose();return}
+      if(x instanceof Map||x instanceof Set)x.forEach(visit)
+      else if(!x.isMatrix4&&!(x instanceof EventTarget))Object.values(x).forEach(visit)
+    }
+    visit(g)
+    scene.clear();g.keys.clear();g.chunks.clear()
+    r.setRenderTarget(null);r.info.autoReset=true
+    if(q.has('test'))delete window.passCosts
+    if(studio){delete window.scenic;delete window.studioReady}
+ }
+ return {frame,ready,resize,dispose,inspect}
+}

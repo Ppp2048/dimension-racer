@@ -1,0 +1,2 @@
+import {defineConfig} from 'vite'
+export default defineConfig({root:'work',resolve:{dedupe:['three']},build:{outDir:'../dist',emptyOutDir:true},preview:{host:'127.0.0.1',port:5240,strictPort:true}})
