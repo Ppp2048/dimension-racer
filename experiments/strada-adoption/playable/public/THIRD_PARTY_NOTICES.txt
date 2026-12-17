@@ -1,6 +1,8 @@
 Dimension Racer · Handling Lab
 The MIT notice below covers Strada's engine and sonic-power adaptations,
-input / touch, frame pacing and chassis adaptations. See PROVENANCE.md.
+input / touch, frame pacing, chassis, gearing, road sampling, geometry,
+roadside hardware, surface shading, camera, cockpit, glance and instrument
+adaptations. See PROVENANCE.md.
 No Strada sound recording or music is included.
 
 Strada · https://github.com/Leonxlnx/Strada

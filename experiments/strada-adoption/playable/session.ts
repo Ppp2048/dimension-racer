@@ -6,7 +6,10 @@ import {nearest,short,v} from '../../jolt-vehicle-integration/track'
 import {fixture,request} from '../physics/fixtures'
 import {Candidate} from '../physics/tuned'
 
+import {buildPass,isPass,smoothGraph,type Pass} from './pass/route'
+import {Sport,pedals} from './pass/power'
 export const sections={
+  pass:'Alpine Pass · Mountain stage',runway:'Summit speed trial',tour:'Living Wilds · Smooth circuit',
   loop:'Living Wilds circuit',fork:'Junction shortcut',flat:'Acceleration & braking',
   pulse:'Steering pulse',dry:'Sweeping bend',wet:'Wet corner',bank:'Banked turn',
   esses:'S-bends',hairpin:'Tight hairpin',up:'Uphill · 6%',down:'Downhill · 6%',wall:'Barrier recovery'
@@ -15,7 +18,7 @@ export type Section=keyof typeof sections
 export type Mode='A'|'B'
 export type Sample=Input & {boost:boolean,assist:boolean,recover:boolean,choice:number}
 export type Clip={section:Section,inputs:Sample[]}
-export const maxTicks=120*120
+export const maxTicks=120*240
 export function validate(data:Clip){
   if(!data||!Object.hasOwn(sections,data.section)||!Array.isArray(data.inputs)||
     !data.inputs.length||data.inputs.length>maxTicks||!data.inputs.every(a=>a&&
@@ -30,6 +33,8 @@ export const columns=['speedMS','steerRad','yawRadS','offsetM','slipDeg','latera
 
 export class Session{
   run=new Run()
+  alpine?:Pass
+  initial:number[]=[]
   mode:Mode
   section:Section
   f:ReturnType<typeof fixture>
@@ -45,7 +50,11 @@ export class Session{
   braking=false
   constructor(mode:Mode,section:Section){
     this.mode=mode;this.section=section
-    this.f=fixture(section)
+    if(section==='pass'||section==='runway'){
+      this.alpine=buildPass(section==='runway')
+      this.f={...fixture('flat'),road:this.alpine.road,assist:true,graph:true,ticks:maxTicks}
+    }else if(section==='tour')this.f={...fixture('flat'),road:smoothGraph(),assist:true,graph:true,ticks:7200}
+    else this.f=fixture(section)
   }
   get d(){return this.run.d}
   async init(){
@@ -53,12 +62,18 @@ export class Session{
     const engine=await create(road)
     const d=this.run.d=new Drive(road,engine)
     d.assist=this.f.assist
-    if(this.mode==='B'){
+    if(this.alpine){
+      const a=new Sport(engine)
+      a.variant=this.mode==='B';a.yaw=d.car.yaw;a.wheels=d.car.wheels.slice();d.car=a
+    }else if(this.mode==='B'){
       const b=new Candidate(engine)
       b.yaw=d.car.yaw;b.wheels=d.car.wheels.slice();d.car=b
     }
+    const {p,q,velocity,spin}=d.car.pose
+    this.initial=[...p.toArray(),...q.toArray(),...velocity.toArray(),...spin.toArray(),...d.car.wheels]
     // Supply the existing scene with visual rails from the fixture wall triangles.
     if(!this.f.graph){
+      Object.assign(road.start,{bank:this.f.bank,wet:this.f.wet})
       road.hubs.push({p:road.start.at(110),id:'centre'})
       for(let i=0;i<road.walls.length;i+=18){
         road.boundary.push([v().fromArray(road.walls,i+3),v().fromArray(road.walls,i)])
@@ -67,6 +82,7 @@ export class Session{
   }
   preset():Sample{
     const {d,f}=this
+    if(this.alpine)return {gas:this.alpine.straight&&d.distance>5300?-1:1,turn:0,boost:false,slide:false,recover:false,assist:true,choice:-1}
     const target=!d.junctions&&this.section==='fork'?'JX':d.lane.road.to.endsWith('/X')?'J7':null
     const choice=f.graph?d.options.findIndex(o=>target?short(o.lane.road.to)===target:!o.lane.road.to.endsWith('/X')):-1
     return {...request(this.section,d.tick),boost:false,assist:f.assist,recover:this.section==='wall'&&d.tick===480,choice}
@@ -78,7 +94,18 @@ export class Session{
     d.assist=input.assist
     if(a instanceof Candidate){a.guided=input.assist;a.wet=this.f.wet(d.s)}
     const start=performance.now()
-    this.run.step(input,input.boost)
+    if(a instanceof Sport){
+      a.guided=input.assist
+      const prevGear=a.box.gear
+      d.assist=false // pass planner supplies the wheel target before Drive scales it
+      this.run.step(pedals(d,input,input.assist),false)
+      d.assist=input.assist
+      const m=this.run.motor
+      m.gear=a.speed<-.3?-1:a.box.gear
+      m.shifts=Number(prevGear!==a.box.gear)
+      m.rpm=a.box.rpm;m.load=a.box.load;m.throttle=a.box.throttle;m.shiftCut=a.box.cut
+      m.boost=m.load*clampBoost(m.rpm)
+    }else this.run.step(input,input.boost)
     const cost=(performance.now()-start)*1000
     const {velocity,p,spin}=a.pose
     const lateral=input.recover?0:((velocity.x-prev.x)*Math.cos(a.yaw)-(velocity.z-prev.z)*Math.sin(a.yaw))/dt
@@ -102,9 +129,12 @@ export class Session{
       peakYaw:this.peakYaw,peakSlip:this.peakSlip,brakeM:this.brakeM,impact:this.peakImpact,recoveries:this.d.recoveries,
       tickUs:this.rows.reduce((n,r)=>n+r.at(-1)!,0)/this.d.tick}
   }
+  get finished(){return isPass(this.d.lane)&&(this.d.lane.last&&this.d.remaining<=20||this.d.lane===this.f.road.start&&this.d.s<4)}
   save(audio:string){
-    return {version:1,mode:this.mode,section:this.section,seed:this.f.road.seed,dt,audio,inputs:this.inputs,
+    return {version:2,initial:this.initial,setup:this.alpine?'911-sport-1':'911-lab-1',surface:this.section==='wet'?'wet':'dry',
+      weather:this.section==='wet'?'particles':'clear',dimension:this.f.road.dimension,mode:this.mode,section:this.section,seed:this.f.road.seed,dt,audio,inputs:this.inputs,
       columns,rows:this.rows,edges:this.edges,summary:this.summary()}
   }
 }
+function clampBoost(rpm:number){return Math.min(1,Math.max(0,(rpm-1550)/3200))}
 export type RecordRun=ReturnType<Session['save']>

@@ -27,9 +27,13 @@ footer{padding:2.6vh 0;border-top:1px solid #ffffff24;font-size:11px}
 #race{padding:3vh 3vw;text-shadow:0 1px 5px #000;background:linear-gradient(#050a0fa8,transparent 22%,transparent 72%,#050a0fb8);user-select:none}
 #bar{align-items:start}#clock{position:absolute;left:50%;transform:translateX(-50%);font:bold italic 27px Consolas,monospace}
 #route,#status{margin-top:9px;color:white}#status{color:var(--lime)}#race em{text-shadow:none}
-#metrics{position:absolute;right:3vw;top:16%;padding:12px 16px;background:#0a121ec7;border-radius:10px;font:13px/1.85 Consolas,monospace;white-space:pre;text-align:right}
+#metrics{position:absolute;right:3vw;top:23%;padding:12px 16px;background:#0a121ec7;border-radius:10px;font:13px/1.85 Consolas,monospace;white-space:pre;text-align:right}
 #speed{position:absolute;bottom:6%;font-weight:bold;font-style:italic}#speed strong{font-size:72px;letter-spacing:-5px}#hints{position:absolute;bottom:3%;right:3%;letter-spacing:0;color:white}
-#touch{display:none;touch-action:none}dialog{border:1px solid #ffffff24;border-radius:16px;background:#0d141cf7;padding:30px;width:min(460px,94vw);color:white}
+#touch{display:none;touch-action:none}
+#cycle{position:absolute;right:3vw;top:12%;height:36px;background:#111b25de}
+#match.invalid{border-left:3px solid #ffae53;color:#ffc88b;padding:5px 10px;background:#ffad5312}
+.choices label{padding:0}.choices select{height:38px}
+@media(max-height:800px) and (min-width:801px){header,footer{padding:14px 0}main{padding:4px 0}.line,main>label,.pair{margin-top:10px}h1{margin-bottom:12px}button,select{height:39px}}dialog{border:1px solid #ffffff24;border-radius:16px;background:#0d141cf7;padding:30px;width:min(460px,94vw);color:white}
 dialog::backdrop{background:#02050aa8;backdrop-filter:blur(5px)}
 dialog h2{font-size:32px;margin:10px 0 18px}dialog p{color:#becbd7;font-size:14px;line-height:1.7}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #ffffff22;padding:7px 0;font-size:13px}td:first-child,th:first-child{text-align:left;color:#bccad4}th{color:var(--lime)}
 input[type=range]{accent-color:var(--lime);width:66%}#sliders{margin:24px 0}

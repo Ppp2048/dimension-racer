@@ -1,5 +1,25 @@
 # Handling Lab source record
 
+## Phase 4 · Alpine Pass
+
+Same pinned revision and MIT terms as below. Base game revision `bda1b5c07ce1366730259c414dce6df68fbfa5f7`. Paths on the left are under upstream `src/`. All local paths below are relative to this file.
+
+| Source and functions | Local implementation and dependency boundary |
+|---|---|
+| route.js · smooth, random, hash, noise, sampleSpline, buildPath | pass/route.ts types the helpers and Hermite interpolation, using Three MathUtils for mix and clamp. The path builder uses authored heading and height knots, metre samples, centred derivatives and ±15 m bank estimation. Local lane profiles and Drive own the cursor. No global road cache or upstream route. |
+| road.js · Batch, strip, crownNormals and roadData | pass/batch.js retains Batch with a local Three import. pass/route.ts adapts the seven road offsets, quadratic crown, cross products, indices and UVs to a single indexed ribbon. Adjacent rows give the tangent at each lateral offset. Jolt receives its expanded Float32 triangles. |
+| road-hardware.js · beamProfile and road.js guardrail construction | pass/batch.js keeps the beam section coordinates. pass/landscape.ts sweeps them along the lane with local posts and reflectors. Excludes the baked hardware meshes and unrelated props. |
+| surface.js · asphalt shader, shoulder, lane wear and worn paint terms | pass/landscape.ts retains the wear and antialiasing math in MeshStandardMaterial. Uses local grain, a warm edge stripe and tunnel attenuation in place of image samplers, time and weather uniforms. |
+| renderer.js · defaultViews, positionCamera driving branch | pass/camera.ts keeps all five starting presets, aspect compensation, tilt, lead, yaw, speed zoom and roll. Uses Three PerspectiveCamera, Jolt pose, roadAt and local near planes. Menu replay, cutscenes, shake and the global road singleton omitted. |
+| glance.js · Glance.update and position, input.js · look and back | pass/camera.ts retains exponential easing, cut and snap rules, azimuth, rail clearance, lift, aim, roll and FOV adjustment. Active edge sample replaces scalar lookup. main.ts reads Q/E/B and clears held keys at clock reset. pass/verification.test.mjs adapts tests/glance.test.js assertions. |
+| cockpit.js · update, chassis.js · camera yaw and roll | pass/camera.ts keeps turn restraint, bend lead and head pan with Jolt orientation and the left seat in the Porsche's +Z-forward frame. pass/scene.ts toggles the existing glazing. No upstream dashboard, body mesh or cockpit-dials.js instrumentation imported. |
+| drive.js and hud.js · absolute speed and imperial conversion | pass/power.ts and main.ts use 3.6 and 0.621371, retaining SI telemetry and exposing selected display units. No alternate precision constant from cockpit-dials.js. |
+| chassis.js · setRatio, powertrain and tire, traffic.js · cruiseControls | pass/power.ts adapts throttle-dependent thresholds, gear cut, torque shape, load response, rolling losses and cruise deficit. Local eight-speed table, specific power, drag and per-wheel grip feed existing Jolt impulses and Stage 2 tyre paths. Drive pursuit and a backward braking envelope replace AI traffic. motor.js visual motion is separate from drivetrain physics. |
+
+Inspected road-bands.js, landscape.js, light.js, terrain, bridge and tunnel dependencies and related road, surface and cockpit tests. Their streaming workers, populated world, linear station windows and shader state are outside this lab. The mountain scenery, span, tunnel, tower, simple spatial visibility and authored course are local. pass/scene.ts adapts our presentation-prototype/scene.ts menu and vehicle integration in isolation, reusing our world, motor and Porsche modules. pass/compare.ts, pass/bench.mjs, pass.spec.mjs, remaining validation cases, reports and session wiring are local. No upstream photos, art files, music, vehicle meshes or complete renderer were imported.
+
+## Phase 3 · Audio and shared notices
+
 The pinned upstream is [Leonxlnx/Strada](https://github.com/Leonxlnx/Strada/tree/49c6e860c5370dbeac152e8b1a59f57cb88c219a), commit `49c6e860c5370dbeac152e8b1a59f57cb88c219a`. Copyright (c) 2026 Leonxlnx and Strada contributors. Retain the full [MIT notice and Porsche attribution](public/THIRD_PARTY_NOTICES.txt) with copies. Vite includes this file in the built preview. No runtime Strada checkout or external audio files are needed.
 
 | Source under upstream src/ | Local destination and scope |
