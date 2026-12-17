@@ -1,0 +1,39 @@
+PORSCHE  •  911 TURBO S COUPÉ  •  2026
+Vanadium Grey Metallic 1H    /    Turbonite 58Z    /    Basalt Black
+
+Открыть Porsche_911_Turbo_S_2026.blend в Blender 4.5 LTS. Нажать F12.
+В верхнем меню Scene есть два варианта освещения одного автомобиля.
+01  Vanadium • Softbox     Студия с мягкими бликами. Камера Showcase.
+02  Vanadium • Daylight    Направленный свет. Низкий передний ракурс Poster.
+Обе сцены разделяют геометрию. Изменения кузова видны в каждой.
+Продублируйте файл перед правкой. Для просмотра материалов используйте Z → Rendered.
+
+Сетка, стёкла, свет и отделка доступны для редактирования. Масштаб 1 единица = 1 метр.
+Перемещение всего автомобиля — пустышка «911 Turbo S • 2026».
+Коллекция Wheels содержит опорные точки Axle для всей сборки, Roll X для вращения колеса без суппорта.
+Створки Active flap поворачиваются вокруг вертикальной оси. Это статическая сцена.
+Краска — материал Paint_Vanadium. Её оттенки находятся в узле Vanadium Grey Metallic / 1H.
+Процедурный металлик, лак, отражения, свет и тени рассчитываются в Cycles.
+Файлы Forma 0.4.5 включены в Text Editor. active.forma задаёт заготовку створки,
+ceramic.forma задаёт геометрию вентилируемого тормозного диска до настройки по осям.
+Все используемые карты встроены. Для рендера не нужны внешние библиотеки и Forma.
+
+Это визуальная реконструкция экстерьера по фотографиям и габаритам.
+Заводские поверхности CAD недоступны. Салон рассчитан на вид снаружи.
+Скрытые элементы днища, посадочные узлы и внутреннее устройство оптики упрощены.
+Номинальные габариты 4551 × 1900 × 1305 мм, с зеркалами 2033 мм, база 2450 мм.
+
+Attribution • retained and adapted mesh
+“Porsche 911 Turbo S 2020” by fewdd / SeKali, Sketchfab, distributed via Objaverse.
+https://sketchfab.com/3d-models/porsche-911-turbo-s-2020-68d8ef218d7e42adbd4425dc43629705
+Licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+The base 992.1 exterior was rescaled, fitted, separated into panels, reworked into quads,
+UV unwrapped and re-shaded. Changes include 2026 front active flaps and LED optics,
+rear lighting, tailpipes and diffuser, new wheels, brakes, interior, details and studio.
+Retain this credit with copies of the adapted asset. No endorsement is implied.
+
+Match vehicle   Porsche 911 Turbo S Coupé S-GO 4313 (PT6X6AA8).
+https://newsroom.porsche.com/dam/jcr%3Ab04b80fa-7e7a-42ed-b6c3-8f7e06ae167d/Vehicle%20information%20911%20Turbo%20S%20S-GO%204313.pdf
+https://newsroom.porsche.com/dam/jcr%3Abe13fd23-11cf-4783-b509-a702aed10df3/pag-911-turbo-s-en.pdf.PDF
+Reference photos are not included. Names and emblems identify the subject.

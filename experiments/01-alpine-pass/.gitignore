@@ -1,0 +1,8 @@
+node_modules/
+dist/
+play/
+captures/
+*.blend*
+__pycache__/
+.DS_Store
+!*.shared.blend
