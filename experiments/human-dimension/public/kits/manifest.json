@@ -1,0 +1,338 @@
+{
+  "seed": 2048,
+  "assets": {
+    "Argine": {
+      "file": "Argine.glb",
+      "bytes": 21864,
+      "sha256": "fb32d7406d72e2291766db4f59b976784a59f72ca6ad07de9c352ba9931760c1",
+      "source": "Argine.blend",
+      "nodes": [
+        "Argine0",
+        "Argine1",
+        "Argine2"
+      ],
+      "triangles": 446,
+      "animations": 0
+    },
+    "Falesia": {
+      "file": "Falesia.glb",
+      "bytes": 314484,
+      "sha256": "acb6cf61f2f7484178d6a8d6ea29072745a0721d61684d945d1c8fc85fddbf47",
+      "source": "Falesia.blend",
+      "nodes": [
+        "Falesia0",
+        "Falesia1",
+        "Falesia2",
+        "Falesia3",
+        "Falesia4",
+        "Falesia5"
+      ],
+      "triangles": 10978,
+      "animations": 0
+    },
+    "Ivy": {
+      "file": "Ivy.glb",
+      "bytes": 155368,
+      "sha256": "42e0b4b9ea57072d37a3462e930c76ed82650816df1dba78a0ed64ee8475fc89",
+      "source": "Ivy.blend",
+      "nodes": [
+        "Ivy1",
+        "Ivy2",
+        "Ivy3",
+        "Ivy4",
+        "Ivy5",
+        "Ivy6",
+        "Ivy7",
+        "Ivy8",
+        "Ivy9",
+        "Ivy10",
+        "Ivy11",
+        "Ivy0"
+      ],
+      "triangles": 2948,
+      "animations": 0
+    },
+    "Lago": {
+      "file": "Lago.glb",
+      "bytes": 668332,
+      "sha256": "21bdc30a236b34b729f0f556b17195ed82ffc342d917f11621b195d045168360",
+      "source": "Lago.blend",
+      "nodes": [
+        "Lago0",
+        "Lago1",
+        "Lago2",
+        "Lago3",
+        "Lago4",
+        "Lago5",
+        "Lago6",
+        "Lago7",
+        "Lago8",
+        "Lago9",
+        "Lago10",
+        "Lago11",
+        "Lago12"
+      ],
+      "triangles": 24600,
+      "animations": 0
+    },
+    "Osservatorio": {
+      "file": "Osservatorio.glb",
+      "bytes": 595744,
+      "sha256": "69cc783408afd09628d581344196d272708b51b3569d8677aa9eeda5baf0b8f3",
+      "source": "Osservatorio.blend",
+      "nodes": [
+        "Anemometro • meteorology mast",
+        "Carro • bearing races, motors and altitude fork",
+        "Cupola • standing seam zinc",
+        "Portello • est",
+        "East shutter",
+        "Rifrattore • brass objective cell",
+        "Optical axis • altitude",
+        "Portello • ovest",
+        "West shutter",
+        "Azimuth bearing",
+        "Ballatoio • railings and maintenance ladder",
+        "Belvedere • retaining arches and apron",
+        "Laboratorio • shuttered east wing",
+        "Officina • maintenance hatch",
+        "Portale • bronze compass and fanlight",
+        "Sfera armillare • meridians",
+        "Tamburo • Pietra e intonaco"
+      ],
+      "triangles": 11953,
+      "animations": 4
+    },
+    "Passo": {
+      "file": "Passo.glb",
+      "bytes": 4665352,
+      "sha256": "e5651ac0baa3dbd7eec15905b1ed9b9204b856062bda8f42e6aae37f7da02dec",
+      "source": "Passo.blend",
+      "nodes": [
+        "Abete",
+        "Birch",
+        "Cipresso",
+        "Farnia",
+        "Maple"
+      ],
+      "triangles": 22220,
+      "animations": 0
+    },
+    "Pietra": {
+      "file": "Pietra.glb",
+      "bytes": 21364,
+      "sha256": "9365705a773cd50fd022b3c6c075f530045d0b908fd64e949b3511c36f5e5b7d",
+      "source": "Pietra.blend",
+      "nodes": [
+        "Pietra0",
+        "Pietra1",
+        "Pietra2",
+        "Pietra3"
+      ],
+      "triangles": 902,
+      "animations": 0
+    },
+    "Segnali": {
+      "file": "Segnali.glb",
+      "bytes": 75692,
+      "sha256": "91b045734e6265e7964d35b44c930cb09a77c7c812d896c562a7e7a1d1d8e5e5",
+      "source": "Segnali.blend",
+      "nodes": [
+        "Segnali0",
+        "Segnali1",
+        "Segnali2",
+        "Segnali3",
+        "Segnali4",
+        "Segnali5",
+        "Segnali6",
+        "Segnali7",
+        "Segnali8",
+        "Segnali9",
+        "Segnali10",
+        "Segnali11",
+        "Segnali12",
+        "Segnali13",
+        "Segnali14",
+        "Segnali15",
+        "Segnali16",
+        "Segnali17",
+        "Segnali18",
+        "Segnali19",
+        "Segnali20",
+        "Segnali21",
+        "Segnali22",
+        "Segnali23",
+        "Segnali24",
+        "Segnali25",
+        "Segnali26",
+        "Segnali27",
+        "Segnali28",
+        "Segnali29",
+        "Segnali30",
+        "Segnali31",
+        "Segnali32",
+        "Segnali33",
+        "Segnali34",
+        "Segnali35",
+        "Segnali36"
+      ],
+      "triangles": 856,
+      "animations": 0
+    },
+    "Sottobosco": {
+      "file": "Sottobosco.glb",
+      "bytes": 60940,
+      "sha256": "427e81ef0d2253f740ee9ffa833061df720882662a0545c980ee879f658314a1",
+      "source": "Sottobosco.blend",
+      "nodes": [
+        "Sottobosco0",
+        "Sottobosco1",
+        "Sottobosco2"
+      ],
+      "triangles": 1012,
+      "animations": 0
+    },
+    "Stradali": {
+      "file": "Stradali.glb",
+      "bytes": 33108,
+      "sha256": "0277223099e87eb8677ba6edf82c358546c69e0fb325c4954ad41f43e3242706",
+      "source": "Stradali.blend",
+      "nodes": [
+        "Stradali0",
+        "Stradali1",
+        "Stradali2",
+        "Stradali3",
+        "Stradali4",
+        "Stradali5",
+        "Stradali6",
+        "Stradali7",
+        "Stradali8",
+        "Stradali9",
+        "Stradali10",
+        "Stradali11"
+      ],
+      "triangles": 390,
+      "animations": 0
+    },
+    "Tunnels": {
+      "file": "Tunnels.glb",
+      "bytes": 1360232,
+      "sha256": "0b7635b08bd993287a9255273c911929662613f602b7f5799a12615a33f63b81",
+      "source": "Tunnels.blend",
+      "nodes": [
+        "Tunnels0",
+        "Tunnels1",
+        "Tunnels2",
+        "Tunnels3",
+        "Tunnels4",
+        "Tunnels5",
+        "Tunnels6",
+        "Tunnels7",
+        "Tunnels8",
+        "Tunnels9",
+        "Tunnels10",
+        "Tunnels11",
+        "Tunnels12"
+      ],
+      "triangles": 28364,
+      "animations": 0
+    },
+    "Viaducts": {
+      "file": "Viaducts.glb",
+      "bytes": 2143676,
+      "sha256": "985bd58896877428bc87b1f41292382cec1e711a9cc376dc077938b751fcd71a",
+      "source": "Viaducts.blend",
+      "nodes": [
+        "Viaducts0",
+        "Viaducts1",
+        "Viaducts2",
+        "Viaducts3",
+        "Viaducts4"
+      ],
+      "triangles": 30698,
+      "animations": 0
+    },
+    "Villages": {
+      "file": "Villages.glb",
+      "bytes": 8840884,
+      "sha256": "5004dcde45ed06ca21192534d70e51336941d6a13c290369a763e71290bd6ffc",
+      "source": "Villages.blend",
+      "nodes": [
+        "Alba",
+        "Alba.far",
+        "bench",
+        "bench.far",
+        "Cappella",
+        "Cappella.far",
+        "Fiori",
+        "Fiori.far",
+        "hortus",
+        "hortus.far",
+        "lamp",
+        "lamp.far",
+        "Pineta",
+        "Pineta.far",
+        "planter",
+        "planter.far",
+        "Rosa",
+        "Rosa.far",
+        "Sole",
+        "Sole.far",
+        "Stella",
+        "Stella.far",
+        "Torre",
+        "Torre.far"
+      ],
+      "triangles": 22409,
+      "animations": 0
+    }
+  },
+  "surface": {
+    "treeline": {
+      "file": "treeline.webp",
+      "bytes": 2222506,
+      "sha256": "528e20b06a9d1e6bd6bf5a5395edd6756eb0bbb795c3f2e87fbecc1c9c20678d",
+      "source": "treeline.webp",
+      "digest": "528e20b06a9d1e6bd6bf5a5395edd6756eb0bbb795c3f2e87fbecc1c9c20678d"
+    },
+    "aretes": {
+      "file": "aretes.webp",
+      "bytes": 1080950,
+      "sha256": "18b3a06dc330f76b87c3752fbb02e6b09d20988d79f309d6cea37bbc1b0494bf",
+      "source": "aretes.webp",
+      "digest": "18b3a06dc330f76b87c3752fbb02e6b09d20988d79f309d6cea37bbc1b0494bf"
+    },
+    "schist": {
+      "file": "schist.ktx2",
+      "bytes": 1353185,
+      "sha256": "0fa15bff9d852452c04c5294961320bc57c2491e389fd8f5d2c4fd3f32707ac3",
+      "source": "schist.png",
+      "digest": "001222c6901fa488d9385abe581d6f30c6b624606a3b2a40458e4c5fd83222d8"
+    },
+    "chip": {
+      "file": "chip.ktx2",
+      "bytes": 1365862,
+      "sha256": "809f55a9dc708e8c67bc83feef6420db223df2cac7cd745270fb90f52cd31dab",
+      "source": "chip.png",
+      "digest": "2f63f9f55971623bfcadf13e2659e5fe627681385f0614b4220077d8731780a4"
+    },
+    "bark": {
+      "file": "bark.ktx2",
+      "bytes": 1338144,
+      "sha256": "93d5d9c51880a6c7398aa2ff0b018b6142928d40d77fee208fb8e9c9bde5dc67",
+      "source": "bark.png",
+      "digest": "6abbf7095b783b932b5d34e36a0ba09f1cb460e505414c02ed5441b4e82b505f"
+    },
+    "Viaducts": {
+      "file": "Viaducts.ktx2",
+      "bytes": 1537813,
+      "sha256": "368bbb3b2fb53bbeee97d3cd8482aab4aa1eb1c8bbe510c27154a3b791184109",
+      "source": "Viaducts.blend"
+    },
+    "Tunnels": {
+      "file": "Tunnels.ktx2",
+      "bytes": 3986479,
+      "sha256": "ad3a105f35df3bce4aea9425a2ec2dea8dc6f69d96af722f7f32d3fe3758308e",
+      "source": "Tunnels.blend"
+    }
+  }
+}
