@@ -1,0 +1,85 @@
+import {chromium} from '@playwright/test'
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+
+const browser=await chromium.launch({channel:'chrome'})
+const page=await browser.newPage({viewport:{width:1280,height:720}})
+const errors=[]
+page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(-700))})
+page.on('pageerror',e=>errors.push(e.message))
+page.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
+const dir=process.argv[2]||'work/chase'
+fs.mkdirSync(dir,{recursive:true})
+await page.exposeFunction('saveCanvas',(name,data)=>fs.writeFileSync(dir+'/'+name+'.jpg',Buffer.from(data.split(',')[1],'base64')))
+try{
+ await page.goto('http://127.0.0.1:5250/?wilds&test&native')
+ await page.waitForFunction(()=>window.probe?.().readyAt,undefined,{timeout:60000})
+ await page.selectOption('#backend','off')
+ await page.click('#start')
+ await page.waitForFunction(()=>probe().state!=='loading',undefined,{timeout:120000})
+ assert.equal(await page.evaluate(()=>probe().state),'running')
+ await page.keyboard.down('w')
+ await page.evaluate(()=>{
+    // Capture the WebGL backbuffer synchronously before compositing. The HUD
+    // is a separate DOM layer. This path never moves the car or camera.
+    const shots=[[66,'mouth'],[99,'reveal'],[132,'falls'],[169,'arch'],[232,'grove'],
+      [370,'temple'],[544,'lake'],[571,'crossing'],[600,'near'],[649,'view'],[918,'mist'],[1142,'shrines'],[1418,'guardians'],
+      [1436,'gate'],[1651,'aqueduct'],[1768,'lion-temple'],[1780,'city'],[1830,'ruins'],[1950,'switchback'],[2362,'rapids'],[2644,'causeway'],
+      [3038,'approach'],[3065,'activation'],[3083,'entry'],[3091,'through'],[3101,'flare'],[3114,'wake'],[3132,'afterglow'],[3200,'valdora'],[3280,'street'],[3414,'outskirts']]
+    window.proofLog=[]
+    const canvas=document.querySelector('canvas')
+    let last=0,pressed=0
+    // Drive a short conflicting chord at the sampled input boundary. A JPEG
+    // readback can stall the next frame, so release before the survey seam.
+    window.addEventListener('entrySample',({detail:tick})=>{
+      const down=!pressed
+      if(pressed<0||tick===pressed)return
+      for(const code of ['KeyS','KeyD','Space','ShiftLeft'])
+        window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code,bubbles:true}))
+      proofLog.push([down?'pressed':'released',tick])
+      pressed=down?tick:-1
+    })
+    // requestAnimationFrame runs in subscription order. Hook the next render
+    // callback to capture only complete frames, including the short lock.
+    const raf=window.requestAnimationFrame.bind(window)
+    window.requestAnimationFrame=fn=>raf(t=>{
+       fn(t)
+       if(fn.name!==window.frameName&&window.frameName!==undefined)return
+       const p=probe()
+       if(p.state!=='running'||p.tick===last)return
+       last=p.tick
+       if(window.frameName===undefined)window.frameName=fn.name
+       const s=p.region.station
+       // Sampling continues even when presentation is skipped.
+       if(!shots.length||s<shots[0][0])return
+       const [,id]=shots.shift()
+       proofLog.push([id,s,p.tick,p.entry.locked,p.region.edge])
+       saveCanvas(id,canvas.toDataURL('image/jpeg',.95))
+    })
+ })
+ await page.waitForFunction(()=>probe().state!=='running',undefined,{timeout:210000})
+ await page.keyboard.up('w')
+ const result=await page.evaluate(()=>{
+   const {run}=readRun(),{entry,state,vehicle}=probe()
+   const start=entry.start,lock=run.inputs.slice(start,start+72)
+   return {state,vehicle,entry,shots:proofLog,summary:run.summary,first:run.inputs[start-1],
+      blocked:lock.filter(x=>!x.turn&&!x.slide&&!x.boost&&!x.recover&&x.gas>=0&&x.assist).length,
+      resumed:run.inputs[start+72],edges:[...new Set(run.edges)],
+      speeds:[start-1,start+23,start+71,start+84].map(i=>run.rows[i]?.[0])}
+ })
+ console.log(result)
+ fs.writeFileSync(process.argv[3]||'work/chase.json',JSON.stringify({...result,errors},null,2)+'\n')
+ assert.equal(result.state,'finished')
+ assert.ok(result.vehicle&&result.entry.fired&&!result.entry.locked)
+ assert.equal(result.blocked,72)
+ assert.equal(result.resumed.gas,1)
+ assert.equal(result.resumed.slide,false)
+ assert.equal(result.resumed.turn,0)
+ assert.equal(result.summary.impact,0)
+ assert.equal(result.summary.recoveries,0)
+ const down=result.shots.find(s=>s[0]==='pressed')[1]
+ const up=result.shots.find(s=>s[0]==='released')[1]
+ assert.ok(down>=result.entry.start&&up>down&&up<result.entry.start+72)
+ assert.ok(result.shots.some(s=>s[0]==='through'&&s[3]))
+ assert.deepEqual(errors,[])
+}finally{console.log('Errors',errors.slice(0,3));await browser.close()}

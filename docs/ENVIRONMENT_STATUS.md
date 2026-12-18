@@ -1,5 +1,15 @@
 # Environment status • 16 December 2026
 
+**18 December 2026 · Living Wilds trail** — [Surface review](../experiments/wilds-journey/SURFACES.md) covers reduced foliage patterning and animated tyre spray. Six controlled drives matched the original vehicle digest. Native 720p averaged 32.12–35.31 FPS across two passes. Native 1080p averaged 15.94–17.62 FPS and 1080p Auto varied from 24.47 to 38.84 FPS. Use 720p for now. The older runs below used earlier builds.
+
+**18 December 2026 · Living Wilds canopy** — [Driving review](../experiments/wilds-journey/FOREST.md) covers anchored sunlight, animated macaws and leaf fall, new vegetation and distance transitions. The Iris Xe runs averaged 43.04 FPS at 1080p with adaptive rendering, 31.38 FPS at native 1080p and 50.68 FPS at native 720p. Frame spikes remain.
+
+[Living Wilds sunlight study](../experiments/wilds-journey/SUNLIGHT.md) · Browser-only stone shading, sun and atmosphere changes. The [gallery](../experiments/wilds-journey/comparison.html) opens on a fixed-camera comparison using the same gate geometry.
+
+**18 December 2026 · Living Wilds** — [Floodplain review](../experiments/wilds-journey/REFINEMENT.md) covers the lake sanctuary, canopy, two-stage portal and restored Valdora markings. [Matched cameras and chase frames](../experiments/wilds-journey/comparison.html) show the separate driving experiment. The five source studies and R2 results remain historical.
+
+**17 December 2026 · Living Wilds driving experiment** — [The Flooded Kingdom](../experiments/wilds-journey/README.md) uses a separate component library on the playable seed 2048 survey. See the [visual report](../experiments/wilds-journey/REPORT.md) and [driving measurements](../experiments/wilds-journey/VALIDATION.md). The original five studies and R2 asset records below remain unchanged.
+
 All five have original studies, editable R2 sources, separate exchange and web assets, preview cameras and validation evidence. They remain experiments. The completed Living Wilds pilot predates R2. The [R2 report](../experiments/refinement/REFINEMENT_REPORT.md) supersedes the earlier Assistant connection status in the [pilot report](../experiments/refinement/REPORT.md).
 
 ## Accepted visual baselines

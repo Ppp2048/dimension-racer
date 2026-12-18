@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living Wilds · In-engine review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:#101815;color:#ecead9;max-width:1350px;padding:clamp(12px,3vw,44px);font:16px/1.45 system-ui,sans-serif}
+header,.tools,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #526159;padding-bottom:15px}
+b,small{font:600 12px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#cddf9a}
+a{color:#cddf9a;text-underline-offset:4px}
+h1,h2,p{margin:.38em 0}
+h1{font:normal clamp(33px,5vw,65px) Georgia,serif}
+h2{font:normal 28px Georgia,serif;margin-top:1em}
+p,figcaption{color:#bcc8c0;max-width:82ch}
+label{display:flex;align-items:center;gap:12px}
+select,button{padding:10px 15px;font:inherit;color:inherit;border:1px solid #63716a;background:#1b2922;border-radius:5px;cursor:pointer}
+label,select{max-width:100%;min-width:0}
+button:hover{background:#384b38}
+.tools{margin:20px 0 12px;justify-content:space-between}
+#view{position:relative;aspect-ratio:16/9;overflow:hidden;background:#060c09;--x:50%}
+img,video{width:100%;aspect-ratio:16/9;display:block}
+#view>*{position:absolute}
+#prior{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+#view:after{content:'';left:var(--x);top:0;position:absolute;height:100%;border-left:2px solid #e7ffca;pointer-events:none}
+#view span{padding:5px 12px;top:12px;left:12px;background:#101915c9}
+#view span+span{left:auto;right:12px}
+input{accent-color:#daff9a;width:100%;margin:0;cursor:ew-resize}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:17px;margin:20px auto}
+figure{margin:0}
+figcaption{padding-top:7px}
+footer{border-top:1px solid #526159;padding-top:1em}
+</style>
+<header><b>Dimension Racer &nbsp; / &nbsp; 18 Dec 2026</b><a href="http://127.0.0.1:5250/?wilds">Drive on localhost ↗</a></header>
+<h1>The Flooded Kingdom</h1>
+<p>Look at the canopy and trunks just above the road. Drag the divider or use the arrow keys to compare the foliage at the same distance. The earlier sunlight, architecture and chase studies are in the list.</p>
+<div class="tools">
+<label>View <select id="pick"></select></label>
+<nav><button id="prev" aria-label="Previous camera">←</button><button id="next" aria-label="Next camera">→</button></nav>
+</div>
+<div id="view"><img id="current" alt=""><img id="prior" alt=""><span>Before</span><span id="label">Sunlight</span></div>
+<input id="split" type="range" aria-label="Percentage of original view visible" value="50">
+<p id="caption"></p>
+<nav><a id="old">Open original</a><a id="fresh">Open refined</a></nav>
+<h2>Dust and mud</h2>
+<video controls muted playsinline preload="metadata" aria-label="Dry and damp trail in the chase camera" src="evidence/tyre-spray.mp4"></video>
+<p>Two drives at half speed. Watch the wheels on dry earth first, then after rain. <a href="SURFACES.md">Surface tests and driving measurements</a></p>
+<h2>Under the canopy</h2>
+<video controls muted playsinline preload="none" poster="evidence/shadow-after/wind-0.jpg" aria-label="Sunlit paving, a flock of macaws and falling leaves" src="evidence/wildlife.mp4"></video>
+<p>Seven seconds from the WebGL scene, captured frame by frame at 24 fps. See the <a href="FOREST.md">driving measurements</a> for real-time performance.</p>
+<h2>One gate in four conditions</h2>
+<div id="weather" class="gallery"></div>
+<h2>Through the chase camera</h2>
+<p>Live W input with steering assist. The frames below come from the same full drive, including the crossing into Valdora. Open any shot at native size.</p>
+<div id="grid" class="gallery"></div>
+<footer><small>WebGL2 &nbsp; / &nbsp; 1280 × 720 &nbsp; / &nbsp; seed 2048</small>
+<p>Fixed cameras hide the vehicle and HUD. Chase frames retain the car and omit the separate HUD layer. Capture stalls affect spacing between frames. See the <a href="SUNLIGHT.md">technical notes</a> for separate timed drives.</p></footer>
+<script>
+const $=s=>document.getElementById(s)
+const cameras={lake:'544 m · Flooded crossing',approach:'599 m · Archway',island:'654 m · Lake sanctuary',gateway:'1436 m · Processional gate',lion:'1773 m · Lion Avenue',stone:'395 m · Relief detail',green:'202 m · Understorey',tree:'242 m · Emergent trees',fig:'1188 m · Fig grove',river:'141 m · Falls',activation:'3066 m · Root arch',street:'3228 m · Valdora centre',outskirts:'3414 m · Town edge'}
+const chase={crossing:['Flooded crossing',571.95,571.39],grove:['Forest light',232.91,233.31],guardians:['Guardians',1418.62,1418.84],city:['Avenue',1781.15,1780.21],activation:['Activation',3065.53,3066.03],entry:['Entering',3083.32,3085.03],through:['Blue reveal',3095.24,3093.37],valdora:['Town',3200.11,3200.63]}
+const surface=document.createElement('optgroup')
+surface.label='Forest · foliage transitions'
+for(const d of [1982,1950,1995,222,1183])
+ surface.append(new Option(d+' m · '+(d===222?'Creek':d===1183?'Fig grove':'Switchback'),'surface/'+d))
+$('pick').append(surface)
+const paths=document.createElement('optgroup')
+paths.label='Forest · approach distances'
+const study={}
+for(const at of [1208,247])for(const distance of [101,74,48,25,6]){
+ const id=at+'-'+distance
+ study[id]=(at===1208?'Fig grove':'Creek')+' · '+distance+' m ahead'
+ paths.append(new Option(study[id],'path/'+id))
+}
+$('pick').append(paths)
+const lighting=document.createElement('optgroup')
+lighting.label='Sunlight · fixed cameras'
+for(const id of ['gateway','stone','lion','lake','approach','island','green','tree','fig','river','activation'])
+ lighting.append(new Option('Sun · '+cameras[id],'sun/'+id))
+$('pick').append(lighting)
+for(const live of [false,true]){
+ const group=document.createElement('optgroup')
+ group.label=live?'Earlier chase comparison':'Earlier architecture comparison'
+ for(const [id,title] of Object.entries(live?chase:cameras))
+   group.append(new Option(live?'Drive · '+title[0]:title,(live?'drive/':'')+id))
+ $('pick').append(group)
+}
+function show(delta){
+ const list=$('pick')
+ list.selectedIndex=(list.selectedIndex+delta+list.length)%list.length
+ const live=list.value.startsWith('drive/'),id=list.value.split('/').pop()
+ if(list.value.startsWith('surface/')){
+   $('label').textContent='Softer fades'
+   $('prior').src=$('old').href='evidence/surface-before/'+id+'.png'
+   $('current').src=$('fresh').href='evidence/surface-after/'+id+'.png'
+   $('prior').alt=id+' m, original foliage'
+   $('current').alt=id+' m, revised foliage'
+   $('caption').textContent='Fixed camera at '+id+' m · 48.56 s · Open either PNG at full size to inspect individual leaves.'
+   return
+ }
+ const sun=list.value.startsWith('sun/')
+ const path=list.value.startsWith('path/')
+ $('label').textContent=path?'Living canopy':sun?'Sunlight':'Refined'
+ $('prior').src=$('old').href='evidence/'+(path?'shadow-before':sun?'refined':live?'drive':'before')+'/'+id+'.jpg'
+ $('current').src=$('fresh').href='evidence/'+(path?'shadow-after':sun?'sunlight':live?'drive-r3':'refined')+'/'+id+'.jpg'
+ const title=path?study[id]:live?chase[id][0]:cameras[id]
+ $('prior').alt=title+' before'
+ $('current').alt=title+' refined'
+ $('caption').textContent=path?title+' · Afternoon after rain · Matched cameras, changing leaf and bird positions':live?'Chase frames · Before '+chase[id][1]+' m · Refined '+chase[id][2]+' m. Capture timing differs slightly.':'Fixed scenic camera · Same position, lens and weather'
+}
+$('prev').onclick=()=>show(-1)
+$('next').onclick=()=>show(1)
+$('pick').onchange=()=>show(0)
+show(0)
+const view=$('view'),split=$('split')
+split.oninput=()=>view.style.setProperty('--x',split.value+'%')
+view.style.cssText='cursor:ew-resize;touch-action:pan-y;user-select:none'
+function scrub(e){
+ const bounds=view.getBoundingClientRect()
+ split.value=(e.clientX-bounds.left)*100/bounds.width
+ split.oninput()
+}
+view.onpointerdown=e=>{e.preventDefault();view.setPointerCapture(e.pointerId);scrub(e)}
+view.onpointermove=e=>{if(view.hasPointerCapture(e.pointerId))scrub(e)}
+for(const [id,title] of Object.entries({dry:'Dry stone',gateway:'After rain',rain:'Rain',sunset:'Sunset'})){
+ const url='evidence/sunlight/'+id+'.jpg'
+ $('weather').insertAdjacentHTML('beforeend','<figure><a href="'+url+'"><img alt="'+title+'" src="'+url+'"></a><figcaption>'+title+'</figcaption></figure>')
+}
+for(const [id,title] of Object.entries({falls:'River light',grove:'Under the canopy',lake:'Temple reveal',near:'Under the first arch',gate:'Masonry and lions','lion-temple':'Lion Avenue',activation:'Activation',entry:'Entry under assist',through:'Crossing into Valdora',flare:'After the flash',valdora:'Town approach',street:'Street markings'})){
+ const url='evidence/wild-drive/'+id+'.jpg'
+ $('grid').insertAdjacentHTML('beforeend','<figure><a href="'+url+'"><img alt="'+title+'" src="'+url+'"></a><figcaption>'+title+'</figcaption></figure>')
+}
+</script>
+</html>

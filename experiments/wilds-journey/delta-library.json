@@ -1,0 +1,576 @@
+{
+  "blender": "5.2.5 LTS",
+  "objects": {
+    "fern0": {
+      "collection": "01 • Forest floor | Poly Haven",
+      "material": "Wild fern",
+      "vertices": 544,
+      "polygons": 784,
+      "metres": [
+        0.9,
+        1.0,
+        0.468
+      ]
+    },
+    "fern1": {
+      "collection": "01 • Forest floor | Poly Haven",
+      "material": "Wild fern",
+      "vertices": 1660,
+      "polygons": 2384,
+      "metres": [
+        1.0,
+        0.903,
+        0.432
+      ]
+    },
+    "fern2": {
+      "collection": "01 • Forest floor | Poly Haven",
+      "material": "Wild fern",
+      "vertices": 1568,
+      "polygons": 2248,
+      "metres": [
+        1.0,
+        0.875,
+        0.399
+      ]
+    },
+    "fern3": {
+      "collection": "01 • Forest floor | Poly Haven",
+      "material": "Wild fern",
+      "vertices": 565,
+      "polygons": 816,
+      "metres": [
+        0.965,
+        1.0,
+        0.359
+      ]
+    },
+    "moss0": {
+      "collection": "01 • Forest floor | Poly Haven",
+      "material": "Wild moss",
+      "vertices": 24,
+      "polygons": 24,
+      "metres": [
+        0.547,
+        0.614,
+        1.0
+      ]
+    },
+    "moss1": {
+      "collection": "01 • Forest floor | Poly Haven",
+      "material": "Wild moss",
+      "vertices": 16,
+      "polygons": 16,
+      "metres": [
+        0.643,
+        0.644,
+        1.0
+      ]
+    },
+    "moss2": {
+      "collection": "01 • Forest floor | Poly Haven",
+      "material": "Wild moss",
+      "vertices": 24,
+      "polygons": 24,
+      "metres": [
+        0.655,
+        0.505,
+        1.0
+      ]
+    },
+    "moss3": {
+      "collection": "01 • Forest floor | Poly Haven",
+      "material": "Wild moss",
+      "vertices": 16,
+      "polygons": 16,
+      "metres": [
+        0.507,
+        0.585,
+        1.0
+      ]
+    },
+    "moss4": {
+      "collection": "01 • Forest floor | Poly Haven",
+      "material": "Wild moss",
+      "vertices": 19,
+      "polygons": 20,
+      "metres": [
+        0.517,
+        0.588,
+        1.0
+      ]
+    },
+    "moss5": {
+      "collection": "01 • Forest floor | Poly Haven",
+      "material": "Wild moss",
+      "vertices": 19,
+      "polygons": 20,
+      "metres": [
+        0.425,
+        0.433,
+        1.0
+      ]
+    },
+    "moss6": {
+      "collection": "01 • Forest floor | Poly Haven",
+      "material": "Wild moss",
+      "vertices": 16,
+      "polygons": 16,
+      "metres": [
+        0.598,
+        0.44,
+        1.0
+      ]
+    },
+    "moss7": {
+      "collection": "01 • Forest floor | Poly Haven",
+      "material": "Wild moss",
+      "vertices": 7,
+      "polygons": 6,
+      "metres": [
+        0.607,
+        0.327,
+        1.0
+      ]
+    },
+    "moss8": {
+      "collection": "01 • Forest floor | Poly Haven",
+      "material": "Wild moss",
+      "vertices": 7,
+      "polygons": 6,
+      "metres": [
+        1.0,
+        0.773,
+        0.894
+      ]
+    },
+    "moss9": {
+      "collection": "01 • Forest floor | Poly Haven",
+      "material": "Wild moss",
+      "vertices": 8,
+      "polygons": 8,
+      "metres": [
+        0.884,
+        1.0,
+        0.479
+      ]
+    },
+    "moss10": {
+      "collection": "01 • Forest floor | Poly Haven",
+      "material": "Wild moss",
+      "vertices": 24,
+      "polygons": 24,
+      "metres": [
+        0.638,
+        0.337,
+        1.0
+      ]
+    },
+    "moss11": {
+      "collection": "01 • Forest floor | Poly Haven",
+      "material": "Wild moss",
+      "vertices": 24,
+      "polygons": 24,
+      "metres": [
+        0.475,
+        0.316,
+        1.0
+      ]
+    },
+    "root0": {
+      "collection": "01 • Forest floor | Poly Haven",
+      "material": "Wild root",
+      "vertices": 2127,
+      "polygons": 2936,
+      "metres": [
+        0.302,
+        1.0,
+        0.097
+      ]
+    },
+    "stump0": {
+      "collection": "01 • Forest floor | Poly Haven",
+      "material": "Wild stump",
+      "vertices": 2572,
+      "polygons": 3378,
+      "metres": [
+        0.896,
+        1.001,
+        0.359
+      ]
+    },
+    "snag0": {
+      "collection": "01 • Forest floor | Poly Haven",
+      "material": "Wild snag",
+      "vertices": 3593,
+      "polygons": 4982,
+      "metres": [
+        1.0,
+        0.651,
+        0.365
+      ]
+    },
+    "fig0": {
+      "collection": "02 • Strangler figs | emergents",
+      "material": "Wild bark",
+      "vertices": 1877,
+      "polygons": 1590,
+      "metres": [
+        18.855,
+        21.823,
+        30.51
+      ]
+    },
+    "fig1": {
+      "collection": "02 • Strangler figs | emergents",
+      "material": "Wild bark",
+      "vertices": 1877,
+      "polygons": 1590,
+      "metres": [
+        22.086,
+        24.258,
+        30.449
+      ]
+    },
+    "fig2": {
+      "collection": "02 • Strangler figs | emergents",
+      "material": "Wild bark",
+      "vertices": 1877,
+      "polygons": 1590,
+      "metres": [
+        22.466,
+        21.324,
+        29.281
+      ]
+    },
+    "drape": {
+      "collection": "03 • Heliconia and lianas",
+      "material": "Wild bark",
+      "vertices": 880,
+      "polygons": 816,
+      "metres": [
+        6.083,
+        0.889,
+        6.612
+      ]
+    },
+    "blade0": {
+      "collection": "03 • Heliconia and lianas",
+      "material": "Wild loam",
+      "vertices": 396,
+      "polygons": 240,
+      "metres": [
+        3.853,
+        3.866,
+        2.336
+      ]
+    },
+    "blade1": {
+      "collection": "03 • Heliconia and lianas",
+      "material": "Wild loam",
+      "vertices": 396,
+      "polygons": 240,
+      "metres": [
+        3.567,
+        4.444,
+        2.399
+      ]
+    },
+    "pylon": {
+      "collection": "04 • Processional city",
+      "material": "Wild stone",
+      "vertices": 208,
+      "polygons": 156,
+      "metres": [
+        8.3,
+        7.27,
+        23.676
+      ]
+    },
+    "lintel": {
+      "collection": "04 • Processional city",
+      "material": "Wild stone",
+      "vertices": 240,
+      "polygons": 180,
+      "metres": [
+        18.18,
+        5.42,
+        7.045
+      ]
+    },
+    "frieze": {
+      "collection": "04 • Processional city",
+      "material": "Wild stone",
+      "vertices": 208,
+      "polygons": 156,
+      "metres": [
+        16.4,
+        0.65,
+        2.74
+      ]
+    },
+    "lion": {
+      "collection": "04 • Processional city",
+      "material": "Wild stone",
+      "vertices": 243,
+      "polygons": 181,
+      "metres": [
+        4.884,
+        0.534,
+        1.971
+      ]
+    },
+    "temple": {
+      "collection": "04 • Processional city",
+      "material": "Wild stone",
+      "vertices": 3672,
+      "polygons": 2754,
+      "metres": [
+        58.29,
+        63.385,
+        54.66
+      ]
+    },
+    "wall": {
+      "collection": "04 • Processional city",
+      "material": "Wild stone",
+      "vertices": 192,
+      "polygons": 144,
+      "metres": [
+        7.983,
+        1.81,
+        4.576
+      ]
+    },
+    "column": {
+      "collection": "04 • Processional city",
+      "material": "Wild stone",
+      "vertices": 200,
+      "polygons": 110,
+      "metres": [
+        2.38,
+        2.38,
+        6.615
+      ]
+    },
+    "braid0": {
+      "collection": "05 • Living gates and epiphytes",
+      "material": "Wild bark",
+      "vertices": 4910,
+      "polygons": 4755,
+      "metres": [
+        24.219,
+        5.23,
+        14.366
+      ]
+    },
+    "braid1": {
+      "collection": "05 • Living gates and epiphytes",
+      "material": "Wild bark",
+      "vertices": 4910,
+      "polygons": 4755,
+      "metres": [
+        24.19,
+        4.906,
+        14.268
+      ]
+    },
+    "braid2": {
+      "collection": "05 • Living gates and epiphytes",
+      "material": "Wild bark",
+      "vertices": 4910,
+      "polygons": 4755,
+      "metres": [
+        25.213,
+        5.194,
+        14.412
+      ]
+    },
+    "ivy": {
+      "collection": "05 • Living gates and epiphytes",
+      "material": "Wild loam",
+      "vertices": 1449,
+      "polygons": 981,
+      "metres": [
+        4.106,
+        0.939,
+        4.677
+      ]
+    },
+    "palm": {
+      "collection": "05 • Living gates and epiphytes",
+      "material": "Wild loam",
+      "vertices": 3264,
+      "polygons": 1680,
+      "metres": [
+        5.836,
+        6.067,
+        1.911
+      ]
+    },
+    "bloom": {
+      "collection": "05 • Living gates and epiphytes",
+      "material": "Wild loam",
+      "vertices": 165,
+      "polygons": 88,
+      "metres": [
+        0.781,
+        0.844,
+        0.173
+      ]
+    },
+    "arcade": {
+      "collection": "06 • Flood plain",
+      "material": "Wild stone",
+      "vertices": 352,
+      "polygons": 264,
+      "metres": [
+        19.227,
+        4.202,
+        22.132
+      ]
+    },
+    "shrine": {
+      "collection": "06 • Flood plain",
+      "material": "Wild stone",
+      "vertices": 288,
+      "polygons": 216,
+      "metres": [
+        9.0,
+        9.27,
+        7.67
+      ]
+    },
+    "guardian": {
+      "collection": "06 • Flood plain",
+      "material": "Wild stone",
+      "vertices": 4600,
+      "polygons": 3868,
+      "metres": [
+        6.73,
+        5.2,
+        5.759
+      ]
+    },
+    "citadel": {
+      "collection": "07 • Drowned precinct | gates and sanctuary",
+      "material": "Wild stone",
+      "vertices": 6528,
+      "polygons": 4896,
+      "metres": [
+        57.0,
+        62.905,
+        49.11
+      ]
+    },
+    "crown": {
+      "collection": "07 • Drowned precinct | gates and sanctuary",
+      "material": "Wild stone",
+      "vertices": 1539,
+      "polygons": 1161,
+      "metres": [
+        13.65,
+        13.65,
+        32.075
+      ]
+    },
+    "carving": {
+      "collection": "07 • Drowned precinct | gates and sanctuary",
+      "material": "Wild stone",
+      "vertices": 2576,
+      "polygons": 1893,
+      "metres": [
+        26.24,
+        2.125,
+        18.1
+      ]
+    },
+    "voussoir": {
+      "collection": "07 • Drowned precinct | gates and sanctuary",
+      "material": "Wild stone",
+      "vertices": 680,
+      "polygons": 510,
+      "metres": [
+        16.84,
+        0.75,
+        15.398
+      ]
+    },
+    "reef": {
+      "collection": "07 • Drowned precinct | gates and sanctuary",
+      "material": "Wild stone",
+      "vertices": 1105,
+      "polygons": 884,
+      "metres": [
+        78.714,
+        73.721,
+        22.485
+      ]
+    },
+    "tangle": {
+      "collection": "08 • Floodplain emergents | epiphytes",
+      "material": "Wild bark",
+      "vertices": 567,
+      "polygons": 504,
+      "metres": [
+        6.344,
+        0.891,
+        6.541
+      ]
+    },
+    "thicket": {
+      "collection": "08 • Floodplain emergents | epiphytes",
+      "material": "Wild loam",
+      "vertices": 665,
+      "polygons": 532,
+      "metres": [
+        11.832,
+        10.479,
+        8.074
+      ]
+    },
+    "elder0": {
+      "collection": "08 • Floodplain emergents | epiphytes",
+      "material": "Wild bark",
+      "vertices": 1854,
+      "polygons": 1550,
+      "metres": [
+        22.898,
+        20.547,
+        32.156
+      ]
+    },
+    "elder1": {
+      "collection": "08 • Floodplain emergents | epiphytes",
+      "material": "Wild bark",
+      "vertices": 3694,
+      "polygons": 3242,
+      "metres": [
+        22.256,
+        25.721,
+        25.757
+      ]
+    },
+    "elder2": {
+      "collection": "08 • Floodplain emergents | epiphytes",
+      "material": "Wild bark",
+      "vertices": 2974,
+      "polygons": 2567,
+      "metres": [
+        25.796,
+        26.184,
+        23.224
+      ]
+    }
+  },
+  "packed": [
+    "bark.webp",
+    "fern.webp",
+    "loam.webp",
+    "moss.webp",
+    "root.webp",
+    "snag.webp",
+    "stone.webp",
+    "stump.webp"
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "state": "finished",
+  "vehicle": true,
+  "entry": {
+    "locked": false,
+    "progress": 0,
+    "fired": true,
+    "start": 9431,
+    "remaining": 0
+  },
+  "shots": [
+    [
+      "mouth",
+      66.33686828613281,
+      377,
+      false,
+      "lost-ages/mouth"
+    ],
+    [
+      "reveal",
+      106.43299102783203,
+      517,
+      false,
+      "living-wilds/pass-0"
+    ],
+    [
+      "falls",
+      132.0815887451172,
+      595,
+      false,
+      "living-wilds/pass-0"
+    ],
+    [
+      "arch",
+      170.07382202148438,
+      701,
+      false,
+      "living-wilds/pass-0"
+    ],
+    [
+      "grove",
+      233.31163024902344,
+      861,
+      false,
+      "living-wilds/pass-0"
+    ],
+    [
+      "temple",
+      371.1755676269531,
+      1167,
+      false,
+      "living-wilds/pass-0"
+    ],
+    [
+      "lake",
+      544.3485107421875,
+      1507,
+      false,
+      "living-wilds/pass-1"
+    ],
+    [
+      "crossing",
+      571.3881225585938,
+      1557,
+      false,
+      "living-wilds/pass-1"
+    ],
+    [
+      "near",
+      600.4586181640625,
+      1610,
+      false,
+      "living-wilds/pass-1"
+    ],
+    [
+      "view",
+      649.0241398841335,
+      1697,
+      false,
+      "living-wilds/pass-1"
+    ],
+    [
+      "mist",
+      919.0328954366619,
+      2225,
+      false,
+      "living-wilds/pass-2"
+    ],
+    [
+      "shrines",
+      1143.0924978348344,
+      2909,
+      false,
+      "living-wilds/pass-2"
+    ],
+    [
+      "guardians",
+      1418.8389536649731,
+      3751,
+      false,
+      "living-wilds/pass-4"
+    ],
+    [
+      "gate",
+      1436.600806828115,
+      3827,
+      false,
+      "living-wilds/pass-4"
+    ],
+    [
+      "aqueduct",
+      1651.3064785597103,
+      4657,
+      false,
+      "living-wilds/pass-4"
+    ],
+    [
+      "lion-temple",
+      1768.6522818098308,
+      5115,
+      false,
+      "living-wilds/pass-5"
+    ],
+    [
+      "city",
+      1780.213823120608,
+      5155,
+      false,
+      "living-wilds/pass-5"
+    ],
+    [
+      "ruins",
+      1830.8819230729255,
+      5315,
+      false,
+      "living-wilds/pass-5"
+    ],
+    [
+      "switchback",
+      1951.8664835569614,
+      5698,
+      false,
+      "living-wilds/pass-5"
+    ],
+    [
+      "rapids",
+      2363.0907768576267,
+      7806,
+      false,
+      "living-wilds/pass-7"
+    ],
+    [
+      "causeway",
+      2644.1477717237262,
+      8601,
+      false,
+      "living-wilds/pass-8"
+    ],
+    [
+      "approach",
+      3039.0059908673475,
+      9369,
+      false,
+      "living-wilds/pass-8"
+    ],
+    [
+      "activation",
+      3066.0324255823975,
+      9415,
+      false,
+      "living-wilds/pass-8"
+    ],
+    [
+      "pressed",
+      9433
+    ],
+    [
+      "released",
+      9435
+    ],
+    [
+      "entry",
+      3085.0258892342245,
+      9447,
+      true,
+      "living-wilds/pass-8"
+    ],
+    [
+      "through",
+      3093.368337197047,
+      9461,
+      true,
+      "human/pass-9"
+    ],
+    [
+      "flare",
+      3134.8238072114846,
+      9531,
+      false,
+      "human/pass-9"
+    ],
+    [
+      "wake",
+      3144.3039899756545,
+      9547,
+      false,
+      "human/pass-9"
+    ],
+    [
+      "afterglow",
+      3150.8385144914178,
+      9558,
+      false,
+      "human/pass-9"
+    ],
+    [
+      "valdora",
+      3200.6286142274694,
+      9641,
+      false,
+      "human/pass-9"
+    ],
+    [
+      "street",
+      3280.891583798076,
+      9772,
+      false,
+      "human/pass-9"
+    ],
+    [
+      "outskirts",
+      3414.1412569079735,
+      9983,
+      false,
+      "human/pass-9"
+    ]
+  ],
+  "summary": {
+    "ticks": 10681,
+    "peakKmh": 297.38608115016234,
+    "rms": 0.18151546778396754,
+    "peakYaw": 0.42229628562927246,
+    "peakSlip": 1.0965924643681622,
+    "brakeM": 61.43117061018272,
+    "impact": 0,
+    "recoveries": 0,
+    "tickUs": 286.37768013313706
+  },
+  "first": {
+    "gas": 1,
+    "turn": 0,
+    "slide": false,
+    "boost": false,
+    "assist": true,
+    "recover": false,
+    "choice": -1
+  },
+  "blocked": 72,
+  "resumed": {
+    "gas": 1,
+    "turn": 0,
+    "slide": false,
+    "boost": false,
+    "assist": true,
+    "recover": false,
+    "choice": -1
+  },
+  "edges": [
+    "lost-ages/mouth",
+    "living-wilds/pass-0",
+    "living-wilds/pass-1",
+    "living-wilds/pass-2",
+    "living-wilds/pass-3",
+    "living-wilds/pass-4",
+    "living-wilds/pass-5",
+    "living-wilds/pass-6",
+    "living-wilds/pass-7",
+    "living-wilds/pass-8",
+    "human/pass-9"
+  ],
+  "speeds": [
+    71.22041169567014,
+    71.5204956486871,
+    70.91154527341885,
+    70.8566153285837
+  ],
+  "errors": []
+}

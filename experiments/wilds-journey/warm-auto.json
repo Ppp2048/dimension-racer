@@ -1,0 +1,488 @@
+{
+  "chrome": "158.0.8127.108",
+  "host": "Windows 11 Home Single Language",
+  "cpuModel": "12th Gen Intel(R) Core(TM) i7-1255U",
+  "ram": 16874135552,
+  "headless": false,
+  "width": 1280,
+  "height": 720,
+  "adaptive": true,
+  "edges": [
+    "lost-ages/mouth",
+    "living-wilds/pass-0",
+    "living-wilds/pass-1",
+    "living-wilds/pass-2",
+    "living-wilds/pass-3",
+    "living-wilds/pass-4",
+    "living-wilds/pass-5",
+    "living-wilds/pass-6",
+    "living-wilds/pass-7",
+    "living-wilds/pass-8",
+    "human/pass-9"
+  ],
+  "crossings": [
+    {
+      "id": "living-wilds/pass-0",
+      "tick": 473,
+      "delta": 0.297447204589844,
+      "speed": 35.69035932080268
+    },
+    {
+      "id": "human/pass-9",
+      "tick": 9460,
+      "delta": 0.595743101776336,
+      "speed": 71.48846733997264
+    }
+  ],
+  "portalTicks": [
+    9345,
+    9354,
+    9364,
+    9374,
+    9382,
+    9389,
+    9396,
+    9408,
+    9413,
+    9416,
+    9422,
+    9428,
+    9440,
+    9444,
+    9445,
+    9452,
+    9460,
+    9465,
+    9477,
+    9483,
+    9490,
+    9496,
+    9497,
+    9506,
+    9516,
+    9522,
+    9525,
+    9528,
+    9531,
+    9533,
+    9537,
+    9541,
+    9543,
+    9546,
+    9549,
+    9554,
+    9557,
+    9561,
+    9566,
+    9569,
+    9573,
+    9579,
+    9582,
+    9587,
+    9591,
+    9593,
+    9597,
+    9601,
+    9603,
+    9609,
+    9613,
+    9615,
+    9617,
+    9619,
+    9621,
+    9624,
+    9625,
+    9627,
+    9629,
+    9632,
+    9633,
+    9635,
+    9639,
+    9642,
+    9645,
+    9650,
+    9651,
+    9654,
+    9656,
+    9657,
+    9659,
+    9664,
+    9667,
+    9669,
+    9671,
+    9675,
+    9681,
+    9685,
+    9689,
+    9694,
+    9700
+  ],
+  "worstGaps": [
+    {
+      "ms": 283.2000000000007,
+      "tick": 0,
+      "next": 33
+    },
+    {
+      "ms": 150.1999999999971,
+      "tick": 8125,
+      "next": 8143
+    },
+    {
+      "ms": 116.5,
+      "tick": 492,
+      "next": 505
+    },
+    {
+      "ms": 102.10000000000582,
+      "tick": 9396,
+      "next": 9408
+    },
+    {
+      "ms": 101,
+      "tick": 9002,
+      "next": 9014
+    },
+    {
+      "ms": 100.30000000000291,
+      "tick": 9465,
+      "next": 9477
+    },
+    {
+      "ms": 98.89999999999418,
+      "tick": 10160,
+      "next": 10172
+    },
+    {
+      "ms": 97.90000000000873,
+      "tick": 10268,
+      "next": 10280
+    }
+  ],
+  "portalFrameMs": [
+    33.19999999999709,
+    83.39999999999418,
+    102.10000000000582,
+    102.10000000000582
+  ],
+  "seconds": 89.01620000000001,
+  "intervals": 3844,
+  "fps": 43.183150932077524,
+  "frameMs": [
+    16.799999999999272,
+    49.80000000000291,
+    67.40000000000873,
+    283.2000000000007
+  ],
+  "over50": 141,
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "ready": 1207,
+  "startMs": 8438.5,
+  "stream": {
+    "station": 3880.4322888354354,
+    "edge": "human/pass-9",
+    "grove": {
+      "root0": 401,
+      "palm": 1180,
+      "fern1": 228,
+      "blade1": 924,
+      "moss3": 325,
+      "moss4": 329,
+      "fern0": 690,
+      "moss2": 332,
+      "fern3": 696,
+      "fern2": 249,
+      "blade0": 953,
+      "moss0": 309,
+      "stump0": 89,
+      "moss5": 325,
+      "moss1": 329,
+      "snag0": 111,
+      "elder1": 36,
+      "tangle": 134,
+      "ivy": 1090,
+      "drape": 555,
+      "fig2": 36,
+      "fig1": 40,
+      "fig0": 25,
+      "elder0": 29,
+      "elder2": 27,
+      "column": 40,
+      "lion": 24,
+      "pylon": 7,
+      "lintel": 2,
+      "carving": 2,
+      "frieze": 2,
+      "vault": 12,
+      "arcade": 8,
+      "voussoir": 8,
+      "pier": 6,
+      "shrine": 11,
+      "guardian": 6,
+      "braid1": 3,
+      "braid0": 8,
+      "braid2": 5,
+      "bloom": 36,
+      "wall": 16,
+      "temple": 3,
+      "garden": 36,
+      "citadel": 2,
+      "crown": 2,
+      "thicket": 164
+    },
+    "readyMs": 7579,
+    "warmMs": 5420.5,
+    "retired": false,
+    "geometries": 369,
+    "textures": 66,
+    "programs": 102,
+    "worker": true,
+    "pending": 0,
+    "busy": false,
+    "misses": 6,
+    "chunks": [
+      "living-wilds/2048/8944b76e/human/pass-9/42",
+      "living-wilds/2048/8944b76e/human/pass-9/43",
+      "living-wilds/2048/8944b76e/human/pass-9/44",
+      "living-wilds/2048/8944b76e/human/pass-9/45",
+      "living-wilds/2048/8944b76e/human/pass-9/46",
+      "living-wilds/2048/8944b76e/human/pass-9/47",
+      "living-wilds/2048/8944b76e/human/pass-9/48",
+      "living-wilds/2048/8944b76e/apron/49",
+      "living-wilds/2048/8944b76e/apron/50",
+      "living-wilds/2048/8944b76e/apron/51",
+      "living-wilds/2048/8944b76e/apron/52",
+      "living-wilds/2048/8944b76e/apron/53",
+      "living-wilds/2048/8944b76e/apron/54",
+      "living-wilds/2048/8944b76e/apron/55",
+      "living-wilds/2048/8944b76e/apron/56",
+      "living-wilds/2048/8944b76e/apron/57",
+      "living-wilds/2048/8944b76e/apron/58",
+      "living-wilds/2048/8944b76e/apron/59",
+      "living-wilds/2048/8944b76e/apron/60"
+    ],
+    "size": [
+      883,
+      497
+    ],
+    "scale": 0.69
+  },
+  "vehicle": {
+    "ticks": 10681,
+    "peakKmh": 297.38608115016234,
+    "rms": 0.18151546778396754,
+    "peakYaw": 0.42229628562927246,
+    "peakSlip": 1.0965924643681622,
+    "brakeM": 61.43117061018272,
+    "impact": 0,
+    "recoveries": 0,
+    "tickUs": 279.5431136738974
+  },
+  "digest": "0aa8d9cd996565808e57385700c49ddda9c79f6d997db52fcad0f73d27975c50",
+  "lateShaders": [
+    [
+      9569,
+      "normalize(M*(normal/vec3(dot(M[0],M[0]),dot(M[1],M[1]),dot(M[2],M[2]))));\n      \n      gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);\n    }"
+    ],
+    [
+      9569,
+      "d)\n        *exp(-abs(odometerWild-3090.)*.06)*exp(-length(P-playerPos)*.081)*(.43+max(0.,n.y));\n      gl_FragColor=vec4(aerial(lit,P),1.);\n    }"
+    ],
+    [
+      9606,
+      "normalize(M*(normal/vec3(dot(M[0],M[0]),dot(M[1],M[1]),dot(M[2],M[2]))));\n      \n      gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);\n    }"
+    ],
+    [
+      9606,
+      "d)\n        *exp(-abs(odometerWild-3090.)*.06)*exp(-length(P-playerPos)*.081)*(.43+max(0.,n.y));\n      gl_FragColor=vec4(aerial(lit,P),1.);\n    }"
+    ],
+    [
+      9612,
+      "tanceColor;height=position.y;\n       P=(instanceMatrix*vec4(position,1.)).xyz;\n       gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);\n     }"
+    ],
+    [
+      9612,
+      "rgb,vec3(c.g),.18)*tone*vec3(.98,.85,.71);\n       gl_FragColor=vec4(aerial(leaf*bounce*(.58+height*.088+.16*sin(P.x*.61+P.z*.33)),P),1.);\n     }"
+    ],
+    [
+      9617,
+      "normalize(M*(normal/vec3(dot(M[0],M[0]),dot(M[1],M[1]),dot(M[2],M[2]))));\n      \n      gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);\n    }"
+    ],
+    [
+      9617,
+      "d)\n        *exp(-abs(odometerWild-3090.)*.06)*exp(-length(P-playerPos)*.081)*(.43+max(0.,n.y));\n      gl_FragColor=vec4(aerial(lit,P),1.);\n    }"
+    ]
+  ],
+  "programCalls": 306,
+  "duringRun": 12,
+  "apiMs": [
+    0,
+    0.10000002384185791,
+    0.10000002384185791,
+    89.60000002384186
+  ],
+  "cpu": {
+    "shadow": {
+      "count": 370,
+      "ms": [
+        2.800000011920929,
+        8.800000011920929,
+        16.600000023841858,
+        52.5
+      ]
+    },
+    "mirror": {
+      "count": 1979,
+      "ms": [
+        4.400000035762787,
+        12.899999976158142,
+        24.80000001192093,
+        47.89999997615814
+      ]
+    },
+    "reflections": {
+      "count": 1888,
+      "ms": [
+        1,
+        2.5,
+        5.600000023841858,
+        111.89999997615814
+      ]
+    }
+  },
+  "calls": [
+    362,
+    525,
+    555,
+    568
+  ],
+  "triangles": [
+    1878577,
+    2557841,
+    3119112,
+    3282909
+  ],
+  "geometries": [
+    363,
+    374,
+    376,
+    376
+  ],
+  "textures": [
+    66,
+    66,
+    66,
+    66
+  ],
+  "heap": [
+    184311855,
+    211556775,
+    220204551,
+    223184934
+  ],
+  "queue": [
+    0,
+    32,
+    32,
+    32
+  ],
+  "workerBusy": [
+    0,
+    1,
+    1,
+    1
+  ],
+  "chunks": [
+    19,
+    19,
+    19,
+    19
+  ],
+  "programs": [
+    102,
+    102,
+    102,
+    102
+  ],
+  "internalW": [
+    1120,
+    1178,
+    1178,
+    1178
+  ],
+  "internalH": [
+    630,
+    662,
+    662,
+    662
+  ],
+  "returned": {
+    "station": 3880.4322888354354,
+    "edge": "human/pass-9",
+    "grove": {
+      "root0": 401,
+      "palm": 1180,
+      "fern1": 228,
+      "blade1": 924,
+      "moss3": 325,
+      "moss4": 329,
+      "fern0": 690,
+      "moss2": 332,
+      "fern3": 696,
+      "fern2": 249,
+      "blade0": 953,
+      "moss0": 309,
+      "stump0": 89,
+      "moss5": 325,
+      "moss1": 329,
+      "snag0": 111,
+      "elder1": 36,
+      "tangle": 134,
+      "ivy": 1090,
+      "drape": 555,
+      "fig2": 36,
+      "fig1": 40,
+      "fig0": 25,
+      "elder0": 29,
+      "elder2": 27,
+      "column": 40,
+      "lion": 24,
+      "pylon": 7,
+      "lintel": 2,
+      "carving": 2,
+      "frieze": 2,
+      "vault": 12,
+      "arcade": 8,
+      "voussoir": 8,
+      "pier": 6,
+      "shrine": 11,
+      "guardian": 6,
+      "braid1": 3,
+      "braid0": 8,
+      "braid2": 5,
+      "bloom": 36,
+      "wall": 16,
+      "temple": 3,
+      "garden": 36,
+      "citadel": 2,
+      "crown": 2,
+      "thicket": 164
+    },
+    "readyMs": 7579,
+    "warmMs": 5420.5,
+    "retired": true,
+    "geometries": 210,
+    "textures": 13,
+    "programs": 25,
+    "worker": false,
+    "pending": 0,
+    "busy": false,
+    "misses": 6,
+    "chunks": [],
+    "size": [
+      883,
+      497
+    ],
+    "scale": 0.69
+  }
+}
