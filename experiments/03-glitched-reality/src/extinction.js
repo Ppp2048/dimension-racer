@@ -171,9 +171,9 @@ export async function extinction(scene,uniforms){
   const shell=new T.Mesh(crust,new T.ShaderMaterial({
     uniforms:{...uniforms,lunar:{value:lunar}},vertexShader,fragmentShader
   }))
-  shell.position.set(-236,146,-748)
+  shell.position.set(-330,161,-912)
   shell.rotation.set(.37,.46,-.43)
-  shell.scale.setScalar(201)
+  shell.scale.setScalar(249)
   shell.geometry.boundingSphere=new T.Sphere(new T.Vector3(),1.25)
   scene.add(shell)
   const dust=new T.Points(ejecta,new T.ShaderMaterial({

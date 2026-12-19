@@ -1,3 +1,4 @@
+import {strike} from './encounters.js'
 import { LENGTH, cornerSpeed, CAPTURE, ramp, halfWidth, curvature } from './course.js'
 
 // Track coordinates in metres. Positive offset, steering and yaw point right.
@@ -13,7 +14,7 @@ export function createDrive() {
   return {
     s: 0, offset: 0, speed: 0, lateral: 0, steer: 0, yaw: 0,
     gear: 1, rpm: 900, shift: 0, slip: 0, impact: 0, contactOffset: 0,
-    started: false, finished: false, hits: 0, elapsed: 0, penalty: 0
+    started: false, finished: false, hits: 0, impacts:0, elapsed: 0, penalty: 0
   }
 }
 
@@ -24,8 +25,8 @@ function penalize(d, seconds) {
 
 export function recover(d) {
   if (!d.started || d.finished) return
-  const { s, hits, elapsed, penalty } = d
-  Object.assign(d, createDrive(), { s, hits, elapsed, penalty, started: true })
+  const { s, hits, impacts, elapsed, penalty } = d
+  Object.assign(d, createDrive(), { s, hits, impacts, elapsed, penalty, started: true })
   penalize(d, 3)
 }
 
@@ -65,7 +66,7 @@ function advance(d, throttle, brake, steering, skid, dt) {
   const bend = curvature(d.s)
   const push = bend * d.speed ** 2 * (skid ? 0.11 : 0.045)
   const turn = d.steer * Math.min(18, d.speed * 1.6)
-  const field = Math.sign(d.offset)*32*Math.max(0,Math.abs(d.offset)-2.75)**2
+  const field = Math.sign(d.offset)*32*Math.max(0,Math.abs(d.offset)-halfWidth(d.s)+2.9)**2
   const acceleration = turn - push - field - d.lateral * (skid ? 1.2 : 2.8)
   const limit = Math.min(9, d.speed * 0.4)
   d.lateral = clamp(d.lateral + acceleration * dt, -limit, limit)
@@ -99,6 +100,15 @@ function advance(d, throttle, brake, steering, skid, dt) {
   // A shorter line on the inside of a bend advances the route faster.
   const distance = 0.5 * (v + d.speed) * dt * Math.cos(d.yaw)
   const next = distance / (1 - d.offset * bend)
+  const impact=strike(d.s,d.s+next,d.offset)
+  if(impact){
+    d.impacts++
+    d.hits++
+    d.speed*=.51
+    d.lateral=impact.side*4.1
+    d.impact=1
+    penalize(d,2)
+  }
   if (d.s + next >= LENGTH) {
     d.elapsed += dt * (LENGTH - d.s) / next
     d.s = LENGTH

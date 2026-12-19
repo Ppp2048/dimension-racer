@@ -1,3 +1,4 @@
+import {ruins} from './ruins.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
@@ -40,6 +41,7 @@ export async function createWorld(canvas){
   const center=place(ROAD,0,14)
   center.z-=26
   const reflect=await light(scene,r,sun,kit.scene,center)
+  const fall=await ruins(scene)
   const hole=singularity(scene),stream=await fracture(scene,center,stone.scene)
   const corona=new T.PointLight(0xff9c5a,0,170,1.6)
   scene.add(corona)
@@ -67,6 +69,7 @@ export async function createWorld(canvas){
     phase.value=t
     hole(center,10+5*collapse,t,power,limited)
     stream(limited?0:t,power,collapse)
+    fall(s,t,limited)
     corona.intensity=power*880
     sun.intensity=2.84-power*1.26
     fill.intensity=.84-power*.46
@@ -81,10 +84,10 @@ export async function createWorld(canvas){
       pose(cars[i+3],rival,dt,false,limited)
     })
     const wide=view===1,driver=view===2
-    const target=place(s+9,offset*.76,1.18)
+    const target=place(s+9,offset*.91,1.18)
     const bend=Math.abs(Math.sin(frame(s+7).h-frame(s-7).h))
     if(bend>.25)target.lerp(place(s+2,offset,1.9),ramp(bend,.25,.94)*.82)
-    const chase=place(Math.min(s,ROAD)-(wide?10.4:8.1),offset*.9-d.yaw*1.2,wide?4.25:2.91)
+    const chase=place(Math.min(s,ROAD)-(wide?10.4:8.1),offset*.97-d.yaw*1.2,wide?4.25:2.91)
     camera.position.copy(chase)
     camera.fov=(wide?63:52)+(limited?0:speed*.088)
     if(driver){
@@ -112,7 +115,7 @@ export async function createWorld(canvas){
     camera.updateProjectionMatrix()
     const {fold,slip}=distortion(time,limited||mode!=='play',ramp(s,CAPTURE-15,ROAD))
     canvas.style.opacity=String(1-ramp(fly,.83,1))
-    reflect(camera,s,power,limited,collapse,fold,offset,speed)
-    finish(limited?0:speed,limited?0:fly,time,fold,slip,view)
+    reflect(camera,s,power,limited,collapse,fold,offset,speed,slip,time)
+    finish(limited?0:speed,limited?0:fly)
   }
 }

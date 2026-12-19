@@ -1,3 +1,4 @@
+import {warning} from './encounters.js'
 import { DefaultLoadingManager } from 'three'
 import { createWorld } from './world.js'
 import { createDrive, step, recover } from './drive.js'
@@ -18,8 +19,13 @@ function write(key,value){
   try{localStorage.setItem('dimension-sp.glitch.v1.'+key,JSON.stringify(value))}catch{/* Session only. */}
 }
 const prefs={model:0,view:0,muted:false,metric:false,limited:matchMedia('(prefers-reduced-motion: reduce)').matches,...read('preferences',{})}
+const arriving=new URLSearchParams(location.search)
+if(arriving.get('arrival')==='crossing'){
+  for(const option of ['metric','limited','muted'])prefs[option]=arriving.get(option)==='1'
+  if(/^[012]$/.test(arriving.get('car')))prefs.model=Number(arriving.get('car'))
+}
 let drive,type='Tour',mode='loading',draw,hud,notice=0,times=[],rivals=[],improved=false
-let best=read('direct.best',0),saved=read('direct.drive',0),photo=0,preview=0,dirty=true,time=0,previous=0
+let best=read('incursion.best',0),saved=read('incursion.drive',0),photo=0,preview=0,dirty=true,time=0,previous=0
 let lastSave=0
 function format(seconds) {
   const ms=Math.round(seconds*1000)
@@ -129,7 +135,7 @@ for(const button of document.querySelectorAll('[data-key]')){
 function saveDrive(){
   if(type==='Tour'&&drive?.started&&!drive.finished&&drive.s>5&&drive.s<CAPTURE){
     saved=lastSave=drive.s
-    write('direct.drive',saved)
+    write('incursion.drive',saved)
   }
 }
 function pauseOnHide(){if(mode==='play'){saveDrive();show()}}
@@ -148,11 +154,12 @@ function tick(now){
   previous=now
   if(mode==='play'){
     time+=dt
-    const input=readInput(),hits=drive.hits,before=drive.s
+    const input=readInput(),hits=drive.hits,impacts=drive.impacts,before=drive.s
     step(drive,input,dt)
     if(drive.started)raceStep(rivals,dt)
     sound.update(drive,input)
-    if(type==='Trial'&&hits!==drive.hits)flash('Edge strike  +1.5 s')
+    if(impacts!==drive.impacts)flash(type==='Trial'?'Impact  +2 s':'Impact')
+    else if(type==='Trial'&&hits!==drive.hits)flash('Edge strike  +1.5 s')
     if(type==='Trial'&&drive.s>=splits[times.length]){
       times.push(drive.elapsed)
       flash('Split 0'+times.length+'   '+format(drive.elapsed))
@@ -160,12 +167,14 @@ function tick(now){
     if(before<CAPTURE&&drive.s>=CAPTURE)flash('Gravitational capture')
     if(drive.s-lastSave>=60)saveDrive()
     notice-=dt
+    const danger=warning(drive.s)
+    $('avoid').textContent=danger?(danger.side===1?'Pass right  ›':'‹  Pass left'):''
     if(notice<=0&&$('reveal').textContent)$('reveal').textContent=''
     hud(drive,prefs.metric,type,times,rank(),format(drive.elapsed))
     render(dt,input)
     if(drive.finished){
       improved=type==='Trial'&&(!best||drive.elapsed<best)
-      if(improved){best=drive.elapsed;write('direct.best',best)}
+      if(improved){best=drive.elapsed;write('incursion.best',best)}
       if(type==='Tour'&&import.meta.env.VITE_LOST_AGES_URL){
         const next=new URL(import.meta.env.VITE_LOST_AGES_URL,location.href)
         next.searchParams.set('car',prefs.model)

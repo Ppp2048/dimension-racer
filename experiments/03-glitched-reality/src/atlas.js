@@ -17,13 +17,13 @@ export function atlas(canvas,s,index,focus){
   c.fillRect(0,0,2000,1300)
   c.save()
   c.translate(1030,643)
-  c.scale(2.33,2.33)
+  c.scale(1.34,1.34)
   c.strokeStyle='#183042'
   c.lineWidth=.65
-  for(let x=-450;x<450;x+=50){
+  for(let x=-800;x<800;x+=100){
     c.beginPath()
-    c.moveTo(x,-260);c.lineTo(x,260)
-    c.moveTo(-450,x);c.lineTo(450,x);c.stroke()
+    c.moveTo(x,-450);c.lineTo(x,450)
+    c.moveTo(-800,x);c.lineTo(800,x);c.stroke()
   }
   localChart(c)
   c.lineWidth=3
@@ -42,10 +42,10 @@ export function atlas(canvas,s,index,focus){
   }
   const markers=stops.slice(0,-1).map(([pos],i)=>{
     const p=frame(pos+38)
-    dot(p,14,i===index?gold:'#183647')
+    dot(p,22,i===index?gold:'#183647')
     c.fillStyle=i===index?'#102034':'white'
-    c.font='bold 17px Barlow';c.textAlign='center'
-    c.fillText(i+1,p.x,p.z+5)
+    c.font='bold 26px Barlow';c.textAlign='center'
+    c.fillText(i+1,p.x,p.z+8)
     return p
   })
   dot(frame(ROAD),13,'#050409')
@@ -57,10 +57,10 @@ export function atlas(canvas,s,index,focus){
   c.textAlign='right';c.fillStyle=gold;c.fillText('0'+(index+1)+'   '+label,1928,87)
   c.fillStyle='#adc4d7';c.font='500 38px "IBM Plex Mono"'
   c.fillText('ONE WAY   /   SINGULARITY',1928,1250)
-  c.textAlign='left';c.fillText('N ↑     50 M GRID',68,1250)
+  c.textAlign='left';c.fillText('N ↑     100 M GRID',68,1250)
   canvas.onclick=e=>{
-    const x=(e.offsetX*2000/canvas.clientWidth-1030)/2.33
-    const z=(e.offsetY*1300/canvas.clientHeight-643)/2.33
+    const x=(e.offsetX*2000/canvas.clientWidth-1030)/1.34
+    const z=(e.offsetY*1300/canvas.clientHeight-643)/1.34
     const ds=markers.map(p=>Math.hypot(p.x-x,p.z-z))
     focus(ds.indexOf(Math.min(...ds)))
   }

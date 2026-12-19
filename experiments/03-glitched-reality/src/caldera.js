@@ -9,24 +9,28 @@ export function caldera(scene,uniforms,rock,normal){
   const simplex=new SimplexNoise({random:()=> (seed=seed*16807%2147483647)/2147483647})
   const n=(x,z)=>simplex.noise(x,z)
   const cells=matchMedia('(pointer:coarse)').matches?208:336
-  const stride=cells+1,step=1810/cells
-  const g=new T.PlaneGeometry(1810,1810,cells,cells).rotateX(-Math.PI/2)
+  const stride=cells+1,step=2420/cells
+  const g=new T.PlaneGeometry(2420,2420,cells,cells).rotateX(-Math.PI/2)
   const p=g.attributes.position,shade=new Float32Array(p.count*2)
   const smooth=T.MathUtils.smoothstep
   for(let i=0;i<p.count;i++){
     const x=p.getX(i),z=p.getZ(i),d=Math.hypot(x,z)
-    const a=x+24*n(x*.005,z*.005),b=z+32*n(x*.004,z*.004+19)
-    const range=smooth(d,314,490)
-    const peaks=.5+.5*n(a*.003,b*.003)
+    const a=x+17*n(x*.003,z*.003),b=z+21*n(x*.003,z*.003+19)
+    // Place mountain chains outside the longest sweep of the track.
+    // Raised, staggered spurs alternate with deep views across the caldera.
+    const range=smooth(d,545,940)
+    const spur=smooth(n(a*.0019,b*.0019+43),-.5,.75)
+    const chain=.23+.77*spur
+    const peaks=.5+.5*n(a*.0013,b*.0013)
     let ridge=0,weight=1
     for(let k=0;k<6;k++){
-      const freq=.006*2**k
+      const freq=.00147*2**k
       const r=1-Math.abs(n(a*freq+8,b*freq))
-      ridge+=weight*r*r*.51**k
+      ridge+=weight*r*r*.49**k
       weight=.41+.59*r
     }
-    const saddle=1-.55*smooth(-z,210,490)*(1-smooth(Math.abs(x+170),75,375))
-    p.setY(i,-84+range*saddle*(45+peaks*114+ridge*122)+ridge*23)
+    const saddle=1-.62*smooth(-z,230,590)*(1-smooth(Math.abs(x+245),135,470))
+    p.setY(i,-112+range*(76+chain*saddle*(44+peaks*129+ridge*86))+ridge*19)
   }
   const sun=uniforms.sunDir.value
   for(let i=0;i<p.count;i++){
@@ -58,7 +62,7 @@ export function caldera(scene,uniforms,rock,normal){
         occlusion=shade;
         float pull=smoothstep(.19,.98,collapse);
         vec3 q=mix(p,well,pull);
-        q.y-=sin(pull*3.14159)*146.;
+        q.y-=sin(pull*3.14159)*246.;
         gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);
       }`,
     fragmentShader:`
@@ -82,7 +86,7 @@ export function caldera(scene,uniforms,rock,normal){
         float dust=texture2D(wear,p.xz*.0022+vec2(phase*.003,0.)).g;
         float low=1.-smoothstep(-76.,64.,p.y+dust*31.);
         vec3 scatter=mix(vec3(.086,.116,.185),vec3(.18,.167,.205),low)+vec3(.8,.31,.1)*forward;
-        float density=.00124+low*(.0026+.002*dust);
+        float density=.00097+low*(.0013+.001*dust);
         c=mix(c,scatter,1.-exp(-dist*density));
         gl_FragColor=vec4(c*(1.-.89*dusk)*(1.-smoothstep(.55,.98,collapse)),1.);
         #include <tonemapping_fragment>

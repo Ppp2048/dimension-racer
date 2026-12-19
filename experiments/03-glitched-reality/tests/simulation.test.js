@@ -67,3 +67,25 @@ test('time slips and folds are distinct and respect the capture and accessibilit
     }
   }
 })
+test('3 km route offers room to drift and 2 s warning at maximum speed',async()=>{
+  const {falls,warning,strike}=await import('../src/encounters.js')
+  const {halfWidth}=await import('../src/course.js')
+  assert.ok(Math.abs(LENGTH-3000)<2)
+  for(const event of falls){
+    const {s,side}=event
+    assert.ok(halfWidth(s)>12)
+    assert.equal(warning(s-2*83),event)
+    assert.equal(strike(s-.4,s+.2,0),event)
+    assert.equal(strike(s-.4,s+.2,4*side),undefined)
+    const d={...createDrive(),s:s-170,speed:80,gear:6,started:true}
+    for(let i=0;d.s<s+1&&i<300;i++)
+      step(d,{throttle:1,steer:side*d.offset<4.6?side:0,handbrake:i<20},1/60)
+    assert.ok(d.s>s)
+    assert.equal(d.impacts,0)
+    const hit={...createDrive(),s:s-1,speed:55,started:true}
+    step(hit,{throttle:1},.15)
+    assert.equal(hit.impacts,1)
+    assert.equal(hit.penalty,2)
+    assert.ok(hit.speed<35)
+  }
+})

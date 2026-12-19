@@ -8,11 +8,11 @@ export function current(){
   const count=Math.ceil((ROAD+16)*2)
   for(let i=0;i<=count;i++){
     const s=(ROAD+16)*i/count-16
-    for(const x of [-6.1,0,6.1]){
+    for(const x of [-21,0,21]){
       const p=frame(s,x),j=points.length/3
       points.push(p.x,p.y,p.z)
       uv.push(x,s)
-      if(i&&x!==-6.1)faces.push(j-4,j-3,j,j-4,j,j-1)
+      if(i&&x!==-21)faces.push(j-4,j-3,j,j-4,j,j-1)
     }
   }
   g.setAttribute('position',new T.Float32BufferAttribute(points,3))
@@ -47,7 +47,7 @@ export function timeStream(uniforms){
         vec2 noise=texture2D(field,vec2(x*.17,s*.035-time*.085)).rg-.5;
         float longWave=sin(s*.17+time*.6+x*.76);
         float f=x+.41*longWave+.16*sin(s*.43+x*1.4-time)+.23*noise.x;
-        float profile=1.-smoothstep(2.7,5.95,abs(f));
+        float profile=1.-smoothstep(2.7,6.7,abs(f));
         float strands=texture2D(field,vec2(f*1.15,s*.023-time*.12)).r;
         float fog=profile*(.23+strands*.61);
         vec4 mirror=mirrorMatrix*vec4(wp,1.);
@@ -91,7 +91,7 @@ export function timeStream(uniforms){
       attribute float side;
       attribute vec4 key;
       attribute vec3 flow;
-      uniform float travel,phase,fold,collapse;
+      uniform float travel,phase,collapse;
       uniform vec3 well;
       varying vec4 v;
       varying vec3 colour;
@@ -116,7 +116,7 @@ export function timeStream(uniforms){
           x+=key.x*lift*(1.5+sin(arc));
           h+=lift*(1.7+cos(arc)*1.2);
         }
-        float release=lift*(1.3+fold*3.)*key.y;
+        float release=lift*1.3*key.y;
         h+=release*sin(seed+phase*.4);
         x+=release*cos(seed+phase*.4);
         vec3 p=position+vec3(flow.x*x,h,flow.y*x);

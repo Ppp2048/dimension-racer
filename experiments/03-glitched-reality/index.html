@@ -23,7 +23,7 @@
       <div class="target"><svg viewBox="0 0 24 24"><path d="M3 12 12 3 21 12 12 21Z"/><circle cx="12" cy="12" r="2"/></svg><span id="waypoint"></span><span id="remaining"></span></div>
     </div>
     <div id="timing"><span id="sector"></span><span id="time"></span></div>
-    <div id="reveal" role="status"></div>
+    <div id="avoid" aria-live="polite"></div><div id="reveal" role="status"></div>
     <canvas id="map" width="480" height="480" aria-label="Live route and heading"></canvas>
     <div id="cluster">
       <canvas id="dial" width="520" height="520" aria-label="Engine speed in thousands of RPM"></canvas>
@@ -33,6 +33,7 @@
     <div id="touch">
       <button data-key="ArrowLeft" aria-label="Left">‹</button>
       <button data-key="ArrowRight" aria-label="Right">›</button>
+      <button data-key="Space">Drift</button>
       <button data-key="ArrowDown">Brake</button>
       <button data-key="ArrowUp">Go</button>
     </div>
@@ -47,7 +48,7 @@
       <h1 id="heading"></h1>
       <div id="content"></div>
     </aside>
-    <canvas id="atlas" width="2000" height="1300" aria-label="Glitched Reality route. Select a road to preview a starting point."></canvas>
+    <canvas id="atlas" width="2000" height="1300" aria-label="Glitched Reality route. Select a point to preview a starting point."></canvas>
     <div id="identity"></div>
     <footer><button id="choose"><kbd>Enter</kbd> Select</button><button id="back"><kbd>Esc</kbd> Back</button></footer>
   </dialog>

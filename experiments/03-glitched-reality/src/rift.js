@@ -13,46 +13,65 @@ export async function rift(scene,kit,u){
     uniforms:{...u,rock:{value:rock},grain:{value:normal}},side:T.DoubleSide,
     vertexShader:`
       uniform vec3 well;
-      uniform float phase,collapse,fold;
-      attribute vec2 geology;
+      uniform float phase,collapse,fold,slip;
+      attribute vec3 geology;
       varying vec3 wp,p,n;
-      varying float heat,code;
+      varying float heat,code,echo;
       void main(){
         vec3 pivot=instanceMatrix[3].xyz;
         code=geology.x;
         vec3 delta=mat3(instanceMatrix)*position;
         float rnd=geology.y;
-        float rate=phase*.31+rnd*12.;
+        echo=geology.z;
+        // Each solid has a matching delayed copy. Offset both in object
+        // space so their lighting, reflections and occlusion stay coherent.
+        float rate=phase*.31+rnd*12.-echo*.7;
+        float pulse=smoothstep(.09,.77,slip)*(1.-smoothstep(.0,.45,collapse));
+        float signX=rnd>.5?1.:-1.;
+        float lag=(.28+.72*fract(rnd*17.))*pulse;
+        float shift=lag*(1.-2.*echo);
         float f=smoothstep(rnd*.42,1.,collapse);
         float drift=sin(rate)*.023;
-        float angle=drift+f*(.36+rnd*1.8);
+        float angle=drift+f*(.36+rnd*1.8)+shift*signX*.23;
         mat2 spin=mat2(cos(angle),sin(angle),-sin(angle),cos(angle));
         p=delta;
         n=normalize(mat3(instanceMatrix)*normal);
         delta.xy=spin*delta.xy;
         wp=pivot+delta*(1.-f*f);
-        // Different banks rotate around separate faults high above the line.
-        float hinge=fold*smoothstep(15.,79.,wp.y)*sign(pivot.x)*(.18+.55*rnd);
+        // Hinges are rigid per island. High clusters lift and split at
+        // different instants, while the driving corridor stays stationary.
+        float hinge=fold*smoothstep(9.,79.,pivot.y)*signX*(.12+.36*rnd);
         mat2 tilt=mat2(cos(hinge),sin(hinge),-sin(hinge),cos(hinge));
         wp.xy=pivot.xy+tilt*(wp.xy-pivot.xy);
-        wp.y+=sin(rate)*1.5+fold*max(0.,pivot.y)*.16;
-        wp.x+=hinge*(wp.y-15.)*.34;
+        wp.y+=sin(rate)*1.5+fold*max(0.,pivot.y)*.14;
+        wp+=vec3(signX*12.,8.,7.*cos(19.*rnd))*shift;
         wp+=normalize(well-pivot)*(.5+.5*sin(rate))*3.6;
         vec3 orbit=well+vec3(32.*cos(rnd*51.+f*6.),15.*sin(rnd*51.+f*6.),-10.)*(1.-f);
+        // On the final approach the islands arc upward before falling
+        // into the well so they cannot drag across the player's path.
         wp=mix(wp,orbit,f);
+        wp.y+=sin(f*3.14159)*(42.+49.*rnd);
         heat=f;
         gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
       }`,
     fragmentShader:`
       varying vec3 wp,p,n;
-      varying float heat,code;
+      varying float heat,code,echo;
       uniform vec3 sunDir,well;
-      uniform float dusk,phase;
+      uniform float dusk,phase,slip;
       uniform sampler2D rock,grain,steel,field;
       vec3 tri(sampler2D t,vec3 point,vec3 weight){
         return texture2D(t,point.zy).rgb*weight.x+texture2D(t,point.xz).rgb*weight.y+texture2D(t,point.xy).rgb*weight.z;
       }
       void main(){
+        // Missing bands reveal the offset copy only where it exists in
+        // the world. No frame sampling, history or screen coordinates.
+        if(echo>.5){
+          vec2 cut=vec2(p.y+.29*p.x-.13*p.z,p.x+p.z);
+          float tear=texture2D(field,cut*vec2(.052,.009)).r;
+          float band=fract(cut.x*.23+tear*.64);
+          if(band>slip*(.12+.54*tear))discard;
+        }
         vec3 v=wp-cameraPosition;
         float distance=length(v);
         vec3 ray=normalize(v);
@@ -84,6 +103,7 @@ export async function rift(scene,kit,u){
         vec3 col=albedo*(sky+sun)+spec;
         float hot=pow(max(0.,dot(N,normalize(well-wp))),2.);
         col+=vec3(1.8,.47,.085)*(heat*.53+hot*dusk*.45)*mineral;
+        if(echo>.5)col=col*.71+vec3(.052,.35,.63)*(.62+sheen*2.)*slip;
         float ash=1.-smoothstep(-108.,-8.,wp.y);
         float haze=1.-exp(-distance*(.0021+ash*.012));
         vec3 air=vec3(.068,.105,.19)+vec3(.81,.32,.11)*pow(max(0.,dot(sunDir,ray)),9.);
@@ -108,24 +128,34 @@ export async function rift(scene,kit,u){
     dummy.updateMatrix()
     add('Stratum'+Math.floor(6*rnd()),dummy.matrix,0,rnd())
   }
-  for(let i=0;i<171;i++){
-    const x=rnd()*1030-515,z=rnd()*1010-505
-    const gap=Math.min(...path.map(p=>Math.hypot(p.x-x,p.z-z)))
-    if(gap<56||Math.hypot(x,z)>565)continue
-    const size=Math.min((gap-19)*.032,.63+3.2*rnd()**2)
-    const h=size*(.6+1.9*rnd())
-    const clearing=z<140&&Math.abs(x+45)<103
-    const y=clearing?-73:-39+(rnd()**2)*97
-    crust(x,y,z,size,h,(rnd()-.5)*.78)
-    if(i%9===0)crust(x+8,y+42+h*16,z,size*.42,h*.49,2.4)
+  // A few separated shelves leave room for the planet and the horizon.
+  // Bound each island by its source mesh radius, and reserve another 20 m
+  // for delayed copies and 26 m for steering and the chase camera.
+  const gapAt=(x,z)=>Math.min(...path.map(p=>Math.hypot(p.x-x,p.z-z)))
+  const shelves=[
+    [-165,173,19],[246,76,17],[-296,-258,-17],[111,-520,48],
+    [596,-286,-32],[629,147,57],[158,563,-3],[-260,506,37],
+    [-641,218,1],[-623,-205,-12],[27,-652,72],[225,252,-27]
+  ]
+  for(const [cx,cz,cy] of shelves){
+    for(let i=0;i<6;i++){
+      const x=cx+(rnd()-.5)*116,z=cz+(rnd()-.5)*143
+      const maxScale=(gapAt(x,z)-46)/32
+      if(maxScale<.29)continue
+      const width=Math.min(maxScale,.5+1.86*rnd()**2)
+      const h=Math.min(maxScale,width*(.6+1.34*rnd()))
+      const y=cy+(rnd()-.5)*77
+      crust(x,y,z,width,h,(rnd()-.5)*.92)
+      if(i===1)crust(x,y+36+h*23,z,width*.39,h*.61,2.4)
+    }
   }
-  for(let i=0;i<380;i++){
-    const x=rnd()*850-425,z=rnd()*850-425
-    const size=.036+rnd()**4*.52
-    crust(x,34+rnd()**2*168,z,size,size*(.4+rnd()),rnd()*5)
+  for(let i=0;i<275;i++){
+    const x=rnd()*1480-740,z=rnd()*1450-725
+    const size=.046+rnd()**4*.68
+    crust(x,66+rnd()**2*175,z,size,size*(.4+rnd()),rnd()*5)
   }
   // Dismembered rings twist around former celestial crossings.
-  for(const [s,lateral,height,radius] of [[158,10,22,1.23],[738,52,56,2.46],[1080,-31,38,1.65],[1520,56,62,2.1]]){
+  for(const [s,lateral,height,radius] of [[244,76,71,1.19],[1152,118,107,1.96],[1800,-96,96,1.52],[2300,106,99,1.68]]){
     const p=frame(s,lateral)
     const hub=new T.Object3D()
     hub.position.set(p.x,p.y+height,p.z)
@@ -144,12 +174,26 @@ export async function rift(scene,kit,u){
       add('Arch',dummy.matrix,1,delay);add('Inlay',dummy.matrix,2,delay)
     }
   }
+  const clusters=[]
   for(const [name,entries] of list){
     const geo=kit.getObjectByName(name).geometry
-    geo.setAttribute('geology',new T.InstancedBufferAttribute(new Float32Array(entries.flatMap(([,k,r])=>[k,r])),2))
-    const mesh=new T.InstancedMesh(geo,material,entries.length)
-    entries.forEach(([m],i)=>mesh.setMatrixAt(i,m))
+    const count=entries.length
+    const data=new Float32Array(2*count*3)
+    const mesh=new T.InstancedMesh(geo,material,2*count)
+    entries.forEach(([m,k,r],i)=>{
+      mesh.setMatrixAt(i,m)
+      mesh.setMatrixAt(i+count,m)
+      data.set([k,r,0],i*3)
+      data.set([k,r,1],(i+count)*3)
+    })
+    geo.setAttribute('geology',new T.InstancedBufferAttribute(data,3))
     mesh.frustumCulled=false
+    mesh.count=count
+    clusters.push({mesh,count})
     scene.add(mesh)
+  }
+  return slip=>{
+    const showEcho=slip>.05&&u.collapse.value<.45
+    for(const {mesh,count} of clusters)mesh.count=showEcho?count*2:count
   }
 }

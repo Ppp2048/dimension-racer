@@ -35,9 +35,9 @@ export async function light(scene,r,sun,kit,center){
  const small=matchMedia('(pointer:coarse)').matches
  const reflection=new T.WebGLRenderTarget(small?448:816,small?252:459,{type:r.extensions.has('EXT_color_buffer_float')?T.HalfFloatType:T.UnsignedByteType})
  const reflected=new T.PerspectiveCamera(),direction=new T.Vector3()
- const uniforms={speed:{value:0},lane:{value:0},travel:{value:0},fold:{value:0},well:{value:center},collapse:{value:0},steel:{value:steel},wear:{value:wear},phase,field:{value:field},horizon:{value:sky},sunDir:{value:sunDir},
+ const uniforms={speed:{value:0},lane:{value:0},travel:{value:0},slip:{value:0},fold:{value:0},well:{value:center},collapse:{value:0},steel:{value:steel},wear:{value:wear},phase,field:{value:field},horizon:{value:sky},sunDir:{value:sunDir},
    dusk:{value:0},echo:{value:0},echoMap:{value:reflection.texture},mirrorMatrix:{value:new T.Matrix4()}}
- await rift(scene,kit,uniforms)
+ const shift=await rift(scene,kit,uniforms)
  const consume=await extinction(scene,uniforms)
 
  weather(scene,uniforms)
@@ -69,16 +69,21 @@ export async function light(scene,r,sun,kit,center){
     #include <colorspace_fragment>
   }`
  })))
- const model=timeStream(uniforms)
+ // Steering cues keep their own forward-running clock when the hills rewind.
+ const streamClock={value:0}
+ const model=timeStream({...uniforms,phase:streamClock,fold:{value:0},slip:{value:0}})
  scene.add(model)
  // Reflect the skyline and the moving car in a plane tangent to the local current.
  const n=new T.Vector3()
- return (camera,s,power,limited,collapse,fold,lane,speed)=>{
+ return (camera,s,power,limited,collapse,fold,lane,speed,slip=0,time=phase.value)=>{
+   streamClock.value=time
+   uniforms.slip.value=slip
    model.update(s)
    uniforms.lane.value=lane
    uniforms.speed.value=speed
    uniforms.travel.value=s
    uniforms.collapse.value=collapse
+   shift(slip)
    uniforms.fold.value=fold
    consume(collapse)
    uniforms.dusk.value=power

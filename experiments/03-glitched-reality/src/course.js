@@ -1,10 +1,12 @@
 // The survey is in Blender XY metres with elevation in column four.
 import samples from './routes.json' with {type:'json'}
+const scale=1.68
 const path=[]
 export const stops=[]
 const corners=[]
 let metres=0
 function add([x,z,,y]){
+  x*=scale;z*=scale
   const last=path.at(-1)
   if(last)metres+=Math.hypot(x-last.x,-z-last.z,y-last.y)
   path.push({x,y,z:-z,s:metres})
@@ -14,10 +16,10 @@ function leg(label,start,end,junction){
   const b=samples[start]
   if(junction){
     const a=path.at(-1),[x,z]=junction
-    if(Math.hypot(b[0]-a.x,b[1]+a.z)<16)corners.push(metres+7.3)
+    if(Math.hypot(b[0]-a.x/scale,b[1]+a.z/scale)<16)corners.push(metres+7.3*scale)
     for(let i=1;i<24;i++){
       const t=i/24,u=1-t
-      add([a.x*u*u+2*x*u*t+b[0]*t*t,-a.z*u*u+2*z*u*t+b[1]*t*t,0,a.y])
+      add([a.x/scale*u*u+2*x*u*t+b[0]*t*t,-a.z/scale*u*u+2*z*u*t+b[1]*t*t,0,a.y])
     }
   }
   for(let i=start;;i+=Math.sign(end-start)){
@@ -35,11 +37,16 @@ leg('The Drop',410,836,[0,-198])
 export const ROAD=metres
 export const LENGTH=ROAD+158
 export const CAPTURE=ROAD-98
-stops.push([195,'Fault line'],[stops[2][0]+248,'Caldera'])
+stops.push([330,'Fault line'],[stops[2][0]+410,'Caldera'])
 stops.sort((a,b)=>a[0]-b[0])
 export const splits=stops.slice(1).map(([s])=>s).concat(LENGTH)
 stops.push([ROAD-230,'Event horizon'],[LENGTH,'Singularity'])
-export const halfWidth=()=>5.65
+// Wide pockets can be explored on either side of the filaments. Narrow
+// gradually for the right-angle turn and the gravitational capture.
+export function halfWidth(s){
+  const width=5.65+14*ramp(s,0,180)*(1-ramp(s,ROAD-430,ROAD-100))
+  return 5.65+(width-5.65)*Math.min(...corners.map(c=>ramp(Math.abs(s-c),32,230)))
+}
 export const ramp=(v,a,b)=>Math.min(1,Math.max(0,(v-a)/(b-a)))
 export function cornerSpeed(s){
   let target=83

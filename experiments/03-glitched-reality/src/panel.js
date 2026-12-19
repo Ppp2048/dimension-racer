@@ -100,7 +100,7 @@ export function menu({get,mode,launch,savePhoto,change,resume,format}) {
     }else if(key==='help'){
       for(const [label,control] of [['Accelerate / Brake','W / S  ·  ↑ / ↓'],['Steer','A / D  ·  ← / →'],['Handbrake','Space'],['Recover','R'],['Menu / Resume','Esc'],['Camera / Hide HUD','C / H'],['Sound / Fullscreen','M / F']])
         add('<div class="datum">'+label+'<span>'+control+'</span></div>')
-      add('<p>Follow the gold route. The last 98 metres trigger an unavoidable pull into the singularity. In time trials, an edge strike adds 1.5 s and recovery adds 3 s. Rift races use two non-contact rivals.</p><a id="notices" href="NOTICES.txt" download="Dimension SP Credits.txt">Vehicle and asset credits ↓</a>')
+      add('<p>Follow the light strands. Explore the open flanks and drift past the falling trees and pillars. Impacts cost 2 s in a trial. The last 98 metres trigger an unavoidable pull into the singularity. In time trials, an edge strike adds 1.5 s and recovery adds 3 s. Rift races use two non-contact rivals.</p><a id="notices" href="NOTICES.txt" download="Dimension SP Credits.txt">Vehicle and asset credits ↓</a>')
     }else if(key==='finish'){
       if(type==='Trial'){
         add('<p>'+(improved?'New personal best':'Personal best · '+format(best))+'</p>')

@@ -34,7 +34,7 @@ export async function fracture(scene,center,kit){
   const locations=[]
   let k=0
   for(const [s,side] of stations){
-    const p=frame(s,side*56)
+    const p=frame(s*1.68,side*56)
     for(const top of [false,true]){
       const distance=Math.min(...path.map(a=>Math.hypot(a.x-p.x,a.z-p.z)))
       o.position.set(p.x+(top?side*23:0),p.y+(top?93:Math.min(-21,distance-75)),p.z)

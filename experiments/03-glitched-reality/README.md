@@ -1,6 +1,6 @@
 # Dimension SP · 03 Glitched Reality
 
-A standalone Three.js/WebGL 2 drive for the world after Celestial Divide. The route follows a 1,692 m one-way line through four of Pabak's surveyed spans and ends with 158 m of simulated travel during gravitational capture. The environment branches remain separate.
+A standalone Three.js/WebGL 2 drive for the world after Celestial Divide. The route follows a 2,841 m one-way line through four of Pabak's surveyed spans and ends with 158 m of simulated travel during gravitational capture. The environment branches remain separate.
 
 ## Run locally
 
@@ -30,15 +30,21 @@ The source of the collapse appears on the last approach. Crust fragments, rings,
 
 ## Technical handoff
 
-The [survey](src/routes.json) is copied unchanged from [the refined environment](../refinement/glitched-reality/v2/). The runtime generates a single flowing current using the survey. It skips the vault, overpass, second bypass and junction exits. The old road network is never loaded. The original scenes, AI studies, survey and earlier previews remain intact. The branches remain independent. To continue directly from Tour into the desert, start the Lost Ages build on 5196, then build this one with `VITE_LOST_AGES_URL=http://127.0.0.1:5196/ npm run build`. Without that build variable the standalone finish menu appears. Trials and races always retain timing and replay.
+The [survey](src/routes.json) is copied unchanged from [the refined environment](../refinement/glitched-reality/v2/). The runtime generates a single flowing current using the survey at 1.68 times its horizontal scale. It skips the vault, overpass, second bypass and junction exits. The old road network is never loaded. The original scenes, AI studies, survey and earlier previews remain intact. The branches remain independent. To continue directly from Tour into the desert, start the Lost Ages build on 5196, then build this one with `VITE_LOST_AGES_URL=http://127.0.0.1:5196/ npm run build`. Without that build variable the standalone finish menu appears. Trials and races always retain timing and replay.
 
 - [Digital Domain’s Lamentis interview](https://www.artofvfx.com/loki-jean-luc-dinsdale-vfx-supervisor-digital-domain/) informed the layered rock, atmosphere and ejecta. The basin uses seeded ridged noise, terrain occlusion and height fog.
 - [DNEG’s lensing study](https://www.dneg.com/news/gravitational-lensing-by-spinning-black-holes) informed the depth-aware deflection around the disc. The shader approximates this in screen space.
 
 The editable [Blender kit](art/Rift.shared.blend) contains six fractured rock formations and a two-part ring segment. To regenerate a working file and compressed mesh, run `npm run pack` with Blender 5.3 available as `blender` or set the BLENDER environment variable. It rewrites the local working scene and public/rift.glb. Shared source remains separate. [Runtime placement and materials](src/rift.js) instance these meshes procedurally. [Terrain fragments](src/fracture.js) use the existing scanned landforms.
 
-Run `npm test` for gameplay, mesh attributes and 16,920 ray tests on the invisible flow field. Run `npm run build` for the static site. Run `npm run verify` with the dev server running and Chrome installed, or set GAME_URL to the production preview. This checks browser errors, menu, map, capture, braking, restart and emulated touch. The timing samples measure animation frame intervals at the start. Physical devices and a continuous performance profile remain unmeasured.
+Run `npm test` for gameplay, mesh attributes and 28,410 ray tests on the invisible flow field. Run `npm run build` for the static site. Run `npm run verify` with the dev server running and Chrome installed, or set GAME_URL to the production preview. This checks browser errors, menu, map, capture, braking, restart and emulated touch. The timing samples measure animation frame intervals at the start. Physical devices and a continuous performance profile remain unmeasured.
+
+## Crossing the incursion
+
+Including the final 158 m of capture, this route measures 2,999 m. Keep the gold line on the map as a guide. The stream widens to 39.3 m in open areas. A restoring force strengthens near the outer limits and narrows into the tight bend. Three fossil trees and two broken columns fall across the flow. Each warning starts 184 m ahead. Steer toward the indicated side and tap Space to drift. Impacts halve the speed and cost two seconds in a trial. The six timed sectors share the same route as Tour.
+
+Time distortion moves scenery in world space. Rock clusters hinge and leave depth-tested echoes. The time stream and steering have a separate clock. A depth-aware lens deflects distant light near the black hole. The car, obstacles and filaments are excluded from the glitch effect.
 
 ## Visual review
 
-The fold moves high rock formations in world space while angular reflections break up the skyline. The time slip blends two recent unprocessed frames, sampled about 95 ms apart, along curved lines. A ten-second cycle drives these effects. The final approach eases them out for the capture. The HUD is composited separately. A preference for reduced motion suppresses both passes.
+The standalone production build passed 8 simulation and asset tests, 28,410 height checks and a six-sector browser drive. Chrome on Apple M4 Pro via ANGLE Metal averaged 16.6 ms between 48 animation callbacks in the stationary chase view at 720p and 16.5 ms at 1080p. These are short measurements. The browser check also covers touch emulation, the approach shortcut, braking and restart. The linked preview was tested from Alpine Pass through Lost Ages with accelerated browser timestamps. Each world loads separately. Physical phone performance remains unmeasured.
