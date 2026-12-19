@@ -12,12 +12,17 @@ const $=id=>document.getElementById(id)
 const game=$('game'),panel=$('panel'),sound=new Sound()
 const keys=new Set(),fingers=new Map()
 function read(key,fallback){
-  try{return JSON.parse(localStorage.getItem('dimension-sp.celestial.v1.'+key))??fallback}catch{return fallback}
+  try{return JSON.parse(localStorage.getItem('dimension-sp.celestial.3km.'+key))??fallback}catch{return fallback}
 }
 function write(key,value){
-  try{localStorage.setItem('dimension-sp.celestial.v1.'+key,JSON.stringify(value))}catch{/* Session only. */}
+  try{localStorage.setItem('dimension-sp.celestial.3km.'+key,JSON.stringify(value))}catch{/* Session only. */}
 }
 const prefs={model:0,view:0,muted:false,metric:false,limited:matchMedia('(prefers-reduced-motion: reduce)').matches,...read('preferences',{})}
+const arriving=new URLSearchParams(location.search)
+if(arriving.get('arrival')==='crossing'){
+  for(const option of ['metric','limited','muted'])prefs[option]=arriving.get(option)==='1'
+  if(/^[012]$/.test(arriving.get('car')))prefs.model=Number(arriving.get('car'))
+}
 let drive,type='Tour',mode='loading',draw,hud,notice=0,times=[],rivals=[],improved=false
 let best=read('best',0),saved=read('drive',0),photo=0,preview=0,dirty=true,time=0,previous=0
 let lastSave=0
@@ -164,6 +169,15 @@ function tick(now){
     if(drive.finished){
       improved=type==='Trial'&&(!best||drive.elapsed<best)
       if(improved){best=drive.elapsed;write('best',best)}
+      if(type==='Tour'&&import.meta.env.VITE_GLITCH_URL){
+        const next=new URL(import.meta.env.VITE_GLITCH_URL,location.href)
+        next.searchParams.set('car',prefs.model)
+        for(const option of ['metric','limited','muted'])next.searchParams.set(option,Number(prefs[option]))
+        next.searchParams.set('arrival','crossing')
+        setMode('transfer')
+        location.assign(next)
+        return
+      }
       show('finish')
     }
   }else if(dirty)render()

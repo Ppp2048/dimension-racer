@@ -1,6 +1,6 @@
 # Dimension SP · Celestial Divide
 
-This standalone Asgard course runs 3.6 km from the entry bridge to Last Gate. It opens directly in free drive. Progress and time trial records use a separate browser storage key for this course.
+This standalone Asgard course runs 3 km from the entry bridge to Last Gate. It opens directly in free drive. Progress and time trial records use a separate browser storage key for this course.
 
 ## Play
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev -- --port 5189 --strictPort
 ```
 
-Open [the local game](http://127.0.0.1:5189/) in a WebGL 2 browser. Drive with WASD or the arrow keys. Space operates the handbrake, R recovers the car and C cycles cameras. Press Esc to open the route map, switch cars, start a road race or run a four-sector time trial. The map offers free-drive starts at 0, 900, 1800 and 2700 m. Turn phones sideways for touch controls.
+Open [the local game](http://127.0.0.1:5189/) in a WebGL 2 browser. Drive with WASD or the arrow keys. Space operates the handbrake, R recovers the car and C cycles cameras. Press Esc to open the route map, switch cars, start a road race or run a four-sector time trial. The map offers free-drive starts at 0, 750, 1500 and 2250 m. Turn phones sideways for touch controls.
 
 ## Verify and build
 
@@ -34,3 +34,7 @@ Other recipes in `art/` include surface generation with NumPy, Pillow and SciPy,
 ## Branch handoff
 
 On a pointer-only clone, run `git lfs pull --include="experiments/02-celestial-divide/**"` from the repository root first. Editable building, district, geology and original vehicle scenes are provided in `art/*.shared.blend`. Keep generated working files separate. Integration into the main game is deferred.
+
+## Optional Tour link
+
+Set `VITE_GLITCH_URL` to the next environment's URL when building the game. Tour then opens it at the finish and carries over the vehicle, units, motion and sound settings. Leave it unset for a standalone finish menu. Time trials and races always stop at the results.

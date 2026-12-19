@@ -39,10 +39,10 @@ const gold='#ffcf78'
 export function atlas(canvas,position,selection,total){
   const c=canvas.getContext('2d')
   const here=position,selected=selection
-  const sector=Math.min(3,Math.max(0,Math.floor((selected>=0?selected:here)/900)))
+  const sector=Math.min(3,Math.max(0,Math.floor((selected>=0?selected:here)/750)))
   canvas.dataset.sector=String(sector)
   canvas.setAttribute('aria-label','Asgard sector '+(sector+1)+' of 4, '+names[sector]+' to '+names[sector+1]+'. Select a sector on the overview to preview.')
-  const start=sector*900, end=start+900
+  const start=sector*750, end=start+750
   const centre=-(frame(start).z+frame(end).z)/2
   const x=p=>500+(.94*(-p.z-centre))
   const y=p=>311+.94*(.8*(p.x-30)-.6*p.y)
@@ -100,9 +100,9 @@ export function atlas(canvas,position,selection,total){
   const overview=s=>[44+912*frame(s).z/frame(LENGTH).z,562+(frame(s).x-26)*.29]
   for(let i=0;i<4;i++){
     c.beginPath()
-    for(let j=0;j<=900;j+=6)c.lineTo(...overview(i*900+j))
+    for(let j=0;j<=750;j+=6)c.lineTo(...overview(i*750+j))
     stroke(i===sector?gold:'#97a8b7',i===sector?7:4)
-    marker(...overview(i*900),6,'white')
+    marker(...overview(i*750),6,'white')
   }
   marker(...overview(LENGTH),6,'white')
   if(here>=0)live(...overview(here),14)

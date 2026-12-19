@@ -2,7 +2,7 @@ import {localChart} from './atlas.js'
 import {frame,LENGTH,splits} from './course.js'
 
 export const stops=[
-  [0,'Celestial Divide'],[900,'Ivory Terraces'],[1800,'The Fracture'],[2700,'Stillness'],[LENGTH,'Last Gate']
+  [0,'Celestial Divide'],[750,'Ivory Terraces'],[1500,'The Fracture'],[2250,'Stillness'],[LENGTH,'Last Gate']
 ]
 export const distance=(s,metric)=>(s/(metric?1000:1609.344)).toFixed(2)+(metric?' km':' mi')
 const $=id=>document.getElementById(id)

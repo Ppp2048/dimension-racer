@@ -120,8 +120,8 @@ test('motor produces stereo, non-silent, bounded samples at common device rates'
 import { frame, splits, halfWidth } from '../src/course.js'
 
 test('Celestial Divide starts at zero and ends at Last Gate',()=>{
-  assert.equal(LENGTH,3600)
-  assert.deepEqual(splits,[900,1800,2700,3600])
+  assert.equal(LENGTH,3000)
+  assert.deepEqual(splits,[750,1500,2250,3000])
   for (const s of [0,...splits]) assert.ok(Object.values(frame(s)).every(Number.isFinite))
 })
 test('all cars have independently pivoted wheels and face down the road',()=>{

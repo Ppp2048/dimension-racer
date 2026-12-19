@@ -29,7 +29,7 @@ async function sentinels(scene,model) {
   figure.traverse(o=>{
     if(o.isMesh)o.castShadow=o.receiveShadow=true
   })
-  for(const s of [54,354,894,1122,1794,2694,3210,3594]){
+  for(const s of [45,295,744,935,1494,2244,2675,2994]){
     const group=new T.Group()
     for(const side of [-1,1]){
       const p=frame(s,side*6.44)

@@ -128,7 +128,7 @@ function fracture(scene,rocks,moss){
   const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
   const tr=new T.Object3D()
   for(let start=0;start<LENGTH;start+=300){
-    const ruins=start>=1500&&start<2700
+    const ruins=start>=1250&&start<2250
     const group=new T.Group(),batches=shapes.map(()=>[])
     for(let i=0;i<(ruins?54:5);i++){
       const s=start+rand()*300
