@@ -1,3 +1,4 @@
+import {START,direct} from './finale.js'
 import {waiting,arrive,unavailable,carryThrottle} from './arrival.js'
 import {crossingFrame} from './crossing-frame.js'
 import { DefaultLoadingManager } from 'three'
@@ -76,8 +77,11 @@ function activateAudio(){
   if(!prefs.muted&&!sound.master)sound.start()
   else if(sound.ctx?.state==='suspended')sound.ctx.resume().catch(()=>{})
 }
-function launch(event='Tour',s=0){
+function launch(event='Tour',s=0,replay=false){
+  if(event==='Tour')s=Math.min(s,START-1)
   drive={...createDrive(),s,origin:s,offset:0}
+  delete document.body.dataset.finale
+  if(replay){activateAudio();Object.assign(drive,{started:true,speed:43,gear:4})}
   type=event
   times=[]
   rivals=event==='Race'?grid():[]
@@ -121,7 +125,7 @@ document.addEventListener('keydown',e=>{
   if(key==='KeyM')change('muted',!prefs.muted)
   if(key==='KeyF')fullscreen()
   if(key==='KeyC')change('view',(prefs.view+1)%3)
-  if(key==='KeyR'&&drive.started){recover(drive);flash(type==='Trial'?'Recovered +3 s':'Recovered')}
+  if(key==='KeyR'&&drive.started&&!drive.finale){recover(drive);flash(type==='Trial'?'Recovered +3 s':'Recovered')}
   if(key==='KeyH'&&!matchMedia('(pointer:coarse)').matches)document.body.classList.toggle('clean')
   keys.add(key)
   activateAudio()
@@ -137,7 +141,7 @@ for(const button of document.querySelectorAll('[data-key]')){
   button.oncontextmenu=e=>e.preventDefault()
 }
 function saveDrive(){
-  if(type==='Tour'&&drive?.started&&!drive.finished&&drive.s>5&&drive.s<LENGTH-10){
+  if(type==='Tour'&&!drive?.finale&&drive?.started&&!drive.finished&&drive.s>5&&drive.s<LENGTH-10){
     saved=lastSave=drive.s
     write('drive',saved)
   }
@@ -159,7 +163,10 @@ function tick(now){
   if(mode==='play'){
     time+=dt
     const input=readInput(),hits=drive.hits
-    step(drive,input,dt)
+    if(type==='Tour'&&drive.started&&drive.s>=START){
+      if(!drive.finale)document.body.dataset.finale='true'
+      direct(drive,dt)
+    }else step(drive,input,dt)
     if(drive.started)raceStep(rivals,dt)
     sound.update(drive,input)
     if(type==='Trial'&&hits!==drive.hits)flash('Rail strike  +1.5 s')
@@ -167,7 +174,7 @@ function tick(now){
       times.push(drive.elapsed)
       flash('Split 0'+times.length+'   '+format(drive.elapsed))
     }
-    if(drive.s-lastSave>=60)saveDrive()
+    if(!drive.finale&&drive.s-lastSave>=60)saveDrive()
     notice-=dt
     if(notice<=0&&$('reveal').textContent)$('reveal').textContent=''
     hud(drive,prefs.metric,type,times,rank(),format(drive.elapsed))

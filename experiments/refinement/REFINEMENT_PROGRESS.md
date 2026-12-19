@@ -10,3 +10,7 @@ This log covers v2. Preserve it and work on separate revisions. See source-hashe
 6. Isolated comparison completed. Single-thread Jolt recommended for the next prototype. No engine is integrated into the game.
 
 [Final R2 assessment](REFINEMENT_REPORT.md) · [Extended tests](EXTENDED.md) · [Rebuild](WORKFLOW.md). Resume with camera travel, Lost Ages frame pacing and visual polish. Keep the v2 results as a baseline for further copies.
+
+## Last Gate
+
+[02-celestial-divide](../02-celestial-divide/README.md) · Tour captures the last 158 m for a timed throw by an original articulated bronze Zeus, then reveals Glitched Reality. The linked browser test covers the Last Gate shortcut, motion reduction, pause, replay and return of controls. The course, race and time trial endpoints are unchanged.

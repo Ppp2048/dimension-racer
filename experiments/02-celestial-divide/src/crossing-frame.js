@@ -72,14 +72,14 @@ export function crossingFrame(destination,arrival){
     frame.focus()
     frame.contentWindow.postMessage({
       type:'dimension:enter',model,limited,metric,muted,view,held,throttle:!!throttle,
-      speed:drive.speed,gear:drive.gear
+      speed:drive.speed,gear:drive.gear,thunder:!!drive.finale
     },origin)
-    const duration=limited?120:680
-    const glare=limited||arrival==='rift'?1:2.7
+    const duration=limited?120:840
+    const glare=limited?1:1.27
     frame.style.opacity='1'
     await frame.animate([
-      {opacity:0,filter:'brightness('+glare+')'},
-      {opacity:1,filter:'brightness(1)'}
+      {opacity:limited?0:1,clipPath:limited?'none':'circle(0% at 50% 58%)',filter:'brightness('+glare+')'},
+      {opacity:1,clipPath:limited?'none':'circle(81% at 50% 58%)',filter:'brightness(1)'}
     ],{duration,easing:'ease-out'}).finished
     return true
   }

@@ -1,3 +1,4 @@
+import {HIT,RELEASE,ramp} from './finale.js'
 import {asset} from './assets.js'
 // The simulation never depends on audio availability. An unsupported worklet
 // falls back to an oscillator pair built from standard Web Audio nodes.
@@ -26,6 +27,7 @@ export class Sound {
 
   reset(){
     this.hits=0
+    this.score?.(0)
   }
 
   async start() {
@@ -67,6 +69,8 @@ export class Sound {
   }
 
   update(d, input) {
+    if(d.finale&&this.master&&!this.score)this.score=stormScore(this.ctx,this.master)
+    this.score?.(d.finale?.time||0)
     this.send?.({
       rpm: d.rpm,
       speed: d.speed / 83,
@@ -75,5 +79,42 @@ export class Sound {
       hit: d.hits > this.hits
     })
     this.hits = d.hits
+  }
+}
+
+// Closing a menu or restarting a run must not let an old thunderclap fire.
+// Shape three continuous voices from the shot clock instead of queuing timers.
+function stormScore(ctx,master){
+  const air=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate)
+  const data=air.getChannelData(0)
+  for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1
+  const noise=ctx.createBufferSource()
+  noise.buffer=air
+  noise.loop=true
+  const crack=ctx.createBiquadFilter()
+  crack.type='lowpass'
+  noise.connect(crack)
+  function voice(source){
+    const gain=ctx.createGain()
+    gain.gain.value=0
+    source.connect(gain).connect(master)
+    return value=>gain.gain.setTargetAtTime(value,ctx.currentTime,.017)
+  }
+  const hiss=voice(crack)
+  const hum=ctx.createOscillator(),bass=ctx.createOscillator()
+  hum.type='triangle'
+  const rise=voice(hum),rumble=voice(bass)
+  for(const o of [noise,hum,bass])o.start()
+  return t=>{
+    const now=ctx.currentTime
+    const pull=ramp(t,1.3,RELEASE),fly=ramp(t,RELEASE,HIT)
+    const hit=t<HIT?0:Math.exp(-(t-HIT)*4.2)
+    const power=pull*(1-ramp(t,HIT-.03,HIT+.08))
+    hum.frequency.setTargetAtTime(78+pull*177+fly*614,now,.023)
+    bass.frequency.setTargetAtTime(38+18*power+hit*69,now,.027)
+    crack.frequency.setTargetAtTime(258+power*fly*3900+hit**3*11800,now,.012)
+    hiss(power*(.13+.19*fly)+hit*.55)
+    rise(power*(.05+.07*fly))
+    rumble(.104*power+hit*.44)
   }
 }

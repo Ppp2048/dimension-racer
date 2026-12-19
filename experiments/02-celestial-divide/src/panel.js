@@ -1,3 +1,4 @@
+import {START} from './finale.js'
 import {profile,distance,stops} from './instruments.js'
 import {atlas} from './atlas.js'
 import {LENGTH} from './course.js'
@@ -63,6 +64,7 @@ export function menu({get,mode,launch,savePhoto,change,resume,format}) {
       row('switch','car','Change car',()=>show('cars'),cars[model].replace('Porsche ',''))
       row('route','route','Route map',()=>show('route'),dist(LENGTH))
       if(saved>5&&saved<LENGTH-10&&Math.abs(saved-drive.s)>10)row('saved','spot','Saved drive',()=>launch('Tour',saved),dist(saved))
+      row('finale','play','Last Gate',()=>launch('Tour',START-45,true),'Finale')
       row('race','race','Road race',()=>launch('Race'),'3 cars')
       row('start','time','Time trial',()=>launch('Trial'),best?format(best):'4 sectors')
       row('photo','photo','Photo mode',()=>show('photo'))
@@ -113,6 +115,7 @@ export function menu({get,mode,launch,savePhoto,change,resume,format}) {
         times.forEach((t,i)=>add('<div class="datum">Sector 0'+(i+1)+'<span>'+format(t-(times[i-1]||0))+'</span></div>'))
         add('<p>Includes '+drive.penalty.toFixed(1)+' s in penalties.</p>')
       }else add('<p>'+cars[model]+' &nbsp; / &nbsp; '+dist(LENGTH-drive.origin)+'</p>')
+      if(type==='Tour')row('replay','play','Replay finale',()=>launch('Tour',START-45,true))
       row('continue','play',type==='Tour'?'Drive again':'Race again',resume)
       row('home','route','Route map',()=>show('route'))
     }

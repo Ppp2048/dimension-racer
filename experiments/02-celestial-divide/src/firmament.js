@@ -40,7 +40,7 @@ const vertexShader=`
 const fragmentShader=`
   precision highp sampler3D;
   uniform sampler3D field;
-  uniform float clock;
+  uniform float clock, tempest;
   varying vec3 ray;
   float volume(vec3 p){return texture(field,p).r;}
   float hash(vec2 p){
@@ -146,17 +146,18 @@ const fragmentShader=`
       c=mix(c,vec3(.165,.164,.26),1.-smoothstep(-.25,.01,v.y));
       vec4 cloud=clouds(v,sun,v.y<0.);
       c=c*(1.-cloud.a)+cloud.rgb;
+    c=mix(c,c*vec3(.088,.185,.43)+vec3(.009,.021,.057)*(.4+cloud.a),tempest);
     gl_FragColor=vec4(c,1.);
     #include <colorspace_fragment>
   }`
 
 export function skyVolumes(group){
-  const field=cloudField(), clock={value:0}
+  const field=cloudField(), clock={value:0},tempest={value:0}
   const steps=matchMedia('(pointer:coarse)').matches?9:15
   {
     const defines={STEPS:steps,COVER:'.594'}
     const material=new T.ShaderMaterial({
-      uniforms:{clock,field:{value:field}},
+      uniforms:{clock,tempest,field:{value:field}},
       vertexShader,fragmentShader,defines,side:T.BackSide,depthWrite:false
     })
     const sky=new T.Mesh(new T.SphereGeometry(1,48,24),material)
@@ -164,5 +165,5 @@ export function skyVolumes(group){
     sky.renderOrder=1000
     group.add(sky)
   }
-  return time=>clock.value=time
+  return (time,storm=0)=>{clock.value=time;tempest.value=storm}
 }

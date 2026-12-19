@@ -9,14 +9,14 @@ export function optics(renderer,scene,camera) {
   const size=new T.Vector2()
   const target=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,samples:matchMedia('(pointer:coarse)').matches?2:4,
     generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter})
-  const uniforms={plate:{value:target.texture},speed:{value:0},gate:{value:0},aspect:{value:1}}
+  const uniforms={blast:{value:0},plate:{value:target.texture},speed:{value:0},gate:{value:0},aspect:{value:1}}
   const quad=new FullScreenQuad(new T.ShaderMaterial({
     uniforms,depthTest:false,depthWrite:false,
     vertexShader:`varying vec2 loc;
       void main(){loc=uv;gl_Position=vec4(position,1.);}`,
     fragmentShader:`
       uniform sampler2D plate;
-      uniform float speed,gate,aspect;
+      uniform float speed,gate,aspect,blast;
       varying vec2 loc;
       vec3 field(vec2 uv,float level){return textureLod(plate,uv,level).rgb;}
       void main(){
@@ -33,12 +33,13 @@ export function optics(renderer,scene,camera) {
         c+=max(near-.59,vec3(0.))*.108 + max(far-.35,vec3(0.))*.098;
         c+=vec3(.014,.106,.23)*gate*(.22+edge);
         c*=vec3(1.01,1.02,1.04)*(1.-edge*.1);
-        gl_FragColor=vec4(c,1.);
+        gl_FragColor=vec4(c+vec3(.44,.76,1.)*blast,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`
   }))
-  return (speed,gate)=>{
+  return (speed,gate,blast)=>{
+    uniforms.blast.value=blast
     renderer.getDrawingBufferSize(size)
     target.setSize(size.x,size.y)
     uniforms.speed.value=speed/80

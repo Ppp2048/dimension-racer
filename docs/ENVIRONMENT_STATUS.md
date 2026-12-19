@@ -25,3 +25,7 @@ The [extended observations](../experiments/refinement/EXTENDED.md) used local Ch
 - Glitched gained wafer swarms and tower details. The styled prism uses its custom reflection shader. Check timing variance, competing highlights and visual noise around the relics.
 
 Use the [refinement handoff](ENVIRONMENT_REFINEMENT_HANDOFF.md) and [progress log](../experiments/refinement/REFINEMENT_PROGRESS.md). The historical checks used the original native files. Publication removed the Blender file browser's saved Windows Documents path in copies only. The originals and published hashes are paired in [shared-blends.json](../tools/shared-blends.json).
+
+## Last Gate
+
+[02-celestial-divide](../experiments/02-celestial-divide/README.md) · Tour captures the last 158 m for a timed throw by an original articulated bronze Zeus, then reveals Glitched Reality. The linked browser test covers the Last Gate shortcut, motion reduction, pause, replay and return of controls. The course, race and time trial endpoints are unchanged.

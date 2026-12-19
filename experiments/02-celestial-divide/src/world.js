@@ -1,3 +1,5 @@
+import {ramp} from './finale.js'
+import {stageFinale} from './storm.js'
 import * as T from 'three'
 import { loadCar, bodyReflections } from './car.js'
 import { escarpments } from './escarpments.js'
@@ -107,6 +109,7 @@ export async function createWorld(canvas) {
 
   const polish=bodyReflections(renderer,scene,fleet)
   atmosphere(scene)
+  const storm=await stageFinale(scene)
   const finish=optics(renderer,scene,camera)
   const target=new T.Vector3()
   const place=(s,x,y=0)=>{
@@ -134,7 +137,7 @@ export async function createWorld(canvas) {
     const brake=Boolean(input.brake||input.handbrake)
     car.update(speed,steer,brake,dt)
     brakeGlow.intensity=brake?1.06:.17
-    weather(time)
+    weather(time,drive.finale?ramp(drive.finale.time,0,1.86):0)
     const crossing=landmarks(s,time)
     cities(s,time)
     cliffs(s)
@@ -171,11 +174,12 @@ export async function createWorld(canvas) {
       }
       camera.position.x+=shake
     }
+    const flash=storm(drive,options,camera,target,car.root,sun,fill)
     camera.lookAt(target)
     camera.rotateZ(options.limited||options.mode!=='play'?0:-drive.steer*speed*.00032)
     camera.updateProjectionMatrix()
     reflect(renderer,camera,{...p,s},true)
     polish(car,s,offset)
-    finish(options.limited||options.mode&&options.mode!=='play'?0:speed,crossing)
+    finish(options.limited||options.mode&&options.mode!=='play'?0:speed,crossing,flash)
   }
 }

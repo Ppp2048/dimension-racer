@@ -202,3 +202,6 @@ footer button{text-shadow:inherit;padding:8px}
   [data-mode=route] #identity{display:none}
   [data-mode=route] #atlas{top:46%}
 }
+
+body[data-mode=play][data-finale] :is(#hud,header,#shade){opacity:0;transition:opacity .55s}
+body[data-mode=play][data-finale] header:is(:hover,:focus-within){opacity:1}
