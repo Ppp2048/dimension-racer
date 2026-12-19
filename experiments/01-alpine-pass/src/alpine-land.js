@@ -1,5 +1,5 @@
 import {moorings} from './lake.js'
-import {frame, TUNNELS} from './course.js'
+import {frame, TUNNELS, APPROACH} from './course.js'
 
 const ramp=(a,b,x)=>{
   const t=Math.max(0,Math.min(1,(x-a)/(b-a)))
@@ -20,7 +20,7 @@ export function height(s,x) {
     const climb=Math.max(d-1.48,0)
     return ground + .09*d + climb*steepness + (noise*.83+2.65*Math.sin(s*.062+x*.09))*ramp(.95,6.5,d)
   }
-  const forest=ramp(460,544,s)*(1-ramp(801,890,s))
+  const forest=ramp(460,544,s)*(1-ramp(801,890,s))+ramp(1580,1700,s)*(1-ramp(1900,1980,s))
   let drop=(.87-.7*forest+.14*Math.cos(s*.029))*Math.max(0,d-1.65)
   let bank=0
   for(const {start,end} of TUNNELS) {
@@ -58,7 +58,7 @@ function hillside(scene,mat,rock){
   const distances=[4.94,5.3,5.8,6.3,6.8,7.3,7.9,8.5,9.2,10,11,12,13,14,16,18,21,24,27,32,38,45,54,64,79,94]
   for(const side of [-1,1]){
     const w=distances.length
-    for(let start=-160;start<1600;start+=80){
+    for(let start=-160;start<TUNNELS[2].start+100;start+=80){
       const positions=[],uv=[],idx=[],tone=[]
       for(let row=0;row<=100;row++){ const s=start+row*.8
         for(const d of distances){
@@ -100,14 +100,14 @@ function outcrops(scene,kit,moss,cliff,ridge,cap) {
     scene.add(obj)
     blocks.push({s,obj})
   }
-  for(let s=-35;s<1520;s+=.6+random()*3.5){
+  for(let s=-35;s<TUNNELS[2].start+20;s+=.6+random()*3.5){
     if(TUNNELS.some(t=>s>=t.start&&s<t.end))continue
     const side=random()<.25?-1:1
     const size=.10+random()**2*1.8
     const x=side*(5.32+size*2.1+random()*4.8)
     put(boulders[Math.floor(random()*6)],moss,s,x,height(s,x)-.24*size,size,1.31*size,size,random()*6)
   }
-  for(let s=-15;s<1520;s+=6+random()*8){
+  for(let s=-15;s<TUNNELS[2].start+20;s+=6+random()*8){
     if(TUNNELS.some(t=>s>t.start&&s<t.end))continue
     const x=9.2+random()*2.8
     put(low,cliff,s,x,height(s,x)-1.1,4+random()*2,3+random()*3,2.4,-1.57+.35*random())
@@ -146,7 +146,7 @@ function outcrops(scene,kit,moss,cliff,ridge,cap) {
     const mass=new T.Mesh(geo,cap)
     scene.add(mass)
     for(const dir of [1,-1]){
-      if(end===1800&&dir<0)continue
+      if(end===APPROACH&&dir<0)continue
       const at=dir>0?start:end
       for(const sign of [-1,1]){
         put(boulders[3],moss,at+dir*.8,sign*15.5,frame(at).y+3,7.5,10,8)
@@ -159,7 +159,7 @@ function outcrops(scene,kit,moss,cliff,ridge,cap) {
 
 function lake(scene,sky){
   const clock={value:0}
-  const water=new T.Mesh(new T.PlaneGeometry(2100,2800),new T.ShaderMaterial({
+  const water=new T.Mesh(new T.PlaneGeometry(2100,APPROACH+1000),new T.ShaderMaterial({
     transparent:true,opacity:.958,depthWrite:false,uniforms:{sky:{value:sky},clock},
     vertexShader:`varying vec3 pos;
       void main(){pos=(modelMatrix*vec4(position,1.)).xyz;
@@ -177,7 +177,7 @@ function lake(scene,sky){
   }))
   water.renderOrder=-2
   water.rotation.x=-Math.PI/2
-  water.position.set(0,lakeLevel,850)
+  water.position.set(0,lakeLevel,APPROACH/2-50)
   scene.add(water)
   return t=>clock.value=t
 }

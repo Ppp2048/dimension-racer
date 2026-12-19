@@ -1,4 +1,4 @@
-import {passage} from './course.js'
+import {passage,APPROACH} from './course.js'
 import {asset} from './assets.js'
 // The simulation never depends on audio availability. An unsupported worklet
 // falls back to an oscillator pair built from standard Web Audio nodes.
@@ -101,7 +101,7 @@ export class Sound {
 
   update(d, input) {
     this.echo?.gain.setTargetAtTime(passage(d.s).tunnel?.63:0,this.ctx.currentTime,.17)
-    if(this.master&&this.previous<1692&&d.s>=1692)this.thunder()
+    if(this.master&&this.previous<APPROACH-108&&d.s>=APPROACH-108)this.thunder()
     this.previous=d.s
     this.send?.({
       rpm: d.rpm,

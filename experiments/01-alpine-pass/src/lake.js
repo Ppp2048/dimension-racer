@@ -52,7 +52,8 @@ export function moorings(scene,y){
   const sailcloth=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.77})
   const reflection=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:true,opacity:.18,depthWrite:false})
   const positions=[[107,-114,.9,.5],[161,-139,.74,-.31],[233,-88,.9,.68],
-    [487,-142,.8,.38],[1129,-75,.73,.49],[1272,-104,.84,.7],[1341,-119,.69,-.1]]
+    [487,-142,.8,.38],[1129,-75,.73,.49],[1272,-104,.84,.7],[1341,-119,.69,-.1],
+    [1509,-136,.82,.29],[2080,-115,1.03,-.62],[2242,-141,.74,.33],[2473,-127,.81,-.84]]
   const fleet=positions.map(([s,x,scale,yaw])=>{
     const p=frame(s,x)
     const boat=new T.Mesh(model,sailcloth)

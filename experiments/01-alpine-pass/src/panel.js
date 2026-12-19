@@ -1,5 +1,5 @@
 import {profile,distance,stops} from './instruments.js'
-import {LENGTH} from './course.js'
+import {LENGTH,TUNNELS,PRACTICE,splits} from './course.js'
 
 const icons={
   play:'M6 4 19 12 6 20Z',
@@ -61,10 +61,10 @@ export function menu({get,mode,launch,savePhoto,change,resume,format}) {
       row('continue','play','Resume',resume)
       row('switch','car','Change car',()=>show('cars'),cars[model].replace('Porsche ',''))
       row('route','route','Route map',()=>show('route'),dist(LENGTH))
-      row('practice','spot','Practice tunnel 3',()=>launch('Tour',1430))
+      row('practice','spot','Practice tunnel 3',()=>launch('Tour',PRACTICE))
       if(saved>5&&saved<LENGTH-10&&Math.abs(saved-drive.s)>10)row('saved','spot','Saved drive',()=>launch('Tour',saved),dist(saved))
       row('race','race','Road race',()=>launch('Race'),'3 cars')
-      row('start','time','Time trial',()=>launch('Trial'),best?format(best):'2 sectors')
+      row('start','time','Time trial',()=>launch('Trial'),best?format(best):splits.length+' sectors')
       row('photo','photo','Photo mode',()=>show('photo'))
       row('settings','settings','Settings',()=>show('settings'))
       row('help','help','Controls',()=>show('help'))
@@ -72,8 +72,8 @@ export function menu({get,mode,launch,savePhoto,change,resume,format}) {
       if(type!=='Tour')row('home','drive','Free drive',()=>launch('Tour'))
     }else if(key==='route'){
       add('<div class="meta">Elevation &nbsp; / &nbsp; '+dist(LENGTH)+'</div><canvas id="profile" width="840" height="190" aria-label="Elevation with tunnel positions"></canvas>')
-      const points=[...stops.filter(([s])=>![325,885,1500,LENGTH].includes(s))]
-      points.splice(3,0,[1430,'Thunder approach'])
+      const points=stops.filter(([s])=>s<LENGTH&&!TUNNELS.some(t=>t.start===s))
+      points.push([PRACTICE,'Thunder approach'])
       at=points.findLastIndex(([s])=>s<=drive.s)
       cursor=i=>{
         const target=points[i]?.[0]

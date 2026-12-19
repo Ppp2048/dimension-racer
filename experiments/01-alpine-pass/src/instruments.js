@@ -1,8 +1,8 @@
-import {frame,LENGTH,TUNNELS,passage,APPROACH} from './course.js'
+import {frame,LENGTH,TUNNELS,passage,APPROACH,RIDGE,PRACTICE,splits} from './course.js'
 
 export const stops=[
   [0,'Alpine Pass'],[325,'North Tunnel'],[490,'Fir Basin'],[885,'Glacier Tunnel'],
-  [1090,'Mirror Lake'],[1500,'Thunder Tunnel'],[LENGTH,'Finish']
+  [1090,'Mirror Lake'],[RIDGE,'Granite Ridge'],[TUNNELS[2].start,'Thunder Tunnel'],[LENGTH,'Finish']
 ]
 export const distance=(s,metric)=>(s/(metric?1000:1609.344)).toFixed(2)+(metric?' km':' mi')
 const $=id=>document.getElementById(id)
@@ -77,7 +77,7 @@ function navigation(){
     const edge=(s)=>-45-9*Math.sin(s/27)-8*Math.cos(s/19)-4*Math.sin(s/6)-Math.max(0,110-Math.abs(683-s)*.58)
     if(lo<APPROACH){
       c.save()
-      c.beginPath();c.rect(-550,0,1100,2300);c.clip()
+      c.beginPath();c.rect(-550,0,1100,LENGTH+500);c.clip()
       c.beginPath()
       for(let i=lo;i<=Math.min(hi,APPROACH);i+=4)line(i,edge(i))
       c.lineTo(-430,p.z-350);c.lineTo(-430,p.z+350)
@@ -136,7 +136,7 @@ export function profile(canvas,s,selected,metric){
   gradient.addColorStop(0,'#ffcf709c');gradient.addColorStop(1,'#ffcf7009')
   c.fillStyle=gradient;c.fill()
   c.textAlign='center';c.font='500 19px "IBM Plex Mono"'
-  for(const d of [0,490,885,1090,1430,LENGTH]){
+  for(const d of [0,490,885,1090,RIDGE,PRACTICE,LENGTH]){
     circle(c,x(d),y(d),5,'white')
     c.fillStyle='#fff';c.fillText(Number(distance(d,metric).split(' ')[0]).toFixed(1),x(d),180)
   }
@@ -157,7 +157,7 @@ export function instruments(){
     $('remaining').textContent=distance(stops[idx][0]-s,metric)
     $('driveType').textContent=type
     $('timing').hidden=type==='Tour'
-    $('sector').textContent=type==='Race'?'Position  '+rank+' / 3':'Sector 0'+Math.min(2,times.length+1)+' / 02'
+    $('sector').textContent=type==='Race'?'Position  '+rank+' / 3':'Sector 0'+Math.min(splits.length,times.length+1)+' / 0'+splits.length
     $('time').textContent=formatted
     $('speed').textContent=Math.round(speed*(metric?3.6:2.236936))
     $('units').textContent=metric?'km/h':'mph'

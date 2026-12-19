@@ -8,7 +8,7 @@ import { skyVolumes } from './firmament.js'
 import { probeSky,atmosphere } from './sky.js'
 import {asset} from './assets.js'
 import { optics } from './optics.js'
-import { frame,TUNNELS } from './course.js'
+import { frame,TUNNELS,APPROACH } from './course.js'
 
 async function loadSky() {
   const sky=await new T.TextureLoader().loadAsync(asset('alpine-sky.png'))
@@ -113,7 +113,7 @@ export async function createWorld(canvas) {
     sun.intensity=2.72*(1-.991*inside)
     fill.intensity=.87*(1-.95*inside)
     lamps.intensity=inside*380
-    overhead.intensity=inside*(19+11*Math.cos((s-1)*Math.PI/4))*(1-T.MathUtils.smoothstep(s,1675,1735))
+    overhead.intensity=inside*(19+11*Math.cos((s-1)*Math.PI/4))*(1-T.MathUtils.smoothstep(s,APPROACH-125,APPROACH-65))
     overhead.position.set(p.x,p.y+5.4,p.z)
     const crossing=transit(s,time,p,options.limited)
     terrain(s,time)

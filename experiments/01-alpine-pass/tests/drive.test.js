@@ -87,7 +87,7 @@ test('a keyboard driver reacting six times per second can finish without hits', 
   }
   assert.equal(d.s, LENGTH)
   assert.equal(d.hits, 0)
-  assert.ok(d.elapsed > 21 && d.elapsed < 35)
+  assert.ok(d.elapsed > 35 && d.elapsed < 55)
 })
 
 test('motor produces stereo, non-silent, bounded samples at common device rates', () => {
@@ -119,17 +119,31 @@ test('motor produces stereo, non-silent, bounded samples at common device rates'
 
 import { frame, APPROACH, TUNNELS, passage, splits, halfWidth } from '../src/course.js'
 
+test('Granite Ridge joins the original pass with a continuous grade and a metre of road per station',()=>{
+  for(const s of [1278,2478]){
+    const a=frame(s-.01),b=frame(s+.01)
+    assert.ok(Math.hypot(a.x-b.x,a.z-b.z)<.02001)
+    assert.ok(Math.abs(a.pitch-b.pitch)<.0001&&Math.abs(a.h-b.h)<.0001)
+  }
+  let distance=0
+  for(let i=1;i<=LENGTH;i++){
+    const a=frame(i-1),b=frame(i)
+    distance+=Math.hypot(a.x-b.x,a.z-b.z)
+    assert.ok(Math.abs(a.pitch)<.1)
+  }
+  assert.ok(Math.abs(distance-3000)<.001)
+})
 test('only the third bore leads to a powered crossing',()=>{
-  assert.deepEqual(splits,[885,1800])
+  assert.deepEqual(splits,[885,1878,3000])
   for(const [i,t] of TUNNELS.entries()){
     assert.equal(passage(t.start-1).tunnel,0)
     assert.equal(passage(t.start).tunnel,i+1)
     assert.equal(passage(t.end).tunnel,0)
     assert.equal(passage(t.end-1).power,i===2?1:0)
   }
-  for(let s=0;s<1610;s++)assert.equal(passage(s).power,0)
+  for(let s=0;s<2810;s++)assert.equal(passage(s).power,0)
   assert.equal(LENGTH,TUNNELS[2].end)
-  assert.equal(passage(1920).power,0)
+  assert.equal(passage(3120).power,0)
 })
 test('camera lookahead stays continuous and the finish freezes the car at Tunnel 03',()=>{
   const a=frame(APPROACH-.001,2.8),b=frame(APPROACH+.001,2.8)
@@ -137,9 +151,9 @@ test('camera lookahead stays continuous and the finish freezes the car at Tunnel
   assert.ok(Math.abs(b.pitch-a.pitch)<.001)
   assert.ok(Math.abs(b.h-a.h)<.001)
   assert.ok(halfWidth(APPROACH)>=halfWidth(APPROACH-1))
-  const d={...createDrive(),s:1799.9,speed:71,gear:6,offset:-2.5,elapsed:33}
+  const d={...createDrive(),s:2999.9,speed:71,gear:6,offset:-2.5,elapsed:33}
   step(d,gas,1/60)
-  assert.ok(d.finished&&d.s===1800)
+  assert.ok(d.finished&&d.s===3000)
   assert.equal(d.gear,6)
   assert.ok(Math.abs(d.speed-71)<.1&&Math.abs(d.offset+2.5)<.01)
   assert.equal(d.hits,0)

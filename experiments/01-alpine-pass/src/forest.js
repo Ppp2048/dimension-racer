@@ -315,7 +315,7 @@ function scatter(height){
   }
   const walk=(step,fn,margin=0)=>{
     for(let s=-68;s<APPROACH;s+=step*(.64+.72*rand())){
-      if(!TUNNELS.some(t=>s>t.start-margin&&s<t.end+margin))fn(s,s>510&&s<850)
+      if(!TUNNELS.some(t=>s>t.start-margin&&s<t.end+margin))fn(s,(s>510&&s<850)||(s>1650&&s<1940))
     }
   }
   // Stands near the lake leave extended openings between asymmetric groups.
@@ -333,7 +333,8 @@ function scatter(height){
       const v=s+lateral
       return !((v>51&&v<64)||(v>116&&v<127)||(v>224&&v<240)||
         (v>278&&v<330)||(v>450&&v<890)||(v>1085&&v<1118)||
-        (v>1193&&v<1201)||(v>1304&&v<1325)||(v>1438&&v<1510))
+        (v>1193&&v<1201)||(v>1304&&v<1325)||(v>1438&&v<1510)||
+        (v>1630&&v<1960)||(v>2120&&v<2150)||(v>2330&&v<2345)||(v>2638&&v<2710))
     }
     walk(4.2,(s,dense)=>{
       if(gap(s,dense))return

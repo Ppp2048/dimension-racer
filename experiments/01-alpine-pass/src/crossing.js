@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {frame,passage} from './course.js'
+import {frame,passage,APPROACH} from './course.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 
 // The ribbons are fixed to the surveyed course. Only the light propagates.
@@ -7,17 +7,18 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 function stream(surface,clock,gain) {
   const positions=[],uv=[],index=[]
   const n=surface?1:68
-  for(let s=1640;s<=1916;s+=2){
+  for(let d=-160;d<=116;d+=2){
+    const s=d+APPROACH
     const f=frame(s)
-    const flare=T.MathUtils.smoothstep(s,1788,1916)
+    const flare=T.MathUtils.smoothstep(d,-12,116)
     for(let j=0;j<=n;j++){
       const angle=-.33+(Math.PI+.66)*j/n
       const x=surface?9.6*(j-.5):4.79*Math.cos(angle)*(1+flare*8)
       const y=surface?.026:2.17+4.65*Math.sin(angle)*(1+flare*7)
       const k=positions.length/3
       positions.push(f.x+x*Math.cos(f.h),f.y+y,f.z+x*Math.sin(f.h))
-      uv.push(j/n,s-1800)
-      if(j&&s>1640)index.push(k-n-2,k-n-1,k,k-n-2,k,k-1)
+      uv.push(j/n,d)
+      if(j&&d>-160)index.push(k-n-2,k-n-1,k,k-n-2,k,k-1)
     }
   }
   const g=new T.BufferGeometry()
@@ -97,7 +98,8 @@ export function bridge(scene){
   }
   return (s,t,p,reduced=false)=>{
     const {power}=passage(s)
-    group.visible=s>1610&&s<2110
+    const d=s-APPROACH
+    group.visible=d>-190&&d<310
     gain.value=power
     clock.value=t*(reduced?.23:1)
     const wave=.5+.5*Math.sin(t*4)
@@ -106,7 +108,7 @@ export function bridge(scene){
     light.color.setHSL(.54+.13*wave,.95,.74)
     for(let i=0;i<bolts.length;i++){
       const pulse=.5+.5*Math.cos(t*(1.98+i*.017)+i*13.71)
-      const strength=i<10?power:T.MathUtils.smoothstep(s,1680,1770)*(1-T.MathUtils.smoothstep(s,1960,2110))
+      const strength=i<10?power:T.MathUtils.smoothstep(d,-120,-30)*(1-T.MathUtils.smoothstep(d,160,310))
       bolts[i].material.opacity=strength*(reduced?.24:Math.pow(pulse,8))
       bolts[i].visible=bolts[i].material.opacity>.018
     }
