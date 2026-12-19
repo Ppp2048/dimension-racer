@@ -20,6 +20,10 @@ function ridge(phase){
   const w=phase+.69*sin(phase-.82)
   return .65*sin(w)+.35*(1.05-Math.sqrt(.06+2-2*sin(w)))
 }
+export function sandCrest(side,s){
+  const arc=sin(s*.012+side*1.93)+.32*cos(s*.025+side)
+  return 154+arc*51+side*21+7*sin(s*.043+side)+2.3*cos(s*.089)
+}
 export function height(x,s){
   const edge=smooth((Math.abs(x)-25)/164)
   const sea=smooth((s-460)/290)*smooth((1550-s)/285)
@@ -31,16 +35,43 @@ export function height(x,s){
   // windward shoulder and a much steeper avalanche face in its lee.
   const side=Math.sign(x)
   const r=Math.abs(x)
-  const arc=sin(s*.012+side*1.93)+.32*cos(s*.025+side)
-  const crest=154+arc*51+side*21
+  const crest=sandCrest(side,s)
   const delta=r-crest
   const brink=Math.sqrt(delta*delta+9)
   const slip=Math.max(0,1-(brink*.83-delta*.17)/crest)
   const opening=smooth((sin(s*.016+1.7)*side+.63)*.68)
-  const bank=(.24+.29*sea)*crest*slip*(.18+.82*opening)
+  // Sand migrates around older ridges. Leeward scallops terminate in
+  // pointed horns. Keep the saddle used by the animal free of extra folds.
+  const bank=(.26+.32*sea)*crest*slip*(.18+.82*opening)
+  const horn=r-79-31*sin(s*.022+side*1.91)-21*cos(.014*s+side)
+  const shoulder=Math.max(0,1-(Math.sqrt(horn*horn+.93)+.27*horn)/58)
+  const folds=19*shoulder*(.42+.58*sea)*(.55+.45*cos(.017*s-side*2.3))
+    +3.4*ridge(.063*s-.047*r+1.5*sin(.038*r+side)+side*2)
+    +.67*ridge(.131*r+.067*s+cos(.056*s+.018*r))
+
+  // Wind cuts oblique slipfaces into the longer dunes. The short lee side
+  // slopes sharply into the next saddle. The wider side catches the sun.
+  // Leave the centre, the camel crossing and the bridge approaches intact.
+  let tongues=0
+  if(r>17&&s>360&&s<1590){
+    const w=s*.040+r*.035*side+.91*sin(r*.041+side*1.87)+.58*cos(s*.019+r*.024)
+    const rise=.5+.5*sin(w)
+    const face=1-Math.sqrt(1.005-rise)
+    const dune=(face*.79+.21*rise)*(9+5*sin(r*.046-s*.022))
+    // Broken barchans run across the larger folds. A kinked crest casts
+    // a long tapering shadow under its forward-pointing horns.
+    const arc=(r-55-26*cos(s*.018+side))*.021
+    const lip=(s+.31*r*side+14*sin(r*.043)+arc*arc*7+side*24+16)%93-46
+    const cap=Math.max(0,1-(Math.sqrt(lip*lip+.18)-.34*lip)/26)
+    const ripple=cap*(10+3*cos(s*.038+side))*smooth((133-r)/46)
+    const shelf=r-61+26*sin(s*.023+side*1.22)+7*cos(s*.065-r*.041)
+    const reach=Math.max(0,1-(Math.sqrt(shelf*shelf+.84)-shelf*.36)/52)
+    tongues=(dune+reach*5.2+ripple)*smooth((r-17)/32)*smooth((238-r)/105)
+        *smooth((s-360)/200)*smooth((1590-s)/160)
+  }
   const longWave=sin(s*.016+x*.007+1.06*sin(.018*x))
-  let y=swell*.53+edge*high*.5+bank*smooth(r/48)
-    +sea*11.5*longWave+58*smooth((r-230)/170)
+  let y=swell*.53+edge*high*.5+bank*smooth(r/48)+folds*smooth((r-20)/54)
+    +tongues+sea*11.5*longWave+58*smooth((r-230)/170)
   // Flatten only where the bridge lintels need guaranteed headroom.
   for(const [at] of bridges)y*=1-.78*smooth((84-Math.abs(s-at))/71)*smooth((192-r)/48)
   if(s>1550&&s<2380){

@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {whirlwinds,vortex,height} from './desert.js'
+import {whirlwinds,vortex,height,sandCrest} from './desert.js'
 
 // Each funnel is a spiralling volume of soft dust puffs. The visible cores,
 // the navigation display and the car all sample the same moving centres.
@@ -39,9 +39,12 @@ export function wind(scene,noise,mobile){
         vec4 view=modelViewMatrix*vec4(p,1.);
         view.xy+=position.xy*size*length(modelMatrix[0].xyz)*(grain.w<.31?vec2(1.74,.85):vec2(1.));
         gl_Position=projectionMatrix*view;
-        float lit=.5-.4*cos(a-.7);
+        float lit=.5-.39*cos(a-.7);
+        // A windward edge catches the key. A dense, dusty core remains
+        // slightly cooler where the swirling column obscures the sun.
+        lit*=.59+.41*smoothstep(.26,.76,grain.y);
         float haze=1.-exp(-.0021*length(view.xyz));
-        colour=mix(mix(vec3(.092,.053,.034),vec3(1.29,.76,.39),lit),vec3(1.,.58,.28),haze);
+        colour=mix(mix(vec3(.092,.053,.034),vec3(1.18,.69,.34),lit),vec3(1.,.58,.28),haze);
         tex=uv;
         alpha=smoothstep(0.,.07,q)*(1.-smoothstep(.61,1.,q))*.34*(1.-haze*.91)*smoothstep(3.,13.,-view.z)*(1.-smoothstep(520.,860.,length(view.xyz)));
       }`,
@@ -191,6 +194,12 @@ function saltation(scene,noise,phase,mobile,rnd){
     const s=rnd()*3240-100,x=(rnd()-.5)*670
     pos.push(x,height(x,s),-s,rnd())
   }
+  // Lift a veil from the actual dune lips. Each parcel begins at the
+  // crest, stretches downwind and thins out before the sheltered trough.
+  for(const sign of [-1,1])for(let s=454;s<1540;s+=5){
+    const x=sign*sandCrest(sign,s)
+    pos.push(x,height(x,s),-s,1+rnd())
+  }
   g.instanceCount=pos.length/4
   g.setAttribute('anchor',new T.InstancedBufferAttribute(new Float32Array(pos),4))
   const gust={value:0}
@@ -203,10 +212,14 @@ function saltation(scene,noise,phase,mobile,rnd){
       uniform float phase,gust;
       void main(){
         tex=uv;
-        id=anchor.w;
+        id=fract(anchor.w);
         vec4 p=viewMatrix*vec4(anchor.xyz,1.);
-        p.xy+=position.xy*vec2(87.+id*92.,5.+id*21.)+vec2(0.,1.);
-        fade=smoothstep(9.,48.,-p.z)*(1.-smoothstep(175.,470.,-p.z))*(.109+gust*.13);
+        float plume=step(1.,anchor.w);
+        float t=fract(id+phase*.14);
+        vec2 size=mix(vec2(52.+id*65.,8.+id*20.),vec2(17.+t*32.,3.+t*6.),plume);
+        p.xy+=position.xy*size+vec2(0.,1.);
+        p.xyz+=mat3(viewMatrix)*vec3(t*33.,4.*t,t*6.)*plume;
+        fade=smoothstep(9.,48.,-p.z)*(1.-smoothstep(175.,470.,-p.z))*(.074+gust*.11)*mix(1.,sin(t*3.14159)*3.31,plume);
         gl_Position=projectionMatrix*p;
       }`,
     fragmentShader:`

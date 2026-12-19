@@ -32,7 +32,7 @@ function limestone(map,normalMap,rock){
 
 // Each course joins the next on the same square. The faces lean back,
 // with a broken lip and a darker joint at each end of every stone.
-function courses(variant,close){
+export function courses(variant,close){
   let seed=8853+variant
   function random(){
     seed=(Math.imul(seed,1664525)+1013904223)>>>0
@@ -129,13 +129,22 @@ function courses(variant,close){
   geometry.computeVertexNormals()
   const normals=Int8Array.from(geometry.attributes.normal.array,n=>Math.round(n*127))
   geometry.setAttribute('normal',new T.BufferAttribute(normals,3,true))
-  geometry.computeBoundingSphere()
+
   return geometry
 }
 
-export function pyramids(scene,objects,block,joints,rock=block){
+export function pyramids(scene,objects,block,joints,rock,masonry){
   const material=limestone(block,joints,rock)
-  const shapes=[0,1,2].map(i=>[courses(i,false),courses(i,true)])
+  const shapes=masonry.map(pair=>pair.map(({index,position,normal,color,uv})=>{
+    const g=new T.BufferGeometry()
+    g.setIndex(new T.BufferAttribute(index,1))
+    g.setAttribute('position',new T.BufferAttribute(position,3))
+    g.setAttribute('normal',new T.BufferAttribute(normal,3,true))
+    g.setAttribute('color',new T.BufferAttribute(color,3,true))
+    g.setAttribute('uv',new T.BufferAttribute(uv,2,true))
+    g.computeBoundingSphere()
+    return g
+  }))
   const monuments=objects.filter(o=>o.type==='Pyramid').map((o,i)=>{
     const shape=shapes[i%shapes.length]
     const mesh=new T.Mesh(shape[0],material)

@@ -14,3 +14,7 @@ This log covers v2. Preserve it and work on separate revisions. See source-hashe
 ## Separate Lost Ages playable study · 19 December 2026
 
 [Driving report and regeneration instructions](../04-lost-ages/README.md). The 3 km sand crossing now includes a walking giant camel at 882 m, storm grip loss, route recovery around monuments, an 8.5 m rise and a descending seal. Nine simulation and asset tests passed. The steering guide was sampled at 12,848 open positions. No edits to the R2 world meshes or socket layout.
+
+## Desert lighting and black-hole arrival
+
+[04-lost-ages](../04-lost-ages/README.md) · A background worker prepares the shared sand grid, long dune shadows and six pyramid meshes. A Blender-groomed camel crosses the 882 m crest. Two nearby lights illuminate watchfire sites and an eclipse briefly changes the river palette. A linked Tour opens the valley through a live amber lens.

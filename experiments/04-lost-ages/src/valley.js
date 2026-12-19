@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {watchfires} from './watchfires.js'
 import {height,river,temples,bridges,objects,END} from './desert.js'
 
 // Draw repeated masonry in local batches so the shadow and colour passes
@@ -133,6 +134,132 @@ export function valley(scene,stone,bronze,noise){
     for(let i=-1;i<2;i+=2)for(let j=0;j<=5;j++)
       for(let k=0;k<4;k++)slab(i*(gap+12+j*22),y-.76*k,s,8+(4-k)*1.5,.9,7)
   }
+  // Sunken galleries under the ramparts. Their spacing stays human scale
+  // even where the load-bearing walls widen to support an entire district.
+  const light=new T.MeshBasicMaterial({color:new T.Color(4.6,1.37,.21)})
+  const plaster=new T.MeshStandardMaterial({color:0x8e4b24,emissive:0x8c3610,roughness:.95})
+  function gallery(x,y,s,w){
+    slab(x,y-1.77,s,w+1.3,.67,3.9,.68)
+    slab(x,y+1.8,s,w+1.8,.77,4.6,.94)
+    instance(box,dark,x,y,s,w,3,.74,.53)
+    const n=Math.max(3,Math.floor(w/3.6))
+    for(let i=0;i<=n;i++){
+      const a=x+w*(i/n-.5)
+      slab(a,y,s-.83,.72,3.17,2.3,1.47)
+      if(i<n&&Math.sin(i*31.17+s)>-.12){
+        const at=a+w/(2*n)
+        instance(box,plaster,at,y,s-.48,w/n-.6,2.8,.26,.63+.27*Math.sin(i))
+        instance(box,light,at,y+.27,s-.69,.48+.32*Math.cos(i),.83,.23,.74+.21*Math.cos(i))
+        instance(box,dark,at,y+.1,s-.85,.11,2.66,.22)
+      }
+    }
+  }
+  for(const {x,s,halfX:w,halfS:l,top:h,type} of temples){
+    if(type!=='Tower'||h<39)continue
+    const z=s-l*.94
+    const side=Math.sign(x)
+    gallery(x,h*.46,z,1.58*w)
+    if(h>60)gallery(x,h*.23,z-.83,w*.86)
+    const offset=x+.21*w*side
+    const rise=8+Math.abs(Math.sin(x*.027+s))*.22*h
+    instance(taper,stone,offset,h+rise*.5,s,w*.99,rise,l*1.34,.85)
+    slab(offset,h+rise-.25,s,w*.86,.8,l*1.17,.47)
+    for(const dir of [-1,1]){
+      const a=x+dir*w*.88
+      // Each buttress ends in its own dressed coping.
+      for(let i=0;i<4;i++){
+        const top=h*(.84-i*.168)
+        instance(taper,stone,a-i*dir*.57,top*.46,z-.58*i,2.77+i*.48,top*1.11,3.6,.78+i*.077)
+        slab(a-i*dir*.57,top,z-.58*i,2.72+i*.44,.59,3.35,1.32)
+      }
+    }
+    for(let i=-2;i<=2;i++){
+      const a=offset+i*w*.146
+      instance(box,dark,a,h+rise*.66,s-l*.61,.64,rise*.44,.91,.93)
+    }
+    // Tall, paired wind scoops break the flat roof profile.
+    const stack=offset+side*w*.23
+    for(let i=0;i<2;i++){
+      const t=rise*(.91-.27*i)
+      instance(taper,stone,stack-i*side*2.94,h+rise+t*.42,s,2.26,t,4,.89)
+    }
+  }
+  // Braced, human-sized service entrances are cut into the lower levels.
+  // Low steps connect the thresholds to the shifting sand.
+  for(const {x,s,halfS:l,top,type} of temples){
+    if(type!=='Tower')continue
+    const z=s-l,y=height(x,z)
+    if(top-y<10)continue
+    instance(box,dark,x,y+2.8,z,4.44,6.4,.44)
+    instance(box,plaster,x,y+2.1,z-.31,2.56,4.42,.2)
+    for(const sign of [-1,1]){
+      slab(x+sign*2.55,y+2.41,z-.44,1.15,7.6,1.92,.78)
+      slab(x+sign*2.58,y+6.4,z-.5,1.37,1,2.15,.54)
+      instance(box,bronze,x+sign*1.65,y+2.86,z-.44,.22,5.72,.43)
+      for(let j=0;j<4;j++){
+        const a=x+sign*(4.2+j*.98)
+        slab(a,y+2.45,z-.3,.46,9.55-.61*j,1.43,.73+j*.04)
+      }
+    }
+    for(let i=-2;i<=2;i++)instance(box,dark,x+i*.55,y+2.15,z-.49,.13,4.49,.24)
+    for(let j=0;j<3;j++)slab(x,y+6.73+j*.49,z-.71,6.43+j*.72,.59,2.73+j*.58,.68+j*.28)
+    slab(x,y+.45,z-.64,5.02,.63,2.3)
+    slab(x,y+.14,z-1,6.7,.4,2)
+  }
+  // Stone foundations hold up the colossi where the sand falls away.
+  // Match the rotation, width and depth of each existing collision box.
+  for(const {type,x,s,halfX:w,halfS:l,rot} of objects){
+    if(type!=='Sphinx'&&type!=='Pharaoh')continue
+    const y=height(x,s)-(type==='Sphinx'?2.1:1.35)
+    instance(box,stone,x,y-25,s,w*1.73,50,l*1.91,.77,0,rot)
+    if(type==='Sphinx'){
+      const ca=Math.cos(rot),sa=Math.sin(rot)
+      for(const sign of [-1,1]){
+        const a=w*.91*sign
+        for(let j=-3;j<=3;j++){
+          const b=l*j*.27
+          instance(box,stone,x+a*ca+b*sa,y-13,s+a*sa-b*ca,w*.16,24,l*.16,.64+.07*Math.sin(j),0,rot)
+        }
+      }
+      for(let i=0;i<3;i++){
+        instance(box,stone,x,y-6-i*5,s,w*1.97,.51,l*1.95,.98,0,rot)
+        instance(box,stone,x,y-6.49-i*5,s,w*1.94,.45,l*1.93,.46,0,rot)
+      }
+    }
+    for(let i=0;i<3;i++){
+      instance(box,stone,x,y-.36-i*.68,s,w*(2-.04*i),.76,l*(2-.02*i),i===1?.53:1.25,0,rot)
+    }
+  }
+  const sites=[]
+  const bowl=new T.LatheGeometry([[0,-1],[.37,-1],[.33,-.78],[.86,-.55],[1,-.22],
+    [1,-.16],[.87,-.16],[.7,-.44],[0,-.58]].map(a=>new T.Vector2(...a)),16)
+  for(const [at,gap] of [[342,21],[1972,25],[2620,18],[END,9.4]]){
+    for(const side of [-1,1]){
+      const x=side*(gap+3.76),s=at-(at===END?21.96:at===342?12.2:9.55)
+      const y=at===END?12.28:height(x,s)+6.45
+      sites.push({x,y,s})
+      slab(x,y-2.02,s+1.45,1.34,2,4.45,.68)
+      slab(x,y-1.16,s+.87,2.37,.53,3.63)
+      if(at===END){
+        instance(taper,stone,x,y-4.77,s,2.87,7.34,2.77)
+        slab(x,y-2.94,s,2.68,.43,2.76,.66)
+      }
+      instance(bowl,bronze,x,y,s,1.2,1.25,1.2)
+      instance(trunk,light,x,y-.21,s,.96,.16,.96)
+    }
+  }
+  const burn=watchfires(scene,sites,noise)
+  // Raised bronze ribs of the floodgate, with a patinated solar relief.
+  for(let j=0;j<5;j++){
+    const r=5.8-j*.93
+    instance(gilt,j%2?dark:bronze,0,36.3,329.86-.24*j,r,r,.55,j===4?1:.59)
+  }
+  for(let i=-5;i<=5;i++){
+    if(!i)continue
+    const a=Math.sign(i)*(5+Math.abs(i)*2.67)
+    slab(a,31.3,330.1,1.59,4.5,1.66,.79)
+    instance(box,bronze,a,31.3,329.2,.31,4.1,.35,.65)
+  }
   // Outlying watch keeps step up into a single, wind-sheltered citadel.
   // They stay outside the playable basin, where distant scale reads best.
   for(const [x,s,h] of [[-315,475,171],[312,1355,208],[-342,1910,152],[327,2260,189],[-314,3127,236]]){
@@ -142,7 +269,15 @@ export function valley(scene,stone,bronze,noise){
       const dx=x+side*(j%2)*54,at=s+j*28
       instance(taper,stone,dx,rise*.5,at,76,rise,52,.68+j*.047)
       slab(dx,rise,at,66,2.4,43,.42)
-      if(j%2===0)slab(dx,rise+7,at,39,14,26,.76)
+      if(j%2===0){
+        const peak=rise*(.07+.19*Math.abs(Math.cos(j*47+at)))
+        instance(taper,stone,dx,rise+peak*.43,at,43,peak,34,.79)
+        for(let i=-1;i<=1;i++){
+          const ht=peak*(.33+.11*Math.sin(at+i))
+          slab(dx+i*9,rise+peak*.92+ht*.39,at,6,ht,14,.58)
+        }
+      }
+      if(j<3)gallery(dx,rise*.62,at-24,54)
       for(let i=0;i<13;i++)slab(dx-22+i*3.6,rise-12,at-21,1.5,11,1.2,.1)
     }
   }
@@ -256,5 +391,8 @@ export function valley(scene,stone,bronze,noise){
   const nile=new T.Mesh(bed,water)
   nile.receiveShadow=true
   scene.add(nile)
-  return time=>clock.value=breeze.value=time
+  return (s,time)=>{
+    clock.value=breeze.value=time
+    burn(s,time)
+  }
 }

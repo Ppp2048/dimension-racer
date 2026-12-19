@@ -5,11 +5,21 @@ import {objects,END,height,mouthOpen,CROSSING} from './desert.js'
 import {loadCar} from './car.js'
 import {pyramids} from './pyramids.js'
 import {valley} from './valley.js'
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
+import {exposure} from './exposure.js'
 import {walker} from './walker.js'
 import {wind} from './wind.js'
 
-function sculptedSand(map,normalMap){
-  const material=new T.MeshStandardMaterial({map,normalMap,color:0xe1ac76,normalScale:new T.Vector2(.41,.41),roughness:.9})
+function bakeHorizon(){
+  return new Promise((resolve,reject)=>{
+    const worker=new Worker(new URL('./horizon.worker.js',import.meta.url),{type:'module'})
+    worker.onmessage=({data})=>{worker.terminate();resolve(data)}
+    worker.onerror=event=>{worker.terminate();reject(new Error(event.message))}
+  })
+}
+
+function sculptedSand({grid,width},map,normalMap){
+  const material=new T.MeshStandardMaterial({map,normalMap,color:0xe2b683,vertexColors:true,normalScale:new T.Vector2(.24,.24),roughness:.9})
   material.onBeforeCompile=shader=>{
     shader.vertexShader='varying vec3 ground;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n ground=position;')
     shader.fragmentShader='varying vec3 ground;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
@@ -17,30 +27,62 @@ function sculptedSand(map,normalMap){
       vec2 grain=texture2D(map,sand*.74).rg;
       float rock=texture2D(map,sand*.053).g;
       float weather=texture2D(map,sand*.017).r;
-      float ridge=sand.y+.41*sand.x+sin(sand.x*.86)*.21+sin(sand.x*.24+sand.y*.38)*.66;
-      float phase=ridge*24.+sin(sand.x*2.6)*.31+1.2*rock;
-      float light=(sin(phase)+.32*sin(phase*2.))*(1.-smoothstep(.45,3.1,fwidth(phase)));
+      // Two crossing ripple systems. On the lee faces the wind shifts
+      // direction and ripples branch before fading below pixel scale.
+      float ridge=sand.y+.41*sand.x+sin(sand.x*.86+sand.y*.28)*.24+sin(sand.x*.24+sand.y*.38)*.61;
+      float swale=texture2D(map,sand*vec2(.012,.003)).r;
+      float mineral=texture2D(map,sand*vec2(.0014,.0043)+swale*.023).r;
+      float bend=texture2D(map,sand*vec2(.022,.017)).g;
+      float phase=ridge*19.+sin(sand.x*2.6)*.43+1.4*rock+5.*swale+7.*bend;
+      float crosswind=phase*1.31-sand.x*6.+1.43*sin(sand.y*1.34);
+      float secondary=smoothstep(.22,.76,bend*.64+weather*.36)*.68;
+      float drift=smoothstep(.19,.72,swale*.5+mineral*.5);
+      float flutes=1.-smoothstep(.48,3.15,fwidth(phase));
+      float light=mix(sin(phase)+.27*sin(phase*2.),sin(crosswind),secondary)*flutes;
       float detail=1.-smoothstep(3.,42.,length(ground-cameraPosition));
       float grit=smoothstep(.5,.79,grain.g);
       float streaks=smoothstep(.18,.86,weather+.4*rock);
-      vec3 ochre=mix(vec3(.73,.52,.37),vec3(1.,.93,.85),streaks);
+      vec3 ochre=mix(vec3(.52,.34,.24),vec3(1.19,1.06,.87),drift*.68+streaks*.32);
       diffuseColor.rgb*=ochre*(.32+weather*.61+rock*.57+grain.r*.39+grit*.3)
          *(1.+light*detail*.24*(.58+rock));
+      float strata=texture2D(map,sand*vec2(.002,.016)+vec2(.07*swale,.005*ground.y)).g;
+      diffuseColor.rgb*=mix(vec3(.74,.77,.84),vec3(1.17,1.23,1.28),smoothstep(.16,.82,strata));
+      float damp=smoothstep(.42,.71,weather)*smoothstep(.34,.6,grain.g);
+      diffuseColor.rgb*=1.-.28*damp;
       float portal=1.-smoothstep(11.,18.,ground.z+${END}.);
       diffuseColor.rgb*=1.-portal*(1.-smoothstep(7.,9.,abs(ground.x)))*.92;
+    `).replace('#include <normal_fragment_maps>',`
+      #include <normal_fragment_maps>
+      float facet=mix(cos(phase)+.36*cos(phase*2.),cos(crosswind),secondary)*flutes;
+      normal=normalize(normal+mat3(viewMatrix)*vec3(.41,0.,1.)*facet*detail*.083);
+    `).replace('#include <opaque_fragment>',`
+      // Fine grains suspended above a distant slipface scatter the backlight
+      // along the crest. The immediate driving surface stays dark and crisp.
+      vec3 viewDir=normalize(cameraPosition-ground);
+      float grazing=1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.);
+      float towardSun=max(0.,dot(-viewDir,normalize(vec3(-170.,81.,-245.))));
+      float glint=pow(grazing,4.)*pow(towardSun,5.)*smoothstep(19.,95.,length(cameraPosition-ground));
+      outgoingLight+=vec3(.102,.051,.021)*glint*(.36+weather);
+      #include <opaque_fragment>
     `)
   }
   // Tile the desert so the frustum rejects the valley behind the driver.
   const valley=new T.Group()
   for(let k=-1;k<=Math.ceil(END/200);k++)for(let j=-2;j<2;j++){
     const g=new T.PlaneGeometry(240,200,120,100).rotateX(-Math.PI/2).translate(120+240*j,0,-100-200*k)
-    const {position:p,uv}=g.attributes
+    const {position:p,uv,normal}=g.attributes
+    const tone=new T.BufferAttribute(new Float32Array(p.count*3),3)
+    g.setAttribute('color',tone)
     for(let i=0;i<p.count;i++){
       const x=p.getX(i),s=-p.getZ(i)
-      p.setY(i,height(x,s))
+      const u=(x+480)/2,z=(s+200)/2,n=z*width+u
+      const y=grid[4*n]
+      p.setY(i,y)
+      const nx=grid[n*4+1],nz=grid[n*4+2],shade=grid[n*4+3]
+      normal.setXYZ(i,nx,Math.sqrt(Math.max(0,1-nx*nx-nz*nz)),nz)
+      tone.setXYZ(i,1-.47*shade,1-.425*shade,1-.38*shade)
       uv.setXY(i,x*.24,s*.24)
     }
-    g.computeVertexNormals()
     const patch=new T.Mesh(g,material)
     patch.receiveShadow=true
     patch.userData.s=100+200*k
@@ -48,12 +90,13 @@ function sculptedSand(map,normalMap){
   }
   return valley
 }
-function sandstone(material,stone,grain,blocks=false){
+function sandstone(material,stone,grain,blocks=false,erosion=stone){
   const m=material.clone()
   m.roughness=.84
   if(m.name==='Gold'){m.roughness=.59;m.metalness=.61}
   m.customProgramCacheKey=()=>blocks?'blocks':'stone'
   m.onBeforeCompile=shader=>{
+    shader.uniforms.erosion={value:erosion}
     shader.uniforms.mineral={value:stone}
     shader.uniforms.relief={value:grain}
     shader.vertexShader='varying vec3 vStone,vNorm;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
@@ -63,7 +106,7 @@ function sandstone(material,stone,grain,blocks=false){
       vStone=(instanceMatrix*vec4(position,1.)).xyz;
       #endif
     `)
-    shader.fragmentShader='uniform sampler2D mineral,relief; varying vec3 vStone,vNorm;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+    shader.fragmentShader='uniform sampler2D mineral,relief,erosion; varying vec3 vStone,vNorm;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
       vec3 w=pow(abs(normalize(vNorm)),vec3(4.));
       w/=max(.0001,w.x+w.y+w.z);
       vec3 p=vStone*${blocks?'.13':'.151'};
@@ -77,7 +120,25 @@ function sandstone(material,stone,grain,blocks=false){
       float course=fract(vStone.y*.72+.035*weathering);
       float groove=(1.-smoothstep(.002,.027,abs(course-.5)))*(1.-smoothstep(.018,.19,fwidth(vStone.y)));
       diffuseColor.rgb*=(.22+rock*1.21+.41*weathering)*(1.-.24*groove);
-      diffuseColor.rgb*=mix(.52,1.,smoothstep(0.,4.,vStone.y));
+      diffuseColor.rgb*=mix(.62,1.,smoothstep(-1.,4.,vStone.y));
+      #ifdef USE_INSTANCING
+        vec2 face=vec2(vStone.x+vStone.z,vStone.y);
+        float soot=texture2D(erosion,face*vec2(.06,.009)).g;
+        float salt=texture2D(erosion,face*.021).r;
+        float scour=texture2D(erosion,face*.33+soot*.018).g;
+        float exposed=smoothstep(.16,.53,soot*.47+salt*.27+scour*.51);
+        diffuseColor.rgb*=mix(vec3(.64,.53,.48),vec3(1.74,1.69,1.49),exposed);
+        float edge=fract(face.x*.21+floor(face.y*.72+.5)*.46+.015*scour);
+        float cut=(1.-smoothstep(.002,.024,abs(edge-.5)))*(1.-smoothstep(.012,.09,fwidth(face.x*.21)));
+        // Soot settles streakily in the damp joint. Bleached lower lips
+        // and a different quarry tone per stone break up the big facades.
+        float bleed=texture2D(erosion,face*vec2(.29,.024)+salt*.06).g;
+        float exposedLip=smoothstep(.48,.53,course)*(1.-smoothstep(.55,.61,course));
+        float batch=floor(face.y*.72+.5);
+        float blockId=floor(face.x*.21+batch*.46+.5);
+        float fleck=fract(sin(batch*73.1+blockId*67.3)*1874.39);
+        diffuseColor.rgb*=mix(.78,1.31,bleed)*(.86+.27*fleck+.21*exposedLip)*(1.-.41*cut);
+      #endif
     `).replace('#include <normal_fragment_maps>',`
       vec2 weather=texture2D(relief,(p.xy+p.zy*vec2(.56,.06))*1.87).xy-.5;
       normal=normalize(normal+vec3(weather*.43,0.));
@@ -85,7 +146,7 @@ function sandstone(material,stone,grain,blocks=false){
   }
   return m
 }
-function monuments(scene,gltf,noise,rock,grain,block,joints){
+function monuments(scene,gltf,noise,shapes,rock,grain,block,joints){
   const source=gltf.scene, groups={}
   for(const key of ['Gate','Sphinx','Pharaoh','Seal']){
     const base=source.getObjectByName(key)
@@ -100,9 +161,9 @@ function monuments(scene,gltf,noise,rock,grain,block,joints){
     })
     groups[key]=base
   }
-  const masonry=sandstone(new T.MeshStandardMaterial({color:0xf8dfbf}),block,joints,true)
+  const masonry=sandstone(new T.MeshStandardMaterial({color:0xffe6c3}),block,joints,true,rock)
   const gold=new T.MeshStandardMaterial({color:0xdfa047,roughness:.37,metalness:.74})
-  const lod=pyramids(scene,objects,block,joints,rock)
+  const lod=pyramids(scene,objects,block,joints,rock,shapes)
   const water=valley(scene,masonry,gold,noise)
   for(const o of objects){
     if(!groups[o.type]&&o.type!=='Obelisk')continue
@@ -126,7 +187,7 @@ function monuments(scene,gltf,noise,rock,grain,block,joints){
   scene.add(gate,seal)
   return (x,s,time)=>{
     lod(x,s)
-    water(time)
+    water(s,time)
     seal.position.y=gate.position.y-13*mouthOpen(x,s)
   }
 }
@@ -151,8 +212,9 @@ export async function kingdom(canvas,model,limited){
   new ResizeObserver(resize).observe(canvas);resize()
   const loader=new T.TextureLoader()
   const files=['sand_03','sandstone_cracks','large_sandstone_blocks'].flatMap(id=>['Diffuse','nor_gl'].map(type=>id+'-'+type+'.jpg'))
-  const [gltf,animal,car,sky,noise,...maps]=await Promise.all([
-    new GLTFLoader().loadAsync('./colossi.glb'),new GLTFLoader().loadAsync('./walker.glb'),loadCar(model),
+  const [horizon,gltf,animal,car,sky,noise,...maps]=await Promise.all([
+    bakeHorizon(),
+    new GLTFLoader().loadAsync('./colossi.glb'),new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('./dromedary.glb'),loadCar(model),
     new HDRLoader().loadAsync('./sunset.hdr'),loader.loadAsync('./wear.webp'),
     ...files.map(name=>loader.loadAsync('./'+name))
   ])
@@ -168,7 +230,7 @@ export async function kingdom(canvas,model,limited){
   // The HDR sun is at u=.600 in the capture. Tilt it down through the
   // mineral haze, keeping its azimuth consistent with the sand shadows.
   scene.environmentRotation.y=2.74
-  const air={duneSky:{value:sky},gust:{value:0},clock:{value:0},wisps:{value:noise}}
+  const air={orbit:{value:0},eclipse:{value:0},duneSky:{value:sky},gust:{value:0},clock:{value:0},wisps:{value:noise}}
   const dome=new T.Mesh(new T.SphereGeometry(1620,40,24),new T.ShaderMaterial({
     uniforms:air,side:T.BackSide,depthWrite:false,
     vertexShader:`varying vec3 dir;
@@ -179,7 +241,7 @@ export async function kingdom(canvas,model,limited){
     fragmentShader:`
       varying vec3 dir;
       uniform sampler2D duneSky;
-      uniform float gust,clock; uniform sampler2D wisps;
+      uniform float gust,clock,eclipse,orbit; uniform sampler2D wisps;
       void main(){
         vec3 d=normalize(dir);
         float v=.5+asin(clamp(d.y*.72,-1.,1.))/3.141593;
@@ -189,11 +251,28 @@ export async function kingdom(canvas,model,limited){
         vec2 wind=d.xz/(.09+max(d.y,0.))*.21+clock*.001;
         float curl=texture2D(wisps,wind*.53).g;
         float mist=texture2D(wisps,wind*vec2(.56,1.56)+curl*.14).r;
+        vec2 belt=d.xz/max(.22,.26+d.y)*.33+vec2(clock*.0013,.01);
+        float bank=texture2D(wisps,belt+curl*.031).r;
+        float rolling=texture2D(wisps,belt*2.8+bank*.16).g;
+        float edge=texture2D(wisps,belt*8.+rolling*.18).g;
+        float front=smoothstep(.46,.71,bank*.6+rolling*.3+edge*.1+.22*d.y);
+        float veil=mix(1.,.18,front);
         vec3 colour=mix(vec3(.86,.49,.27),vec3(.081,.092,.104),smoothstep(-.06,.44,d.y));
         colour+=min(vec3(1.3),texture2D(duneSky,uv).rgb)*vec3(.042,.037,.024);
         colour+=vec3(.26,.175,.118)*smoothstep(.32,.83,mist*.67+curl*.33);
-        colour+=vec3(2.05,.9,.29)*pow(glow,26.)+vec3(5.,2.6,1.18)*pow(glow,540.);
-        colour+=vec3(18.,13.,8.)*smoothstep(.99983,.99989,glow);
+        colour=mix(colour,vec3(.103,.078,.063)+vec3(.23,.12,.053)*edge,front*.88);
+        colour+=veil*(vec3(2.05,.9,.29)*pow(glow,26.)+vec3(5.,2.6,1.18)*pow(glow,540.));
+        // Only a few hundred metres of the valley see the eclipse. Preserve
+        // the penumbra and the dusty red rim behind the high cloud cover.
+        float corona=exp(-abs(length(d-sun)-.031)*208.);
+        float solarDisc=smoothstep(.9997,.99983,glow);
+        colour+=veil*vec3(18.,13.,8.)*solarDisc;
+        vec3 crescent=colour*vec3(1.,.43,.29)+vec3(4.,.64,.15)*corona;
+        vec3 occluder=normalize(sun+vec3(-.821,.18,.57)*orbit+vec3(0.,.002,0.));
+        float lunarDisc=1.-smoothstep(.023,.025,length(d-occluder));
+        vec3 lunar=mix(vec3(.046,.037,.038),vec3(.37,.12,.065),1.-veil);
+        colour=mix(colour,crescent,eclipse);
+        colour=mix(colour,lunar,lunarDisc*smoothstep(0.,.14,eclipse));
         vec3 air=vec3(.83,.399,.17);
         colour=mix(air,colour,smoothstep(-.025,.16,d.y));
         colour=mix(colour,air,clamp(gust*1.75,0.,1.));
@@ -205,7 +284,9 @@ export async function kingdom(canvas,model,limited){
   dome.frustumCulled=false
   scene.add(dome)
   const sun=new T.DirectionalLight(0xffd699,5.15)
-  const ambient=new T.HemisphereLight(0xb5c0ca,0xc98751,.72)
+  const ambient=new T.HemisphereLight(0xc4cfe1,0xe89956,1.07)
+  sun.name='LGT_Key_Sunset'
+  ambient.name='LGT_Fill_SandAndSky'
   scene.add(sun,sun.target,ambient)
   sun.castShadow=true
   sun.shadow.mapSize.setScalar(mobile?1536:2048)
@@ -213,20 +294,23 @@ export async function kingdom(canvas,model,limited){
   sun.shadow.radius=2.5
   sun.shadow.bias=-.00019
   sun.shadow.normalBias=.067
-  scene.fog=new T.FogExp2(0xdfa871,.00265)
-  const terrain=sculptedSand(...maps)
+  scene.fog=new T.FogExp2(0xc58e60,.00237)
+  const terrain=sculptedSand(horizon,...maps)
   scene.add(terrain,car.root)
   // Update the contact shadows during travel and near animated geometry.
   car.root.traverse(o=>o.castShadow=!!o.isMesh&&!o.material.transparent)
-  const updateCity=monuments(scene,gltf,noise,...maps.slice(2))
+  const updateCity=monuments(scene,gltf,noise,horizon.masonry,...maps.slice(2))
   const stride=walker(scene,animal,noise)
+  const film=exposure(r,scene,camera,noise,mobile,limited)
   const animate=wind(scene,noise,mobile)
   const look=new T.Vector3()
+  const eclipseLight=new T.Color(0xff8151),eclipseDust=new T.Color(0xa6553b)
   return (d,dt,brake,wide)=>{
     const {x,s,h,time,speed,storm}=d
     const fx=Math.sin(h),fs=Math.cos(h)
     updateCity(x,s,time)
     stride(d)
+    const emergence=d.fromRift&&!limited?1-T.MathUtils.smoothstep(time,.18,1.95):0
     const ground=height(x,s)
     const grade=(height(x+fx*1.4,s+fs*1.4)-height(x-fx*1.4,s-fs*1.4))/2.8
     const cross=(height(x+fs,s-fx)-height(x-fs,s+fx))*.5
@@ -241,10 +325,18 @@ export async function kingdom(canvas,model,limited){
     }
     sun.position.set(sunX-170,81,sunZ-245)
     sun.target.position.set(sunX,0,sunZ)
-    scene.fog.density=.00265+storm*.034
+    scene.fog.density=.00237+storm*.034
     air.clock.value=time
     air.gust.value=storm
-    sun.intensity=5.15-storm*4.38
+    const shadowBand=T.MathUtils.smoothstep(Math.sin(s*.0057+x*.004+time*.038-.39),.06,1)
+    const eclipse=1-T.MathUtils.smoothstep(Math.abs(s-1750),51,176)
+    air.eclipse.value=eclipse
+    air.orbit.value=T.MathUtils.clamp((s-1750)*.00045,-.1,.1)
+    sun.color.setHex(0xffda9f).lerp(eclipseLight,eclipse*.87)
+    sun.intensity=(5.68-2.32*shadowBand)*(1-storm*.86)*(1-.55*eclipse)
+    ambient.intensity=1.07-.22*eclipse
+    scene.fog.color.setHex(0xc58e60).lerp(eclipseDust,eclipse)
+    scene.environmentIntensity=.39-.135*shadowBand-.15*storm
     const dist=wide?11:7.95
     const yaw=h-(limited?0:d.steer*d.slip*.24)
     const cx=x-dist*Math.sin(yaw),cs=s-dist*Math.cos(yaw)
@@ -252,9 +344,9 @@ export async function kingdom(canvas,model,limited){
     look.set(x+fx*10,ground+1.21+grade*5,-s-fs*10)
     camera.lookAt(look)
     camera.rotateX(.045)
-    camera.fov=(wide?65:53)+(limited?0:speed*.136)
+    camera.fov=emergence*14+(wide?65:53)+(limited?0:speed*.136)
     camera.updateProjectionMatrix()
     animate(d,dt,limited)
-    r.render(scene,camera)
+    film(d)
   }
 }

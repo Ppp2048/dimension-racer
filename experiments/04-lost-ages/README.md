@@ -36,12 +36,19 @@ This fictional kingdom mixes eras and uses original architecture. [Denis Villene
 
 [Colossi](art/colossi.py) builds the gate, movable seal, sphinx and standing pharaoh with ambient occlusion baked into vertex colours. [Camel](art/camel.py) voxel-remeshes the animal. Its giant scale is fictional. The [in-game gait](src/walker.js) uses the [same-side pacing described by San Diego Zoo](https://animals.sandiegozoo.org/animals/camel) and adjusts each pad to the live terrain. The pyramid meshes share three limestone profiles at two detail levels.
 
-To regenerate the GLBs from the experiment directory with Blender 5.3, run these sequentially. They replace public/colossi.glb and public/walker.glb. The old monuments and earlier architectural study are preserved.
+The terrain uses asymmetric dunes, fine wind ripples and low-angle shadows beyond the vehicle shadow camera. [Liwa Oasis](https://commons.wikimedia.org/wiki/Category:Dunes_of_Liwa_Oasis) informed the curving crests. [ArchDaily’s study of desert architecture](https://www.archdaily.com/1015062/the-architecture-of-dune-leveraging-the-past-to-create-a-myth-of-the-future) informed the sloped walls, narrow intakes and shaded galleries. Human-sized doors and watchfires give the larger towers scale. Following [Greig Fraser’s description of eclipse lighting](https://www.arrirental.com/en/about/overview/news/interview-on-dune-part-two-with-greig-fraser-acs-asc), the red light only appears near the river at 1,750 m.
+
+The horizon worker computes the elevation grid, directional occlusion and six levels and variants of pyramid masonry while Glitched Reality is running. Serve the worker with the bundled scripts. When the black hole hands over the car, the first 1.82 seconds reveal the live valley through an amber lens. The opening respects reduced motion and does not replay on reset.
+
+To regenerate the GLBs from the experiment directory with Blender 5.3, run these sequentially. They replace public/colossi.glb, public/walker.glb and public/dromedary.glb respectively. The old monuments and earlier architectural study are preserved.
 
 ```sh
 GLTFPACK="$PWD/node_modules/.bin/gltfpack" blender -b --python-exit-code 1 -P art/colossi.py
 blender -b --python-exit-code 1 -P art/camel.py
+blender -b --python-exit-code 1 -P art/mantle.py
 ```
+
+The last script sculpts and grooms the original walker and packs its coat with meshoptimizer. The mane follows the same limb and body deformation as the hide. The stride clock also places dust and contact prints at ground height. The game loads dromedary.glb.
 
 ## Validation
 

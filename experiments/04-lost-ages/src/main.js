@@ -92,11 +92,13 @@ async function boot(){
   await document.fonts.ready
   hud=instruments()
   draw=await kingdom($('game'),model,limited)
+  let entrySpeed=23
   if(waiting){
     // Compile and draw behind the outgoing world before signalling readiness.
     draw(drive,0,false,wide)
     hud(drive,metric)
     const state=await arrive()
+    if(Number.isFinite(state.speed))entrySpeed=Math.min(40,Math.max(23,state.speed*.51))
     muted=state.muted
     metric=state.metric
     wide=state.view===1
@@ -104,8 +106,9 @@ async function boot(){
     if(state.throttle)carryThrottle(touches)
   }
   if(params.get('arrival')==='rift'){
-    drive.speed=drive.vs=23
-    if(!limited)$('game').animate([{filter:'brightness(0)'},{filter:'brightness(2.1)',offset:.43},{filter:'brightness(1)'}],{duration:1170})
+    drive.speed=drive.vs=entrySpeed
+    drive.fromRift=true
+    if(!limited)$('hud').animate([{opacity:0},{opacity:0,offset:.4},{opacity:1}],{duration:1480})
   }
   $('sound').classList.toggle('muted',muted)
   document.body.dataset.mode='play'

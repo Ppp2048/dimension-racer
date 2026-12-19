@@ -125,3 +125,18 @@ test('sampled recovery lines clear monument footprints across the basin',()=>{
     }
   }
 })
+
+test('compressed dromedary has the full coat and colour attributes used by the gait shader',async()=>{
+  const {MeshoptDecoder}=await import('three/addons/libs/meshopt_decoder.module.js')
+  const file=readFileSync(new URL('../public/dromedary.glb',import.meta.url))
+  const glb=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(
+    file.buffer.slice(file.byteOffset,file.byteOffset+file.byteLength),'')
+  assert.ok(glb.scene.getObjectByName('Eyes'))
+  for(const name of ['Walker','Mane']){
+    const g=glb.scene.getObjectByName(name).geometry
+    assert.ok(g.attributes.position.count>5000)
+    assert.equal(g.attributes.color.count,g.attributes.position.count)
+    g.computeBoundingBox()
+    assert.ok(g.boundingBox.max.y>1.6&&g.boundingBox.max.y<4)
+  }
+})

@@ -29,3 +29,7 @@ Use the [refinement handoff](ENVIRONMENT_REFINEMENT_HANDOFF.md) and [progress lo
 ## Lost Ages driving experiment · 19 December 2026
 
 [The 3 km crossing](../experiments/04-lost-ages/README.md) is independent of the five accepted R2 baselines above. It uses the new colossi and walker exports, a dynamic river surface, three causeways and an opening pharaoh gate. The Tour can preload it from Glitched Reality. The browser tests use Chrome and phone emulation. Physical phone performance and cross-browser handoff remain unmeasured.
+
+## Desert lighting and black-hole arrival
+
+[04-lost-ages](../experiments/04-lost-ages/README.md) · A background worker prepares the shared sand grid, long dune shadows and six pyramid meshes. A Blender-groomed camel crosses the 882 m crest. Two nearby lights illuminate watchfire sites and an eclipse briefly changes the river palette. A linked Tour opens the valley through a live amber lens.
