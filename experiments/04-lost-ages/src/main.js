@@ -1,0 +1,101 @@
+import {DefaultLoadingManager} from 'three'
+import {start,step,stages} from './desert.js'
+import {kingdom} from './kingdom.js'
+import {instruments} from './instruments.js'
+import {Sound} from './sound.js'
+
+const $=id=>document.getElementById(id)
+const params=new URLSearchParams(location.search)
+const model=['porsche','gt','car'][Number(params.get('car'))]||'porsche'
+const limited=params.has('limited')?params.get('limited')==='1':matchMedia('(prefers-reduced-motion: reduce)').matches
+const sound=new Sound(),keys=new Set(),touches=new Map(),panel=$('panel')
+let drive=start(),draw,hud,wide=false,previous=0,muted=params.get('muted')==='1',metric=params.get('metric')!=='0'
+const playing=()=>document.body.dataset.mode==='play'
+const clear=()=>{keys.clear();touches.clear()}
+function audio(){
+  $('sound').classList.toggle('muted',muted)
+  sound.setMuted(muted||!playing())
+  if(!muted&&playing()){
+    if(!sound.ctx)sound.start()
+    else sound.ctx.resume().catch(()=>{})
+  }
+}
+function resume(s){
+  if(s!==undefined){drive=start(s);sound.reset(s)}
+  clear()
+  panel.close()
+  document.body.dataset.mode='play'
+  audio()
+}
+function menu(){
+  if(!draw||!playing())return
+  clear()
+  const end=drive.finished
+  document.body.dataset.mode=end?'finish':'pause'
+  sound.setMuted(true)
+  $('heading').textContent=end?'Beyond the veil':'Lost Ages'
+  $('identity').textContent='04   /   Egypt'
+  const area=$('content')
+  area.replaceChildren()
+  const option=(id,label,action)=>{
+    const b=document.createElement('button')
+    b.className='row';b.textContent=label;b.id=id;b.onclick=action
+    area.appendChild(b)
+  }
+  const p=document.createElement('p')
+  p.textContent=end?'Crossing complete in '+drive.time.toFixed(2)+' s':'Find the gold marker. Steer with A/D, use Space to drift and S to brake or reverse. R resets you near the last landmark.'
+  area.appendChild(p)
+  if(!end)option('resume','Resume',()=>resume())
+  option('restart','Restart crossing',()=>resume(0))
+  option('gate','Approach pharaoh’s mouth',()=>resume(stages.at(-1)[0]))
+  option('storm','Enter sandstorm',()=>resume(544))
+  option('unitsToggle',metric?'Use miles':'Use kilometres',()=>{metric=!metric;resume(end?0:undefined)})
+  panel.showModal()
+}
+panel.oncancel=e=>{e.preventDefault();resume(drive.finished?0:undefined)}
+$('pause').onclick=menu
+$('sound').onclick=()=>{muted=!muted;audio()}
+addEventListener('keydown',e=>{
+  if(!playing()||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return
+  if(e.code==='Escape'){e.preventDefault();menu();return}
+  if(e.code==='KeyR')drive=start(stages.findLast(([s])=>s<=drive.s)?.[0]||0)
+  if(e.code==='KeyC')wide=!wide
+  if(e.code==='KeyM')muted=!muted
+  if(e.code==='KeyH')document.body.classList.toggle('clean')
+  keys.add(e.code);audio()
+})
+addEventListener('keyup',e=>keys.delete(e.code))
+addEventListener('blur',menu)
+for(const b of document.querySelectorAll('[data-key]')){
+  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);touches.set(e.pointerId,b.dataset.key);audio()}
+  b.onlostpointercapture=b.onpointercancel=b.onpointerup=e=>touches.delete(e.pointerId)
+  b.oncontextmenu=e=>e.preventDefault()
+}
+function tick(now){
+  const dt=Math.min(.09,(now-previous)*.001)
+  previous=now
+  if(playing()){
+    const held=k=>keys.has(k)||Array.from(touches.values()).includes(k)
+    const input={throttle:held('ArrowUp')||held('KeyW'),brake:held('ArrowDown')||held('KeyS'),handbrake:held('Space'),
+      steer:Number(held('ArrowRight')||held('KeyD'))-Number(held('ArrowLeft')||held('KeyA'))}
+    step(drive,input,dt)
+    draw(drive,dt,input.brake||input.handbrake,wide)
+    hud(drive,metric);sound.update(drive,input)
+    if(drive.finished)menu()
+  }
+  requestAnimationFrame(tick)
+}
+async function boot(){
+  DefaultLoadingManager.onProgress=(_,i,n)=>document.querySelector('progress').value=94*i/n
+  await document.fonts.ready
+  hud=instruments()
+  draw=await kingdom($('game'),model,limited)
+  if(params.get('arrival')==='rift'){
+    drive.speed=drive.vs=23
+    if(!limited)$('game').animate([{filter:'brightness(0)'},{filter:'brightness(2.1)',offset:.43},{filter:'brightness(1)'}],{duration:1170})
+  }
+  $('sound').classList.toggle('muted',muted)
+  document.body.dataset.mode='play'
+  requestAnimationFrame(tick)
+}
+boot().catch(e=>{console.error(e);$('loadMessage').textContent='Could not load the valley'})

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dimension SP — Lost Ages</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body data-mode="loading">
+  <canvas id="game" aria-label="Lost Ages"></canvas>
+  <div id="shade"></div>
+  <div id="loading" role="status">
+    <img class="plate" src="./valley.jpg" alt="">
+
+    <div class="word"><img src="./mark.svg" alt="">Dimension <b>SP</b></div>
+    <div class="intro">Dimension 04 <span>/</span> Lost Ages</div>
+    <div id="instructions"><kbd>W</kbd> Drive <kbd>A D</kbd> Steer <kbd>S</kbd> Brake <kbd>C</kbd> Camera <kbd>Esc</kbd> Menu</div>
+    <div id="loadStatus"><div id="loadMessage">Entering the valley</div><progress max="100" value="2"></progress></div>
+  </div>
+  <section id="hud">
+    <div class="navBlock">
+      <div id="location"></div>
+      <div class="target"><svg viewBox="0 0 24 24"><path d="M3 12 12 3 21 12 12 21Z"/><circle cx="12" cy="12" r="2"/></svg><span id="waypoint"></span><span id="remaining"></span></div>
+    </div>
+    <div id="timing"><span id="sector"></span><span id="time"></span></div>
+    <div id="reveal" role="status"></div>
+    <canvas id="map" width="480" height="480" aria-label="Live route and heading"></canvas>
+    <div id="cluster">
+      <canvas id="dial" width="520" height="520" aria-label="Engine speed in thousands of RPM"></canvas>
+      <div class="digital"><span id="gear"></span><span id="speed">0</span><span id="units">MPH</span></div>
+      <span id="driveType"></span>
+    </div>
+    <div id="touch">
+      <button data-key="ArrowLeft" aria-label="Left">‹</button>
+      <button data-key="ArrowRight" aria-label="Right">›</button>
+      <button data-key="Space">Drift</button>
+      <button data-key="ArrowDown">Brake</button>
+      <button data-key="ArrowUp">Go</button>
+    </div>
+  </section>
+  <header>
+    <button id="sound" title="Sound (M)" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
+    <button id="pause" title="Menu (Esc)" aria-label="Pause"><svg viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 4v16m8-16v16"/></svg></button>
+  </header>
+  <dialog id="panel" aria-labelledby="heading">
+    <aside>
+      <div class="word"><img src="./mark.svg" alt="">Dimension <b>SP</b></div>
+      <h1 id="heading"></h1>
+      <div id="content"></div>
+    </aside>
+    <div id="identity"></div>
+  </dialog>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
