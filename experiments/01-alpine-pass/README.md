@@ -25,3 +25,5 @@ On a pointer-only clone, run `git lfs pull --include="experiments/01-alpine-pass
 Set `VITE_CELESTIAL_URL` to the next environment's URL when building the game. Tour prepares the linked world in a hidden frame while you drive and hands over the vehicle, camera, units, motion and sound settings at the finish. Keep W held to drive through. The browser must allow framing and sending the referring origin. Leave it unset for a standalone finish menu. Time trials and races always stop at the results.
 
 With all four linked preview servers running as documented in Lost Ages, run `node tools/journey.mjs` to check the full crossing in Chrome with accelerated timestamps. The test starts at `http://127.0.0.1:5198/` by default.
+
+Use `node tools/journey-touch.mjs` to check a continuous press of Go from Tunnel 03 practice through Egypt, release the throttle and check the landscape layout after rotating the emulated phone.
