@@ -1,3 +1,5 @@
+import {waiting,arrive,unavailable,carryThrottle} from './arrival.js'
+import {crossingFrame} from './crossing-frame.js'
 import { DefaultLoadingManager } from 'three'
 import { createWorld } from './world.js'
 import { createDrive, step, recover } from './drive.js'
@@ -11,6 +13,8 @@ import { grid, raceStep } from './race.js'
 const $=id=>document.getElementById(id)
 const game=$('game'),panel=$('panel'),sound=new Sound()
 const keys=new Set(),fingers=new Map()
+const crossing=crossingFrame(import.meta.env.VITE_GLITCH_URL,'crossing')
+let active=false
 function read(key,fallback){
   try{return JSON.parse(localStorage.getItem('dimension-sp.celestial.3km.'+key))??fallback}catch{return fallback}
 }
@@ -63,6 +67,7 @@ function setMode(next){
   if(next==='play'){
     hud(drive,prefs.metric,type,times,rank(),format(drive.elapsed))
     if(panel.open)panel.close()
+    if(active&&type==='Tour')crossing.prepare(prefs)
   }
   audio()
   dirty=true
@@ -108,7 +113,8 @@ $('pause').onclick=()=>show()
 $('sound').onclick=()=>{change('muted',!prefs.muted);activateAudio()}
 document.addEventListener('keydown',e=>{
   const key=e.code
-  if(e.ctrlKey||e.metaKey||e.altKey||mode==='loading'||panel.open)return
+  if(!active||e.ctrlKey||e.metaKey||e.altKey||panel.open)return
+  if(mode==='transfer'){keys.add(key);return}
   if(key==='Space'||key.startsWith('Arrow'))e.preventDefault()
   if(e.repeat)return
   if(key==='Escape'){e.preventDefault();show();return}
@@ -170,18 +176,32 @@ function tick(now){
       improved=type==='Trial'&&(!best||drive.elapsed<best)
       if(improved){best=drive.elapsed;write('best',best)}
       if(type==='Tour'&&import.meta.env.VITE_GLITCH_URL){
-        const next=new URL(import.meta.env.VITE_GLITCH_URL,location.href)
-        next.searchParams.set('car',prefs.model)
-        for(const option of ['metric','limited','muted'])next.searchParams.set(option,Number(prefs[option]))
-        next.searchParams.set('arrival','crossing')
-        setMode('transfer')
-        location.assign(next)
+        transfer()
         return
       }
       show('finish')
     }
   }else if(dirty)render()
   requestAnimationFrame(tick)
+}
+async function transfer(){
+  // Preserve keyup events during the crossing, including a released throttle.
+  mode='transfer'
+  document.body.dataset.mode=mode
+  audio()
+  const entered=await crossing.enter(prefs,drive,keys,fingers)
+  if(!entered){
+    show('finish')
+    $('heading').textContent='Next course unavailable'
+    requestAnimationFrame(tick)
+    return
+  }
+  active=false
+  // Keep pointer capture alive on a held Go button until the original touch ends.
+  if(!fingers.size)document.body.style.display='none'
+  draw=null
+  sound.ctx?.close().catch(()=>{})
+  game.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext()
 }
 async function boot(){
   const bar=document.querySelector('progress')
@@ -192,10 +212,27 @@ async function boot(){
   draw=world
   $('loadMessage').textContent='Starting at Celestial Divide'
   bar.value=100
-  launch()
-  requestAnimationFrame(tick)
+  if(waiting){
+    drive={...createDrive(),origin:0}
+    type='Tour'
+    render()
+    const {held,throttle,speed,gear,model,view,metric,limited,muted}=await arrive()
+    Object.assign(prefs,{model,view,metric,limited,muted})
+    active=true
+    launch()
+    Object.assign(drive,{speed,gear,started:speed>0})
+    for(const code of held)keys.add(code)
+    if(throttle)carryThrottle(fingers)
+    activateAudio()
+    render()
+  }else{
+    active=true
+    launch()
+  }
+  requestAnimationFrame(now=>{previous=now;tick(now)})
 }
 boot().catch(e=>{
+  unavailable()
   console.error(e)
   $('loadMessage').textContent='Course unavailable. Check WebGL 2 and reload.'
 })

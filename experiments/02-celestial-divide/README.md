@@ -37,4 +37,4 @@ On a pointer-only clone, run `git lfs pull --include="experiments/02-celestial-d
 
 ## Optional Tour link
 
-Set `VITE_GLITCH_URL` to the next environment's URL when building the game. Tour then opens it at the finish and carries over the vehicle, units, motion and sound settings. Leave it unset for a standalone finish menu. Time trials and races always stop at the results.
+Set `VITE_GLITCH_URL` to the next environment's URL when building the game. Tour prepares the linked world in a hidden frame while you drive and hands over the vehicle, camera, units, motion and sound settings at the finish. Keep W held to drive through. The browser must allow framing and sending the referring origin. Leave it unset for a standalone finish menu. Time trials and races always stop at the results.
