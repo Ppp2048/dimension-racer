@@ -1,5 +1,11 @@
 # Environment refinement • 16 December 2026
 
+**19 December 2026 · [Unfinished World, Crescent](../04-unfinished-world/REPORT.md)** — Added Lancet and Conservatory alongside the Folio kit. Verified the Blender export, nine centred Jolt jumps, ink animation, Tour arrival, exit contract and fallback. Native 1080p p95 improved from 33.4 to 16.9 ms on Iris Xe. Next checks should cover off-centre landings and sustained GPU clocks.
+
+**19 December 2026 · [Unfinished World, Folio revision](../04-unfinished-world/REPORT.md)** — Validated 23 Blender modules, the incoming Tour link, isolated exit contract and three Jolt crests. Iris Xe averaged 59.94 FPS at 720p and 57.73 FPS at 1080p after prewarming and distance shading. Check off-centre landings and city frame times next. The original library and previous evidence remain available.
+
+**19 December 2026 · [Unfinished World driving chapter](../04-unfinished-world/REPORT.md)** — A separate seed 2048 pass uses new Blender modules, ambientCG stock, animated pen illustrations, two spider leaps and a laminated sun gate. The GLB reimport, portal handoff, full assisted replay, control and resource checks passed. The 1080p trace still includes an occasional long frame. Preserve the older R2 and the uncommitted expansion in the separate Living Wilds worktree.
+
 **18 December 2026 · [Living Wilds foliage and tyres](../wilds-journey/SURFACES.md)** — Replaced the regular foliage fade pattern and added wheel-driven dirt, mud and dust in the isolated journey renderer. [Five matched views and a half-speed clip](../wilds-journey/comparison.html) accompany six timed Iris Xe runs. Next isolate GPU cost and frame spikes under controlled desktop load. No route, Blender or vehicle physics changes.
 
 **18 December 2026 · [Living Wilds canopy and wildlife](../wilds-journey/FOREST.md)** — The isolated drive now uses a separate sun-facing tree layer. The visibility check at eight road locations passed across five camera distances. [Matched views and animation](../wilds-journey/comparison.html) accompany the Iris Xe runs. Next investigate first-visit frame spikes and distant foliage transitions.
