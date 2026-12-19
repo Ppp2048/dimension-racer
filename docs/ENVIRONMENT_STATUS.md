@@ -25,3 +25,7 @@ The [extended observations](../experiments/refinement/EXTENDED.md) used local Ch
 - Glitched gained wafer swarms and tower details. The styled prism uses its custom reflection shader. Check timing variance, competing highlights and visual noise around the relics.
 
 Use the [refinement handoff](ENVIRONMENT_REFINEMENT_HANDOFF.md) and [progress log](../experiments/refinement/REFINEMENT_PROGRESS.md). The historical checks used the original native files. Publication removed the Blender file browser's saved Windows Documents path in copies only. The originals and published hashes are paired in [shared-blends.json](../tools/shared-blends.json).
+
+## Refraction arrival
+
+[03-glitched-reality](../experiments/03-glitched-reality/README.md) · A linked thunder arrival holds forward travel for 1.18 seconds and blends from the portal view to the chosen camera. A direct visit still starts normally. Preparation for Lost Ages waits until after camera recovery.

@@ -10,3 +10,7 @@ This log covers v2. Preserve it and work on separate revisions. See source-hashe
 6. Isolated comparison completed. Single-thread Jolt recommended for the next prototype. No engine is integrated into the game.
 
 [Final R2 assessment](REFINEMENT_REPORT.md) · [Extended tests](EXTENDED.md) · [Rebuild](WORKFLOW.md). Resume with camera travel, Lost Ages frame pacing and visual polish. Keep the v2 results as a baseline for further copies.
+
+## Refraction arrival
+
+[03-glitched-reality](../03-glitched-reality/README.md) · A linked thunder arrival holds forward travel for 1.18 seconds and blends from the portal view to the chosen camera. A direct visit still starts normally. Preparation for Lost Ages waits until after camera recovery.

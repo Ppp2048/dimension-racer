@@ -48,3 +48,7 @@ Time distortion moves scenery in world space. Rock clusters hinge and leave dept
 ## Visual review
 
 The standalone production build passed 8 simulation and asset tests, 28,410 height checks and a six-sector browser drive. Chrome on Apple M4 Pro via ANGLE Metal averaged 16.6 ms between 48 animation callbacks in the stationary chase view at 720p and 16.5 ms at 1080p. These are short measurements. The browser check also covers touch emulation, the approach shortcut, braking and restart. The linked preview was tested from Alpine Pass through Lost Ages with accelerated browser timestamps. The next world renders behind the current view, with its clock stopped until the crossing. Hold W through the transition. Allow framing and sending the referring origin. Physical phone performance remains unmeasured.
+
+## Last Gate arrival
+
+A linked Celestial Divide Tour sends the thunder flag on entry. Glitched Reality receives the same vehicle and speed, holds its course for 1.18 seconds and blends back to the selected camera. Real input state is retained until steering returns. Lost Ages starts preparing after the arrival. Direct starts, races and earlier clients bypass the landing sequence.

@@ -205,3 +205,5 @@ footer button{text-shadow:inherit;padding:8px}
 
 #avoid{position:absolute;left:var(--margin);top:25%;font:italic 800 clamp(19px,3.4vh,38px) Barlow;color:#ffe9bd;text-transform:uppercase;text-shadow:0 2px 8px black}
 #avoid:not(:empty){padding:.3em .7em;background:#231507b8;border-left:3px solid var(--gold)}
+
+body[data-mode=play][data-landing] :is(header,#hud,#shade){opacity:0}

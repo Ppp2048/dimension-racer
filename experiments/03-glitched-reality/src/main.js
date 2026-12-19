@@ -68,7 +68,7 @@ function setMode(next){
   if(next==='play'){
     hud(drive,prefs.metric,type,times,rank(),format(drive.elapsed))
     if(panel.open)panel.close()
-    if(active&&type==='Tour')crossing.prepare(prefs)
+    if(active&&type==='Tour'&&!drive.thunder)crossing.prepare(prefs)
   }
   audio()
   dirty=true
@@ -80,6 +80,7 @@ function activateAudio(){
 function launch(event='Tour',s=0){
   drive={...createDrive(),s,origin:s,offset:event==='Tour'&&s===0?1.62:0}
   time=0
+  delete document.body.dataset.landing
   type=event
   times=[]
   rivals=event==='Race'?grid():[]
@@ -123,7 +124,7 @@ document.addEventListener('keydown',e=>{
   if(key==='KeyM')change('muted',!prefs.muted)
   if(key==='KeyF')fullscreen()
   if(key==='KeyC')change('view',(prefs.view+1)%3)
-  if(key==='KeyR'&&drive.started){recover(drive);flash(type==='Trial'?'Recovered +3 s':'Recovered')}
+  if(key==='KeyR'&&drive.started&&!drive.thunder){recover(drive);flash(type==='Trial'?'Recovered +3 s':'Recovered')}
   if(key==='KeyH'&&!matchMedia('(pointer:coarse)').matches)document.body.classList.toggle('clean')
   keys.add(key)
   activateAudio()
@@ -161,6 +162,17 @@ function tick(now){
   if(mode==='play'){
     time+=dt
     const input=readInput(),hits=drive.hits,impacts=drive.impacts,before=drive.s
+    // Hold the exit vector through the iris, keeping real key and pointer
+    // releases in the input sets for the first fully controllable frame.
+    if(drive.thunder&&time<1.18){
+      input.throttle=0
+      input.brake=input.steer=0
+      input.handbrake=false
+    }else if(drive.thunder){
+      delete drive.thunder
+      delete document.body.dataset.landing
+      crossing.prepare(prefs)
+    }
     step(drive,input,dt)
     if(drive.started)raceStep(rivals,dt)
     sound.update(drive,input)
@@ -220,12 +232,19 @@ async function boot(){
   if(waiting){
     drive={...createDrive(),origin:0}
     type='Tour'
-    render()
-    const {held,throttle,speed,gear,model,view,metric,limited,muted}=await arrive()
+    draw(drive,{},0,0,prefs.view,prefs.model,{mode:'play',limited:prefs.limited,rivals:[]})
+    const {held,throttle,thunder,speed,gear,model,view,metric,limited,muted}=await arrive()
     Object.assign(prefs,{model,view,metric,limited,muted})
-    active=true
+    // Keep the next world's GL compilation out of the portal handoff.
+    active=!thunder
     launch()
+    active=true
     Object.assign(drive,{speed,gear,started:speed>0})
+    if(thunder){
+      drive.thunder=true
+      drive.offset=0
+      document.body.dataset.landing='true'
+    }
     for(const code of held)keys.add(code)
     if(throttle)carryThrottle(fingers)
     activateAudio()

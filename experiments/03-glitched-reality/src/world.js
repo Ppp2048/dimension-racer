@@ -111,6 +111,12 @@ export async function createWorld(canvas){
         camera.fov+=limited?0:fly*19
       }
     }
+    if(d.thunder&&mode==='play'&&!limited){
+      const x=ramp(time,.15,1.18), settle=1-x*x*(3-2*x)
+      camera.position.lerp(place(s-8.7,offset,3.1),settle)
+      target.lerp(place(s+11,offset,.86),settle)
+      camera.fov+=(74-camera.fov)*settle
+    }
     camera.lookAt(target)
     camera.updateProjectionMatrix()
     const {fold,slip}=distortion(time,limited||mode!=='play',ramp(s,CAPTURE-15,ROAD))
