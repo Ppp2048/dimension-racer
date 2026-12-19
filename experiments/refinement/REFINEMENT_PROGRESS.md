@@ -10,3 +10,7 @@ This log covers v2. Preserve it and work on separate revisions. See source-hashe
 6. Isolated comparison completed. Single-thread Jolt recommended for the next prototype. No engine is integrated into the game.
 
 [Final R2 assessment](REFINEMENT_REPORT.md) · [Extended tests](EXTENDED.md) · [Rebuild](WORKFLOW.md). Resume with camera travel, Lost Ages frame pacing and visual polish. Keep the v2 results as a baseline for further copies.
+
+## Separate Lost Ages playable study · 19 December 2026
+
+[Driving report and regeneration instructions](../04-lost-ages/README.md). The 3 km sand crossing now includes a walking giant camel at 882 m, storm grip loss, route recovery around monuments, an 8.5 m rise and a descending seal. Nine simulation and asset tests passed. The steering guide was sampled at 12,848 open positions. No edits to the R2 world meshes or socket layout.

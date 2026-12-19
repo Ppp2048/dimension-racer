@@ -1,6 +1,6 @@
 # Dimension SP · 04 Lost Ages
 
-A fictional Egyptian kingdom after the black hole. Drive 3,000 metres north across open dunes to the chamber inside the pharaoh’s mouth. The gold dot points toward the gate, triangles mark pyramids and orange circles follow moving dust funnels. Steering is free across the 550 m basin. The ground, vehicle suspension angles, tyre tracks and obstacles use the same height field.
+A fictional Egyptian kingdom after the black hole. Drive 3,000 metres north across open dunes to the chamber inside the pharaoh’s mouth. Follow the gold arrow between the pennants. The minimap draws a path around monuments, triangles mark pyramids and orange circles follow moving dust funnels. Steering is free across the 550 m basin. The ground, vehicle suspension angles, tyre tracks and obstacles use the same height field.
 
 ## Play
 
@@ -15,19 +15,37 @@ npm run build
 npm run preview -- --port 5196
 ```
 
-Press W to accelerate, A and D to steer, Space to slide and S to brake or reverse. R returns you to the last landmark. C toggles the wide camera, M toggles audio, H hides the HUD and Esc pauses. The pause menu includes shortcuts for a sandstorm and the final gate. Landscape touch controls include a drift button.
+Press W to accelerate, A and D to steer, Space to slide and S to brake or reverse. R returns you to the last landmark. C toggles the wide camera, M toggles audio, H hides the HUD and Esc pauses. The pause menu includes shortcuts for a sandstorm, the camel crossing and the final gate. Landscape touch controls include a drift button.
+
+## Crossing guide
+
+| Distance | Landmark | Driving cue |
+| --- | --- | --- |
+| 0–500 m | The royal gate | Aim between the pennants under the high bridge. |
+| 500–1,160 m | Sea of sand | Ease off in the wind. At the 882 m crest, steer around the walking camel or let it pass. The car slows automatically if it gets too close. |
+| 1,160–1,650 m | Colossi | Watch for crosswinds at the gap between the statues. |
+| 1,650–2,280 m | River and citadel | The river on the left is shallow enough to cross. Water increases drag. |
+| 2,280–2,835 m | Sentinels | Pass under the broken span and turn toward the face. |
+| 2,835–3,000 m | Mouth of the sun | Align with the stone ramp. The seal starts descending at 143 m and is clear by 52 m. |
+
+The guide floods a four-metre grid outwards from the central corridor and checks candidate shortcuts against the rotated building footprints. It recomputes a way back when you leave the route. The arrow points to the next clear waypoint. The distance is straight-line distance to the finish. Wind and the walking animal are moving hazards and need driver judgment.
 
 ## Direction and assets
 
-A pale, sunlit crossing follows the dark collapse. The first colossi frame the distant pyramids. Wind changes the driver's velocity and carries sand across the view. Dense ranks of monuments return only at the end, where the rising face becomes the finish. The setting combines Egyptian motifs across eras and is fictional.
+This fictional kingdom mixes eras and uses original architecture. [Denis Villeneuve’s discussion of desert architecture](https://www.architecturaldigest.com/video/watch/behind-the-frame-denis-villeneuve-breaks-down-the-sets-of-dune-part-three) informed the thick bastions and shaded air intakes. [Raynault’s Gods of Egypt breakdown](https://www.raynault.com/projects/gods-of-egypt/) informed the river view. The asymmetric dune crests, wind-blown sheets and tyre spray are separate layers, drawing on [DNEG’s discussion of sand effects](https://www.dneg.com/news/return-to-arrakis-for-a-closer-look-at-our-work-on-dune-part-two) and [ILM’s account of The Mummy](https://vfxblog.com/2017/06/05/the-mummy-1999-vfx/). Fourteen funnels share their centres with the physics and map. Gusts lower grip and the tyres regain traction gradually. The stone and sand use [Poly Haven textures](public/NOTICES.txt).
 
-The [ILM interview about The Mummy](https://vfxblog.com/2017/06/05/the-mummy-1999-vfx/) describes controlling emission and combining sand elements. Here, 14 parametric funnels share their positions with steering and navigation. Airborne dust and tyre spray use separate instanced geometry and particle passes. The stone and sand use [Poly Haven textures](public/NOTICES.txt).
+[Colossi](art/colossi.py) builds the gate, movable seal, sphinx and standing pharaoh with ambient occlusion baked into vertex colours. [Camel](art/camel.py) voxel-remeshes the animal. Its giant scale is fictional. The [in-game gait](src/walker.js) uses the [same-side pacing described by San Diego Zoo](https://animals.sandiegozoo.org/animals/camel) and adjusts each pad to the live terrain. The pyramid meshes share three limestone profiles at two detail levels.
 
-[Blender source](art/monuments.py) builds Gate, Sphinx and Pharaoh. To regenerate the runtime mesh locally, run `GLTFPACK="$PWD/node_modules/.bin/gltfpack" blender -b --python-exit-code 1 -P art/monuments.py`. This replaces public/monuments.glb. The GLB uses named material groups for shader-projected weathering. The gate is about 65 m tall, with a tested opening, carved throat and inner wall. The earlier architectural study in ../lost-ages remains separate.
+To regenerate the GLBs from the experiment directory with Blender 5.3, run these sequentially. They replace public/colossi.glb and public/walker.glb. The old monuments and earlier architectural study are preserved.
+
+```sh
+GLTFPACK="$PWD/node_modules/.bin/gltfpack" blender -b --python-exit-code 1 -P art/colossi.py
+blender -b --python-exit-code 1 -P art/camel.py
+```
 
 ## Validation
 
-`npm test` checks the gate mesh, resets and finish at 30, 60 and 120 Hz, slide response, missed approaches and wind. Run `GAME_URL=http://127.0.0.1:5196/ npm run verify` with Chrome and the preview running for the HUD, touch, drift and finish tests. In a short stationary Chrome test on Apple M4 Pro via ANGLE Metal, the 48-frame mean intervals were 16.4 ms at 720p and 16.5 ms at 1080p. Phones were emulated. Continuous frame rate on other devices remains unmeasured.
+`npm test` checks the gate mesh, resets and finish at 30, 60 and 120 Hz, slide response, seal travel, camel clearance and recovery paths. Run `GAME_URL=http://127.0.0.1:5196/ npm run verify` with Chrome and the preview running for the HUD, camel warning, turn guidance, reset, touch, drift and finish tests. In a short stationary Chrome test on Apple M4 Pro via ANGLE Metal, the 48-frame mean intervals were 16.6 ms at 720p and 16.4 ms at 1080p. Phones were emulated. Continuous frame rate on other devices remains unmeasured.
 
 ## Four separate checkouts
 
@@ -39,4 +57,4 @@ Keep each build in its own checkout. Build and serve this one first. For the lin
 | codex/02-celestial-divide-3km | `VITE_GLITCH_URL=http://127.0.0.1:5195/ npm run build` | 5197 |
 | codex/01-alpine-pass-3km | `VITE_CELESTIAL_URL=http://127.0.0.1:5197/ npm run build` | 5198 |
 
-Use `npm run preview -- --port PORT --strictPort` for each build. Open the [Alpine start](http://127.0.0.1:5198/). Each handoff loads a separate page and forwards the vehicle and preferences. Press W again after loading. The standalone builds omit the next URL and retain their own finish menus. There is no merge into the production application.
+Use `npm run preview -- --port PORT --strictPort` for each build. Open the [Alpine start](http://127.0.0.1:5198/). Tour prepares the next world in a hidden frame while you drive. The next clock starts only after the crossing. Keep holding W to drive through. The vehicle, units, motion and mute choices travel with you. If the browser blocks autoplay, tap or press a driving control to resume sound. The initial page stays open, so allow framing and use the default referrer policy or send the referring origin. The standalone builds omit the next URL and retain their own finish menus. There is no merge into the production application.

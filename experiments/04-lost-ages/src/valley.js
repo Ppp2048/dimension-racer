@@ -1,0 +1,260 @@
+import * as T from 'three'
+import {height,river,temples,bridges,objects,END} from './desert.js'
+
+// Draw repeated masonry in local batches so the shadow and colour passes
+// can discard whole courtyards. Dimensions below are in world metres.
+export function valley(scene,stone,bronze,noise){
+  let seed=7397
+  const rnd=()=> (seed=seed*16807%2147483647)/2147483647
+  const batches=new Map(),tmp=new T.Object3D()
+  const box=new T.BoxGeometry()
+  const taper=new T.BoxGeometry()
+  const p=taper.attributes.position
+  for(let i=0;i<p.count;i++)if(p.getY(i)>0)p.setXYZ(i,p.getX(i)*.82,.5,p.getZ(i)*.77)
+  taper.computeVertexNormals()
+  const shaft=new T.LatheGeometry([[1.12,0],[1.12,.08],[.91,.095],[.87,.13],[.87,.16],
+    [.94,.19],[.84,.25],[.77,.74],[.8,.76],[.8,.79],[.75,.8],[.88,.85],[1.32,.94],
+    [1.32,.965],[1,.973],[1,1],[0,1]].map(a=>new T.Vector2(...a)),18)
+  const debris=new T.DodecahedronGeometry(1,0)
+  const gilt=new T.CylinderGeometry(1,1,1,32).rotateX(Math.PI/2)
+  const dark=new T.MeshStandardMaterial({color:0x37231b,roughness:1})
+  const trunk=new T.CylinderGeometry(.65,1,1,8)
+  const bark=new T.MeshStandardMaterial({color:0x533721})
+  const leaves=new T.MeshStandardMaterial({color:0x766d2f,side:T.DoubleSide})
+  // Feathered fronds, modelled as paired leaflets tapering off a bowed spine.
+  const xyz=[]
+  for(let i=0;i<24;i++){
+    const t=i/24
+    for(const side of [-1,1]){
+      const y=t=>2.4*t-3*t*t
+      xyz.push(0,y(t),t,side*.19*Math.sin(t*2.9),y(t)-.25,t+.19,0,y(t+.066),t+.066)
+    }
+  }
+  const frond=new T.BufferGeometry()
+  frond.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
+  frond.computeVertexNormals()
+  function instance(g,m,x,y,s,w,h,d,tint=1,ax=0,ay=0,az=0){
+    const id=[g.id,m.id,Math.floor(s/550)].join('/')
+    if(!batches.has(id))batches.set(id,{g,m,rows:[]})
+    tmp.position.set(x,y,-s)
+    tmp.scale.set(w,h,d)
+    tmp.rotation.set(ax,ay,az,'YXZ')
+    tmp.updateMatrix()
+    batches.get(id).rows.push([tmp.matrix.clone(),new T.Color().setScalar(tint)])
+  }
+  const slab=(x,y,s,w,h,d,t=1)=>instance(box,stone,x,y,s,w,h,d,t)
+  for(const {type,x,s,halfX:w,halfS:l,top} of temples){
+    const base=height(x,s)
+    if(type==='Column'){
+      const broken=rnd()<.35
+      const h=broken?3+rnd()*6:top+1
+      instance(shaft,stone,x,base-2,s,1.77,h,1.77,.86+rnd()*.32)
+      if(!broken){
+        slab(x,base+h-1.6,s,4.6,1,4.6)
+        slab(x,base+h-.17,s,4.2,2,5,.79)
+      }
+      continue
+    }
+    const pier=type==='Pier'
+    const H=top+17
+    instance(taper,stone,x,top-H*.5,s,w*2,H,l*2,.85+rnd()*.2)
+    for(const [dy,out,h,c] of [[-1.85,.84,.38,.52],[-.9,.87,1.4,1.1],[0,.91,.4,.82]])
+      slab(x,top+dy,s,2*w*out,h,2*l*out,c)
+    if(pier)continue
+    // Battered piers frame a deep light well. The giant shields above
+    // the old settlements have recessed ventilation slots high out of the sand.
+    const z=s-l*.81
+    const span=w*.74
+    const depth=top>.01?Math.min(13,top*.19):2
+    const slit=top*.73
+    instance(box,dark,x,slit,s-l*.865,span*1.91,depth,.41,1,.23*l/H)
+    const count=w>35?19:7
+    for(let j=0;j<=count;j++){
+      const a=x+span*(2*j/count-1)
+      instance(box,stone,a,slit,z,Math.max(.73,span*.51/count),depth+2,3,.97,.23*l/H)
+    }
+    for(const k of [-1,1]){
+      instance(box,stone,x+k*w*.795,top-H*.5,s-l*.91,1.25,H-3,1.41,.82,.23*l/H,0,k*.18*w/H)
+      const a=x+k*w*.56
+      if(w>24){
+        instance(taper,stone,a,top*.3,s-l*.86,w*.46,top*1.37,l*1.45,.76)
+        slab(a,top*.72,s-l*1.49,w*.32,.51,1,.68)
+        for(let i=0;i<5;i++)
+          instance(box,stone,a+w*.033*(i-2),top*.31,s-l*1.57,.85,top*.85,1,.74,.22*l/H)
+      }
+    }
+    if(top>48){
+      // A horizontal blade roofs the ventilation court. Hard shade and
+      // small amber service openings give the surrounding walls scale.
+      slab(x,top*.85,s-l*.92,w*1.74,1.8,6.1,.56)
+      slab(x,top*.86+1,s-l*.92,w*1.78,.29,6.8,.95)
+      for(let j=-5;j<=5;j++)instance(box,bronze,x+j*w*.108,slit-depth*.29,s-l*.917,.56,.44,1)
+      const t=w*.18
+      instance(taper,stone,x,top+3,s,t,9,9,.76)
+      slab(x,top+6.1,s-4,t*.55,.74,.62,.13)
+    }else{
+      instance(gilt,bronze,x,top-5.7,s-l*.97,2.6,2.6,.68)
+    }
+  }
+  for(const [s,gap,y] of bridges){
+    const width=2*(gap+130)
+    if(s===342){
+      slab(0,y+7,s,84,15,23,.75)
+      slab(0,y-.03,s,86,1.8,26,.41)
+      slab(0,y+11,s,88,.53,26,.51)
+      instance(box,dark,0,y+8,s-11.55,46,2.6,.16)
+      for(let i=-12;i<=12;i++)slab(i*1.83,y+8,s-11.74,.51,2.8,1.4,.7)
+      for(const sign of [-1,1]){
+        slab(sign*87,y+2,s,105,4,9,.74)
+        slab(sign*87,y+4,s,105,1.26,12)
+        for(let j=0;j<15;j++)
+          slab(sign*(21+j*.52),y-j*.63,s,.58,2.86,21,.75)
+      }
+      continue
+    }
+    if(s===2620){
+      // Broken end of the old causeway. Offset counterweights and pieces
+      // of the deck survive, with a clear view up the final approach.
+      for(const side of [-1,1]){
+        const a=side*(gap+68)
+        slab(a,y+.24,s,122,2.2,8,.8)
+        slab(a,y+1.47,s,123,.57,8.4)
+        for(let j=0;j<6;j++)slab(side*(gap+j*1.4),y+1.05-j*.39,s,2.4,.59,7)
+      }
+      continue
+    }
+    slab(0,y+.75,s,width,1.64,7.5,.69)
+    slab(0,y+1.78,s,width+.9,.52,8.1,1.1)
+    for(const side of [-1,1]){
+      slab(0,y+2.75,s+side*3.4,width,1.45,.56)
+      slab(0,y+3.55,s+side*3.4,width,.27,.76,.74)
+      for(let x=-gap-122;x<=gap+122;x+=6)slab(x,y+3.22,s+side*3.4,.93,2.35,1.05)
+    }
+    for(let i=-1;i<2;i+=2)for(let j=0;j<=5;j++)
+      for(let k=0;k<4;k++)slab(i*(gap+12+j*22),y-.76*k,s,8+(4-k)*1.5,.9,7)
+  }
+  // Outlying watch keeps step up into a single, wind-sheltered citadel.
+  // They stay outside the playable basin, where distant scale reads best.
+  for(const [x,s,h] of [[-315,475,171],[312,1355,208],[-342,1910,152],[327,2260,189],[-314,3127,236]]){
+    const side=Math.sign(x)
+    for(let j=0;j<6;j++){
+      const rise=h*(1-.083*j)
+      const dx=x+side*(j%2)*54,at=s+j*28
+      instance(taper,stone,dx,rise*.5,at,76,rise,52,.68+j*.047)
+      slab(dx,rise,at,66,2.4,43,.42)
+      if(j%2===0)slab(dx,rise+7,at,39,14,26,.76)
+      for(let i=0;i<13;i++)slab(dx-22+i*3.6,rise-12,at-21,1.5,11,1.2,.1)
+    }
+  }
+  // The tombs back onto a low, stratified escarpment. Different courses
+  // break away at different heights, with talus at the foot of each bluff.
+  for(const side of [-1,1])for(let i=0;i<72;i++){
+    const s=i*51-210
+    const x=side*(399+44*Math.sin(.01*s)+rnd()*31)
+    const h=66+68*Math.sin(.007*s+side)**4+33*rnd()
+    for(let j=0;j<13;j++){
+      const a=x+side*(j-6)*3
+      instance(debris,stone,a,h*j/14,s+rnd()*8,58-j*1.7,28,42+rnd()*22,.59+rnd()*.38,0,rnd()*.25,side*.05)
+    }
+  }
+  // Rock skirts, spoil heaps and partially buried, broken lintels.
+  for(const o of objects){
+    if(o.type==='Pier'||o.type==='Column')continue
+    for(let j=0;j<(o.type==='Pyramid'?95:19);j++){
+      const a=rnd()*6.28
+      const x=o.x+Math.sign(Math.cos(a))*Math.min(1,Math.abs(Math.cos(a)*1.45))*(o.halfX+rnd()*4)
+      const s=o.s+Math.sign(Math.sin(a))*Math.min(1,Math.abs(Math.sin(a)*1.45))*(o.halfS+rnd()*4)
+      if(Math.abs(x)<12)continue
+      const r=.08+rnd()**3*(o.type==='Pyramid'?2.9:.88)
+      instance(debris,stone,x,height(x,s)-r*.13,s,1.5*r,r*.73,r,.88+rnd()*.51,rnd(),rnd()*6,rnd())
+    }
+  }
+  // Wind has covered the lower lintels of the colossi, leaving their tops
+  // visible in the sand. Step the stone around the pharaoh's raised chin.
+  for(let j=0;j<7;j++){
+    slab(0,j*1.18,END,85-j*1.04,1.19,41-j*.93,.87+j*.038)
+  }
+  // The final climb follows the actual wheel height. Approach buried steps
+  // from either side and the terrain blends back into a sand bank.
+  slab(0,1.84,END,86,12.42,35,.68)
+  for(let i=0;i<43;i++){
+    const s=END-82+i*2
+    const h=height(0,s),pitch=Math.atan((height(0,s+1)-height(0,s-1))/2)
+    for(let j=-2;j<=2;j++)instance(box,stone,j*3.2,h-.215,s,3.19,.5,2.01/Math.cos(pitch),.93+rnd()*.2,pitch)
+    for(const sign of [-1,1])instance(box,bronze,sign*7.6,h+.03,s,.22,.09,2.05/Math.cos(pitch),1,pitch)
+  }
+  // The oasis is deliberately the only patch of living green.
+  for(let i=0;i<90;i++){
+    const s=1740+rnd()*430,r=river(s)
+    const x=r.x+(i%2?1:-1)*(r.width+6+rnd()*14)
+    if(Math.abs(x)<22||Math.abs(s-1972)<12)continue
+    const h=6+7*rnd(),tilt=(rnd()-.5)*.38,y=height(x,s)
+    instance(trunk,bark,x,y+h*.48,s,.34,h+1,.34,1,0,0,tilt)
+    for(let k=0;k<13;k++)instance(frond,leaves,x-h*.5*Math.sin(tilt),y+h*.96,s,4,2.3,4.1,.46+rnd()*.72,rnd()-.7,k*2.4)
+  }
+  // Wind indicators double as route gates. Copper cap and a dark woven
+  // edge keep each flag visible from both the bright and shaded sides.
+  const cloth=new T.PlaneGeometry(3.55,1.34,14,6).translate(1.78,0,0)
+  const dye=new T.MeshStandardMaterial({color:0xffb043,emissive:0x4c2407,side:T.DoubleSide,roughness:1})
+  const breeze={value:0}
+  dye.onBeforeCompile=shader=>{
+    shader.uniforms.fabric={value:noise}
+    shader.uniforms.breeze=breeze
+    shader.vertexShader='uniform float breeze;varying vec2 weave;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+      #include <begin_vertex>
+      weave=uv;
+      float t=position.x*3.1-breeze*4.6+instanceMatrix[3].z;
+      transformed.z+=uv.x*(.53*sin(t)+.12*sin(2.1*t+uv.y));
+      transformed.y+=uv.x*(.14*sin(t-.82)-.43+.11*cos(t*3.+uv.y));
+      transformed.x-=uv.x*abs(uv.y-.5)*1.12;
+    `)
+    shader.fragmentShader='uniform sampler2D fabric;varying vec2 weave;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+      float lint=texture2D(fabric,weave*vec2(1.4,.58)).g;
+      diffuseColor.rgb*=.55+.81*lint+.18*sin(weave.x*15.);
+      if(weave.x>.91+lint*.12)discard;
+      if(weave.y<.063||weave.y>.948||abs(weave.x-.27)<.013){
+        diffuseColor.rgb*=.32;
+        totalEmissiveRadiance*=.5;
+      }
+    `)
+  }
+  let mark=0
+  const poles=new T.MeshStandardMaterial({color:0x76533a,roughness:.61})
+  for(let s=68;s<END-26;s+=s>2720?58:86){
+    if(Math.abs(s-882)<33||bridges.some(([at])=>Math.abs(s-at)<15))continue
+    mark++
+    const gap=s>END-100?8.7:12.8+Math.sin(mark*2.47)*1.8
+    for(const side of [-1,1]){
+      const x=side*gap,y=height(x,s)
+      instance(trunk,poles,x,y+2.16,s,.092,5.84,.092)
+      instance(trunk,bronze,x,y+5.17,s,.18,.46,.18)
+      instance(cloth,dye,x,y+4.19,s,.82,1,1)
+    }
+  }
+  for(const {g,m,rows} of batches.values()){
+    const mesh=new T.InstancedMesh(g,m,rows.length)
+    rows.forEach(([matrix,tint],i)=>{mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,tint)})
+    mesh.castShadow=m!==dye
+    mesh.receiveShadow=true
+    scene.add(mesh)
+  }
+  const clock={value:0}
+  const water=new T.MeshStandardMaterial({roughness:.19,metalness:.26,color:0x29616a})
+  water.onBeforeCompile=shader=>{
+    Object.assign(shader.uniforms,{clock,waves:{value:noise}})
+    shader.vertexShader='varying vec2 channel;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nchannel=position.xz;')
+    shader.fragmentShader='varying vec2 channel;uniform float clock;uniform sampler2D waves;\n'+shader.fragmentShader.replace('#include <normal_fragment_maps>',`
+      vec2 wave=texture2D(waves,channel*vec2(.039,.29)+clock*.041).rg-.5;
+      normal=normalize(normal+vec3(wave.x,0.,wave.y)*.17);`)
+  }
+  const bed=new T.PlaneGeometry(1,1,1,315).rotateX(-Math.PI*.5)
+  const v=bed.attributes.position
+  for(let i=0;i<v.count;i++){
+    const s=1650+Math.floor(i/2)*2,r=river(s)
+    v.setXYZ(i,r.x+(i%2?-1:1)*r.width,0,-s)
+  }
+  const nile=new T.Mesh(bed,water)
+  nile.receiveShadow=true
+  scene.add(nile)
+  return time=>clock.value=breeze.value=time
+}

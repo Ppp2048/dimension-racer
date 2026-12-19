@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Raycaster,Vector3} from 'three'
-import {END,stages,start,step,vortex,whirlwinds} from '../src/desert.js'
+import {route} from '../src/navigation.js'
+import {objects,CROSSING,mouthOpen,height,walkerX,END,stages,start,step,vortex,whirlwinds} from '../src/desert.js'
 
 test('a 3 km open crossing and all resets can reach the mouth at different time steps',()=>{
   assert.equal(END,3000)
@@ -41,13 +42,86 @@ test('missing the entrance blocks forward travel and allows reversing',()=>{
   assert.ok(d.vs<0)
 })
 test('exported gate clears the driving envelope and includes an inner chamber',async()=>{
-  const b=readFileSync('public/monuments.glb')
+  const b=readFileSync('public/colossi.glb')
   const {scene}=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')
   scene.updateMatrixWorld()
   const gate=scene.getObjectByName('Gate')
-  assert.ok(gate&&scene.getObjectByName('Sphinx')&&scene.getObjectByName('Pharaoh'))
+  const seal=scene.getObjectByName('Seal')
+  assert.ok(seal&&gate&&scene.getObjectByName('Sphinx')&&scene.getObjectByName('Pharaoh'))
   for(let x=-6.5;x<=6.5;x+=.5)for(const y of [.6,1.4,2.1]){
     const ray=new Raycaster(new Vector3(x,y,24),new Vector3(0,0,-1),0,32)
     assert.equal(ray.intersectObject(gate,true).length,0)
+    seal.position.y=0
+    seal.updateMatrixWorld()
+    assert.ok(ray.intersectObject(seal,true).length)
+    seal.position.y=-13
+    seal.updateMatrixWorld()
+    assert.equal(ray.intersectObject(seal,true).length,0)
+  }
+})
+
+test('climbing the last 83 metres opens the seal before the ramp summit',()=>{
+  assert.equal(mouthOpen(0,END-145),0)
+  assert.ok(mouthOpen(0,END-105)>0)
+  assert.equal(mouthOpen(0,END-49),1)
+  assert.equal(height(0,END-83),0)
+  assert.equal(height(0,END-20),8.5)
+  for(let s=END-83;s<END;s++)assert.ok(height(0,s+1)>=height(0,s))
+})
+
+test('walker crosses independently and leaves both flanks drivable',()=>{
+  const d=start(690)
+  let visible=false,passed=false
+  for(let i=0;i<1200;i++){
+    step(d,{throttle:true},1/60)
+    if(Math.abs(walkerX(d))<2&&d.s<CROSSING&&d.s>CROSSING-70)visible=true
+    if(d.s>=CROSSING){passed=true;break}
+  }
+  assert.ok(visible&&passed&&walkerX(d)>5)
+  for(const x of [-14,14]){
+    const flank=start(CROSSING-12)
+    flank.x=x
+    flank.walkTime=3
+    flank.speed=flank.vs=26
+    step(flank,{throttle:true},.72)
+    assert.ok(flank.s>CROSSING)
+  }
+})
+
+test('the guide goes around the western tomb and backs out from a missed mouth',()=>{
+  const path=route({x:-262,s:311})
+  assert.ok(path.length>2)
+  for(let i=1;i<path.length;i++){
+    const a=path[i-1],b=path[i]
+    for(let j=0;j<=100;j++){
+      const x=a.x+(b.x-a.x)*j/100,s=a.s+(b.s-a.s)*j/100
+      assert.ok(Math.abs(x+160)>84||Math.abs(s-307)>84)
+    }
+  }
+  assert.ok(route({x:20,s:2981})[1].s<2981)
+  assert.deepEqual(route({x:0,s:0}),[{x:0,s:0},{x:0,s:END}])
+})
+
+test('sampled recovery lines clear monument footprints across the basin',()=>{
+  // Independent point samples also catch gaps too narrow for a car.
+  const footprints=objects.map(o=>({...o,a:Math.cos(o.rot),b:Math.sin(o.rot)}))
+  function blocked(x,s){
+    return footprints.some(o=>{
+      const dx=x-o.x,ds=s-o.s
+      if(Math.abs(ds)>o.halfX+o.halfS+4)return false
+      return Math.abs(dx*o.a+ds*o.b)<o.halfX+1.1&&Math.abs(ds*o.a-dx*o.b)<o.halfS+2.31
+    })
+  }
+  for(let x=-270;x<=270;x+=10)for(let s=0;s<=2980;s+=10){
+    if(blocked(x,s))continue
+    const path=route({x,s})
+    assert.deepEqual(path.at(-1),{x:0,s:END})
+    for(let j=1;j<path.length;j++){
+      const a=path[j-1],b=path[j]
+      if(a.x===0&&b.x===0)break
+      for(let k=1;k<40;k++){
+        assert.ok(!blocked(a.x+(b.x-a.x)*k/40,a.s+(b.s-a.s)*k/40),JSON.stringify(path))
+      }
+    }
   }
 })

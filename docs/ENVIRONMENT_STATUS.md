@@ -25,3 +25,7 @@ The [extended observations](../experiments/refinement/EXTENDED.md) used local Ch
 - Glitched gained wafer swarms and tower details. The styled prism uses its custom reflection shader. Check timing variance, competing highlights and visual noise around the relics.
 
 Use the [refinement handoff](ENVIRONMENT_REFINEMENT_HANDOFF.md) and [progress log](../experiments/refinement/REFINEMENT_PROGRESS.md). The historical checks used the original native files. Publication removed the Blender file browser's saved Windows Documents path in copies only. The originals and published hashes are paired in [shared-blends.json](../tools/shared-blends.json).
+
+## Lost Ages driving experiment · 19 December 2026
+
+[The 3 km crossing](../experiments/04-lost-ages/README.md) is independent of the five accepted R2 baselines above. It uses the new colossi and walker exports, a dynamic river surface, three causeways and an opening pharaoh gate. The Tour can preload it from Glitched Reality. The browser tests use Chrome and phone emulation. Physical phone performance and cross-browser handoff remain unmeasured.

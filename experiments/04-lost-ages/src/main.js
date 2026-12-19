@@ -1,3 +1,4 @@
+import {waiting,arrive,unavailable,carryThrottle} from './arrival.js'
 import {DefaultLoadingManager} from 'three'
 import {start,step,stages} from './desert.js'
 import {kingdom} from './kingdom.js'
@@ -43,11 +44,12 @@ function menu(){
     area.appendChild(b)
   }
   const p=document.createElement('p')
-  p.textContent=end?'Crossing complete in '+drive.time.toFixed(2)+' s':'Find the gold marker. Steer with A/D, use Space to drift and S to brake or reverse. R resets you near the last landmark.'
+  p.textContent=end?'Crossing complete in '+drive.time.toFixed(2)+' s':'Follow the gold arrow between the pennants. Steer with A/D, use Space to drift and S to brake or reverse. R resets you near the last landmark.'
   area.appendChild(p)
   if(!end)option('resume','Resume',()=>resume())
   option('restart','Restart crossing',()=>resume(0))
   option('gate','Approach pharaoh’s mouth',()=>resume(stages.at(-1)[0]))
+  option('camel','Camel crossing',()=>resume(690))
   option('storm','Enter sandstorm',()=>resume(544))
   option('unitsToggle',metric?'Use miles':'Use kilometres',()=>{metric=!metric;resume(end?0:undefined)})
   panel.showModal()
@@ -90,12 +92,28 @@ async function boot(){
   await document.fonts.ready
   hud=instruments()
   draw=await kingdom($('game'),model,limited)
+  if(waiting){
+    // Compile and draw behind the outgoing world before signalling readiness.
+    draw(drive,0,false,wide)
+    hud(drive,metric)
+    const state=await arrive()
+    muted=state.muted
+    metric=state.metric
+    wide=state.view===1
+    for(const code of state.held)keys.add(code)
+    if(state.throttle)carryThrottle(touches)
+  }
   if(params.get('arrival')==='rift'){
     drive.speed=drive.vs=23
     if(!limited)$('game').animate([{filter:'brightness(0)'},{filter:'brightness(2.1)',offset:.43},{filter:'brightness(1)'}],{duration:1170})
   }
   $('sound').classList.toggle('muted',muted)
   document.body.dataset.mode='play'
-  requestAnimationFrame(tick)
+  if(waiting){
+    audio()
+    draw(drive,0,false,wide)
+    hud(drive,metric)
+  }
+  requestAnimationFrame(now=>{previous=now;tick(now)})
 }
-boot().catch(e=>{console.error(e);$('loadMessage').textContent='Could not load the valley'})
+boot().catch(e=>{unavailable();console.error(e);$('loadMessage').textContent='Could not load the valley'})

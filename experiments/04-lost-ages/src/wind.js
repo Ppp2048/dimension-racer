@@ -25,24 +25,25 @@ export function wind(scene,noise,mobile){
         id=grain.w;
         float t=phase+modelMatrix[3].z*.014;
         float q=fract(grain.x+t*.095);
-        float h=q*147.;
+        float shape=fract(abs(modelMatrix[3].z*.0013));
+        float h=q*(88.+shape*114.);
         float a=grain.z*6.28+t*1.63-h*.119+.32*sin(phase+grain.z*8.);
-        float r=(4.+q*q*37.+13.*exp(-h*.16))*(.5+.61*grain.y)*(.95+.23*sin(q*26.-t+grain.z*3.));
-        float size=(5.+q*24.+exp(-h*.14)*11.)*(.82+grain.w*.67);
-        if(grain.w<.23){
-          h=q*9.;
-          r=5.+q*47.;
-          size=(6.+grain.y*13.);
+        float r=(5.+q*q*54.+18.*exp(-h*.16))*(.5+.61*grain.y)*(.95+.23*sin(q*26.-t+grain.z*3.));
+        float size=(6.+q*36.+exp(-h*.14)*17.)*(.82+grain.w*.67);
+        if(grain.w<.31){
+          h=q*q*22.;
+          r=4.+q*64.;
+          size=(14.+grain.y*20.);
         }
-        vec3 p=vec3(r*cos(a)+h*.13+sin(t*.5+q*6.)*q*18.,h,r*sin(a)+q*9.);
+        vec3 p=vec3(r*cos(a)+h*(.12+.31*shape)+sin(t*.5+q*6.)*q*23.,h,r*sin(a)+q*9.);
         vec4 view=modelViewMatrix*vec4(p,1.);
-        view.xy+=position.xy*size*length(modelMatrix[0].xyz);
+        view.xy+=position.xy*size*length(modelMatrix[0].xyz)*(grain.w<.31?vec2(1.74,.85):vec2(1.));
         gl_Position=projectionMatrix*view;
-        float lit=.5-.49*cos(a);
+        float lit=.5-.4*cos(a-.7);
         float haze=1.-exp(-.0021*length(view.xyz));
-        colour=mix(mix(vec3(.059,.037,.025),vec3(1.03,.56,.24),lit),vec3(1.,.58,.28),haze);
+        colour=mix(mix(vec3(.092,.053,.034),vec3(1.29,.76,.39),lit),vec3(1.,.58,.28),haze);
         tex=uv;
-        alpha=smoothstep(0.,.07,q)*(1.-smoothstep(.61,1.,q))*.29*(1.-haze*.94)*(1.-smoothstep(520.,860.,length(view.xyz)));
+        alpha=smoothstep(0.,.07,q)*(1.-smoothstep(.61,1.,q))*.34*(1.-haze*.91)*smoothstep(3.,13.,-view.z)*(1.-smoothstep(520.,860.,length(view.xyz)));
       }`,
     fragmentShader:`
       varying vec2 tex;
@@ -60,6 +61,7 @@ export function wind(scene,noise,mobile){
         #include <colorspace_fragment>
       }`
   })
+  const driftSheets=saltation(scene,noise,phase,mobile,rnd)
   const storms=whirlwinds.map(()=>{
     const mesh=new T.Mesh(g,mat)
     mesh.frustumCulled=false
@@ -80,7 +82,7 @@ export function wind(scene,noise,mobile){
       }`,
     fragmentShader:`uniform sampler2D dust;varying float a;
       void main(){
-        float alpha=(1.-a)*.084*(1.-smoothstep(.08,.5,length(gl_PointCoord-.5)));
+        float alpha=(1.-a)*.143*(1.-smoothstep(.08,.5,length(gl_PointCoord-.5)));
         gl_FragColor=vec4(vec3(1.3,.73,.32),alpha*texture2D(dust,gl_PointCoord*.64).g);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -91,6 +93,7 @@ export function wind(scene,noise,mobile){
   let cursor=0,last=0
   const tread=tracks(scene)
   return (d,dt,limited)=>{
+    driftSheets(d)
     phase.value=limited?d.time*.33:d.time
     storms.forEach((m,i)=>{
       const q=vortex(i,d.time)
@@ -176,4 +179,52 @@ function tracks(scene){
     count=Math.min(capacity,count+1)
     geo.setDrawRange(0,(count-1)*12)
   }
+}
+
+// Blown sand moves in broad, low sheets long before the funnel arrives.
+// Ground anchors are shared by all frames. The shader advects the dust
+// through each sheet and fades intersections in the immediate driving view.
+function saltation(scene,noise,phase,mobile,rnd){
+  const g=new T.InstancedBufferGeometry().copy(new T.PlaneGeometry())
+  const pos=[]
+  for(let i=0;i<(mobile?620:1180);i++){
+    const s=rnd()*3240-100,x=(rnd()-.5)*670
+    pos.push(x,height(x,s),-s,rnd())
+  }
+  g.instanceCount=pos.length/4
+  g.setAttribute('anchor',new T.InstancedBufferAttribute(new Float32Array(pos),4))
+  const gust={value:0}
+  const mesh=new T.Mesh(g,new T.ShaderMaterial({
+    transparent:true,depthWrite:false,uniforms:{phase,gust,dust:{value:noise}},
+    vertexShader:`
+      varying vec2 tex;
+      varying float id,fade;
+      attribute vec4 anchor;
+      uniform float phase,gust;
+      void main(){
+        tex=uv;
+        id=anchor.w;
+        vec4 p=viewMatrix*vec4(anchor.xyz,1.);
+        p.xy+=position.xy*vec2(87.+id*92.,5.+id*21.)+vec2(0.,1.);
+        fade=smoothstep(9.,48.,-p.z)*(1.-smoothstep(175.,470.,-p.z))*(.109+gust*.13);
+        gl_Position=projectionMatrix*p;
+      }`,
+    fragmentShader:`
+      varying vec2 tex;
+      varying float id,fade;
+      uniform float phase;
+      uniform sampler2D dust;
+      void main(){
+        vec2 uv=tex*vec2(.56,.48)+id*9.-phase*vec2(.047,.005);
+        float veil=texture2D(dust,uv).g;
+        float grit=texture2D(dust,uv*2.7+veil*.29-phase*.027).r;
+        float a=fade*(1.-smoothstep(.09,.5,length(tex-.5)))*smoothstep(.24,.8,.56*veil+.44*grit);
+        gl_FragColor=vec4(vec3(1.59,.84,.44),a);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`
+  }))
+  mesh.frustumCulled=false
+  scene.add(mesh)
+  return d=>gust.value=d.storm
 }

@@ -1,4 +1,5 @@
-import {END,objects,stages,whirlwinds,vortex} from './desert.js'
+import {route} from './navigation.js'
+import {CROSSING,walkerX,END,objects,stages,whirlwinds,vortex,river,mouthOpen} from './desert.js'
 export const distance=(s,metric)=>(s/(metric?1000:1609.344)).toFixed(2)+(metric?' km':' mi')
 const $=id=>document.getElementById(id)
 const tau=Math.PI*2
@@ -60,8 +61,13 @@ export function instruments(){
     $('waypoint').textContent='Pharaoh’s gate'
     const target=Math.hypot(d.x,END-d.s)
     $('remaining').textContent=target<110?Math.round(target*(metric?1:3.281))+(metric?' m':' ft'):distance(target,metric)
-    $('timing').hidden=true
-    $('reveal').textContent=d.storm>.37?'Crosswind':d.s>END-115?'Enter the open mouth':''
+    const path=route(d)
+    const turn=Math.atan2(path[1].x-d.x,path[1].s-d.s)-d.h
+    const angle=Math.atan2(Math.sin(turn),Math.cos(turn))
+    $('courseArrow').style.transform='rotate('+angle+'rad)'
+    $('sector').textContent=Math.abs(angle)>2.32?'Turn around':Math.abs(angle)>.48?(angle>0?'Bear right':'Bear left'):''
+    $('timing').hidden=target<4
+    $('reveal').textContent=d.s>CROSSING-87&&d.s<CROSSING&&Math.abs(walkerX(d)-d.x)<12?'Camel crossing':d.storm>.37?'Crosswind':mouthOpen(d.x,d.s)>.98?'Enter the mouth':mouthOpen(d.x,d.s)>0?'Climb the ramp':''
     rev(d.rpm)
     c.clearRect(0,0,480,480);c.save()
     c.translate(240,240)
@@ -70,18 +76,42 @@ export function instruments(){
     for(let j=1;j<4;j++){
       c.beginPath();c.arc(0,0,60*j,0,tau);stroke(c,'#ffe5ab33',2)
     }
+    if(d.s>1420&&d.s<2510){
+      c.beginPath()
+      for(const side of [1,-1])for(let i=0;i<=105;i++){
+        const s=side===1?1650+i*6:2280-i*6
+        const bank=river(s)
+        c.lineTo(bank.x+bank.width*side-d.x,d.s-s)
+      }
+      c.fillStyle='#6fc3d07a';c.fill()
+    }
     for(const o of objects){
       const x=o.x-d.x,y=d.s-o.s
-      if(o.type==='Pyramid') {
+      if(o.type==='Tower'||o.type==='Pier'){
+        c.fillStyle='#e5b68b8c'
+        c.fillRect(x-o.halfX,y-o.halfS,o.halfX*2,o.halfS*2)
+      }else if(o.type==='Pyramid') {
         c.beginPath();c.moveTo(x,y-13);c.lineTo(x+13,y+10);c.lineTo(x-13,y+10);c.closePath();c.fillStyle='#edcd9d';c.fill()
       }else circle(c,x,y,4,'#e9dfccba')
     }
+    if(Math.abs(CROSSING-d.s)<225)circle(c,walkerX(d)-d.x,d.s-CROSSING,8,gold)
     whirlwinds.forEach((_,i)=>{
       const q=vortex(i,d.time)
       circle(c,q.x-d.x,d.s-q.s,q.scale*24,'#fc842c51');stroke(c,'#ff9955',2)
     })
-    const k=Math.min(1,195/Math.max(target,.01))
-    circle(c,-d.x*k,(d.s-END)*k,16,gold)
+    c.beginPath()
+    c.moveTo(0,0)
+    let pin
+    for(const p of path.slice(1)){
+      const dx=p.x-d.x,dy=d.s-p.s
+      c.lineTo(dx,dy)
+      const k=Math.min(1,195/Math.max(.01,Math.hypot(dx,dy)))
+      if(!pin||pin.inside)pin={x:dx*k,y:dy*k,inside:k===1}
+    }
+    c.lineCap=c.lineJoin='round'
+    stroke(c,'#301b10b0',14)
+    stroke(c,gold,7)
+    circle(c,pin.x,pin.y,13,gold)
     c.rotate(d.h)
     c.beginPath();c.moveTo(0,-28);c.lineTo(18,19);c.lineTo(0,13);c.lineTo(-18,19);c.closePath();c.fillStyle='white';c.fill()
     c.restore()

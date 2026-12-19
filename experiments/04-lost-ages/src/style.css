@@ -203,3 +203,7 @@ footer button{text-shadow:inherit;padding:8px}
   [data-mode=route] #atlas{top:46%}
 }
 .row:hover,.row:focus-visible{color:#281c10;background:var(--gold);outline:none}
+
+#timing{display:flex;align-items:center;flex-direction:column;gap:3px;pointer-events:none}
+#courseArrow{width:clamp(25px,4.2vmin,44px);color:#ffcf72;filter:drop-shadow(0 1px 3px #27130499)}
+#sector{font-weight:600;text-shadow:0 1px 4px #241205}

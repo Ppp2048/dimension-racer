@@ -1,25 +1,59 @@
 // Metres, north is positive s (-Z in Three). There is no centreline.
 export const END=3000
+export const CROSSING=882
+export const walkerX=d=>-11.6+3.55*d.walkTime
 export const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 function smooth(x){x=clamp(x,0,1);return x*x*(3-2*x)}
 const {sin,cos,hypot}=Math
+// The river is a shallow seasonal channel. Bank distance also drives the
+// wet-sand shader, water geometry, date palms and rolling resistance.
+export function river(s){
+  const width=42*smooth((s-1650)/125)*smooth((2280-s)/120)
+  return {x:-145+37*sin((s-1720)*.012)+13*cos(s*.023)+56*Math.exp(-(((s-1938)/89)**2)),width}
+}
+export function mouthOpen(x,s){return smooth((143-hypot(x,END-s))/91)}
+export function ramp(x,s){
+  return 8.5*smooth((s-(END-83))/63)*(1-smooth((Math.abs(x)-8)/30))
+}
+// A broad upwind slope folds into a short lee face, softened at the brink.
+function ridge(phase){
+  const w=phase+.69*sin(phase-.82)
+  return .65*sin(w)+.35*(1.05-Math.sqrt(.06+2-2*sin(w)))
+}
 export function height(x,s){
-  const u=.045*s+.021*x+1.36*sin(.031*x-.012*s)+.7*cos(.014*x+.026*s)
-  const v=.027*s-.045*x+1.3*cos(.032*s)
-  const swell=sin(u)*3.1-.77*sin(u*2)+1.92*sin(v)+1.12*cos(.031*s+.026*x)
-  const erg=smooth((Math.abs(x)-23)/166)
-  const dune=swell*(.61+1.22*erg)+erg*(7+6*sin(.017*x+.008*s))
-  // Long crosswind crests steepen in the exposed middle basin. The car
-  // samples this same field for each axle and responds to the actual grade.
-  const basin=smooth((s-570)/460)*smooth((2380-s)/370)
-  const drift=sin(.018*s-.021*x+sin(.033*s+.046*x)*.42)
-  const crest=(.58+basin*1.7)*drift+basin*1.38*sin(u*.46+v*.68)
-  const edge=45*smooth((Math.abs(x)-265)/140)
-  return (dune+crest+.21*sin(u*2.7+v*.4)+edge)*smooth((hypot(x,END-s)-47)/78)
+  const edge=smooth((Math.abs(x)-25)/164)
+  const sea=smooth((s-460)/290)*smooth((1550-s)/285)
+  const u=.032*s+.018*x+1.04*sin(.023*x-.013*s)+.41*cos(.022*s+.014*x)
+  const v=.021*s-.026*x+.6*cos(.028*s+.017*x)
+  const swell=(4.7+sea*2.3)*ridge(u)+3.12*ridge(v)+1.04*sin(.062*s+.037*x+.62*cos(u))
+  const high=8+9.4*ridge(.021*s+.038*x+1.6*cos(.015*s))+.83*swell
+  // Opposing sand seas. Each brink curls into the basin, with a long
+  // windward shoulder and a much steeper avalanche face in its lee.
+  const side=Math.sign(x)
+  const r=Math.abs(x)
+  const arc=sin(s*.012+side*1.93)+.32*cos(s*.025+side)
+  const crest=154+arc*51+side*21
+  const delta=r-crest
+  const brink=Math.sqrt(delta*delta+9)
+  const slip=Math.max(0,1-(brink*.83-delta*.17)/crest)
+  const opening=smooth((sin(s*.016+1.7)*side+.63)*.68)
+  const bank=(.24+.29*sea)*crest*slip*(.18+.82*opening)
+  const longWave=sin(s*.016+x*.007+1.06*sin(.018*x))
+  let y=swell*.53+edge*high*.5+bank*smooth(r/48)
+    +sea*11.5*longWave+58*smooth((r-230)/170)
+  // Flatten only where the bridge lintels need guaranteed headroom.
+  for(const [at] of bridges)y*=1-.78*smooth((84-Math.abs(s-at))/71)*smooth((192-r)/48)
+  if(s>1550&&s<2380){
+    const r=river(s)
+    const bank=Math.abs(x-r.x)-r.width
+    const blend=smooth((s-1550)/100)*smooth((2380-s)/100)*(1-smooth((bank-7)/66))
+    y+=(.3+Math.max(0,bank)*.033-.56*smooth((7-bank)/7)-y)*blend
+  }
+  return y*smooth((hypot(x,END-s)-83)/92)+ramp(x,s)
 }
 export const stages=[
   [0,'The crossing'],[310,'Valley of kings'],[690,'Sea of sand'],
-  [1160,'The colossi'],[1530,'Red basin'],[2020,'Fields of gold'],
+  [1160,'The colossi'],[1530,'Sunken river'],[2020,'Citadel of reeds'],
   [2480,'The sentinels'],[END-165,'Mouth of the sun']
 ]
 export const objects=[]
@@ -31,20 +65,20 @@ function place(type,x,s,scale=1,rot=0){
 // Individual clusters interrupt a long dune basin before the royal avenue.
 for(const [x,s,k] of [
   [-160,307,1.11],[193,408,1.31],[-241,535,.77],
-  [187,890,1.45],[239,1102,.85],[-216,1228,1.36],
+  [-216,1228,1.36],
   [-162,1532,.92],[184,1994,1.26],[252,2185,.74],
   [-202,2415,1.66],[131,2604,.89],[-180,2898,1.14],[167,2957,1.24]
 ])place('Pyramid',x,s,k)
 for(const [x,s,k,angle] of [
-  [-44,122,1.17,.48],[48,129,1.17,-.54],[-42,390,1.36,.79],
-  [88,720,1.72,-1.21],[-84,1007,2.06,.16],[-45,1219,1.65,.7],
+  [-52,146,1.94,.39],[49,155,1.93,-.45],[-42,390,1.36,.79],
+  [-45,1219,1.65,.7],
   [38,1239,1.65,-.7],[-62,1374,1.22,1.06],[97,1570,1.46,-1.2],
   [68,2121,1.1,-.83],[61,2188,1.1,-.83],[54,2255,1.1,-.83],
   [-49,2562,1.8,.41],[38,2712,1.37,-.7]
 ])place('Pharaoh',x,s,k,angle)
 for(const [x,s,k,angle] of [
   [-48,217,1.56,.61],[49,224,1.53,-.57],[63,562,2.04,-.78],
-  [-62,848,1.86,.92],[51,1440,2.16,-1.1],[-87,1838,1.7,.73],
+  [51,1440,2.16,-1.1],[-54,1801,1.7,.73],
   [-66,2033,2.04,.7],[74,2426,1.86,-.34]
 ])place('Sphinx',x,s,k,angle)
 for(const sign of [-1,1]){
@@ -52,6 +86,32 @@ for(const sign of [-1,1]){
     place('Pharaoh',sign*gap,s,k,-sign*1.05)
   place('Sphinx',39*sign,2648,1.47,-sign*.32)
   for(const s of [480,1129,1773,2320,2770])place('Obelisk',sign*25,s,1.19)
+}
+// A sparse set of architectural footprints. Lintels span the gaps at
+// clearance height. Both the overhead map and impacts use these dimensions.
+export const temples=[]
+function structure(type,x,s,halfX,halfS,top){
+  const o={type,x,s,rot:0,scale:1,halfX,halfS,top}
+  temples.push(o)
+  objects.push(o)
+}
+export const bridges=[[342,21,29],[1972,25,21],[2620,18,14]]
+for(const [s,gap,top] of bridges){
+  for(const side of [-1,1]){
+    structure('Tower',side*(gap+12),s,12,8,top+(s===342?40:14))
+    for(let j=1;j<=5;j++)structure('Pier',side*(gap+12+j*22),s,3.7,4.4,top)
+  }
+}
+for(const [x,s,w,h] of [
+  [107,213,44,62],[-107,490,57,51],[-172,551,76,79],[-198,588,56,103],
+  [100,1290,47,78],[194,1312,46,65],[118,1358,74,117],[-233,1887,31,29],
+  [-237,1933,35,46],[105,2150,25,18],[143,2220,38,34],[201,2256,32,52],
+  [-83,2738,37,22],[-120,2780,69,38],
+  [-72,2999,32,63],[72,2999,32,63],[-137,3024,40,83],[137,3024,40,83]
+])structure('Tower',x,s,w,12,h)
+for(const [x,s,n] of [[48,253,5],
+  [55,1129,5],[-33,1360,5],[36,1738,4],[41,2075,6],[-29,2387,8],[22,2752,5]]){
+  for(let i=0;i<n;i++)structure('Column',x+Math.cos(i*.2)*.6,s+i*12,2,2,16)
 }
 export const whirlwinds=[
   [-103,218,45,1.04],[110,425,47,1.18],[0,631,75,1.65],
@@ -65,7 +125,7 @@ export function vortex(i,time){
   return {x:x+swing*sin(.245*time+i*2.3),s:s+27*cos(.28*time+i),scale}
 }
 export function start(s=0){
-  return {x:0,s,h:0,vx:0,vs:0,steer:0,speed:0,gear:1,rpm:900,hits:0,slip:0,time:0,storm:0,finished:false}
+  return {x:0,s,h:0,vx:0,vs:0,steer:0,speed:0,gear:1,rpm:900,hits:0,slip:0,time:0,storm:0,walkTime:0,finished:false}
 }
 function advance(d,input,dt){
   const {throttle,brake,steer=0,handbrake}=input
@@ -76,25 +136,49 @@ function advance(d,input,dt){
   const fx=sin(d.h),fs=cos(d.h)
   let along=d.vs*fs+d.vx*fx
   let side=d.vx*fs-d.vs*fx
-  const traction=handbrake?.62:3.12
+  // A gust breaks rear grip before turning the whole car. Grip returns
+  // gradually as the plume thins, so countersteering remains useful.
+  const traction=(handbrake?.62:3.12)*(1-.72*d.storm)
+  const channel=river(d.s)
+  const wet=channel.width>0&&Math.abs(d.x-channel.x)<channel.width
+  if(wet)along*=Math.exp(-dt*.51)
   side*=Math.exp(-dt*traction)
   const slope=height(d.x+fx*.5,d.s+fs*.5)-height(d.x-fx*.5,d.s-fs*.5)
+  // Deep loose sand above the last saddle slows the approach. The walker
+  // keeps walking while a driver waits, drifts behind it or takes a flank.
+  if(d.s>CROSSING-108||d.walkTime>0)d.walkTime+=dt
+  const climb=smooth((d.s-726)/76)*smooth((903-d.s)/27)
+  along*=Math.exp(-dt*climb*.49)
+  // Yield progressively inside the animal's personal space. Either
+  // flank stays clear and steering out of the envelope releases the brake.
+  if(d.s<CROSSING&&d.s>CROSSING-43&&Math.abs(d.x-walkerX(d))<7&&along>0){
+    const approach=Math.sqrt(23*Math.max(0,CROSSING-9-d.s))
+    along-=Math.min(Math.max(0,along-approach),dt*22)
+  }
   const thrust=brake?(along>1?-19:-6):throttle?11:0
   along=clamp(along+dt*(thrust-8*slope*clamp(v,0,1)-along*(.054+.0017*v)), -9,65)
   if(handbrake)along*=Math.exp(-dt*.46)
   if(!throttle&&!brake)along=Math.sign(along)*Math.max(0,Math.abs(along)-dt*1.3)
   d.vx=along*fx+side*fs
   d.vs=along*fs-side*fx
-  d.storm=0
+  let exposure=0
   for(let i=0;i<whirlwinds.length;i++){
     const q=vortex(i,d.time),x=q.x-d.x,s=q.s-d.s
     const r=Math.max(1,hypot(x,s)),strength=smooth(1-r/(42*q.scale))
-    d.storm=Math.max(d.storm,strength)
-    d.vx+=strength*dt*(14*s+4*x)/r
+    exposure=Math.max(exposure,strength)
+    const gust=1.24+.35*sin(d.time*3.65+i)
+    d.vx+=strength*dt*gust*(14*s+4*x)/r
     d.vs+=strength*dt*(4*s-11*x)/r
   }
+  d.storm=exposure>d.storm?exposure:exposure+(d.storm-exposure)*Math.exp(-dt*2.35)
   d.x=clamp(d.x+d.vx*dt,-275,275)
   d.s=clamp(d.s+d.vs*dt,-65,END+5)
+  const dx=d.x-walkerX(d)
+  if(Math.abs(d.s-CROSSING)<5.8&&dx>-5.3&&dx<7.3){
+    const direction=d.s<CROSSING?-1:1
+    d.s=CROSSING+direction*5.8
+    if(d.vs*direction<0)d.vs=0
+  }
   for(const o of objects){
     const dx=d.x-o.x,ds=d.s-o.s
     if(Math.abs(ds)>o.halfX+o.halfS+3)continue
@@ -135,7 +219,7 @@ function advance(d,input,dt){
     }
   }
   d.speed=hypot(d.vx,d.vs)
-  d.slip=clamp(Math.abs(side)/10+(handbrake?.42:0),0,1)
+  d.slip=clamp(Math.abs(side)/8+d.storm*clamp(v/52,0,.52)+(handbrake?.42:0),0,1)
   d.gear=along<-.4?'R':Math.min(6,1+Math.floor(d.speed/11))
   d.rpm=900+Math.max(throttle?1650:0,Math.min(7400,7200*d.speed/(11*(Number(d.gear)||1))))
 }

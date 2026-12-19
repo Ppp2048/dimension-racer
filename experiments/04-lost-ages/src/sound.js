@@ -1,3 +1,4 @@
+import {mouthOpen} from './desert.js'
 import {asset} from './assets.js'
 // The simulation never depends on audio availability. An unsupported worklet
 // falls back to an oscillator pair built from standard Web Audio nodes.
@@ -45,6 +46,20 @@ export class Sound {
       const filter = this.ctx.createBiquadFilter()
       filter.type = 'highpass'
       filter.frequency.value = 24
+      // Filtered noise separates wind howl and low stone-on-stone motion.
+      const wind=this.ctx.createBuffer(1,this.ctx.sampleRate*3,this.ctx.sampleRate)
+      const samples=wind.getChannelData(0)
+      for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1
+      const source=this.ctx.createBufferSource()
+      source.buffer=wind
+      source.loop=true
+      this.sand=this.ctx.createBiquadFilter()
+      this.sand.type='bandpass'
+      this.sand.Q.value=.55
+      this.roar=this.ctx.createGain()
+      this.roar.gain.value=0
+      source.connect(this.sand).connect(this.roar).connect(this.master)
+      source.start()
       this.master.connect(filter).connect(this.ctx.destination)
       await this.ctx.resume()
     } catch {
@@ -77,6 +92,12 @@ export class Sound {
   }
 
   update(d,input){
+    if(this.sand){
+      const gate=mouthOpen(d.x,d.s)
+      const stone=4*gate*(1-gate)*Math.min(1,d.speed/12)
+      this.sand.frequency.setTargetAtTime(270+790*d.storm-195*stone,this.ctx.currentTime,.12)
+      this.roar.gain.setTargetAtTime(.023+d.speed*.0014+d.storm*.45+stone*1.4,this.ctx.currentTime,.09)
+    }
     this.echo?.gain.setTargetAtTime(.1+d.storm*.31,this.ctx.currentTime,.17)
     this.send?.({
       rpm: d.rpm,
