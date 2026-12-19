@@ -17,7 +17,6 @@ npm run assets:setup
 npm run dev -- --host 127.0.0.1 --port 5192 --strictPort
 ```
 
-Open the [comparison gallery](http://127.0.0.1:5192/experiments/refinement/) and select a styled scene or the plain WebGPU viewer. The root page remains the Phase 0 cube. See the [saved gallery](experiments/refinement/Gallery.png) without running Vite. No Blender add-on or AI account is needed for playback.
 
 Read [project context](docs/PROJECT_CONTEXT.md), [environment status](docs/ENVIRONMENT_STATUS.md), [refinement handoff](docs/ENVIRONMENT_REFINEMENT_HANDOFF.md), [collaboration](docs/COLLABORATION.md) and [Codex instructions](AGENTS.md). The tracked Blender files use the suffix `.shared.blend`. Setup verifies them and creates ignored legacy filenames without overwriting local edits. Run `npm run assets:check` for the separate asset checks.
 
