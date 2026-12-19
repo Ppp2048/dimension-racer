@@ -42,7 +42,6 @@ export function atlas(canvas,s,index,focus){
   }
   const markers=stops.slice(0,-1).map(([pos],i)=>{
     const p=frame(pos+38)
-    if(i===4)Object.assign(p,frame(pos+139))
     dot(p,14,i===index?gold:'#183647')
     c.fillStyle=i===index?'#102034':'white'
     c.font='bold 17px Barlow';c.textAlign='center'
@@ -57,7 +56,7 @@ export function atlas(canvas,s,index,focus){
   c.fillStyle='#f8f4ec';c.fillText('Glitched Reality',68,87)
   c.textAlign='right';c.fillStyle=gold;c.fillText('0'+(index+1)+'   '+label,1928,87)
   c.fillStyle='#adc4d7';c.font='500 38px "IBM Plex Mono"'
-  c.fillText('02   /   05    SHARED BYPASS',1928,1250)
+  c.fillText('ONE WAY   /   SINGULARITY',1928,1250)
   c.textAlign='left';c.fillText('N ↑     50 M GRID',68,1250)
   canvas.onclick=e=>{
     const x=(e.offsetX*2000/canvas.clientWidth-1030)/2.33

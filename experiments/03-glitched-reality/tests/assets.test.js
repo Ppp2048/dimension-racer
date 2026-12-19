@@ -16,12 +16,11 @@ test('the compressed Blender kit keeps all named shells and face normals',()=>{
   }
 })
 test('the scanned surfaces keep texture coordinates through optimization',()=>{
-  for(const file of ['landforms','Web']){
+  for(const file of ['landforms']){
     const model=gltf(file)
     let textured=0
     for(const m of model.meshes){
       for(const p of m.primitives){
-        if(file==='Web'&&!model.materials[p.material]?.pbrMetallicRoughness?.baseColorTexture)continue
         textured++
         assert.ok('TEXCOORD_0' in p.attributes,m.name)
       }

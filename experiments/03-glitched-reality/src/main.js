@@ -19,7 +19,7 @@ function write(key,value){
 }
 const prefs={model:0,view:0,muted:false,metric:false,limited:matchMedia('(prefers-reduced-motion: reduce)').matches,...read('preferences',{})}
 let drive,type='Tour',mode='loading',draw,hud,notice=0,times=[],rivals=[],improved=false
-let best=read('best',0),saved=read('drive',0),photo=0,preview=0,dirty=true,time=0,previous=0
+let best=read('direct.best',0),saved=read('direct.drive',0),photo=0,preview=0,dirty=true,time=0,previous=0
 let lastSave=0
 function format(seconds) {
   const ms=Math.round(seconds*1000)
@@ -76,7 +76,7 @@ function launch(event='Tour',s=0){
   lastSave=s
   $('reveal').textContent=''
   setMode('play')
-  if(event!=='Tour')flash(event==='Race'?'Road race · 3 cars':'Time trial · 6 sectors')
+  if(event!=='Tour')flash(event==='Race'?'Rift race · 3 cars':'Time trial · 6 sectors')
 }
 const rank=()=>1+rivals.filter(r=>r.s>drive.s).length
 function render(dt=0,input={}){
@@ -129,7 +129,7 @@ for(const button of document.querySelectorAll('[data-key]')){
 function saveDrive(){
   if(type==='Tour'&&drive?.started&&!drive.finished&&drive.s>5&&drive.s<CAPTURE){
     saved=lastSave=drive.s
-    write('drive',saved)
+    write('direct.drive',saved)
   }
 }
 function pauseOnHide(){if(mode==='play'){saveDrive();show()}}
@@ -152,7 +152,7 @@ function tick(now){
     step(drive,input,dt)
     if(drive.started)raceStep(rivals,dt)
     sound.update(drive,input)
-    if(type==='Trial'&&hits!==drive.hits)flash('Rail strike  +1.5 s')
+    if(type==='Trial'&&hits!==drive.hits)flash('Edge strike  +1.5 s')
     if(type==='Trial'&&drive.s>=splits[times.length]){
       times.push(drive.elapsed)
       flash('Split 0'+times.length+'   '+format(drive.elapsed))
@@ -165,7 +165,18 @@ function tick(now){
     render(dt,input)
     if(drive.finished){
       improved=type==='Trial'&&(!best||drive.elapsed<best)
-      if(improved){best=drive.elapsed;write('best',best)}
+      if(improved){best=drive.elapsed;write('direct.best',best)}
+      if(type==='Tour'&&import.meta.env.VITE_LOST_AGES_URL){
+        const next=new URL(import.meta.env.VITE_LOST_AGES_URL,location.href)
+        next.searchParams.set('car',prefs.model)
+        next.searchParams.set('muted',Number(prefs.muted))
+        next.searchParams.set('limited',Number(prefs.limited))
+        next.searchParams.set('metric',Number(prefs.metric))
+        next.searchParams.set('arrival','rift')
+        setMode('transfer')
+        location.assign(next)
+        return
+      }
       show('finish')
     }
   }else if(dirty)render()

@@ -65,7 +65,8 @@ function advance(d, throttle, brake, steering, skid, dt) {
   const bend = curvature(d.s)
   const push = bend * d.speed ** 2 * (skid ? 0.11 : 0.045)
   const turn = d.steer * Math.min(18, d.speed * 1.6)
-  const acceleration = turn - push - d.lateral * (skid ? 1.2 : 2.8)
+  const field = Math.sign(d.offset)*32*Math.max(0,Math.abs(d.offset)-2.75)**2
+  const acceleration = turn - push - field - d.lateral * (skid ? 1.2 : 2.8)
   const limit = Math.min(9, d.speed * 0.4)
   d.lateral = clamp(d.lateral + acceleration * dt, -limit, limit)
   d.offset += d.lateral * dt
@@ -75,11 +76,11 @@ function advance(d, throttle, brake, steering, skid, dt) {
   d.yaw = damp(d.yaw, yaw, 11, dt)
 
   // Project the rotated footprint onto the cross-section so that even in a
-  // handbrake slide the nose and tail stay inside the rails.
-  const rail = edge(d.yaw,d.s)
-  if (Math.abs(d.offset) >= rail) {
+  // handbrake slide the nose and tail stay inside the current.
+  const limitX = edge(d.yaw,d.s)
+  if (Math.abs(d.offset) >= limitX) {
     const side = Math.sign(d.offset)
-    d.offset = side * rail
+    d.offset = side * limitX
     if (!d.contactOffset && d.speed > 2) {
       d.contactOffset = d.offset
       d.hits++
@@ -91,7 +92,7 @@ function advance(d, throttle, brake, steering, skid, dt) {
       d.lateral = 0
       d.speed *= Math.exp(-0.64 * dt)
     }
-  } else if (d.contactOffset && Math.abs(d.offset - d.contactOffset) > 0.45 && Math.abs(d.offset) < rail - 0.2) {
+  } else if (d.contactOffset && Math.abs(d.offset - d.contactOffset) > 0.45 && Math.abs(d.offset) < limitX - 0.2) {
     d.contactOffset = 0
   }
 

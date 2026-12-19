@@ -27,8 +27,8 @@ export async function fracture(scene,center,kit){
   const path=[]
   for(let s=0;s<ROAD;s+=5)path.push(frame(s))
   // Each fault sheds several sizes of aggregate. Reserve the entire road
-  // network below each fault, including the elevated west-east crossing.
-  const stations=[[91,1],[207,-1],[565,-1],[840,1],[1050,-1],[1430,1],[2130,1],[2335,-1],[2670,-1]]
+  // width below each fault.
+  const stations=[[91,1],[207,-1],[565,-1],[840,1],[1050,-1],[1240,1],[1430,1],[1520,-1]]
   const ledges=new T.InstancedMesh(kit.getObjectByName('mountainside_0').geometry,cliff,stations.length*2)
   const o=new T.Object3D()
   const locations=[]

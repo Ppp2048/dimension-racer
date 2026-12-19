@@ -22,21 +22,22 @@ function leg(label,start,end,junction){
   }
   for(let i=start;;i+=Math.sign(end-start)){
     add(samples[i])
-    if(i===start)stops.push([metres,label])
+    if(i===start){
+      stops.push([metres,label])
+    }
     if(i===end)break
   }
 }
-leg('Refraction',0,409)
-leg('Bypass',1155,1506,[-34,184])
-leg('Overpass',2428,1991,[202,66])
-leg('Vault',837,1154,[-219,46])
-leg('Echo',1155,1506,[-34,184])
+leg('Refraction',27,409)
+leg('East rim',1155,1506,[-34,184])
 leg('Shear',1507,1990,[202,66])
 leg('The Drop',410,836,[0,-198])
 export const ROAD=metres
 export const LENGTH=ROAD+158
 export const CAPTURE=ROAD-98
-export const splits=[...stops.slice(1,4),...stops.slice(5)].map(([s])=>s).concat(LENGTH)
+stops.push([195,'Fault line'],[stops[2][0]+248,'Caldera'])
+stops.sort((a,b)=>a[0]-b[0])
+export const splits=stops.slice(1).map(([s])=>s).concat(LENGTH)
 stops.push([ROAD-230,'Event horizon'],[LENGTH,'Singularity'])
 export const halfWidth=()=>5.65
 export const ramp=(v,a,b)=>Math.min(1,Math.max(0,(v-a)/(b-a)))

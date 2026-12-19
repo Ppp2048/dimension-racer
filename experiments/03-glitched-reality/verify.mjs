@@ -50,7 +50,7 @@ try{
       await page.click('#route')
       await page.hover('#point4')
       await snap('map')
-      await page.click('#point7')
+      await page.click('#point6')
       await page.keyboard.down('w')
       await page.waitForFunction(()=>document.querySelector('#reveal').textContent.includes('capture'))
       await page.keyboard.up('w')

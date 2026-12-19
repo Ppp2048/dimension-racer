@@ -1,3 +1,4 @@
+import {caldera} from './caldera.js'
 import * as T from 'three'
 import {frame,ROAD} from './course.js'
 
@@ -7,6 +8,7 @@ export async function rift(scene,kit,u){
   const [rock,normal]=await Promise.all(['marble_cliff_01_diffuse_1k.jpg','marble_cliff_01_normal_1k.png'].map(file=>new T.TextureLoader().loadAsync('./'+file)))
   rock.colorSpace=T.SRGBColorSpace
   for(const t of [rock,normal]){t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4}
+  caldera(scene,u,rock,normal)
   const material=new T.ShaderMaterial({
     uniforms:{...u,rock:{value:rock},grain:{value:normal}},side:T.DoubleSide,
     vertexShader:`
@@ -57,23 +59,28 @@ export async function rift(scene,kit,u){
         vec3 a=normalize(cross(dFdx(wp),dFdy(wp)));
         vec3 w=pow(abs(n),vec3(4.));
         w/=max(.0001,w.x+w.y+w.z);
-        vec3 grainN=tri(grain,p*.137,w)-.5;
+        vec2 gx=texture2D(grain,p.zy*.093).xy-.5;
+        vec2 gy=texture2D(grain,p.xz*.093).xy-.5;
+        vec2 gz=texture2D(grain,p.xy*.093).xy-.5;
+        vec3 grainN=vec3(0.,gx.y,gx.x)*w.x+vec3(gy.x,0.,gy.y)*w.y+vec3(gz,0.)*w.z;
         vec3 N=normalize(a+grainN*.79);
-        vec3 stone=tri(rock,p*.108,w);
+        vec3 stone=tri(rock,p*.093,w)*(.38+tri(rock,p*.024,w)*.97);
+        float strata=texture2D(field,vec2(p.x+p.z,p.y*5.+p.x)*.014).r;
+        stone*=.6+.73*strata;
         float mineral=texture2D(field,vec2(p.x+p.z,p.y)*.013).r;
         vec3 albedo=stone*(.41+.8*mineral)*vec3(.8,.72,.69);
         vec3 reflected=reflect(ray,N);
         float sheen=pow(1.-abs(dot(N,ray)),4.);
         float key=max(0.,dot(N,sunDir));
         float glow=pow(max(0.,dot(reflected,sunDir)),21.);
-        vec3 spec=vec3(.12,.2,.29)*sheen+vec3(1.,.55,.21)*glow*.19;
+        vec3 spec=vec3(.068,.11,.17)*sheen+vec3(1.,.55,.21)*glow*.19;
         if(code>.5){
           vec3 metal=tri(steel,p*.41,w);
           albedo=code>1.5?vec3(.69,.34,.083)*metal:vec3(.11,.092,.078)*metal;
           spec*=3.3;
         }
         vec3 sky=vec3(.133,.21,.36)*(.78+.37*N.y);
-        vec3 sun=vec3(3.3,1.71,.75)*key*(1.-dusk*.94);
+        vec3 sun=vec3(2.85,1.55,.81)*key*(1.-dusk*.94);
         vec3 col=albedo*(sky+sun)+spec;
         float hot=pow(max(0.,dot(N,normalize(well-wp))),2.);
         col+=vec3(1.8,.47,.085)*(heat*.53+hot*dusk*.45)*mineral;
@@ -101,24 +108,24 @@ export async function rift(scene,kit,u){
     dummy.updateMatrix()
     add('Stratum'+Math.floor(6*rnd()),dummy.matrix,0,rnd())
   }
-  for(let i=0;i<242;i++){
+  for(let i=0;i<171;i++){
     const x=rnd()*1030-515,z=rnd()*1010-505
     const gap=Math.min(...path.map(p=>Math.hypot(p.x-x,p.z-z)))
-    if(gap<47||Math.hypot(x,z)>565)continue
+    if(gap<56||Math.hypot(x,z)>565)continue
     const size=Math.min((gap-19)*.032,.63+3.2*rnd()**2)
     const h=size*(.6+1.9*rnd())
     const clearing=z<140&&Math.abs(x+45)<103
     const y=clearing?-73:-39+(rnd()**2)*97
     crust(x,y,z,size,h,(rnd()-.5)*.78)
-    if(i%4===0)crust(x+8,y+42+h*16,z,size*.42,h*.49,2.4)
+    if(i%9===0)crust(x+8,y+42+h*16,z,size*.42,h*.49,2.4)
   }
-  for(let i=0;i<570;i++){
+  for(let i=0;i<380;i++){
     const x=rnd()*850-425,z=rnd()*850-425
     const size=.036+rnd()**4*.52
     crust(x,34+rnd()**2*168,z,size,size*(.4+rnd()),rnd()*5)
   }
   // Dismembered rings twist around former celestial crossings.
-  for(const [s,lateral,height,radius] of [[158,10,22,1.23],[758,52,56,2.46],[1178,-31,38,1.65],[2160,4,27,1.46],[2710,56,62,2.1]]){
+  for(const [s,lateral,height,radius] of [[158,10,22,1.23],[738,52,56,2.46],[1080,-31,38,1.65],[1520,56,62,2.1]]){
     const p=frame(s,lateral)
     const hub=new T.Object3D()
     hub.position.set(p.x,p.y+height,p.z)
