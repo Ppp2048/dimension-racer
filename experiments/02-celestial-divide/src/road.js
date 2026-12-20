@@ -1,9 +1,11 @@
+import { STEEL_START } from './finale.js'
+import { guardRail } from './guard-rail.js'
 import * as T from 'three'
 import { Reflector } from 'three/addons/objects/Reflector.js'
 import { LENGTH, HALF_WIDTH, frame } from './route.js'
 import { buildBalustrade } from './balustrade.js'
 
-function pavement(textures, mirror, enabled, scan) {
+function pavement(textures, mirror, enabled, scan, tour) {
   const material = new T.MeshStandardMaterial({
     map: textures.road,
     normalMap: textures['road-n'],
@@ -16,15 +18,17 @@ function pavement(textures, mirror, enabled, scan) {
   })
   material.onBeforeCompile = shader => {
     const u = mirror.material.uniforms
+    shader.uniforms.lastSpan=tour
     shader.uniforms.stoneColor={value:scan.map}
     shader.uniforms.stoneRelief={value:scan.normalMap}
     shader.uniforms.stoneWear={value:scan.roughnessMap}
-    shader.fragmentShader = 'uniform sampler2D stoneColor, stoneRelief, stoneWear;\n'+shader.fragmentShader
+    shader.fragmentShader = 'uniform float lastSpan; uniform sampler2D stoneColor, stoneRelief, stoneWear;\n'+shader.fragmentShader
       .replace('#include <map_fragment>', `
         #include <map_fragment>
         vec2 paving=vMapUv*vec2(2.57,3.09);
         vec3 detail=texture2D(stoneColor,paving).rgb;
         vec2 wear=texture2D(stoneWear,paving).rg;
+        float steel=lastSpan*smoothstep(${STEEL_START-6}.,${STEEL_START+6}.,(vMapUv.y-.5)*12.);
         float gold=texture2D(metalnessMap,vMapUv).b;
         float bank=abs(vMapUv.x-.5)*12.;
         float edge=smoothstep(4.7,6.,bank);
@@ -32,13 +36,23 @@ function pavement(textures, mirror, enabled, scan) {
         float tyres=(1.-smoothstep(.06,.40,track))*(.08+.05*sin(vMapUv.y*2.41));
         float patina=clamp(detail.g*2.84,.13,1.31)*wear.x;
         diffuseColor.rgb*=mix(vec3(.97,.99,1.04)*patina*(.94-.36*edge-tyres),vec3(1.),gold);
+        float line=1.-smoothstep(.075,.098,bank);
+        float edgeLine=1.-smoothstep(.052,.067,abs(bank-5.45));
+        float ribs=detail.g;
+        vec3 tarmac=vec3(.052,.068,.078)*(.73+.36*ribs-.4*tyres);
+        tarmac+=vec3(.32,.34,.32)*(.62+.39*ribs)*(line+edgeLine);
+        diffuseColor.rgb=mix(diffuseColor.rgb,tarmac,steel);
+      `).replace('#include <metalnessmap_fragment>', `
+        #include <metalnessmap_fragment>
+        metalnessFactor=mix(metalnessFactor,.14,steel);
       `).replace('#include <roughnessmap_fragment>', `
         #include <roughnessmap_fragment>
         roughnessFactor=clamp(roughnessFactor+.043+(.2*(wear.y-.55)+.07*edge-tyres*.45)*(1.-gold),.24,.85);
+        roughnessFactor=mix(roughnessFactor,.265+.08*wear.y,steel);
       `).replace('#include <normal_fragment_maps>', `
         #include <normal_fragment_maps>
         vec2 micro=texture2D(stoneRelief,paving).rg*2.-1.;
-        normal=normalize(normal+tbn*vec3(micro*.5*(1.-gold),0.));
+        normal=normalize(mix(normal+tbn*vec3(micro*.5*(1.-gold),0.),nonPerturbedNormal+tbn*vec3(micro*.074,0.),steel));
       `)
     shader.uniforms.reflectionMatrix = u.textureMatrix
     shader.uniforms.pavement = u.tDiffuse
@@ -59,6 +73,11 @@ function pavement(textures, mirror, enabled, scan) {
         // retain the highlights while diffuse stone catches a soft streak.
         float rain=smoothstep(2804.,2866.,(vMapUv.y-.5)*12.);
         vec3 wet=textureLod(pavement,uvRoad,rain*(1.1+roughnessFactor*3.65)).rgb;
+        light=mix(light,.12+.32*fresnel,steel);
+        // The last span lies beneath the storm front. Attenuate the
+        // static daytime probe before adding the moving wet reflection.
+        outgoingLight/=1.+steel*max(.0,dot(outgoingLight,vec3(.85,1.12,.68)));
+        outgoingLight+=steel*vec3(.032,.043,.053)*(.64+.36*wear.x);
         outgoingLight = mix(outgoingLight,wet,light*reflectivityScale);
         float joint=1.-smoothstep(.015,.19,6.-bank);
         float plinth=exp(-abs((vMapUv.y-.5)*12.-2958.)*.54)*smoothstep(4.25,6.,bank);
@@ -71,7 +90,7 @@ function pavement(textures, mirror, enabled, scan) {
 
 // Profiles share the exact course samples used by the steering model. Paired
 // vertices let the hard edges of each moulding retain their own normals.
-function extrusion(scene, material, profiles, deck = false) {
+function extrusion(scene, material, profiles, deck = false, parapet = false) {
   const positions = [], colors = [], uvs = [], indices = []
   const first = -36, last = LENGTH+120
   const spacing = deck ? 1 : 2
@@ -101,9 +120,9 @@ function extrusion(scene, material, profiles, deck = false) {
   mesh.receiveShadow = true
   mesh.castShadow = !deck
   scene.add(mesh)
-  return s => {
+  return (s,tour) => {
     const start = Math.max(first, Math.floor(s/spacing)*spacing-36)
-    const end = Math.min(last, Math.ceil(s/spacing)*spacing+500)
+    const end = Math.max(start,Math.min(tour&&parapet?STEEL_START:last, Math.ceil(s/spacing)*spacing+500))
     geo.setDrawRange((start-first)*stride*3/spacing,(end-start)*stride*3/spacing)
   }
 }
@@ -119,7 +138,8 @@ export function layRoad(scene, textures, world, scan) {
   reflected.minFilter=T.LinearMipmapLinearFilter
   const reflect = {value:1}
   const inverse = new T.Matrix4()
-  const marble = pavement(textures, mirror, reflect, scan)
+  const tour={value:0}
+  const marble = pavement(textures, mirror, reflect, scan, tour)
   const edges = new T.MeshStandardMaterial({
     map: textures.road, vertexColors:true, roughness:.48, envMapIntensity:.52
   })
@@ -127,7 +147,7 @@ export function layRoad(scene, textures, world, scan) {
     color:0xe9b968, metalness:.78, roughness:.32, vertexColors:true
   })
 
-  const stone = [], gilt = []
+  const stone = [], gilt = [], cap=[], trim=[]
   for (const side of [-1,1]) {
     function course(target, path, shade=1) {
       for (let i=1; i<path.length; i++) {
@@ -141,19 +161,23 @@ export function layRoad(scene, textures, world, scan) {
     course(stone,[[6.71,0],[6.93,-.02],[6.93,-.28],[6.78,-.37],[6.78,-1.26],[6.66,-1.36],[6.66,-1.65]],.82)
     course(gilt,[[6.163,.038],[6.163,.068]])
     course(gilt,[[6.79,-1.18],[6.79,-1.045]])
-    course(stone,[[6.61,.91],[6.27,.91],[6.26,.96],[6.22,.98],[6.22,1.07],[6.25,1.09],[6.63,1.09],[6.66,1.07],[6.66,.98],[6.61,.91]])
-    course(gilt,[[6.215,1.004],[6.215,1.025]])
+    course(cap,[[6.61,.91],[6.27,.91],[6.26,.96],[6.22,.98],[6.22,1.07],[6.25,1.09],[6.63,1.09],[6.66,1.07],[6.66,.98],[6.61,.91]])
+    course(trim,[[6.215,1.004],[6.215,1.025]])
   }
   const update = [
     extrusion(deck,marble,[[[-HALF_WIDTH,0],[HALF_WIDTH,0]]],true),
     extrusion(scene,edges,stone),
     extrusion(scene,gold,gilt),
+    extrusion(scene,edges,cap,false,true),
+    extrusion(scene,gold,trim,false,true),
+    guardRail(scene),
     buildBalustrade(scene,textures.road)
   ]
   for (const refresh of update) refresh(0)
 
-  return (renderer,camera,point,enable) => {
-    for (const refresh of update) refresh(point.s ?? 0)
+  return (renderer,camera,point,enable,isTour) => {
+    tour.value=Number(!!isTour)
+    for (const refresh of update) refresh(point.s ?? 0,isTour)
     reflect.value = enable ? 1 : 0
     if (!enable) return
     mirror.position.set(point.x,point.y,point.z)

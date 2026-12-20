@@ -88,6 +88,7 @@ export async function thresholds(scene,textures) {
       if(ring.s===LENGTH){
         ring.group.scale.setScalar(tour?GATE_RADIUS:16)
         ring.group.position.y=frame(LENGTH).y+(tour?GATE_HEIGHT:4.4)
+        ring.satellites.visible=ring.outer.visible=!tour
       }
       const charge=1-T.MathUtils.smoothstep(dist,2,58)
       const fade=1-T.MathUtils.smoothstep(dist,140,420)
@@ -97,7 +98,7 @@ export async function thresholds(scene,textures) {
       // fine moving caustic on the metal lip.
       ring.uniforms.opacity.value=fade*(ring.s===LENGTH?.26:1)
       ring.stars.rotation.z=t*.105
-      ring.stars.material.opacity=fade*(.33+.65*charge)
+      ring.stars.material.opacity=tour&&ring.s===LENGTH?0:fade*(.33+.65*charge)
       ring.outer.rotation.z=.035*Math.sin(t*.65)+charge*.19
       ring.satellites.rotation.z=ring.outer.rotation.z
     }

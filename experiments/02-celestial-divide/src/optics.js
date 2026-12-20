@@ -1,15 +1,17 @@
+import {matchLight,projection} from './match-light.js'
 import * as T from 'three'
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js'
 
 // Shade the road and bodywork in linear HDR before applying a single display
 // transform. Filtered levels stand in for the wide and narrow lens scatter.
-export function optics(renderer,scene,camera) {
+export function optics(renderer,scene,camera,video) {
   const hdr=renderer.extensions.has('EXT_color_buffer_float')
   if(!hdr) return ()=>renderer.render(scene,camera)
+  const match=matchLight(video)
   const size=new T.Vector2()
-  const target=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,samples:matchMedia('(pointer:coarse)').matches?2:4,
+  const target=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthTexture:new T.DepthTexture(1,1),samples:matchMedia('(pointer:coarse)').matches?2:4,
     generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter})
-  const uniforms={storm:{value:0},blast:{value:0},plate:{value:target.texture},speed:{value:0},gate:{value:0},aspect:{value:1}}
+  const uniforms={...match.uniforms,sceneDepth:{value:target.depthTexture},storm:{value:0},blast:{value:0},plate:{value:target.texture},speed:{value:0},gate:{value:0},aspect:{value:1}}
   const quad=new FullScreenQuad(new T.ShaderMaterial({
     uniforms,depthTest:false,depthWrite:false,
     vertexShader:`varying vec2 loc;
@@ -18,12 +20,17 @@ export function optics(renderer,scene,camera) {
       uniform sampler2D plate;
       uniform float speed,gate,aspect,blast,storm;
       varying vec2 loc;
+      ${projection}
       vec3 field(vec2 uv,float level){return textureLod(plate,uv,level).rgb;}
       void main(){
         vec2 ray=loc-vec2(.5,.56);
         float edge=smoothstep(.23,.62,length(ray));
         float mask=smoothstep(.22,.34,abs(ray.x)*aspect)+smoothstep(.36,.47,abs(ray.y));
         float blur=edge*min(mask,1.)*(speed*.029+gate*.063);
+        // Radial shutter blur on the road only, behind the near vehicle.
+        if(storm>0.){
+          blur+=smoothstep(.966,.983,texture(sceneDepth,loc).r)*storm*speed*.23*smoothstep(.35,.64,abs(ray.x)*aspect)*(1.-smoothstep(.39,.53,loc.y));
+        }
         // Heat refraction at the expanding pressure front. The impact
         // envelope is monotonic and only present when full effects are on.
         vec2 uv=loc;
@@ -38,9 +45,9 @@ export function optics(renderer,scene,camera) {
           float streak=exp(-abs(centre.y)*162.-abs(centre.x)*4.8);
           flare=vec3(.47,.74,1.)*(blast*(.086+1.19*fill+.85*streak)*exp(-age*7.)+.15*shock);
         }
-        vec3 c=field(uv,0.);
+        vec3 c=field(uv,storm*.67);
         if(blur>.0002){
-          for(int i=1;i<=5;i++) c+=field(uv-ray*blur*(float(i)/5.),.15);
+          for(int i=1;i<=5;i++) c+=field(uv-ray*blur*(float(i)/5.),.15+storm*.7);
           c/=6.;
         }
         vec3 near=field(uv,3.5), far=field(uv,5.7);
@@ -70,11 +77,21 @@ export function optics(renderer,scene,camera) {
           // Amber light spilling out of the near-white portal core.
           float amber=smoothstep(.21,.44,rgb.r-rgb.b)*smoothstep(.47,.95,rgb.g);
           slate+=vec3(.19,.048,-.12)*amber;
-          gl_FragColor.rgb=mix(rgb,slate,storm);
+          vec3 exposed=matchLight(slate,loc);
+          // Feather depth discontinuities against the resolved MSAA colour.
+          vec2 texel=1./vec2(textureSize(sceneDepth,0));
+          float d=texture(sceneDepth,loc).x;
+          vec4 dt=vec4(texture(sceneDepth,loc+vec2(texel.x,0.)).x,
+                       texture(sceneDepth,loc-vec2(texel.x,0.)).x,
+                       texture(sceneDepth,loc+vec2(0.,texel.y)).x,
+                       texture(sceneDepth,loc-vec2(0.,texel.y)).x);
+          float edgeWeight=dot(smoothstep(vec4(.001),vec4(.009),abs(dt-d)),vec4(.26));
+          vec3 filtered=mix(exposed,slate,min(.84,edgeWeight));
+          gl_FragColor.rgb=mix(rgb,filtered,storm);
         }
       }`
   }))
-  return (speed,gate,blast,storm)=>{
+  return (speed,gate,blast,storm,car,coat)=>{
     uniforms.storm.value=storm
     uniforms.blast.value=blast
     renderer.getDrawingBufferSize(size)
@@ -85,6 +102,7 @@ export function optics(renderer,scene,camera) {
     renderer.setRenderTarget(target)
     renderer.render(scene,camera)
     renderer.setRenderTarget(null)
+    if(storm)match.update(camera,car,coat)
     quad.render(renderer)
   }
 }

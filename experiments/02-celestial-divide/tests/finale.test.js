@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
-import {approach,fallback,complete,START,LEAD,CUT,CRASH,PORTAL,THROW} from '../src/finale.js'
+import {approach,fallback,complete,START,MATCH_POINT,LEAD,CUT,CRASH,PORTAL,THROW} from '../src/finale.js'
 import {createDrive} from '../src/drive.js'
 import {LENGTH} from '../src/course.js'
 
@@ -22,6 +22,8 @@ test('Tour holds one pose during playback and hands forward velocity to the land
       assert.ok(d.s>=before&&d.s<LENGTH)
       assert.ok(d.elapsed<=LEAD+.0001)
     }
+    assert.ok(Math.abs(d.s-MATCH_POINT)<1e-6)
+    assert.ok(Math.abs(d.speed-34)<1e-6)
     assert.equal(Math.abs(d.offset),0)
     assert.equal(Math.abs(d.yaw),0)
     const pose=structuredClone(d)

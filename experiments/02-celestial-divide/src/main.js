@@ -239,7 +239,7 @@ async function boot(){
   DefaultLoadingManager.onProgress=(_,done)=>{bar.value=Math.min(93,4+done*1.32)}
   await document.fonts.ready
   hud=instruments()
-  const [world]=await Promise.all([createWorld(game),loadAtlas()])
+  const [world]=await Promise.all([createWorld(game,$('film')),loadAtlas()])
   draw=world
   $('loadMessage').textContent='Starting at Celestial Divide'
   bar.value=100

@@ -4,7 +4,8 @@ import {LENGTH} from './course.js'
 // take over at the end of the short, speed-normalised chase move.
 export const START=LENGTH-158, LEAD=1.56
 // Match the centreline, framing and horizon of the supplied 848 x 480 plate.
-export const FILM_ASPECT=848/480, GATE_RADIUS=8.65, GATE_HEIGHT=8.25, DISSOLVE=.30
+export const STEEL_START=2772, MATCH_POINT=LENGTH-94
+export const FILM_ASPECT=848/480, GATE_RADIUS=7.38, GATE_HEIGHT=10.12, DISSOLVE=.22
 export const THROW=23, CRASH=30.66, PORTAL=35, CUT=36.86
 export const ramp=(x,a,b)=>{
   const t=Math.max(0,Math.min(1,(x-a)/(b-a)))
@@ -17,8 +18,12 @@ export function approach(d,dt){
   dt=Math.min(dt,LEAD-shot.time)
   const t=shot.time+=dt
   const fade=1-ramp(t,0,LEAD)
-  d.s=shot.s+shot.speed*t+(34-shot.speed)*t*t/(2*LEAD)
-  d.speed=shot.speed+(34-shot.speed)*t/LEAD
+  // Cubic Hermite along the course. Respect the last playable velocity
+  // and land the shot on the same mark at 34 m/s for every entry speed.
+  const correction=MATCH_POINT-shot.s-(shot.speed+34)*LEAD*.5
+  const u=t/LEAD
+  d.s=shot.s+shot.speed*t+(34-shot.speed)*t*t/(2*LEAD)+correction*(1-fade)
+  d.speed=shot.speed+(34-shot.speed)*u+correction*6*u*(1-u)/LEAD
   d.offset=shot.offset*fade
   d.yaw=shot.yaw*fade
   d.steer=shot.steer*fade

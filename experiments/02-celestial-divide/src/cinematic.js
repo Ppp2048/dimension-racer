@@ -97,7 +97,7 @@ export function cinematic(video,sound,linked){
     if(linked&&t>36&&!muted&&!silent)sound.trail()
     const tail=linked ? 1-ramp(t,36.54,CUT) : 1-ramp(t,42.27,43)
     if(!sound.film)video.volume=fade*tail
-    sound.mix(fade,tail)
+    sound.mix(ramp(t,0,.35),tail)
     // Only the opening dissolve needs a live background.
     return fade>=1
   }

@@ -1,4 +1,4 @@
-import {LEAD,ramp,FILM_ASPECT} from './finale.js'
+import {LEAD,ramp,FILM_ASPECT,START} from './finale.js'
 import {stageFinale} from './storm.js'
 import * as T from 'three'
 import { loadCar, bodyReflections } from './car.js'
@@ -44,7 +44,7 @@ function driftingAsh(scene) {
   }
 }
 
-export async function createWorld(canvas) {
+export async function createWorld(canvas,video) {
   const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})
   renderer.toneMapping=T.ACESFilmicToneMapping
   renderer.toneMappingExposure=1.05
@@ -74,6 +74,7 @@ export async function createWorld(canvas) {
     root.visible=false
     scene.add(root)
   })
+  const stormLight=new T.Color(0xb4d0dc)
   const sun = new T.DirectionalLight(0xffe3be,3.45)
   sun.castShadow=true
   Object.assign(sun.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:1,far:108})
@@ -110,7 +111,7 @@ export async function createWorld(canvas) {
   const polish=bodyReflections(renderer,scene,fleet)
   atmosphere(scene)
   const storm=stageFinale(scene,weather.field)
-  const finish=optics(renderer,scene,camera)
+  const finish=optics(renderer,scene,camera,video)
   const target=new T.Vector3()
   const place=(s,x,y=0)=>{
     const p=frame(s,x)
@@ -143,7 +144,9 @@ export async function createWorld(canvas) {
     })
     const brake=Boolean(input.brake||input.handbrake)
     brakeGlow.intensity=brake?1.06:.17
-    const tempest=drive.finale&&options.mode==='play'?ramp(drive.finale.time,0,LEAD):0
+    const framing=drive.finale&&options.mode==='play'?ramp(drive.finale.time,0,LEAD):0
+    const weatherFront=options.tour&&options.mode==='play'?ramp(s,START-212,START):0
+    const tempest=.74*weatherFront+.26*framing
     car.update(speed,steer,brake,dt,tempest)
     scene.environmentIntensity=.75-.66*tempest
     weather.update(time,tempest)
@@ -158,7 +161,7 @@ export async function createWorld(canvas) {
       shadow.updateProjectionMatrix()
     }
     sun.target.position.copy(car.root.position)
-    sun.color.set(0xffd096)
+    sun.color.set(0xffd096).lerp(stormLight,tempest)
     sun.position.copy(sun.target.position).add(new T.Vector3(23,19,-43))
     const portrait=camera.aspect<1
     if(options.mode&&options.mode!=='play'){
@@ -183,16 +186,16 @@ export async function createWorld(canvas) {
       }
       camera.position.x+=shake
     }
-    const flash=storm(drive,options,camera,target,car.root,sun,fill)
+    const flash=storm(drive,options,camera,target,car.root,sun,fill,tempest)
     // Ease into the video's contain-fit matte, including on wide phones.
-    const trimX=50*tempest*Math.max(0,1-FILM_ASPECT/camera.aspect)
-    const trimY=50*tempest*Math.max(0,1-camera.aspect/FILM_ASPECT)
-    if(tempest||canvas.style.clipPath)canvas.style.clipPath=tempest?'inset('+trimY+'% '+trimX+'%)':''
+    const trimX=50*framing*Math.max(0,1-FILM_ASPECT/camera.aspect)
+    const trimY=50*framing*Math.max(0,1-camera.aspect/FILM_ASPECT)
+    if(framing||canvas.style.clipPath)canvas.style.clipPath=framing?'inset('+trimY+'% '+trimX+'%)':''
     camera.lookAt(target)
     camera.rotateZ(options.limited||options.mode!=='play'?0:-drive.steer*speed*.00032)
     camera.updateProjectionMatrix()
-    reflect(renderer,camera,{...p,s},true)
+    reflect(renderer,camera,{...p,s},true,options.tour)
     polish(car,s,offset)
-    finish(options.limited||options.mode&&options.mode!=='play'?0:speed,crossing,flash,tempest)
+    finish(options.limited||options.mode&&options.mode!=='play'?0:speed,crossing,flash,tempest,car.root,model===0?framing:0)
   }
 }

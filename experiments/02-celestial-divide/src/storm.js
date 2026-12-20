@@ -15,41 +15,24 @@ export function stageFinale(scene,field){
   const mist=squall(group,field,gate)
   const burst=collision(group)
   const light=new T.PointLight(0xaadfff,0,49)
-  // Recessed approach lights echo the wet rails in the film. These are
-  // real light strips in the reflected deck pass, with a single draw call.
-  const strip=new T.MeshBasicMaterial({color:new T.Color(3.3,2.42,1.65),transparent:true})
-  const lamps=new T.InstancedMesh(new T.BoxGeometry(.09,.062,1.85),strip,72)
-  const marker=new T.Object3D()
-  let i=0
-  for(let s=LENGTH-178;s<LENGTH;s+=5)for(const side of [-1,1]){
-    const p=frame(s,side*5.99)
-    marker.position.set(p.x,p.y+.22,p.z)
-    marker.rotation.set(p.pitch,-p.h,0,'YXZ')
-    marker.updateMatrix()
-    lamps.setMatrixAt(i++,marker.matrix)
-  }
-  group.add(lamps)
   group.visible=false
   scene.add(group,light)
-  return (d,options,camera,target,car,sun,fill)=>{
+  return (d,options,camera,target,car,sun,fill,tempest)=>{
     const shot=d.finale
     group.visible=!!shot&&options.mode==='play'
-    sun.intensity=3.85
-    fill.intensity=.56
+    sun.intensity=3.85-3.75*tempest
+    fill.intensity=.56-.48*tempest
     light.intensity=0
     if(!group.visible)return 0
     const t=shot.time,reveal=ramp(t,0,LEAD)
     core.material.uniforms.open.value=ramp(t,0,.62)
-    strip.opacity=reveal
     const exit=shot.exit||0
     const age=exit-.48,limited=options.limited
     const burn=age<0||shot.struck||limited?0:Math.exp(-age*9.8)
     core.material.uniforms.clock.value=6.5+t+exit
     mist(t,1,core.position,0)
-    sun.intensity-=3.75*reveal
-    fill.intensity-=.48*reveal
     const back=ramp(exit,0,.46)
-    const distance=4.08+back*5.28+.36*(shot.overlap||0)
+    const distance=4.055+back*5.28+.36*(shot.overlap||0)
     const chase=frame(d.s-distance)
     const lift=limited||shot.struck?0:Math.sin(Math.PI*ramp(age,0,1.5))
     car.position.y+=lift*1.65
@@ -59,7 +42,7 @@ export function stageFinale(scene,field){
     const shotPos=V(chase.x,chase.y+1.01+back*2.1+lift,chase.z)
     camera.position.lerp(shotPos,reveal)
     if(fromBonnet)camera.position.y+=1.55*Math.sin(Math.PI*reveal)
-    target.lerp(V(car.position.x,car.position.y+1.19+back*.38,car.position.z-3.7),reveal)
+    target.lerp(V(car.position.x,car.position.y+1.145+back*.38,car.position.z-3.7),reveal)
     const vfov=(46+back*15)*Math.PI/180
     const fitted=2*Math.atan(Math.tan(vfov/2)*Math.max(1,FILM_ASPECT/camera.aspect))
     camera.fov=T.MathUtils.lerp(camera.fov,T.MathUtils.radToDeg(fitted),reveal)

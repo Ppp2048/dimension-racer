@@ -1,3 +1,4 @@
+import {STEEL_START} from './finale.js'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { frame, LENGTH } from './route.js'
@@ -228,11 +229,12 @@ export function buildBalustrade(scene, marble) {
     mesh.receiveShadow = true
     mesh.frustumCulled = false
     scene.add(mesh)
-    transforms.push(s => {
+    transforms.push((s,tour) => {
       let count = 0
       for (const placement of placements) {
         if (placement.s < s+from) continue
         if (placement.s >= s+to) break
+        if(tour&&placement.s>=STEEL_START&&placements!==vaults&&placements!==feet)break
         mesh.setMatrixAt(count++, placement.matrix)
       }
       mesh.count = count
@@ -250,11 +252,12 @@ export function buildBalustrade(scene, marble) {
   instances(jewel(),ice,lights,-24,280)
   instances(assemble(arcade),stone,vaults,-72,560)
   instances(assemble(pier),stone,feet,-72,560)
-  let previous
-  return s => {
+  let previous,wasTour
+  return (s,tour) => {
     const cell = Math.floor(s/8)*8
-    if (cell === previous) return
-    for (const refresh of transforms) refresh(cell)
+    if (cell === previous&&tour===wasTour) return
+    wasTour=tour
+    for (const refresh of transforms) refresh(cell,tour)
     previous = cell
   }
 }
