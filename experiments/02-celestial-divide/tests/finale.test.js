@@ -1,32 +1,43 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {direct,START,HIT,RELEASE,END} from '../src/finale.js'
+import {readFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+import {approach,fallback,complete,START,LEAD,CUT,CRASH,PORTAL,THROW} from '../src/finale.js'
 import {createDrive} from '../src/drive.js'
 import {LENGTH} from '../src/course.js'
-import {createZeus} from '../src/zeus.js'
-import {Vector3} from 'three'
 
-test('gate capture keeps forward momentum, recentres and finishes once after the strike',()=>{
-  assert.ok(RELEASE<HIT&&HIT<END)
-  for(const hz of [5,30,60,120])for(const speed of [2,44,83]){
-    const d={...createDrive(),started:true,s:START+1,offset:-4,speed}
-    for(let i=0;i<8*hz&&!d.finished;i++){
-      const before=d.s
-      direct(d,1/hz)
-      assert.ok(d.s>before&&d.s<=LENGTH)
-      assert.ok(d.speed>0&&d.speed<84)
-      assert.ok(Math.abs(d.offset)<=4)
-      if(d.finale.time>=RELEASE)assert.equal(Math.abs(d.offset),0)
-      assert.equal(d.finished,d.finale.time===END)
-    }
-    assert.equal(d.s,LENGTH)
-  }
+test('the supplied Last Gate master and its editorial cues stay together',()=>{
+  const clip=readFileSync(new URL('../public/last-gate.mp4',import.meta.url))
+  assert.equal(createHash('sha256').update(clip).digest('hex'),'0d480011d7abf16e9f18ba153b64eb1987faf987edb9af4b2b572f799d6a5e1a')
+  assert.ok(THROW<CRASH&&CRASH<PORTAL&&PORTAL<CUT&&CUT<37)
 })
-test('palm draws behind the shoulders and releases forward',async()=>{
-  const {hand,pose}=await createZeus()
-  const position=(u,v)=>{pose(u,v);return hand.getWorldPosition(new Vector3())}
-  const ready=position(0,0),brace=position(1,0),release=position(1,.61)
-  assert.ok(brace.z<ready.z&&brace.y>ready.y)
-  assert.ok(release.z>ready.z&&release.z>brace.z+.35)
-  assert.ok(ready.distanceTo(position(0,0))<.0001)
+
+test('Tour holds one pose during playback and hands forward velocity to the landing',()=>{
+  assert.equal(START,LENGTH-158)
+  for(const hz of [5,30,60,120])for(const speed of [0,2,43,83]){
+    const d={...createDrive(),s:START+4,started:true,speed,offset:-4,yaw:.37,steer:-1}
+    while(d.finale?.phase!=='clip'){
+      const before=d.s
+      approach(d,1/hz)
+      assert.ok(d.s>=before&&d.s<LENGTH)
+      assert.ok(d.elapsed<=LEAD+.0001)
+    }
+    assert.equal(Math.abs(d.offset),0)
+    assert.equal(Math.abs(d.yaw),0)
+    const pose=structuredClone(d)
+    approach(d,43)
+    assert.deepEqual(d,pose)
+    complete(d)
+    assert.ok(d.finished&&d.speed>0&&d.s===LENGTH)
+    for(const struck of [false,true]){
+      const fail=structuredClone(pose)
+      Object.assign(fail.finale,{phase:'fallback',struck,exit:0})
+      for(let i=0;i<hz*3&&!fail.finished;i++){
+        const before=fail.s
+        fallback(fail,1/hz)
+        assert.ok(fail.s>=before&&fail.s<=LENGTH)
+      }
+      assert.ok(fail.finished&&fail.s===LENGTH)
+    }
+  }
 })

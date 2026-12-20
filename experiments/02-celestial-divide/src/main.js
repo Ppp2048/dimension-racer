@@ -1,4 +1,5 @@
-import {START,direct} from './finale.js'
+import {cinematic} from './cinematic.js'
+import {START,approach,fallback} from './finale.js'
 import {waiting,arrive,unavailable,carryThrottle} from './arrival.js'
 import {crossingFrame} from './crossing-frame.js'
 import { DefaultLoadingManager } from 'three'
@@ -15,6 +16,7 @@ const $=id=>document.getElementById(id)
 const game=$('game'),panel=$('panel'),sound=new Sound()
 const keys=new Set(),fingers=new Map()
 const crossing=crossingFrame(import.meta.env.VITE_GLITCH_URL,'crossing')
+const movie=cinematic($('film'),sound,!!import.meta.env.VITE_GLITCH_URL)
 let active=false
 function read(key,fallback){
   try{return JSON.parse(localStorage.getItem('dimension-sp.celestial.3km.'+key))??fallback}catch{return fallback}
@@ -41,6 +43,7 @@ function audio(){
   $('sound').classList.toggle('muted',prefs.muted)
   $('sound').setAttribute('aria-label',prefs.muted?'Unmute':'Mute')
   sound.setMuted(prefs.muted||mode!=='play')
+  movie.mode(mode==='play',prefs.muted)
 }
 function fullscreen(){
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
@@ -74,12 +77,13 @@ function setMode(next){
   dirty=true
 }
 function activateAudio(){
-  if(!prefs.muted&&!sound.master)sound.start()
+  if(!prefs.muted&&!sound.master)sound.start($('film'))
   else if(sound.ctx?.state==='suspended')sound.ctx.resume().catch(()=>{})
 }
 function launch(event='Tour',s=0,replay=false){
   if(event==='Tour')s=Math.min(s,START-1)
   drive={...createDrive(),s,origin:s,offset:0}
+  movie.reset()
   delete document.body.dataset.finale
   if(replay){activateAudio();Object.assign(drive,{started:true,speed:43,gear:4})}
   type=event
@@ -110,7 +114,7 @@ function savePhoto(){
 }
 const show=menu({
   get:()=>({...prefs,drive,rank:rank(),type,times,saved,best,photo,improved}),
-  mode:setMode,change,savePhoto,launch,format,
+  mode:setMode,change,savePhoto,launch,format,skip:()=>{movie.skip();setMode('play')},
   resume:()=>drive.finished?launch(type):setMode('play')
 })
 $('pause').onclick=()=>show()
@@ -118,12 +122,17 @@ $('sound').onclick=()=>{change('muted',!prefs.muted);activateAudio()}
 document.addEventListener('keydown',e=>{
   const key=e.code
   if(!active||e.ctrlKey||e.metaKey||e.altKey||panel.open)return
-  if(mode==='transfer'){keys.add(key);return}
+  if(mode==='transfer'){if(key==='KeyW'||key==='ArrowUp')keys.add(key);return}
   if(key==='Space'||key.startsWith('Arrow'))e.preventDefault()
   if(e.repeat)return
   if(key==='Escape'){e.preventDefault();show();return}
   if(key==='KeyM')change('muted',!prefs.muted)
   if(key==='KeyF')fullscreen()
+  if(drive.finale){
+    if(key==='KeyW'||key==='ArrowUp')keys.add(key)
+    activateAudio()
+    return
+  }
   if(key==='KeyC')change('view',(prefs.view+1)%3)
   if(key==='KeyR'&&drive.started&&!drive.finale){recover(drive);flash(type==='Trial'?'Recovered +3 s':'Recovered')}
   if(key==='KeyH'&&!matchMedia('(pointer:coarse)').matches)document.body.classList.toggle('clean')
@@ -161,11 +170,23 @@ function tick(now){
   const dt=Math.min(.25,Math.max(0,(now-previous)/1000))
   previous=now
   if(mode==='play'){
-    time+=dt
-    const input=readInput(),hits=drive.hits
+    if(drive.finale?.phase!=='clip')time+=dt
+    let input=readInput()
+    const hits=drive.hits
     if(type==='Tour'&&drive.started&&drive.s>=START){
-      if(!drive.finale)document.body.dataset.finale='true'
-      direct(drive,dt)
+      if(!drive.finale){
+        document.body.dataset.finale='true'
+        for(const k of keys)if(k!=='KeyW'&&k!=='ArrowUp')keys.delete(k)
+      }
+      // Retain an already held throttle for the next world. Neither the
+      // wheels nor the motor take control input while the director owns it.
+      input={}
+      approach(drive,dt)
+      if(drive.finale.phase==='clip'&&movie.tick(drive,prefs.muted)){
+        requestAnimationFrame(tick)
+        return
+      }
+      if(drive.finale.phase==='fallback')fallback(drive,dt)
     }else step(drive,input,dt)
     if(drive.started)raceStep(rivals,dt)
     sound.update(drive,input)
@@ -186,6 +207,7 @@ function tick(now){
         transfer()
         return
       }
+      movie.reset()
       show('finish')
     }
   }else if(dirty)render()
@@ -196,13 +218,15 @@ async function transfer(){
   mode='transfer'
   document.body.dataset.mode=mode
   audio()
-  const entered=await crossing.enter(prefs,drive,keys,fingers)
+  const entered=await crossing.enter(prefs,drive,keys,fingers).catch(()=>false)
   if(!entered){
+    movie.reset()
     show('finish')
     $('heading').textContent='Next course unavailable'
     requestAnimationFrame(tick)
     return
   }
+  movie.reset()
   active=false
   // Keep pointer capture alive on a held Go button until the original touch ends.
   if(!fingers.size)document.body.style.display='none'

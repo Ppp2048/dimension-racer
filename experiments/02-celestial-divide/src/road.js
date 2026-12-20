@@ -55,7 +55,15 @@ function pavement(textures, mirror, enabled, scan) {
         float nearFade = 1. - smoothstep(12.,52.,length(vViewPosition));
         // Fade the moving plane into the environment lighting over the crest.
         float light = (.11+.41*fresnel+.12*metalnessFactor)*nearFade*polish;
-        outgoingLight = mix(outgoingLight,texture2D(pavement,uvRoad).rgb,light*reflectivityScale);
+        // Filter the planar reflection by surface roughness. Smooth veins
+        // retain the highlights while diffuse stone catches a soft streak.
+        float rain=smoothstep(2804.,2866.,(vMapUv.y-.5)*12.);
+        vec3 wet=textureLod(pavement,uvRoad,rain*(1.1+roughnessFactor*3.65)).rgb;
+        outgoingLight = mix(outgoingLight,wet,light*reflectivityScale);
+        float joint=1.-smoothstep(.015,.19,6.-bank);
+        float plinth=exp(-abs((vMapUv.y-.5)*12.-2958.)*.54)*smoothstep(4.25,6.,bank);
+        outgoingLight*=1.-rain*(.36*joint+.47*plinth+.11*edge);
+        outgoingLight+=rain*wet*(.028+fresnel*.089)*nearFade*reflectivityScale;
         #include <opaque_fragment>`)
   }
   return material
@@ -106,6 +114,9 @@ export function layRoad(scene, textures, world, scan) {
   const mirror = new Reflector(new T.PlaneGeometry(1,1), {
     textureWidth: 768, textureHeight: 448, multisample: 0, clipBias: 0.0001
   })
+  const reflected=mirror.getRenderTarget().texture
+  reflected.generateMipmaps=true
+  reflected.minFilter=T.LinearMipmapLinearFilter
   const reflect = {value:1}
   const inverse = new T.Matrix4()
   const marble = pavement(textures, mirror, reflect, scan)

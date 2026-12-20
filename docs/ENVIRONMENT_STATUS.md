@@ -28,4 +28,4 @@ Use the [refinement handoff](ENVIRONMENT_REFINEMENT_HANDOFF.md) and [progress lo
 
 ## Last Gate
 
-[02-celestial-divide](../experiments/02-celestial-divide/README.md) · Tour captures the last 158 m for a timed throw by an original articulated bronze Zeus, then reveals Glitched Reality. The linked browser test covers the Last Gate shortcut, motion reduction, pause, replay and return of controls. The course, race and time trial endpoints are unchanged.
+[02-celestial-divide](../experiments/02-celestial-divide/README.md) · Tour takes over at 2,842 m for a chase-camera dissolve to the supplied Higgsfield film. Linked play crosses through the gold vortex after the crash into Glitched Reality. Standalone play includes the island epilogue and replay. Fetch the video with Git LFS before building. The browser checks cover audio, pause, restart, skip, playback failures and landing controls. Road races and time trials retain their normal endpoints.

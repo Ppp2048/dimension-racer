@@ -1,4 +1,3 @@
-import {HIT,RELEASE,ramp} from './finale.js'
 import {asset} from './assets.js'
 // The simulation never depends on audio availability. An unsupported worklet
 // falls back to an oscillator pair built from standard Web Audio nodes.
@@ -30,7 +29,7 @@ export class Sound {
     this.score?.(0)
   }
 
-  async start() {
+  async start(video) {
     if (!window.AudioContext) return
     if (this.ctx) {
       if (this.ctx.state === 'suspended') await this.ctx.resume().catch(() => {})
@@ -46,6 +45,11 @@ export class Sound {
       filter.type = 'highpass'
       filter.frequency.value = 24
       this.master.connect(filter).connect(this.ctx.destination)
+      if(video&&this.ctx.createMediaElementSource){
+        this.film=this.ctx.createGain()
+        this.film.gain.value=0
+        this.ctx.createMediaElementSource(video).connect(this.film).connect(this.ctx.destination)
+      }
       await this.ctx.resume()
     } catch {
       return
@@ -63,14 +67,23 @@ export class Sound {
     }
   }
 
+  mix(blend,tail=1){
+    this.blend=blend
+    this.tail=tail
+    if(!this.master)return
+    const t=this.ctx.currentTime
+    this.master.gain.setTargetAtTime(this.muted?0:.62*(1-blend),t,.029)
+    this.film?.gain.setTargetAtTime(this.muted?0:blend*tail,t,.022)
+  }
+
   setMuted(muted) {
     this.muted = muted
-    this.master?.gain.setTargetAtTime(muted ? 0 : 0.62, this.ctx.currentTime, 0.018)
+    this.mix(this.blend||0,this.tail??1)
   }
 
   update(d, input) {
-    if(d.finale&&this.master&&!this.score)this.score=stormScore(this.ctx,this.master)
-    this.score?.(d.finale?.time||0)
+    if(d.finale?.phase==='fallback'&&this.master&&!this.score)this.score=stormScore(this.ctx,this.master)
+    this.score?.(d.finale?.phase==='fallback'&&!d.finale.struck?d.finale.exit:0)
     this.send?.({
       rpm: d.rpm,
       speed: d.speed / 83,
@@ -107,14 +120,13 @@ function stormScore(ctx,master){
   for(const o of [noise,hum,bass])o.start()
   return t=>{
     const now=ctx.currentTime
-    const pull=ramp(t,1.3,RELEASE),fly=ramp(t,RELEASE,HIT)
-    const hit=t<HIT?0:Math.exp(-(t-HIT)*4.2)
-    const power=pull*(1-ramp(t,HIT-.03,HIT+.08))
-    hum.frequency.setTargetAtTime(78+pull*177+fly*614,now,.023)
+    const hit=t<.48?0:Math.exp(-(t-.48)*4.2)
+    const power=t>0&&t<.48?t/.48:0
+    hum.frequency.setTargetAtTime(78+power*410,now,.023)
     bass.frequency.setTargetAtTime(38+18*power+hit*69,now,.027)
-    crack.frequency.setTargetAtTime(258+power*fly*3900+hit**3*11800,now,.012)
-    hiss(power*(.13+.19*fly)+hit*.55)
-    rise(power*(.05+.07*fly))
+    crack.frequency.setTargetAtTime(258+power*3900+hit**3*11800,now,.012)
+    hiss(power*.25+hit*.55)
+    rise(power*.05)
     rumble(.104*power+hit*.44)
   }
 }

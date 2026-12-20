@@ -9,14 +9,14 @@ export function optics(renderer,scene,camera) {
   const size=new T.Vector2()
   const target=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,samples:matchMedia('(pointer:coarse)').matches?2:4,
     generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter})
-  const uniforms={blast:{value:0},plate:{value:target.texture},speed:{value:0},gate:{value:0},aspect:{value:1}}
+  const uniforms={storm:{value:0},blast:{value:0},plate:{value:target.texture},speed:{value:0},gate:{value:0},aspect:{value:1}}
   const quad=new FullScreenQuad(new T.ShaderMaterial({
     uniforms,depthTest:false,depthWrite:false,
     vertexShader:`varying vec2 loc;
       void main(){loc=uv;gl_Position=vec4(position,1.);}`,
     fragmentShader:`
       uniform sampler2D plate;
-      uniform float speed,gate,aspect,blast;
+      uniform float speed,gate,aspect,blast,storm;
       varying vec2 loc;
       vec3 field(vec2 uv,float level){return textureLod(plate,uv,level).rgb;}
       void main(){
@@ -24,21 +24,42 @@ export function optics(renderer,scene,camera) {
         float edge=smoothstep(.23,.62,length(ray));
         float mask=smoothstep(.22,.34,abs(ray.x)*aspect)+smoothstep(.36,.47,abs(ray.y));
         float blur=edge*min(mask,1.)*(speed*.029+gate*.063);
-        vec3 c=field(loc,0.);
+        // Heat refraction at the expanding pressure front. The impact
+        // envelope is monotonic and only present when full effects are on.
+        vec2 uv=loc;
+        vec3 flare=vec3(0.);
+        if(blast>.001){
+          vec2 centre=loc-vec2(.50,.292);
+          float dist=length(centre*vec2(aspect,1.));
+          float age=max(0.,-log(blast/1.15)/9.8);
+          float shock=exp(-abs(dist-age*2.49)*38.)*exp(-age*5.);
+          uv-=centre*shock*.074;
+          float fill=exp(-dist*6.1);
+          float streak=exp(-abs(centre.y)*162.-abs(centre.x)*4.8);
+          flare=vec3(.47,.74,1.)*(blast*(.086+1.19*fill+.85*streak)*exp(-age*7.)+.15*shock);
+        }
+        vec3 c=field(uv,0.);
         if(blur>.0002){
-          for(int i=1;i<=5;i++) c+=field(loc-ray*blur*(float(i)/5.),.15);
+          for(int i=1;i<=5;i++) c+=field(uv-ray*blur*(float(i)/5.),.15);
           c/=6.;
         }
-        vec3 near=field(loc,3.5), far=field(loc,5.7);
+        vec3 near=field(uv,3.5), far=field(uv,5.7);
         c+=max(near-.59,vec3(0.))*.108 + max(far-.35,vec3(0.))*.098;
         c+=vec3(.014,.106,.23)*gate*(.22+edge);
         c*=vec3(1.01,1.02,1.04)*(1.-edge*.1);
-        gl_FragColor=vec4(c+vec3(.44,.76,1.)*blast,1.);
+        if(storm>0.){
+          float lum=dot(c,vec3(.2126,.7152,.0722));
+          vec3 graded=mix(c,vec3(lum),.14)*mix(vec3(.48,.61,.76),vec3(1.08,.98,.94),smoothstep(.22,1.32,lum));
+          graded+=max(far-.145,vec3(0.))*.115;
+          c=mix(c,graded*vec3(.62,.81,.75)*(1.-edge*.38),storm);
+        }
+        gl_FragColor=vec4(c+flare,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`
   }))
-  return (speed,gate,blast)=>{
+  return (speed,gate,blast,storm)=>{
+    uniforms.storm.value=storm
     uniforms.blast.value=blast
     renderer.getDrawingBufferSize(size)
     target.setSize(size.x,size.y)

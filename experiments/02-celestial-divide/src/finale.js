@@ -1,32 +1,47 @@
 import {LENGTH} from './course.js'
 
-// Timed only in Tour. Interpolate arc length, never world coordinates, so a
-// throw remains tangent to the bridge at any frame rate or entry speed.
-export const START=LENGTH-158, RELEASE=4.22, HIT=5.34, END=6.63
+// Tour only. Keep the playable 2,842 m trigger and let the media clock
+// take over at the end of the short, speed-normalised chase move.
+export const START=LENGTH-158, LEAD=1.56
+export const THROW=23, CRASH=30.66, PORTAL=35, CUT=36.86
 export const ramp=(x,a,b)=>{
   const t=Math.max(0,Math.min(1,(x-a)/(b-a)))
   return t*t*(3-2*t)
 }
-export function direct(d,dt){
-  if(!d.finale)d.finale={time:0,s:d.s,offset:d.offset,yaw:d.yaw,steer:d.steer,speed:d.speed}
+export function approach(d,dt){
+  if(!d.finale)d.finale={phase:'approach',time:0,s:d.s,offset:d.offset,yaw:d.yaw,steer:d.steer,speed:d.speed}
   const shot=d.finale
-  dt=Math.min(dt,END-shot.time)
-  const t=shot.time=Math.min(END,shot.time+dt)
-  const lead=Math.min(t,1.24), cruise=14
-  const leadDistance=(shot.speed-cruise)*(lead-lead*lead/2.48)
-  const velocity=cruise+(shot.speed-cruise)*(1-lead/1.24)
-  const a=shot.s+leadDistance+cruise*Math.min(t,HIT)
-  const flight=Math.max(0,(t-HIT)/(END-HIT))
-  // An impulse at the strike, followed by constant acceleration.
-  d.s=t>=END?LENGTH:a+(LENGTH-a)*flight*(.85+.15*flight)
-  d.speed=t<HIT?velocity:(LENGTH-a)*(.85+.30*flight)/(END-HIT)
-  const fade=1-ramp(t,0,2.45)
+  if(shot.phase!=='approach')return
+  dt=Math.min(dt,LEAD-shot.time)
+  const t=shot.time+=dt
+  const fade=1-ramp(t,0,LEAD)
+  d.s=shot.s+shot.speed*t+(34-shot.speed)*t*t/(2*LEAD)
+  d.speed=shot.speed+(34-shot.speed)*t/LEAD
   d.offset=shot.offset*fade
   d.yaw=shot.yaw*fade
   d.steer=shot.steer*fade
   d.lateral=d.slip=d.impact=0
   d.elapsed+=dt
-  d.gear=Math.min(6,Math.max(1,1+Math.floor((d.speed-8)/12)))
-  d.rpm=Math.min(7900,1750+70*d.speed)
-  d.finished=t>=END
+  if(t>=LEAD){
+    shot.phase='clip'
+    shot.hold=d.s
+  }
+}
+export function complete(d){
+  d.s=LENGTH
+  d.speed=43
+  d.gear=4
+  d.finale.phase='done'
+  d.finished=true
+}
+// Only used if the local media cannot play or a player skips. No second
+// collision after the film has shown the impact.
+export function fallback(d,dt){
+  const shot=d.finale
+  const end=shot.struck ? .86 : 2.15
+  shot.exit=Math.min(end,shot.exit+dt)
+  const u=shot.exit/end
+  d.s=shot.hold+(LENGTH-shot.hold)*(.44*u+.56*u*u)
+  d.elapsed+=dt
+  if(u>=1)complete(d)
 }

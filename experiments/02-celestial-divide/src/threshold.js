@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { loadPortal } from './portal.js'
-import { frame, splits } from './route.js'
+import { frame, splits, LENGTH } from './route.js'
 
 // Two independent spiral fields. The clear centre stays transparent so the
 // player can see the apex through the effect even during the crossing.
@@ -88,7 +88,9 @@ export async function thresholds(scene,textures) {
       const fade=1-T.MathUtils.smoothstep(dist,140,420)
       ring.uniforms.time.value=t
       ring.uniforms.charge.value=charge
-      ring.uniforms.opacity.value=fade
+      // The final aperture carries its own suspended dust, leaving only a
+      // fine moving caustic on the metal lip.
+      ring.uniforms.opacity.value=fade*(ring.s===LENGTH?.26:1)
       ring.stars.rotation.z=t*.105
       ring.stars.material.opacity=fade*(.33+.65*charge)
       ring.outer.rotation.z=.035*Math.sin(t*.65)+charge*.19
@@ -96,7 +98,10 @@ export async function thresholds(scene,textures) {
     }
     const p=frame(s+nearest)
     light.position.set(p.x,p.y+6,p.z)
-    light.intensity=245*(1-T.MathUtils.smoothstep(Math.abs(nearest),0,28))
+    const final=s>LENGTH-108
+    light.color.set(final?0xffbe84:0x73bdff)
+    light.distance=final?43:25
+    light.intensity=(final?361:245)*(1-T.MathUtils.smoothstep(Math.abs(nearest),0,final?69:28))
     return 1-T.MathUtils.smoothstep(Math.abs(nearest+3),0,16)
   }
 }

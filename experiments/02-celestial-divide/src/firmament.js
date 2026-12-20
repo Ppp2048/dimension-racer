@@ -146,7 +146,18 @@ const fragmentShader=`
       c=mix(c,vec3(.165,.164,.26),1.-smoothstep(-.25,.01,v.y));
       vec4 cloud=clouds(v,sun,v.y<0.);
       c=c*(1.-cloud.a)+cloud.rgb;
-    c=mix(c,c*vec3(.088,.185,.43)+vec3(.009,.021,.057)*(.4+cloud.a),tempest);
+    if(tempest>0.){
+      vec3 q=v*1.93+vec3(.009*clock,0.,0.);
+      float w=volume(.63*q);
+      q+=vec3(w*.34,w*.17,0.);
+      float h=.61*volume(q)+.24*volume(q*2.81)+.1*volume(q*8.)+.05*volume(q*22.);
+      float band=1.-smoothstep(.32,.64,h);
+      float gap=pow(max(0.,dot(v,normalize(vec3(.1,.455,-1.)))),11.);
+      vec3 dusk=vec3(.009,.017,.034)+c*vec3(.068,.096,.118);
+      dusk+=(vec3(.096,.168,.29)+vec3(.46,.62,.79)*gap)*band*band;
+      dusk+=pow(m,16.)*vec3(1.,.51,.213)*(.037+band*.58);
+      c=mix(c,dusk,tempest);
+    }
     gl_FragColor=vec4(c,1.);
     #include <colorspace_fragment>
   }`
@@ -165,5 +176,5 @@ export function skyVolumes(group){
     sky.renderOrder=1000
     group.add(sky)
   }
-  return (time,storm=0)=>{clock.value=time;tempest.value=storm}
+  return {field,update(time,storm=0){clock.value=time;tempest.value=storm}}
 }

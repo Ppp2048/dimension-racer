@@ -43,8 +43,19 @@ Set `VITE_GLITCH_URL` to the next environment's URL when building the game. Tour
 
 In free drive, follow the causeway to 2,842 m or open Pause and select **Last Gate**. The shortcut starts a moving car 45 metres before the reveal. Pause still works during the shot. Select the shortcut again to replay, or reload Celestial Divide after a linked crossing. Races and time trials retain normal driving and results.
 
-The 6.63 second shot follows the bridge tangent, recentres the car and moves from chase to a wider view. The original bronze figure braces and draws back with the three-pronged lance in its right hand. Release occurs at 4.22 seconds and the strike at 5.34. The strike launches the car along the final span. A linked Tour opens Glitched Reality through the gate. The receiving world controls the final camera settle. The reduced motion setting suppresses the flash, shockwave, shake and airborne roll. The sound toggle controls the electrical rise and thunder.
+The last 1.56 seconds of the in-engine approach centre the car and ease the chase camera into a dissolve. During playback the vehicle simulation holds, the engine fades out and the film supplies the soundtrack. The player fits the full frame on screen. The 848 × 480, 24 fps footage has a fixed car, camera, lightning and crash. Reduced motion limits the game effects and the transition. The film itself still contains flashes and fast motion. Use Pause → Skip cinematic to bypass it.
 
-The [Artemision Bronze](https://en.wikipedia.org/wiki/Artemision_Bronze) informed the stance only. Its identification and lost implement are uncertain. The lighting brief drew on [K.K. Lee’s Young Zeus](https://www.artstation.com/artwork/Z22wN). The portal layers a procedural membrane, existing ring geometry and the live destination, inspired by [Framestore’s account of portal compositing](https://www.framestore.com/work/doctor-strange-multiverse-madness?language=en). The figure, trident and effects are generated in Three.js.
+The supplied film reveals airborne Zeus at about 10 seconds. He releases the trident around 23 seconds and strikes the car around 30.7 seconds. Linked Tour opens Glitched Reality over the gold vortex at 36.86 seconds, just before the film cuts to green islands. Standalone Tour plays all 43.04 seconds and offers **Replay finale** at the results. A missing file, rejected playback or four seconds without progress triggers an in-engine crossing. An impact already seen in the clip is never replayed. If the receiving course fails to load, the results menu offers another drive.
 
-Run `node tools/last-gate.mjs` against a linked build on port 5197 for the arrival, pause, replay and reduced-motion checks. Set GAME_URL to override the server.
+### Packaging and checks
+
+The original video and stereo audio live in `public/last-gate.mp4` under Git LFS. Before building, pull the LFS assets as described above. Run `npm test` to check the file digest and timing. Serve the built `dist/last-gate.mp4` as `video/mp4` with byte-range support. The player resolves the file relative to the game, including on a subpath.
+
+With Chrome installed and the linked Glitched Reality preview running at port 5195, build and serve this course in one terminal.
+
+```sh
+VITE_GLITCH_URL=http://127.0.0.1:5195/ npm run build
+npm run preview -- --port 5197 --strictPort
+```
+
+In a second terminal run `node tools/last-gate.mjs`. Set `GAME_URL` to change the starting URL. The test checks two entry speeds, landscape and rotated touch layouts, audio levels, pause, restart, skip, playback faults and control after landing. The desktop pass uses normal playback speed.

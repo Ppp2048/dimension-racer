@@ -20,7 +20,7 @@ const icons={
 const $=id=>document.getElementById(id)
 const panel=$('panel'),content=$('content')
 export const cars=['Porsche 911 Turbo S','Obsidian GT','Velocity SP–01']
-export function menu({get,mode,launch,savePhoto,change,resume,format}) {
+export function menu({get,mode,launch,savePhoto,change,resume,format,skip}) {
   let rows=[],index=0,page='pause',cursor
   function focus(i){
     index=(i+rows.length)%rows.length
@@ -61,6 +61,7 @@ export function menu({get,mode,launch,savePhoto,change,resume,format}) {
     $('back').innerHTML='<kbd>Esc</kbd> '+(key==='pause'?'Resume':key==='finish'?'New drive':'Back')
     if(key==='pause'){
       row('continue','play','Resume',resume)
+      if(drive.finale?.phase==='clip')row('skip','play','Skip cinematic',skip)
       row('switch','car','Change car',()=>show('cars'),cars[model].replace('Porsche ',''))
       row('route','route','Route map',()=>show('route'),dist(LENGTH))
       if(saved>5&&saved<LENGTH-10&&Math.abs(saved-drive.s)>10)row('saved','spot','Saved drive',()=>launch('Tour',saved),dist(saved))

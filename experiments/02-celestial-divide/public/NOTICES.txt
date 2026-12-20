@@ -363,3 +363,8 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Last Gate • cinematic
+Higgsfield video and accompanying audio supplied for Dimension SP by the project owner.
+Source file hf_20261220_124857_58ee527d-da58-43eb-ae17-979b30ab051e.mp4
+Packaged as last-gate.mp4 without re-encoding.

@@ -74,13 +74,14 @@ export function crossingFrame(destination,arrival){
       type:'dimension:enter',model,limited,metric,muted,view,held,throttle:!!throttle,
       speed:drive.speed,gear:drive.gear,thunder:!!drive.finale
     },origin)
-    const duration=limited?120:840
+    const duration=limited?170:840
     const glare=limited?1:1.27
     frame.style.opacity='1'
+    if(!frame.animate)return true
     await frame.animate([
-      {opacity:limited?0:1,clipPath:limited?'none':'circle(0% at 50% 58%)',filter:'brightness('+glare+')'},
-      {opacity:1,clipPath:limited?'none':'circle(81% at 50% 58%)',filter:'brightness(1)'}
-    ],{duration,easing:'ease-out'}).finished
+      {opacity:limited?0:1,clipPath:limited?'none':'circle(0% at 73% 50%)',filter:'brightness('+glare+')'},
+      {opacity:1,clipPath:limited?'none':'circle(94% at 73% 50%)',filter:'brightness(1)'}
+    ],{duration,easing:'ease-out'}).finished.catch(()=>{})
     return true
   }
   return {prepare,enter}
