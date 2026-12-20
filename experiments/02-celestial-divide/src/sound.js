@@ -67,6 +67,33 @@ export class Sound {
     }
   }
 
+  // Short filtered reflections of the actual vortex sound continue over
+  // the first few frames of the receiving motor. Never feed back dry audio.
+  trail(){
+    if(!this.film||this.reflections)return
+    const ctx=this.ctx, filter=ctx.createBiquadFilter()
+    filter.type='lowpass'
+    filter.frequency.value=1700
+    this.film.connect(filter)
+    const bus=ctx.createGain()
+    for(const [seconds,level] of [[.173,.29],[.319,.18],[.473,.105],[.637,.051]]){
+      const tap=ctx.createDelay()
+      tap.delayTime.value=seconds
+      const gain=ctx.createGain()
+      gain.gain.value=level
+      filter.connect(tap).connect(gain).connect(bus)
+    }
+    bus.connect(ctx.destination)
+    this.reflections={filter,bus}
+  }
+
+  clearTrail(){
+    if(!this.reflections)return
+    this.film.disconnect(this.reflections.filter)
+    this.reflections.bus.disconnect()
+    this.reflections=null
+  }
+
   mix(blend,tail=1){
     this.blend=blend
     this.tail=tail

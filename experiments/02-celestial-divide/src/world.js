@@ -1,4 +1,4 @@
-import {LEAD,ramp} from './finale.js'
+import {LEAD,ramp,FILM_ASPECT} from './finale.js'
 import {stageFinale} from './storm.js'
 import * as T from 'three'
 import { loadCar, bodyReflections } from './car.js'
@@ -120,6 +120,13 @@ export async function createWorld(canvas) {
     const car=fleet[model]
     for(const entry of fleet)entry.root.visible=entry===car
     if(brakeGlow.parent!==car.root)car.root.add(brakeGlow)
+    // Continue the moving background through the first few film frames.
+    // Only the rendered pose advances. The simulation remains parked.
+    if(drive.finale?.phase==='clip'&&options.mode==='play'){
+      const elapsed=drive.finale.overlap||0
+      drive={...drive,s:drive.s+drive.speed*elapsed}
+      time+=elapsed
+    }
     const {s,offset,speed,impact,steer,yaw}=drive
     const p=frame(s,offset)
     car.root.position.set(p.x,p.y+.006,p.z)
@@ -135,11 +142,12 @@ export async function createWorld(canvas) {
       if(Math.abs(r.s-s)<4.55&&Math.abs(r.offset-offset)<2.18)rival.root.visible=false
     })
     const brake=Boolean(input.brake||input.handbrake)
-    car.update(speed,steer,brake,dt)
     brakeGlow.intensity=brake?1.06:.17
-    const tempest=drive.finale?ramp(drive.finale.time,0,LEAD):0
+    const tempest=drive.finale&&options.mode==='play'?ramp(drive.finale.time,0,LEAD):0
+    car.update(speed,steer,brake,dt,tempest)
+    scene.environmentIntensity=.75-.66*tempest
     weather.update(time,tempest)
-    const crossing=landmarks(s,time)
+    const crossing=landmarks(s,time,options.tour)
     cities(s,time)
     cliffs(s)
     ash({...p,s},time)
@@ -176,6 +184,10 @@ export async function createWorld(canvas) {
       camera.position.x+=shake
     }
     const flash=storm(drive,options,camera,target,car.root,sun,fill)
+    // Ease into the video's contain-fit matte, including on wide phones.
+    const trimX=50*tempest*Math.max(0,1-FILM_ASPECT/camera.aspect)
+    const trimY=50*tempest*Math.max(0,1-camera.aspect/FILM_ASPECT)
+    if(tempest||canvas.style.clipPath)canvas.style.clipPath=tempest?'inset('+trimY+'% '+trimX+'%)':''
     camera.lookAt(target)
     camera.rotateZ(options.limited||options.mode!=='play'?0:-drive.steer*speed*.00032)
     camera.updateProjectionMatrix()

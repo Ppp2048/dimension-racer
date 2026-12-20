@@ -98,7 +98,7 @@ function launch(event='Tour',s=0,replay=false){
 const rank=()=>1+rivals.filter(r=>r.s>drive.s).length
 function render(dt=0,input={}){
   draw(drive,input,dt,time,prefs.view,mode==='cars'?preview:prefs.model,
-    {mode,photo,rivals,limited:prefs.limited})
+    {mode,photo,rivals,tour:type==='Tour',limited:prefs.limited})
   dirty=false
 }
 function savePhoto(){
@@ -182,7 +182,7 @@ function tick(now){
       // wheels nor the motor take control input while the director owns it.
       input={}
       approach(drive,dt)
-      if(drive.finale.phase==='clip'&&movie.tick(drive,prefs.muted)){
+      if(drive.finale.phase==='clip'&&movie.tick(drive,prefs.muted,prefs.limited)){
         requestAnimationFrame(tick)
         return
       }
@@ -218,7 +218,7 @@ async function transfer(){
   mode='transfer'
   document.body.dataset.mode=mode
   audio()
-  const entered=await crossing.enter(prefs,drive,keys,fingers).catch(()=>false)
+  const entered=await crossing.enter(prefs,drive,keys,fingers,$('film'),()=>sound.clearTrail()).catch(()=>false)
   if(!entered){
     movie.reset()
     show('finish')

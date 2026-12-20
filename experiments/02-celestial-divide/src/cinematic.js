@@ -1,5 +1,5 @@
 import {asset} from './assets.js'
-import {CRASH,CUT,PORTAL,THROW,complete,ramp} from './finale.js'
+import {CRASH,CUT,DISSOLVE,PORTAL,THROW,complete,ramp} from './finale.js'
 
 // Source cuts at 24 fps. The green islands after 37 s are the standalone
 // ending. A linked Tour crosses during the gold vortex just before that cut.
@@ -13,6 +13,9 @@ export function cinematic(video,sound,linked){
     paused=silent=false
     video.pause()
     video.style.opacity='0'
+    video.style.transform=''
+    video.style.filter=''
+    sound.clearTrail()
     video.volume=1
     delete body.dataset.shot
     sound.mix(0)
@@ -24,7 +27,9 @@ export function cinematic(video,sound,linked){
     if(!d||d.finale.phase!=='clip')return
     const struck=video.currentTime>=CRASH
     reset()
-    Object.assign(d.finale,{phase:'fallback',exit:0,struck})
+    // Continue from the last rendered position, even on a mid-dissolve skip.
+    d.s=d.finale.hold+d.speed*(d.finale.overlap||0)
+    Object.assign(d.finale,{phase:'fallback',hold:d.s,overlap:0,exit:0,struck})
     body.dataset.shot='fallback'
   }
   function play(){
@@ -42,13 +47,28 @@ export function cinematic(video,sound,linked){
   }
   function mode(playing,muted){
     if(!muted&&playing&&navigator.userActivation?.isActive)silent=false
+    if(muted||(!playing&&current))sound.clearTrail()
     video.muted=muted||silent
     if(!current||paused===!playing)return
     paused=!playing
     if(paused){epoch++;video.pause()}
     else play()
   }
-  function tick(d,muted){
+  // Follow the camera into the vortex after the car disappears. In the
+  // plate its centre sits 6% right of the optical axis, including on phones
+  // where the movie occupies just part of the viewport.
+  function push(t,limited){
+    const u=ramp(t,35.57,CUT)
+    if(limited||!u){
+      video.style.transform=video.style.filter=''
+      return
+    }
+    const width=Math.min(video.clientWidth,video.clientHeight*video.videoWidth/video.videoHeight)
+    const scale=1+1.36*u*u
+    video.style.transform='translateX('+(-.06*width*u*scale)+'px) scale('+scale+')'
+    video.style.filter='brightness('+(1+.13*u)+')'
+  }
+  function tick(d,muted,limited){
     if(!current){
       current=d
       video.muted=muted
@@ -59,6 +79,7 @@ export function cinematic(video,sound,linked){
     if(video.error){bridge();return}
     const now=performance.now()
     if(t>lastTime+.005){lastTime=t;progress=now}
+    if(linked&&t>=PORTAL)push(t,limited)
     if(video.ended||(linked&&t>=CUT)){
       if(t<CRASH){bridge();return}
       epoch++
@@ -69,10 +90,12 @@ export function cinematic(video,sound,linked){
       return
     }
     if(now-progress>4000){bridge();return}
-    const fade=ramp(t,0,.52)
+    d.finale.overlap=Math.min(t,DISSOLVE)
+    const fade=ramp(t,0,DISSOLVE)
     video.style.opacity=String(fade)
     body.dataset.shot=t<10?'chase':t<THROW?'zeus':t<CRASH?'throw':t<PORTAL?'impact':'portal'
-    const tail=linked ? 1-ramp(t,36.14,CUT) : 1-ramp(t,42.27,43)
+    if(linked&&t>36&&!muted&&!silent)sound.trail()
+    const tail=linked ? 1-ramp(t,36.54,CUT) : 1-ramp(t,42.27,43)
     if(!sound.film)video.volume=fade*tail
     sound.mix(fade,tail)
     // Only the opening dissolve needs a live background.

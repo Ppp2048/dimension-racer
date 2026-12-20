@@ -69,8 +69,25 @@ export async function loadCar(model) {
     }
   }
 
+  // A thin continuous light guide follows the curved 911 rear lens.
+  // Keep the original brake lamps in normal gameplay.
+  let guide
+  if(porsche){
+    const profile=[2.224,2.221,2.213,2.197,2.173,2.14,2.08,1.99,1.844]
+    const path=new THREE.CatmullRomCurve3(Array.from({length:17},(_,i)=>{
+      const x=(i-8)*.1
+      return new THREE.Vector3(x,.775-.034*x*x,profile[Math.abs(i-8)])
+    }))
+    guide=new THREE.Mesh(new THREE.TubeGeometry(path,48,.0045,5),
+      new THREE.MeshBasicMaterial({color:new THREE.Color(1.8,.004,.022),transparent:true}))
+    root.add(guide)
+  }
   let travel = 0;
-  function update(speed, steer, braking, dt) {
+  function update(speed, steer, braking, dt, storm=0) {
+    if(guide){
+      guide.visible=storm>0
+      guide.material.opacity=storm
+    }
     travel += speed*dt;
     wheels.forEach((wheel, i) => {
       const radius=porsche?(i<2?.339:.355):.351;

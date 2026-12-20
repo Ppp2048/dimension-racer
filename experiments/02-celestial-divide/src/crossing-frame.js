@@ -46,7 +46,7 @@ export function crossingFrame(destination,arrival){
     document.documentElement.append(frame)
   }
 
-  async function enter(prefs,drive,keys,fingers){
+  async function enter(prefs,drive,keys,fingers,film,stopTrail){
     prepare(prefs)
     const {frame,ready,url}=pending
     if(!await ready){
@@ -74,14 +74,38 @@ export function crossingFrame(destination,arrival){
       type:'dimension:enter',model,limited,metric,muted,view,held,throttle:!!throttle,
       speed:drive.speed,gear:drive.gear,thunder:!!drive.finale
     },origin)
-    const duration=limited?170:840
-    const glare=limited?1:1.27
+    const throughFilm=film?.style.opacity==='1'
     frame.style.opacity='1'
     if(!frame.animate)return true
+    if(limited||!throughFilm){
+      await frame.animate([{opacity:0},{opacity:1}],{duration:limited?180:440}).finished.catch(()=>{})
+      return true
+    }
+    // One continuous push through the gold core. Reveal the moving scene
+    // through a soft elliptical opening, with a dissolve on older browsers.
+    const duration=870
+    // The receiving pause/menu may open before the last echo decays.
+    const silence=event=>{
+      if(event.source===frame.contentWindow&&event.origin===origin&&event.data?.type==='dimension:silence')stopTrail()
+    }
+    window.addEventListener('message',silence)
+    const start=film.style.transform
+    const carry=film.animate([{transform:start},{transform:'scale(1.75) '+start}],
+      {duration,easing:'ease-out',fill:'forwards'})
+    const feather=CSS.supports('mask-image','radial-gradient(black, transparent)')
+    if(feather){
+      frame.style.maskImage='radial-gradient(ellipse closest-side, black 21%, transparent 99%)'
+      frame.style.maskPosition='center'
+      frame.style.maskRepeat='no-repeat'
+    }
     await frame.animate([
-      {opacity:limited?0:1,clipPath:limited?'none':'circle(0% at 73% 50%)',filter:'brightness('+glare+')'},
-      {opacity:1,clipPath:limited?'none':'circle(94% at 73% 50%)',filter:'brightness(1)'}
-    ],{duration,easing:'ease-out'}).finished.catch(()=>{})
+      {opacity:0,maskSize:'12% 20%'},
+      {opacity:.94,maskSize:'112% 182%',offset:.45},
+      {opacity:1,maskSize:'660% 780%'}
+    ],{duration,easing:'cubic-bezier(.26,.45,.4,1)'}).finished.catch(()=>{})
+    window.removeEventListener('message',silence)
+    carry.cancel()
+    frame.style.maskImage=frame.style.maskPosition=frame.style.maskRepeat=''
     return true
   }
   return {prepare,enter}

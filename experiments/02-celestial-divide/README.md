@@ -43,9 +43,9 @@ Set `VITE_GLITCH_URL` to the next environment's URL when building the game. Tour
 
 In free drive, follow the causeway to 2,842 m or open Pause and select **Last Gate**. The shortcut starts a moving car 45 metres before the reveal. Pause still works during the shot. Select the shortcut again to replay, or reload Celestial Divide after a linked crossing. Races and time trials retain normal driving and results.
 
-The last 1.56 seconds of the in-engine approach centre the car and ease the chase camera into a dissolve. During playback the vehicle simulation holds, the engine fades out and the film supplies the soundtrack. The player fits the full frame on screen. The 848 × 480, 24 fps footage has a fixed car, camera, lightning and crash. Reduced motion limits the game effects and the transition. The film itself still contains flashes and fast motion. Use Pause → Skip cinematic to bypass it.
+In the final 1.56 seconds of the approach, the camera pushes down behind the car as the bridge darkens. The simulation holds while the rendered deck continues moving for the 300 ms dissolve. The Porsche's rear light and the horizon line up with the film. Other selected vehicles remain yours on both sides of the clip. The engine fades into the soundtrack and the game eases into the film's aspect ratio. The 848 × 480, 24 fps footage has a fixed car, camera, lightning and crash. Reduced motion limits the game effects and the transition. The film itself still contains flashes and fast motion. Use Pause → Skip cinematic to bypass it.
 
-The supplied film reveals airborne Zeus at about 10 seconds. He releases the trident around 23 seconds and strikes the car around 30.7 seconds. Linked Tour opens Glitched Reality over the gold vortex at 36.86 seconds, just before the film cuts to green islands. Standalone Tour plays all 43.04 seconds and offers **Replay finale** at the results. A missing file, rejected playback or four seconds without progress triggers an in-engine crossing. An impact already seen in the clip is never replayed. If the receiving course fails to load, the results menu offers another drive.
+The supplied film reveals airborne Zeus at about 10 seconds. He releases the trident around 23 seconds and strikes the car around 30.7 seconds. Linked Tour opens Glitched Reality over the gold vortex at 36.86 seconds, just before the film cuts to green islands. The exit camera moves into the vortex without stretching the image. The edges of the vortex move beyond the frame during this push. A soft opening reveals the next course under the last echoes of the portal. Reduced motion uses a short dissolve. Standalone Tour plays all 43.04 seconds and offers **Replay finale** at the results. A missing file, rejected playback or four seconds without progress triggers an in-engine crossing. An impact already seen in the clip is never replayed. If the receiving course fails to load, the results menu offers another drive.
 
 ### Packaging and checks
 
@@ -59,3 +59,5 @@ npm run preview -- --port 5197 --strictPort
 ```
 
 In a second terminal run `node tools/last-gate.mjs`. Set `GAME_URL` to change the starting URL. The test checks two entry speeds, landscape and rotated touch layouts, audio levels, pause, restart, skip, playback faults and control after landing. The desktop pass uses normal playback speed.
+
+Run `node tools/gate-route.mjs` to drive the full course from the start with accelerated simulation timestamps. It checks all four waypoints and verifies that the film plays once at Last Gate in Tour and never during a race or a time trial.

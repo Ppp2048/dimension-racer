@@ -56,6 +56,22 @@ export function optics(renderer,scene,camera) {
         gl_FragColor=vec4(c+flare,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
+        if(storm>0.){
+          // Compress sunset reflections into the blue-green shadow range
+          // while preserving tail-lamp red and the gold at the vanishing point.
+          vec3 rgb=gl_FragColor.rgb;
+          float y=dot(rgb,vec3(.2126,.7152,.0722));
+          float lamp=smoothstep(.12,.44,rgb.r-max(rgb.b,rgb.g));
+          float rim=smoothstep(.50,.95,y);
+          vec3 slate=vec3(.005,.025,.032)+vec3(.56,.70,.74)*y;
+          slate=mix(slate,rgb,clamp(.9*lamp+.86*rim,0.,1.));
+          float horizon=exp(-abs(loc.y-.54)*10.);
+          slate+=vec3(.135,.165,.18)*horizon*(1.-smoothstep(.13,.4,y)*.6);
+          // Amber light spilling out of the near-white portal core.
+          float amber=smoothstep(.21,.44,rgb.r-rgb.b)*smoothstep(.47,.95,rgb.g);
+          slate+=vec3(.19,.048,-.12)*amber;
+          gl_FragColor.rgb=mix(rgb,slate,storm);
+        }
       }`
   }))
   return (speed,gate,blast,storm)=>{

@@ -3,6 +3,8 @@ import {LENGTH} from './course.js'
 // Tour only. Keep the playable 2,842 m trigger and let the media clock
 // take over at the end of the short, speed-normalised chase move.
 export const START=LENGTH-158, LEAD=1.56
+// Match the centreline, framing and horizon of the supplied 848 x 480 plate.
+export const FILM_ASPECT=848/480, GATE_RADIUS=8.65, GATE_HEIGHT=8.25, DISSOLVE=.30
 export const THROW=23, CRASH=30.66, PORTAL=35, CUT=36.86
 export const ramp=(x,a,b)=>{
   const t=Math.max(0,Math.min(1,(x-a)/(b-a)))

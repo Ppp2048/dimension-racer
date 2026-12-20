@@ -1,3 +1,4 @@
+import {GATE_RADIUS,GATE_HEIGHT} from './finale.js'
 import * as T from 'three'
 import { loadPortal } from './portal.js'
 import { frame, splits, LENGTH } from './route.js'
@@ -77,13 +78,17 @@ export async function thresholds(scene,textures) {
     scene.add(group)
     return {s,group,stars,uniforms,outer:group.getObjectByName('Outer'),satellites:group.getObjectByName('Satellites')}
   })
-  return (s,t)=>{
+  return (s,t,tour)=>{
     let nearest=Infinity
     for(const ring of rings){
       const d=ring.s-s, dist=Math.abs(d)
       if(dist<Math.abs(nearest))nearest=d
       ring.group.visible=d>-40&&d<490
       if(!ring.group.visible)continue
+      if(ring.s===LENGTH){
+        ring.group.scale.setScalar(tour?GATE_RADIUS:16)
+        ring.group.position.y=frame(LENGTH).y+(tour?GATE_HEIGHT:4.4)
+      }
       const charge=1-T.MathUtils.smoothstep(dist,2,58)
       const fade=1-T.MathUtils.smoothstep(dist,140,420)
       ring.uniforms.time.value=t

@@ -69,10 +69,10 @@ async function sanctuaries(scene) {
 export async function buildLandmarks(scene,tex,figure) {
   const [statues,gates,temples]=await Promise.all([sentinels(scene,figure),thresholds(scene,tex),sanctuaries(scene)])
   const fog=cloudbank(scene)
-  return (s,t)=>{
+  return (s,t,tour)=>{
     statues(s)
     temples(s)
     fog(t)
-    return gates(s,t)
+    return gates(s,t,tour)
   }
 }
