@@ -26,6 +26,7 @@ export class Sound {
   hits = 0
 
   reset(s){
+    this.arrivalLevel=1
     this.hits=0
     this.previous=s
     this.burst?.stop()
@@ -74,7 +75,12 @@ export class Sound {
 
   setMuted(muted) {
     this.muted = muted
-    this.master?.gain.setTargetAtTime(muted ? 0 : 0.62, this.ctx.currentTime, 0.018)
+    this.master?.gain.setTargetAtTime(muted ? 0 : 0.62*this.arrivalLevel, this.ctx.currentTime, 0.018)
+  }
+
+  landing(t){
+    this.arrivalLevel=.12+.88*ramp(t,.12,.84)
+    this.setMuted(this.muted)
   }
 
   thunder(){

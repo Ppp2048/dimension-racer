@@ -1,4 +1,4 @@
-import {waiting,arrive,unavailable,carryThrottle} from './arrival.js'
+import {waiting,arrive,unavailable,carryThrottle,silenceTrail} from './arrival.js'
 import {crossingFrame} from './crossing-frame.js'
 import {warning} from './encounters.js'
 import { DefaultLoadingManager } from 'three'
@@ -41,6 +41,7 @@ function audio(){
   $('sound').classList.toggle('muted',prefs.muted)
   $('sound').setAttribute('aria-label',prefs.muted?'Unmute':'Mute')
   sound.setMuted(prefs.muted||mode!=='play')
+  if(drive?.thunder&&(prefs.muted||mode!=='play'))silenceTrail()
 }
 function fullscreen(){
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
@@ -164,6 +165,7 @@ function tick(now){
     const input=readInput(),hits=drive.hits,impacts=drive.impacts,before=drive.s
     // Hold the exit vector through the iris, keeping real key and pointer
     // releases in the input sets for the first fully controllable frame.
+    if(drive.thunder)sound.landing(time)
     if(drive.thunder&&time<1.18){
       input.throttle=0
       input.brake=input.steer=0
@@ -241,6 +243,7 @@ async function boot(){
     active=true
     Object.assign(drive,{speed,gear,started:speed>0})
     if(thunder){
+      sound.landing(0)
       drive.thunder=true
       drive.offset=0
       document.body.dataset.landing='true'

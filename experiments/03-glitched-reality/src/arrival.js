@@ -36,3 +36,8 @@ export function carryThrottle(contacts){
 export function unavailable(){
   if(waiting)parent.postMessage({type:'dimension:failed'},host)
 }
+
+// Only the originating course can own a still-ringing film soundtrack.
+export function silenceTrail(){
+  if(waiting)parent.postMessage({type:'dimension:silence'},host)
+}

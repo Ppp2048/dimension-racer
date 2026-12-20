@@ -10,7 +10,7 @@ export function optics(renderer,scene,camera) {
     depthTexture:new T.DepthTexture(1,1),generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter})
   const well=scene.getObjectByName('Singularity')
   const center=new T.Vector3(),lens=new T.Vector4()
-  const uniforms={depthMap:{value:target.depthTexture},lens:{value:lens},strength:{value:0},plate:{value:target.texture},speed:{value:0},gate:{value:0},aspect:{value:1}}
+  const uniforms={afterglow:{value:0},depthMap:{value:target.depthTexture},lens:{value:lens},strength:{value:0},plate:{value:target.texture},speed:{value:0},gate:{value:0},aspect:{value:1}}
   const quad=new FullScreenQuad(new T.ShaderMaterial({
     uniforms,depthTest:false,depthWrite:false,
     vertexShader:`varying vec2 loc;
@@ -18,7 +18,7 @@ export function optics(renderer,scene,camera) {
     fragmentShader:`
       uniform sampler2D plate,depthMap;
       uniform vec4 lens;
-      uniform float strength;
+      uniform float strength,afterglow;
       uniform float speed,gate,aspect;
       varying vec2 loc;
       vec3 field(vec2 uv,float level){return textureLod(plate,uv,level).rgb;}
@@ -44,6 +44,7 @@ export function optics(renderer,scene,camera) {
         float edge=smoothstep(.23,.62,length(ray));
         float mask=smoothstep(.22,.34,abs(ray.x)*aspect)+smoothstep(.36,.47,abs(ray.y));
         float blur=edge*min(mask,1.)*(speed*.029+gate*.063);
+        blur+=afterglow*edge*.109;
         vec2 uv=deflect(loc);
         vec3 c=field(uv,0.);
         if(blur>.0002){
@@ -63,12 +64,20 @@ export function optics(renderer,scene,camera) {
         }
         c+=vec3(.009,.044,.104)*gate*(.15+edge);
         c*=vec3(1.01,1.02,1.04)*(1.-edge*.1);
+        if(afterglow>0.){
+          // Warm scattered portal light fades from the sky and the clear
+          // coat together. Hold the darkest parts of the silhouette.
+          float bright=smoothstep(.035,.72,dot(c,vec3(.21,.72,.07)));
+          float mist=.072+.46*bright+.72*edge+.28*max(far.r-.14,0.);
+          c+=afterglow*vec3(1.42,.78,.21)*mist;
+        }
         gl_FragColor=vec4(c,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`
   }))
-  return (speed,gate)=>{
+  return (speed,gate,afterglow=0)=>{
+    uniforms.afterglow.value=afterglow
     renderer.getDrawingBufferSize(size)
     if(target.width!==size.x||target.height!==size.y)target.setSize(size.x,size.y)
     uniforms.speed.value=speed/80

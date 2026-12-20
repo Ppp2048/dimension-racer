@@ -111,17 +111,33 @@ export async function createWorld(canvas){
         camera.fov+=limited?0:fly*19
       }
     }
+    // Follow the last rotation out of the vortex into a compressed rear
+    // view. Reach the selected camera before physics accepts steering again.
+    let afterglow=0
     if(d.thunder&&mode==='play'&&!limited){
-      const x=ramp(time,.15,1.18), settle=1-x*x*(3-2*x)
-      camera.position.lerp(place(s-8.7,offset,3.1),settle)
-      target.lerp(place(s+11,offset,.86),settle)
-      camera.fov+=(74-camera.fov)*settle
+      const x=ramp(time,.08,1.18), settle=1-x*x*(3-2*x)
+      afterglow=Math.pow(1-ramp(time,.09,1.06),1.75)
+      const airborne=Math.pow(1-ramp(time,.03,.81),2)
+      const landing=ramp(time,.64,.96)
+      const lift=.88*airborne-.072*Math.sin(Math.PI*landing)
+      car.root.position.y+=lift
+      car.root.rotation.z-=.48*airborne
+      car.root.rotation.x+=.19*airborne
+      car.shadowMat.opacity*=1-airborne
+      // Keep the car at the centre of the opening and ease backwards as
+      // the light clears. Lift over the roof on the way to bonnet view.
+      camera.position.lerp(place(s-4.62,offset,1.68+lift),settle)
+      if(driver)camera.position.y+=1.24*Math.sin(Math.PI*settle)
+      target.lerp(place(s+4,offset,1.17+lift),settle)
+      camera.fov+=(49-camera.fov)*settle
+      sun.intensity+=afterglow*3.2
+      fill.intensity+=afterglow*.72
     }
     camera.lookAt(target)
     camera.updateProjectionMatrix()
     const {fold,slip}=distortion(time,limited||mode!=='play',ramp(s,CAPTURE-15,ROAD))
     canvas.style.opacity=String(1-ramp(fly,.83,1))
     reflect(camera,s,power,limited,collapse,fold,offset,speed,slip,time)
-    finish(limited?0:speed,limited?0:fly)
+    finish(limited?0:speed,limited?0:fly,afterglow)
   }
 }

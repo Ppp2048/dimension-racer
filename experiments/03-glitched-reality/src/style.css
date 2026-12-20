@@ -207,3 +207,4 @@ footer button{text-shadow:inherit;padding:8px}
 #avoid:not(:empty){padding:.3em .7em;background:#231507b8;border-left:3px solid var(--gold)}
 
 body[data-mode=play][data-landing] :is(header,#hud,#shade){opacity:0}
+body[data-mode=play]:not([data-landing]) :is(header,#hud,#shade){transition:opacity .32s ease-out}

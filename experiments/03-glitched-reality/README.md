@@ -51,4 +51,4 @@ The standalone production build passed 8 simulation and asset tests, 28,410 heig
 
 ## Last Gate arrival
 
-A linked Celestial Divide Tour sends the thunder flag on entry. Glitched Reality receives the same vehicle and speed, holds its course for 1.18 seconds and blends back to the selected camera. Real input state is retained until steering returns. Lost Ages starts preparing after the arrival. Direct starts, races and earlier clients bypass the landing sequence.
+A linked Celestial Divide Tour sends the thunder flag on entry. Glitched Reality receives the same vehicle and speed, holds its course for 1.18 seconds and blends back to the selected camera. The first chase shot carries the roll of the filmed crash into a brief airborne recovery. Gold light fades across the car and sky as the camera pulls back and the motor rises under the portal sound. Reduced motion omits this movement and lighting. Real input state is retained until steering returns. Lost Ages starts preparing after the arrival. Direct starts, races and earlier clients bypass the landing sequence.
