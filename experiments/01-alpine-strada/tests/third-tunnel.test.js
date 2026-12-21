@@ -40,3 +40,14 @@ test('the preload clones the selected paint, livery and geometry without detachi
   assert.equal(g.attributes.position.getX(0),0)
   assert.equal(g.index.count,3)
 })
+
+test('exit carries a detached snapshot of the last rendered finish',async()=>{
+  const {departureSurface}=await import('../src/crossing-car.js')
+  const {Vector3,Vector4}=await import('three')
+  const u={coatState:{value:new Vector4(.8,.3,.1,.7)},sillState:{value:new Vector3(.12,.23,.9)},
+    tunnelHue:{value:new Vector3(1,.8,.6)},damp:{value:.7},under:{value:.35},lamps:{value:1},odometer:{value:7352}}
+  const surface=departureSurface(u)
+  u.coatState.value.x=0
+  assert.deepEqual(surface,{coat:[.8,.3,.1,.7],sill:[.12,.23,.9],tunnelHue:[1,.8,.6],
+    damp:.7,under:.35,lamps:1,odometer:7352})
+})

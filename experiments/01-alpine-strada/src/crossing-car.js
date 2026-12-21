@@ -18,6 +18,8 @@ export function departure({game,state,prefs}){
   const inverse=car.quaternion.clone().invert()
   return {
     offset:state.l,yaw:state.yaw,steer:state.steer,
+    // Sample the water, dirt and lamps at exit, well after mesh preload.
+    surface:departureSurface(car.params),
     wheels:car.rims.map(r=>r.rotation.x),
     lens:{
       forward:prefs.camera>=2,
@@ -39,5 +41,13 @@ export function forwardMount(game,mix){
   if(game.cockpit.root.visible){
     game.cockpit.moveEye(camera)
     if(mix>.84)game.cockpit.root.visible=false
+  }
+}
+
+export function departureSurface(u){
+  return {
+    coat:u.coatState.value.toArray(),sill:u.sillState.value.toArray(),
+    damp:u.damp.value,lamps:u.lamps.value,under:u.under.value,
+    tunnelHue:u.tunnelHue.value.toArray(),odometer:u.odometer.value
   }
 }

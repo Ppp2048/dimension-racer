@@ -13,6 +13,20 @@ try{
  const c=await p.context().newCDPSession(p)
  const shot=name=>p.screenshot({path:(process.env.ROOT||'temp/')+LABEL+'-'+name+'.jpg',quality:93,scale:'css'})
  await p.addInitScript(full=>{
+   // Compare the actual WebGL submissions across origins, omitting
+   // Three's renderer-specific prefix and the Alpine depth-only pass.
+   const gl=WebGL2RenderingContext.prototype,submit=gl.shaderSource
+   window.vehiclePrograms={}
+   gl.shaderSource=function(shader,source){
+     if(!source.includes('#define LITE')&&!source.includes('void cleanBody(')){
+       const kind=source.includes('wheelFrame(vWorld);')?'vertex':
+         source.includes('uniform vec4 coatState;')?'fragment':
+         source.includes('attribute vec4 lensFinish;')?'lensVertex':
+         source.includes('uniform float odometer,lensMoisture;')?'lensFragment':null
+       if(kind)window.vehiclePrograms[kind]=source
+     }
+     return submit.call(this,shader,source)
+   }
    for(const ev of ['playing','pause','error'])document.addEventListener(ev,e=>{
      if(e.target.tagName==='VIDEO')console.log('QA clip',ev,e.target.currentTime)
    },true)
@@ -56,6 +70,10 @@ try{
  }
  await press(true)
  await at(7225)
+ const programs=await p.evaluate(()=>{
+   const car=app.game.car.material,glass=app.game.lampGlass.root.children[0].material
+   return {vertex:car.vertexShader,fragment:car.fragmentShader,lensVertex:glass.vertexShader,lensFragment:glass.fragmentShader}
+ })
  await shot('approach')
  await at(7310)
  await shot('bifrost')
@@ -73,6 +91,12 @@ try{
    await p.waitForTimeout(830)
    console.log('Celestial',await active.textContent('#speed'),await p.evaluate(()=>[state.d,state.kmh,app.framePaused]))
    await shot('arrival')
+   const shaders=()=>window.vehiclePrograms
+   const from=await p.evaluate(shaders),to=await active.evaluate(shaders)
+   for(const [key,code] of Object.entries(programs)){
+     console.log(key,'shader',code.length,from[key]?.includes(code),to[key]?.includes(code))
+     assert.ok(from[key]?.includes(code)&&to[key]?.includes(code),key+' shader differs across Bifrost')
+   }
    const viewport=()=>[innerWidth,innerHeight]
    assert.deepEqual(await active.evaluate(viewport),await p.evaluate(viewport))
    assert.ok(await p.evaluate(()=>state.d>=7352&&state.d<7363&&app.framePaused))
@@ -100,6 +124,18 @@ try{
      await active.locator('#continue').click()
    }
    console.log('release ok',speed,await active.textContent('#speed'),issues)
+   if(FULL&&process.env.WILDS){
+     // Isolate the mouth from the free-steering desert and its obstacles.
+     await active.locator('#pause').click()
+     await active.locator('#gate').click()
+     await press(true)
+     const forest=await (await active.locator('iframe').elementHandle()).contentFrame()
+     await forest.waitForSelector('body[data-mode=play]',{state:'attached',timeout:35000})
+     await forest.waitForFunction(()=>document.querySelector('#route').textContent==='Living Wilds')
+     console.log('Arrived in',await forest.title(),await forest.textContent('#speed strong'))
+     await shot('Living-Wilds')
+     await press(false)
+   }
    assert.deepEqual(issues,[])
  }
  if(p.video()){
