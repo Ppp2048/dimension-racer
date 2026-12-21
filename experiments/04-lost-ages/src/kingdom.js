@@ -212,7 +212,7 @@ export async function kingdom(canvas,model,limited){
   new ResizeObserver(resize).observe(canvas);resize()
   const loader=new T.TextureLoader()
   const files=['sand_03','sandstone_cracks','large_sandstone_blocks'].flatMap(id=>['Diffuse','nor_gl'].map(type=>id+'-'+type+'.jpg'))
-  const [horizon,gltf,animal,car,sky,noise,...maps]=await Promise.all([
+  const [horizon,gltf,animal,initialCar,sky,noise,...maps]=await Promise.all([
     bakeHorizon(),
     new GLTFLoader().loadAsync('./colossi.glb'),new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('./dromedary.glb'),loadCar(model),
     new HDRLoader().loadAsync('./sunset.hdr'),loader.loadAsync('./wear.webp'),
@@ -296,6 +296,20 @@ export async function kingdom(canvas,model,limited){
   sun.shadow.normalBias=.067
   scene.fog=new T.FogExp2(0xc58e60,.00237)
   const terrain=sculptedSand(horizon,...maps)
+  let car=initialCar
+  const garage=new Map([[model,car]])
+  async function changeVehicle(id){
+    if(!garage.has(id)){
+      const next=await loadCar(id)
+      next.root.traverse(o=>o.castShadow=!!o.isMesh&&!o.material.transparent)
+      garage.set(id,next)
+    }
+    scene.remove(car.root)
+    car=garage.get(id)
+    model=id
+    scene.add(car.root)
+    r.shadowMap.needsUpdate=true
+  }
   scene.add(terrain,car.root)
   // Update the contact shadows during travel and near animated geometry.
   car.root.traverse(o=>o.castShadow=!!o.isMesh&&!o.material.transparent)
@@ -305,7 +319,7 @@ export async function kingdom(canvas,model,limited){
   const animate=wind(scene,noise,mobile)
   const look=new T.Vector3()
   const eclipseLight=new T.Color(0xff8151),eclipseDust=new T.Color(0xa6553b)
-  return (d,dt,brake,wide)=>{
+  function draw(d,dt,brake,wide){
     const {x,s,h,time,speed,storm}=d
     const fx=Math.sin(h),fs=Math.cos(h)
     updateCity(x,s,time)
@@ -337,16 +351,28 @@ export async function kingdom(canvas,model,limited){
     ambient.intensity=1.07-.22*eclipse
     scene.fog.color.setHex(0xc58e60).lerp(eclipseDust,eclipse)
     scene.environmentIntensity=.39-.135*shadowBand-.15*storm
-    const dist=wide?11:7.95
+    // Move into the shade of the lintel before reaching the portal plane.
+    const shade=T.MathUtils.smoothstep(s,END-19,END-1)*(1-T.MathUtils.smoothstep(Math.abs(x),6,10))
+    scene.environmentIntensity*=1-.73*shade
+    ambient.intensity*=1-.54*shade
+    sun.intensity*=1-.92*shade
+    const lift=model==='rift'?2.12:model==='kestrel'?.58:0
+    const dist=(wide?11:7.95)+lift*1.78
     const yaw=h-(limited?0:d.steer*d.slip*.24)
     const cx=x-dist*Math.sin(yaw),cs=s-dist*Math.cos(yaw)
-    camera.position.set(cx,Math.max(height(cx,cs)+1.65,ground+(wide?4.75:2.79)-grade*4.8),-cs)
-    look.set(x+fx*10,ground+1.21+grade*5,-s-fs*10)
+    camera.position.set(cx,Math.max(height(cx,cs)+1.65,ground+lift+(wide?4.75:2.79)-grade*4.8),-cs)
+    look.set(x+fx*10,ground+1.21+lift*.54+grade*5,-s-fs*10)
     camera.lookAt(look)
     camera.rotateX(.045)
     camera.fov=emergence*14+(wide?65:53)+(limited?0:speed*.136)
     camera.updateProjectionMatrix()
     animate(d,dt,limited)
     film(d)
+    if(d.finished){
+      const q=car.root.quaternion.clone().invert()
+      d.lens={eye:camera.position.clone().sub(car.root.position).applyQuaternion(q).toArray(),
+        rotation:q.multiply(camera.quaternion).toArray(),fov:camera.fov,travel:car.travel}
+    }
   }
+  return Object.assign(draw,{changeVehicle})
 }

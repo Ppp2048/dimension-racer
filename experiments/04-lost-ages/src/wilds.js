@@ -1,9 +1,10 @@
 // Keep the rainforest paused and hidden until the existing mouth collider
 // accepts the car. No menu, second start button or simulation behind the sand.
-export function wildsGate(destination){
+export function wildsGate(destination,model){
   if(!destination)return null
   const url=new URL(destination,location.href)
   url.searchParams.set('wilds','')
+  url.searchParams.set('vehicle',model)
   url.searchParams.set('journey',location.origin)
   url.searchParams.set('arrival','mouth')
   let frame,ready,cancelWait,entering=false
@@ -77,10 +78,14 @@ export function wildsGate(destination){
     frame.style.pointerEvents='auto'
     frame.style.opacity='1'
     await frame.animate([
-      {opacity:0,filter:'brightness(.45)'},
-      {opacity:1,filter:'brightness(1)'}
-    ],{duration:options.limited?90:520,easing:'ease-out'}).finished.catch(()=>{})
+      {opacity:0},{opacity:1}
+    ],{duration:options.limited?90:230,easing:'ease-out'}).finished.catch(()=>{})
     return true
   }
-  return {prepare,enter}
+  function cancel(){
+    cancelWait?.()
+    frame?.remove()
+    frame=null
+  }
+  return {prepare,enter,cancel}
 }

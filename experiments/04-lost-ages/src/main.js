@@ -8,8 +8,10 @@ import {Sound} from './sound.js'
 
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
-const gate=wildsGate(import.meta.env.VITE_WILDS_URL)
-const model=['porsche','gt','car'][Number(params.get('car'))]||'porsche'
+const fleet={porsche:'Porsche 911 Turbo S',gt:'Velocity',car:'Obsidian',rift:'Rift 88',kestrel:'Kestrel 27',vesper:'Vesper 09'}
+const choice=params.get('vehicle')
+let model=Object.hasOwn(fleet,choice)?choice:Object.keys(fleet)[Number(params.get('car'))]||'porsche'
+let gate=wildsGate(import.meta.env.VITE_WILDS_URL,model)
 const limited=params.has('limited')?params.get('limited')==='1':matchMedia('(prefers-reduced-motion: reduce)').matches
 const sound=new Sound(),keys=new Set(),touches=new Map(),panel=$('panel')
 let drive=start(),draw,hud,wide=false,previous=0,muted=params.get('muted')==='1',metric=params.get('metric')!=='0'
@@ -30,6 +32,37 @@ function resume(s){
   document.body.dataset.mode='play'
   audio()
 }
+function garage(area,info){
+  const label=document.createElement('label')
+  label.className='row garage'
+  label.textContent='Vehicle'
+  const select=document.createElement('select')
+  select.id='garage'
+  for(const [key,name] of Object.entries(fleet))select.add(new Option(name,key,false,key===model))
+  label.append(select)
+  area.append(label)
+  const help=info.textContent
+  select.onchange=async()=>{
+    const next=select.value
+    if(next===model)return
+    area.inert=true
+    info.textContent='Preparing '+fleet[next]+'…'
+    try{
+      await draw.changeVehicle(next)
+      model=next
+      gate?.cancel()
+      gate=wildsGate(import.meta.env.VITE_WILDS_URL,model)
+      draw(drive,0,false,wide)
+      info.textContent=help
+    }catch{
+      select.value=model
+      info.textContent='Vehicle unavailable. You can continue with '+fleet[model]+'.'
+    }finally{
+      area.inert=false
+      select.focus()
+    }
+  }
+}
 function menu(){
   if(!draw||!playing())return
   clear()
@@ -49,6 +82,7 @@ function menu(){
   p.textContent=end?'Crossing complete in '+drive.time.toFixed(2)+' s':'Follow the gold arrow between the pennants. Steer with A/D, use Space to drift and S to brake or reverse. R resets you near the last landmark.'
   area.appendChild(p)
   if(!end)option('resume','Resume',()=>resume())
+  garage(area,p)
   option('restart','Restart crossing',()=>resume(0))
   option('gate','Approach pharaoh’s mouth',()=>resume(stages.at(-1)[0]))
   option('camel','Camel crossing',()=>resume(690))
@@ -56,7 +90,7 @@ function menu(){
   option('unitsToggle',metric?'Use miles':'Use kilometres',()=>{metric=!metric;resume(end?0:undefined)})
   panel.showModal()
 }
-panel.oncancel=e=>{e.preventDefault();resume(drive.finished?0:undefined)}
+panel.oncancel=e=>{e.preventDefault();if(!$("content").inert)resume(drive.finished?0:undefined)}
 $('pause').onclick=menu
 $('sound').onclick=()=>{muted=!muted;audio()}
 addEventListener('keydown',e=>{
@@ -96,7 +130,7 @@ function tick(now){
 async function transfer(){
   document.body.dataset.mode='transfer'
   sound.setMuted(true)
-  const entered=await gate.enter(drive,keys,touches,{muted,metric,limited,view:Number(wide)})
+  const entered=await gate.enter(drive,keys,touches,{muted,metric,limited,view:Number(wide),lens:drive.lens,gear:drive.gear,rpm:drive.rpm})
   if(!entered){
     document.body.dataset.mode='play'
     menu()

@@ -2,7 +2,7 @@ import {chromium} from 'playwright'
 import {mkdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
-const {ROOT='captures/',TOUCH,FAIL,RECORD,GAME_URL='http://127.0.0.1:5196/'}=process.env
+const {PRELOAD,VEHICLE,ROOT='captures/',TOUCH,FAIL,RECORD,GAME_URL='http://127.0.0.1:5196/'}=process.env
 const label=TOUCH?'wilds-touch':'wilds'
 const browser=await chromium.launch({channel:'chrome',args:['--enable-gpu','--ignore-gpu-blocklist']})
 try{
@@ -23,7 +23,17 @@ try{
   await p.waitForSelector('body[data-mode=play]',{state:'attached',timeout:60000})
   assert.equal(await p.locator('iframe').count(),0)
   await p.click('#pause')
-  await p.click('#gate')
+  if(PRELOAD){
+    await p.click('#gate')
+    await p.waitForSelector('iframe',{state:'attached'})
+    await p.keyboard.press('c')
+    await p.click('#pause')
+  }
+  if(VEHICLE)await p.selectOption('#garage',VEHICLE)
+  await p.waitForSelector('#content:not([inert])')
+  const selected=await p.inputValue('#garage')
+  if(VEHICLE)assert.equal(selected,VEHICLE)
+  await p.click(PRELOAD?'#resume':'#gate')
   const c=await p.context().newCDPSession(p)
   const gas=async down=>{
     if(!TOUCH)return down?p.keyboard.down('w'):p.keyboard.up('w')
@@ -32,6 +42,7 @@ try{
   }
   await gas(true)
   await p.waitForFunction(()=>Number(document.querySelector('#speed').textContent)>115)
+  if(PRELOAD)await gas(false)
   await snap('mouth')
   await p.waitForSelector('body[data-mode=transfer]',{state:'attached',timeout:25000})
   if(FAIL){
@@ -43,8 +54,17 @@ try{
   }else{
     const frame=await (await p.locator('iframe').elementHandle()).contentFrame()
     await frame.waitForSelector('body[data-mode=play]',{state:'attached',timeout:14000})
+    assert.equal(await frame.getAttribute('body','data-vehicle'),selected)
+    console.log('Vehicle',selected)
     await p.waitForTimeout(720)
     await snap('arrival')
+    if(PRELOAD){
+      const coasting=Number(await frame.textContent('#speed strong'))
+      console.log('Coasting',coasting,'km/h')
+      assert.ok(coasting>0&&coasting<115)
+      await gas(true)
+      await frame.waitForFunction(v=>Number(document.querySelector('#speed strong').textContent)>v+5,coasting)
+    }
     await frame.waitForFunction(()=>document.querySelector('#route').textContent==='Living Wilds',null,{timeout:16000})
     await p.waitForTimeout(1800)
     await snap('forest')
@@ -53,6 +73,12 @@ try{
     assert.ok(speed>20)
     await gas(false)
     await frame.waitForFunction(v=>Number(document.querySelector('#speed strong').textContent)<v-2,speed,{timeout:12000})
+    if(PRELOAD)await p.keyboard.press('m')
+    else await frame.click('#radar')
+    await frame.waitForSelector('#map[open]')
+    assert.match(await frame.textContent('#map p'),/to finish/)
+    await snap('map')
+    await frame.click('#map .close')
     await frame.click('#pause')
     await frame.click('#resume')
     assert.equal(await p.locator('iframe').count(),1)

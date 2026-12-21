@@ -56,7 +56,7 @@ The last script sculpts and grooms the original walker and packs its coat with m
 
 ## The pharaoh’s mouth
 
-The linked build preloads the Flooded Kingdom after 1,950 m. Crossing the centre of the open mouth at 3,000 m transfers speed, the held controls, chase view, units and mute preference. Living Wilds uses its own Porsche and rainforest HUD. A failed preload returns to the results and restart menu. The original standalone finish remains available by building without VITE_WILDS_URL.
+The linked build preloads the Flooded Kingdom after 1,950 m. Crossing the centre of the open mouth at 3,000 m transfers speed, the held controls, chase view, units and mute preference. Living Wilds receives the selected model, wheel travel, speed, camera pose relative to the body, field of view and instruments. The view settles into its own chase rig over 2.5 seconds. A failed preload returns to the results and restart menu. The original standalone finish remains available by building without VITE_WILDS_URL.
 
 With the linked previews running, use `node verify-wilds.mjs`, `TOUCH=1 node verify-wilds.mjs` and `FAIL=1 node verify-wilds.mjs` to check both input paths and offline recovery. Run the earlier `npm run verify` on the standalone build.
 
@@ -72,4 +72,20 @@ Keep each build in its own checkout. Start the Living Wilds preview first, then 
 | codex/02-celestial-divide-3km | `VITE_GLITCH_URL=http://127.0.0.1:5195/ npm run build` | 5197 |
 | codex/01-alpine-strada | `VITE_CELESTIAL_URL=http://localhost:5197/ npm run build` | 5198 |
 
-Use `npm run preview -- --port PORT --strictPort` for each build. Open the [Alpine start](http://127.0.0.1:5198/). Tour prepares the next world in a hidden frame while you drive. The next clock starts only after the crossing. Keep holding W to drive through. The Alpine car crosses into Celestial. Later worlds use their own vehicles. If the browser blocks autoplay, tap or press a driving control to resume sound. The initial page stays open, so allow framing and use the default referrer policy or send the referring origin. The standalone builds omit the next URL and retain their own finish menus. There is no merge into the production application.
+Use `npm run preview -- --port PORT --strictPort` for each build. Open the [Alpine start](http://127.0.0.1:5198/). Tour prepares the next world in a hidden frame while you drive. The next clock starts only after the crossing. Keep holding W to drive through. The Alpine car crosses into Celestial. Lost Ages and Living Wilds share a second vehicle selection. If the browser blocks autoplay, tap or press a driving control to resume sound. The initial page stays open, so allow framing and use the default referrer policy or send the referring origin. The standalone builds omit the next URL and retain their own finish menus. There is no merge into the production application.
+
+### Vehicle studio
+
+Pause with Escape and choose **Vehicle**. Changing the vehicle replaces any preloaded forest before the crossing. Use **Approach pharaoh’s mouth** to try the handoff quickly. A direct link can specify `?vehicle=rift`, `kestrel`, `vesper`, `porsche`, `gt` or `car`. The older numeric car IDs 0–2 still work. The three additions are exterior models with animated wheel rigs and lighting. They retain each world's handling and collision model.
+
+From this directory with Blender 5.3, Chrome and the npm dependencies installed, regenerate the concept sheets, editable models, game files and studio views with
+
+```sh
+mkdir -p captures/fleet
+node art/fleet/sheets.mjs captures/fleet
+blender -b --factory-startup --python-exit-code 1 -P art/fleet/build.py -- captures/fleet
+blender -b --factory-startup --python-exit-code 1 -P art/fleet/render.py -- captures/fleet
+node art/fleet/sheets.mjs captures/fleet --renders
+```
+
+The design table gives nominal body and axle dimensions in metres, excluding accessories. Research links appear in the table and on each sheet. Keep the generated GLBs identical in this experiment's public directory and the Wilds experiment's assets/drive directory. Keep native Blender files local. With both previews running, `VEHICLE=rift node verify-wilds.mjs` checks the garage, transition, map, accelerator release and pause cycle. Add `TOUCH=1` for landscape touch input. Use `PRELOAD=1 VEHICLE=rift node verify-wilds.mjs` for a late switch and a coasting wide-camera entry.

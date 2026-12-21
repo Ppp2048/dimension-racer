@@ -15,9 +15,11 @@ function gradient(stops) {
 
 /** Metre-scale, facing -Z, tyre contact plane y=0. Inputs: m/s, right-positive steer, brake, seconds. */
 export async function loadCar(model) {
+  const truck=model==='rift',custom=truck||model==='vesper'||model==='kestrel';
   const gt=model==='gt', porsche=model==='porsche';
   const { scene: root } = await new GLTFLoader().loadAsync(asset(model+'.glb'));
   const wheels = ['WheelFL', 'WheelFR', 'WheelRL', 'WheelRR'].map(name => root.getObjectByName(name));
+  const radii=wheels.map(w=>w.position.y);
   let tail;
   root.traverse(obj => {
     if (!obj.isMesh) return;
@@ -40,12 +42,12 @@ export async function loadCar(model) {
     color: 0x070912, map: contactMap, transparent: true, opacity: .89, depthWrite: false,
     polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
   });
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(3.15, 6.55), shadowMat);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(truck?4.65:3.15, truck?7.1:6.55), shadowMat);
   shadow.rotation.x = -Math.PI / 2;
   shadow.position.y = .018;
   root.add(shadow);
   for (const wheel of wheels) {
-    const patch = new THREE.Mesh(new THREE.PlaneGeometry(.62, .91), shadowMat);
+    const patch = new THREE.Mesh(new THREE.PlaneGeometry(truck?1.29:.62, truck?1.66:.91), shadowMat);
     patch.rotation.x = -Math.PI / 2;
     patch.position.copy(wheel.position).y = .021;
     root.add(patch);
@@ -55,7 +57,7 @@ export async function loadCar(model) {
     map: gradient([[0,.77], [.23,.32], [.54,.095], [1,0]]),
     blending: THREE.AdditiveBlending, color: 0xff1709, transparent: true, depthWrite: false,
   });
-  for (const side of [-1, 1]) {
+  for (const side of custom?[]:[-1, 1]) {
     for (let i = 0; i < (gt?2:4); i++) {
       const glow = new THREE.Sprite(halo);
       glow.scale.set(.64, .29, 1);
@@ -73,12 +75,12 @@ export async function loadCar(model) {
   function update(speed, steer, braking, dt) {
     travel += speed*dt;
     wheels.forEach((wheel, i) => {
-      const radius=porsche?(i<2?.339:.355):.351;
+      const radius=porsche?(i<2?.339:.355):custom?radii[i]:.351;
       wheel.rotation.set(-travel/radius % (Math.PI * 2), i < 2 ? -steer * .33 : 0, 0, 'YXZ');
     });
     halo.opacity = braking ? .92 : .31;
     tail.emissiveIntensity = braking ? 7 : (porsche?2.7:1.32);
   }
   update(0, 0, false, 0);
-  return { root, update, shadowMat };
+  return { root, update, shadowMat, get travel(){return travel} };
 }
