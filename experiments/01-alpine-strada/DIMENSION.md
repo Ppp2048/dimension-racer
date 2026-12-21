@@ -19,13 +19,16 @@ Open [Alpine](http://127.0.0.1:5198/) in a WebGL 2 browser. The two local hostna
 
 Use the original controls and garage. Only solo free drive enters Bifrost. The first two tunnels remain ordinary. At 5,912 m the game prepares the next world. The third bore runs from 7,112 to 7,352 m. The crossing follows the original banked road, including traffic and collisions. Drive forward past its exit to switch. If the destination fails, the game resumes on Passo Sera within 4.5 seconds of the exit. Restart to retry. Time trial, road race and paired mode retain their original finish.
 
-Celestial uses its own Porsche and chase camera. A short wash of light covers the change from the original Alpine car. The handoff carries forward speed, a compatible gear, units, mute, reduced motion, supported driving keys and a held accelerator touch. Custom car appearance, cockpit, gamepad input, and damage do not transfer.
+The paired Celestial build requests the active car's body, wheels, calipers and paint order during preload. Only data crosses the frame boundary. At the exit, the car's lane offset, yaw, wheel phase, speed, gear and steering travel with the camera pose. The next scene holds the chase lens for 240 ms, then eases into its driving camera. Forward views move to the nose of the car over the final 65 m. Reduced motion skips this forward move. The original dashboard, collision damage, gamepad input and Alpine material shaders stay on the Alpine side.
+
+Launch the matching codex/02-celestial-divide-3km build to receive the Strada car. Direct Celestial sessions have their original garage. The linked scene has a different environment light and shares the Alpine livery shader. The later pre-recorded Zeus film still contains its original vehicle.
 
 ## Check
 
 ```sh
 npm test
 node tools/check-crossing.mjs
+CAR=1 PAINT=2 DESIGN='[1,1,2]' CAM=1 node tools/check-crossing.mjs
 FULL=1 node tools/check-crossing.mjs
 COCKPIT=1 TOUCH='' W=1280 H=720 DPR=1 node tools/check-crossing.mjs
 FAIL=1 node tools/check-crossing.mjs

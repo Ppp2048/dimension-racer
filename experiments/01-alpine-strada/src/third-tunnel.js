@@ -1,6 +1,7 @@
 // Dimension SP link. The route survey stays authoritative, including for
 // bookmarks, practice starts and jumps between sectors.
 import {tunnels,clamp} from './route.js'
+import {departure,forwardMount,vehiclePacket} from './crossing-car.js'
 import {bridge} from './crossing.js'
 import {crossingFrame} from './crossing-frame.js'
 
@@ -15,8 +16,14 @@ export function tunnelStep(s,before){
 }
 
 export function thirdTunnel(app,destination){
-  const link=crossingFrame(destination)
+  const link=crossingFrame(destination,()=>vehiclePacket(app.game.car))
   let render,burst,attempted=false
+  app.game.portalCamera=s=>{
+    if(attempted||app.game.camIndex<2||app.reducedMotion.matches||!app.prefs.motion||
+        s.mode!=='drive'||s.pair||s.wrecked||s.d<exit-65||s.d>exit)return
+    const t=clamp((s.d-exit+65)/59,0,1)
+    forwardMount(app.game,t*t*(3-2*t))
+  }
   async function transfer(){
     app.ready=false
     app.audio.sleep(true)
@@ -24,9 +31,9 @@ export function thirdTunnel(app,destination){
     const s=app.state,p=app.prefs
     const entered=await link.enter({
       speed:clamp(s.vel,0,83),gear:clamp(s.gear,1,6),
-      model:0,view:p.camera===1?1:0,metric:!p.imperial,muted:p.muted,
+      ...departure(app),model:0,view:Math.min(2,p.camera),metric:!p.imperial,muted:p.muted,
       limited:app.reducedMotion.matches||!p.motion
-    },app.input)
+    },app.input,app.game.car).catch(()=>{link.cancel();return false})
     if(!entered){
       app.ready=true
       app.last=app.step=0
@@ -56,7 +63,7 @@ export function thirdTunnel(app,destination){
       const s=app.state
       const {prepare,illuminate,enter}=tunnelStep(s,before)
       if(prepare&&!attempted){
-        link.prepare()
+        link.prepare(app.game.car)
         render??=bridge(app.game.scene)
       }
       render?.(s.d,s.time,!attempted&&(illuminate||enter),app.reducedMotion.matches||!app.prefs.motion)

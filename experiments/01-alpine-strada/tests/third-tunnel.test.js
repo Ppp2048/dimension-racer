@@ -21,3 +21,22 @@ test('only a forward passage out of the third bore activates the link',()=>{
     assert.equal(tunnelStep(drive(7200,overrides),7199).illuminate,false)
   }
 })
+
+import {BufferGeometry,Float32BufferAttribute,Color,Vector4} from 'three'
+import {vehiclePacket} from '../src/crossing-car.js'
+test('the preload clones the selected paint, livery and geometry without detaching the live car',()=>{
+  const g=new BufferGeometry()
+  for(const [name,size] of [['position',3],['normal',3],['finish',2]]){
+    g.setAttribute(name,new Float32BufferAttribute(new Array(size*3).fill(0),size))
+  }
+  g.setIndex([0,1,2])
+  const car={data:{id:1,body:g,wheel:g,offset:.8,radius:.35,frontRadius:.33,rear:1.4,front:-1.2},
+    params:{paintRGB:{value:new Color(.7,.2,.15)},coachFinish:{value:new Vector4(2,1,3,1)}}}
+  const packet=structuredClone(vehiclePacket(car))
+  assert.equal(packet.id,1)
+  assert.deepEqual(packet.paint,[.7,.2,.15])
+  assert.deepEqual(packet.design,[2,1,3,1])
+  packet.body.position[0]=42
+  assert.equal(g.attributes.position.getX(0),0)
+  assert.equal(g.index.count,3)
+})

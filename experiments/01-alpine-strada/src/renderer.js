@@ -589,6 +589,7 @@ export class Renderer {
     this.updateCar(s,shutter)
     this.cockpit.depthEnabled=this.cabinDepth!==false&&this.adaptive&&!still&&!orbit
     this.positionCamera(s,orbit)
+    if(!orbit&&!this.look.enabled&&!this.incident)this.portalCamera?.(s)
     this.lens.set(this.camera,this.car,orbit,this.cockpit)
     this.updateTraffic(s,orbit,shutter)
     this.rival.update(s,orbit,this.look.rear)

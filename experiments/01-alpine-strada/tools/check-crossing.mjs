@@ -1,7 +1,8 @@
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 const {PORT='5198',LABEL='strada',W=844,H=390,DPR=2,FULL='',FAIL='',TOUCH='1',FROM=6980}=process.env
-const browser=await chromium.launch({channel:'chrome',args:['--enable-gpu','--ignore-gpu-blocklist']})
+// Match Chrome's compositor to the emulated DPR, including cross-site frames.
+const browser=await chromium.launch({channel:'chrome',args:['--force-device-scale-factor='+DPR,'--enable-gpu','--ignore-gpu-blocklist']})
 try{
  const p=await browser.newPage({recordVideo:process.env.RECORD?{dir:'temp/video',size:{width:+W,height:+H}}:undefined,viewport:{width:+W,height:+H},deviceScaleFactor:+DPR,hasTouch:!!TOUCH,isMobile:!!TOUCH})
  const issues=[]
@@ -20,6 +21,13 @@ try{
    let t=0
    window.requestAnimationFrame=fn=>raf(()=>fn(t+=103))
  },FULL)
+ if(process.env.CAR)await p.addInitScript(({car,paint,design,cam})=>{
+   if(window!==top)return
+   const paints=[0,1,3],designs=[[],[],[]]
+   if(paint)paints[+car]=+paint
+   if(design)designs[+car]=JSON.parse(design)
+   localStorage.setItem('strada-passo-sera-1',JSON.stringify({car:+car,paints,designs,camera:+cam||0}))
+ },{car:process.env.CAR,paint:process.env.PAINT,design:process.env.DESIGN,cam:process.env.CAM})
  await p.goto('http://127.0.0.1:'+PORT+'/?diagnostics')
  await p.waitForFunction(()=>window.ready,null,{timeout:60000})
  if(process.env.COCKPIT)await p.evaluate(()=>{app.prefs.camera=4;app.applyPrefs()})
@@ -65,6 +73,8 @@ try{
    await p.waitForTimeout(830)
    console.log('Celestial',await active.textContent('#speed'),await p.evaluate(()=>[state.d,state.kmh,app.framePaused]))
    await shot('arrival')
+   const viewport=()=>[innerWidth,innerHeight]
+   assert.deepEqual(await active.evaluate(viewport),await p.evaluate(viewport))
    assert.ok(await p.evaluate(()=>state.d>=7352&&state.d<7363&&app.framePaused))
    if(FULL)for(const world of ['Glitched Reality','Lost Ages']){
      const frame=await active.locator('iframe').elementHandle({timeout:20000})
@@ -79,6 +89,16 @@ try{
    const speed=await active.textContent('#speed')
    await press(false)
    await active.waitForFunction(speed=>Number(document.querySelector('#speed').textContent)<speed-5,Number(speed),{timeout:13000})
+   if(!FULL){
+     await p.waitForTimeout(3050)
+     await shot('settled')
+     await active.locator('#pause').click()
+     const identity=await active.textContent('#identity')
+     const car=await p.evaluate(()=>state.car.name)
+     assert.ok(identity.includes(car),identity+' should include '+car)
+     console.log('Car preserved',car)
+     await active.locator('#continue').click()
+   }
    console.log('release ok',speed,await active.textContent('#speed'),issues)
    assert.deepEqual(issues,[])
  }
