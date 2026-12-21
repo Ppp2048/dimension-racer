@@ -1,5 +1,7 @@
 # Dimension Racer
 
+On this branch start with [Alpine 01 · Strada and the third-tunnel crossing](experiments/01-alpine-strada/DIMENSION.md). The earlier 3 km prototype is preserved separately.
+
 Browser-based 3D dimensional racing game built with Three.js. The current workspace displays a minimal WebGL 2 scene as a foundation for future prototypes.
 
 ## Clone and open the environments
