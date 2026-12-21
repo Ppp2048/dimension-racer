@@ -2,6 +2,12 @@
 
 This standalone Asgard course runs 3 km from the entry bridge to Last Gate. It opens directly in free drive. Progress and time trial records use a separate browser storage key for this course.
 
+## Entering from Alpine
+
+When the matching Alpine 01 build on codex/01-alpine-strada enters through tunnel three, the current Strada vehicle occupies garage slot one for that session. The source supplies geometry and paint data during preload, followed by the live car and camera pose at the exit. Only the expected parent window and origin may supply these messages. Direct play and the other two garage slots retain their local cars.
+
+The transferred geometry uses Celestial lighting and reflections. Original Alpine damage, active aero, cockpit instruments and the movie's baked-in car are outside this handoff. The livery functions and material tags come from the supplied Strada source under the [included MIT license](STRADA-LICENSE.txt).
+
 ## Play
 
 Run these commands from this directory with Node.js 22.12+ and npm.

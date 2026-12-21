@@ -1,6 +1,7 @@
 import {cinematic} from './cinematic.js'
 import {START,approach,fallback} from './finale.js'
-import {waiting,arrive,unavailable,carryThrottle} from './arrival.js'
+import {entryPose} from './entry.js'
+import {waiting,arrive,unavailable,carryThrottle,incomingVehicle,presented} from './arrival.js'
 import {crossingFrame} from './crossing-frame.js'
 import { DefaultLoadingManager } from 'three'
 import { createWorld } from './world.js'
@@ -9,7 +10,7 @@ import { Sound } from './sound.js'
 import { LENGTH, splits } from './course.js'
 import { loadAtlas } from './atlas.js'
 import { instruments } from './instruments.js'
-import { menu } from './panel.js'
+import { menu,cars } from './panel.js'
 import { grid, raceStep } from './race.js'
 
 const $=id=>document.getElementById(id)
@@ -239,7 +240,9 @@ async function boot(){
   DefaultLoadingManager.onProgress=(_,done)=>{bar.value=Math.min(93,4+done*1.32)}
   await document.fonts.ready
   hud=instruments()
-  const [world]=await Promise.all([createWorld(game,$('film')),loadAtlas()])
+  const vehicle=incomingVehicle()
+  const [world]=await Promise.all([createWorld(game,$('film'),vehicle),loadAtlas()])
+  if(vehicle)cars[0]=world.vehicleName
   draw=world
   $('loadMessage').textContent='Starting at Celestial Divide'
   bar.value=100
@@ -247,15 +250,19 @@ async function boot(){
     drive={...createDrive(),origin:0}
     type='Tour'
     render()
-    const {held,throttle,speed,gear,model,view,metric,limited,muted}=await arrive()
+    const {held,throttle,speed,gear,model,view,metric,limited,muted,lens,offset,yaw,steer,wheels}=await arrive()
     Object.assign(prefs,{model,view,metric,limited,muted})
     active=true
     launch()
     Object.assign(drive,{speed,gear,started:speed>0})
+    if(lens&&vehicle){
+      Object.assign(drive,{offset,yaw,steer:Math.max(-1,Math.min(1,steer/.33)),entry:entryPose(lens,view),wheels})
+    }
     for(const code of held)keys.add(code)
     if(throttle)carryThrottle(fingers)
     activateAudio()
     render()
+    presented()
   }else{
     active=true
     launch()

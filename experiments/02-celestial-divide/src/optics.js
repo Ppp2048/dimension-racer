@@ -11,14 +11,14 @@ export function optics(renderer,scene,camera,video) {
   const size=new T.Vector2()
   const target=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthTexture:new T.DepthTexture(1,1),samples:matchMedia('(pointer:coarse)').matches?2:4,
     generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter})
-  const uniforms={...match.uniforms,sceneDepth:{value:target.depthTexture},storm:{value:0},blast:{value:0},plate:{value:target.texture},speed:{value:0},gate:{value:0},aspect:{value:1}}
+  const uniforms={...match.uniforms,sceneDepth:{value:target.depthTexture},emergence:{value:0},storm:{value:0},blast:{value:0},plate:{value:target.texture},speed:{value:0},gate:{value:0},aspect:{value:1}}
   const quad=new FullScreenQuad(new T.ShaderMaterial({
     uniforms,depthTest:false,depthWrite:false,
     vertexShader:`varying vec2 loc;
       void main(){loc=uv;gl_Position=vec4(position,1.);}`,
     fragmentShader:`
       uniform sampler2D plate;
-      uniform float speed,gate,aspect,blast,storm;
+      uniform float speed,gate,aspect,blast,storm,emergence;
       varying vec2 loc;
       ${projection}
       vec3 field(vec2 uv,float level){return textureLod(plate,uv,level).rgb;}
@@ -52,6 +52,14 @@ export function optics(renderer,scene,camera,video) {
         }
         vec3 near=field(uv,3.5), far=field(uv,5.7);
         c+=max(near-.59,vec3(0.))*.108 + max(far-.35,vec3(0.))*.098;
+        if(emergence>0.){
+          // Continue the aperture over distant scenery. Protect foreground
+          // paint and tail lamps with the resolved world depth.
+          float z=texture(sceneDepth,loc).r;
+          float back=smoothstep(.979,.992,z);
+          float falloff=exp(-1.4*dot(ray*vec2(aspect,1.),ray*vec2(aspect,1.)));
+          c+=vec3(1.32,2.1,2.88)*back*falloff*emergence;
+        }
         c+=vec3(.014,.106,.23)*gate*(.22+edge);
         c*=vec3(1.01,1.02,1.04)*(1.-edge*.1);
         if(storm>0.){
@@ -91,7 +99,8 @@ export function optics(renderer,scene,camera,video) {
         }
       }`
   }))
-  return (speed,gate,blast,storm,car,coat)=>{
+  return (speed,gate,blast,storm,car,coat,veil=0)=>{
+    uniforms.emergence.value=veil
     uniforms.storm.value=storm
     uniforms.blast.value=blast
     renderer.getDrawingBufferSize(size)

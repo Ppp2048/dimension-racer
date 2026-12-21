@@ -1,6 +1,7 @@
 import {LEAD,ramp,FILM_ASPECT,START} from './finale.js'
 import {stageFinale} from './storm.js'
 import * as T from 'three'
+import {stradaCar} from './strada-car.js'
 import { loadCar, bodyReflections } from './car.js'
 import { escarpments } from './escarpments.js'
 import { geology,surface } from './geology.js'
@@ -44,7 +45,7 @@ function driftingAsh(scene) {
   }
 }
 
-export async function createWorld(canvas,video) {
+export async function createWorld(canvas,video,vehicle=null) {
   const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})
   renderer.toneMapping=T.ACESFilmicToneMapping
   renderer.toneMappingExposure=1.05
@@ -64,7 +65,7 @@ export async function createWorld(canvas,video) {
   window.addEventListener("resize",resize)
   resize()
   const [fleet,textures]=await Promise.all([
-    Promise.all(['porsche','gt','car'].map(loadCar)),loadTextures()
+    Promise.all([vehicle?vehicle.then(stradaCar):loadCar('porsche'),loadCar('gt'),loadCar('car')]),loadTextures()
   ])
   const rivals=await Promise.all(['gt','car'].map(loadCar))
   rivals.forEach(({root},i)=>{
@@ -117,7 +118,7 @@ export async function createWorld(canvas,video) {
     const p=frame(s,x)
     return new T.Vector3(p.x,p.y+y,p.z)
   }
-  return (drive,input,dt,time,view,model=0,options={})=>{
+  function draw(drive,input,dt,time,view,model=0,options={}){
     const car=fleet[model]
     for(const entry of fleet)entry.root.visible=entry===car
     if(brakeGlow.parent!==car.root)car.root.add(brakeGlow)
@@ -147,8 +148,13 @@ export async function createWorld(canvas,video) {
     const framing=drive.finale&&options.mode==='play'?ramp(drive.finale.time,0,LEAD):0
     const weatherFront=options.tour&&options.mode==='play'?ramp(s,START-212,START):0
     const tempest=.74*weatherFront+.26*framing
-    car.update(speed,steer,brake,dt,tempest)
-    scene.environmentIntensity=.75-.66*tempest
+    const entry=drive.entry
+    if(entry&&options.mode==='play')entry.age+=dt
+    const spill=entry?1-T.MathUtils.smoothstep(entry.age,0,2.4):0
+    const veil=entry?1-T.MathUtils.smoothstep(entry.age,0,.78):0
+    car.update(speed,steer,brake,dt,tempest,drive.wheels)
+    if(drive.wheels)delete drive.wheels
+    scene.environmentIntensity=.75-.66*tempest-.32*spill
     weather.update(time,tempest)
     const crossing=landmarks(s,time,options.tour)
     cities(s,time)
@@ -187,15 +193,22 @@ export async function createWorld(canvas,video) {
       camera.position.x+=shake
     }
     const flash=storm(drive,options,camera,target,car.root,sun,fill,tempest)
+    // Release the cool bore lighting into daylight as the driver emerges.
+    sun.intensity*=1-.63*spill
+    sun.color.lerp(stormLight,spill)
+    fill.intensity+=.76*spill
     // Ease into the video's contain-fit matte, including on wide phones.
     const trimX=50*framing*Math.max(0,1-FILM_ASPECT/camera.aspect)
     const trimY=50*framing*Math.max(0,1-camera.aspect/FILM_ASPECT)
     if(framing||canvas.style.clipPath)canvas.style.clipPath=framing?'inset('+trimY+'% '+trimX+'%)':''
     camera.lookAt(target)
     camera.rotateZ(options.limited||options.mode!=='play'?0:-drive.steer*speed*.00032)
+    if(entry&&entry.view===view&&options.mode==='play')entry.match(camera,car.root)
     camera.updateProjectionMatrix()
     reflect(renderer,camera,{...p,s},true,options.tour)
     polish(car,s,offset)
-    finish(options.limited||options.mode&&options.mode!=='play'?0:speed,crossing,flash,tempest,car.root,model===0?framing:0)
+    finish(options.limited||options.mode&&options.mode!=='play'?0:speed,crossing,flash,tempest,car.root,model===0?framing:0,veil)
   }
+  draw.vehicleName=fleet[0].root.name
+  return draw
 }

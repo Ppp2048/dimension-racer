@@ -35,22 +35,7 @@ export async function loadCar(model) {
     }
   });
 
-  const contactMap = gradient([[0,1], [.58,.93], [.79,.5], [1,0]]);
-  const shadowMat = new THREE.MeshBasicMaterial({
-    color: 0x070912, map: contactMap, transparent: true, opacity: .89, depthWrite: false,
-    polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
-  });
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(3.15, 6.55), shadowMat);
-  shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = .018;
-  root.add(shadow);
-  for (const wheel of wheels) {
-    const patch = new THREE.Mesh(new THREE.PlaneGeometry(.62, .91), shadowMat);
-    patch.rotation.x = -Math.PI / 2;
-    patch.position.copy(wheel.position).y = .021;
-    root.add(patch);
-  }
-
+  contactShadow(root,wheels)
   const halo = new THREE.SpriteMaterial({
     map: gradient([[0,.77], [.23,.32], [.54,.095], [1,0]]),
     blending: THREE.AdditiveBlending, color: 0xff1709, transparent: true, depthWrite: false,
@@ -110,20 +95,26 @@ export function bodyReflections(renderer,scene,fleet){
   })
   const camera=new THREE.CubeCamera(.35,96,target)
   const local={value:target.texture}
+  const decorated=new Set()
   for(const car of fleet){
     car.root.traverse(mesh=>{
       if(!mesh.isMesh)return
       const mat=mesh.material
       const glass=mat.name==='Glass'||mat.name==='Obsidian glass'
-      if(!glass&&mat.name!=='Pearl')return
-      mat.customProgramCacheKey=()=>glass?'glazing':'clearcoat'
+      const imported=mat.name==='Strada'
+      if(!glass&&mat.name!=='Pearl'&&!imported)return
+      if(decorated.has(mat))return
+      decorated.add(mat)
+      const surface=mat.onBeforeCompile
+      mat.customProgramCacheKey=()=>imported?'strada-coat':glass?'glazing':'clearcoat'
       mat.onBeforeCompile=shader=>{
+        if(imported)surface(shader)
         shader.uniforms.localView=local
         shader.fragmentShader='uniform samplerCube localView;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
           vec3 ray=inverseTransformDirection(reflect(-normalize(vViewPosition),normal),viewMatrix);
           float grazing=1.-saturate(dot(normalize(vViewPosition),normal));
           vec3 scenery=textureLod(localView,ray,${glass?'0.25':'1.3'}).rgb;
-          outgoingLight+=scenery*(.12+pow(grazing,2.)) * ${glass?'1.12':'.44'};
+          outgoingLight+=scenery*${imported?'(tag==0?.48:tag==1?.88:.015)*occlusion*':''}(.12+pow(grazing,2.)) * ${glass?'1.12':'.44'};
           #include <opaque_fragment>`)
       }
     })
@@ -140,5 +131,23 @@ export function bodyReflections(renderer,scene,fleet){
     renderer.shadowMap.autoUpdate=false
     try{camera.update(renderer,scene)}
     finally{car.root.visible=true;renderer.shadowMap.autoUpdate=auto}
+  }
+}
+
+export function contactShadow(root,wheels){
+  const contactMap = gradient([[0,1], [.58,.93], [.79,.5], [1,0]]);
+  const shadowMat = new THREE.MeshBasicMaterial({
+    color: 0x070912, map: contactMap, transparent: true, opacity: .89, depthWrite: false,
+    polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
+  });
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(3.15, 6.55), shadowMat);
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.y = .018;
+  root.add(shadow);
+  for (const wheel of wheels) {
+    const patch = new THREE.Mesh(new THREE.PlaneGeometry(.62, .91), shadowMat);
+    patch.rotation.x = -Math.PI / 2;
+    patch.position.copy(wheel.position).y = .021;
+    root.add(patch);
   }
 }

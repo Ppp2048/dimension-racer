@@ -36,3 +36,27 @@ export function carryThrottle(contacts){
 export function unavailable(){
   if(waiting)parent.postMessage({type:'dimension:failed'},host)
 }
+
+// Geometry is requested by the preloading frame, well before input changes
+// hands. A direct start or an older source continues to use the local fleet.
+export function incomingVehicle(){
+  if(!waiting||new URLSearchParams(location.search).get('vehicle')!=='strada-v1')return null
+  return new Promise((resolve,reject)=>{
+    function receive(event){
+      if(event.source!==parent||event.origin!==host||event.data?.type!=='dimension:vehicle')return
+      clearTimeout(timeout)
+      window.removeEventListener('message',receive)
+      resolve(event.data.vehicle)
+    }
+    const timeout=setTimeout(()=>{
+      window.removeEventListener('message',receive)
+      reject(new Error('Alpine vehicle unavailable'))
+    },10000)
+    window.addEventListener('message',receive)
+    parent.postMessage({type:'dimension:request-vehicle'},host)
+  })
+}
+
+export function presented(){
+  if(waiting)parent.postMessage({type:'dimension:presented'},host)
+}
