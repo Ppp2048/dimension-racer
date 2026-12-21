@@ -1,5 +1,7 @@
 # Environment status • 16 December 2026
 
+**Linked Tour** · [The clock passage](../experiments/04-unfinished-world/TOUR.md) places Unfinished World after Glitched Reality and before Lost Ages in an isolated preview. The original standalone chapter and art are unchanged.
+
 **19 December 2026 · [Unfinished World, Crescent](../experiments/04-unfinished-world/REPORT.md)** — The playable chapter now has ten sweeping turns, two additional Victorian cardstock models, animated ink bursts and three longer Jolt jumps. Native 1080p reached 58.23 FPS against 55.07 FPS in the same-session baseline. The last two ramp districts still drop below 60 FPS. Earlier Folio results below remain historical.
 
 **19 December 2026 · [Unfinished World, Folio revision](../experiments/04-unfinished-world/README.md)** — The 10.8 m chapter now features a staged Porsche reveal, drawing instruments, paper terraces and toys, an articulated dragon, three physical ramps and a cardboard clock. The outgoing boundary is configurable. It has no Lost Ages assets. [Replay and measurements](../experiments/04-unfinished-world/REPORT.md) cover both speed regimes and native 720p and 1080p. The preceding chapter entry below is historical.

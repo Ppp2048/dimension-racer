@@ -1,5 +1,7 @@
 # Unfinished World • The paper passage
 
+**Linked Tour** · [The clock passage](TOUR.md) places Unfinished World after Glitched Reality and before Lost Ages in an isolated preview. The original standalone chapter and art are unchanged.
+
 Chapter 04 is a standalone Vite entry in the `codex/unfinished-world` worktree. It starts at the last committed playable checkpoint `0baab70`. The uncommitted Living Wilds expansion, existing R2 assets and the sibling environment branches remain separate.
 
 ## Play

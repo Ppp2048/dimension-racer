@@ -1,3 +1,4 @@
+import {receiver,clockGate} from './passage'
 import * as T from 'three'
 import { Session,type Sample } from '../strada-adoption/playable/session'
 import { Cameras,views } from '../strada-adoption/playable/pass/camera'
@@ -21,7 +22,21 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
 const gl=renderer.getContext(),debug=gl.getExtension('WEBGL_debug_renderer_info')
 const gpu=debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):'unknown'
 let limited=query.get('limited')==='1',muted=query.get('muted')==='1'
-const metric=query.get('metric')!=='0'
+const link=receiver(query)
+const tour=!!link||query.get('tour')==='1'
+let next:ReturnType<typeof clockGate>
+const held=new Set<string>()
+let inherited=false
+const fingers=new Set<number>()
+function release(){
+  inherited=false
+  if(!fingers.size)next?.release()
+}
+function clearInput(){
+  fingers.clear();held.clear();controls.clear();release()
+}
+const motion=/^(Key[WASD]|Arrow(Up|Down|Left|Right)|Space)$/
+let metric=query.get('metric')!=='0'
 const sound=new Sound(),cams=new Cameras(),controls=new Controls(),pacer=new FramePacer()
 function preferences(){
   el('quality').textContent=limited?'720p cap':'Native'
@@ -38,7 +53,7 @@ el('audio').onclick=()=>{muted=!muted;preferences()}
 preferences();window.addEventListener('resize',resize);resize()
 const session=new Session('B','pass')
 const pass=session.alpine!,journey=bindBook(pass)
-const [stage,car]=await Promise.all([city(scene,pass,renderer.extensions.has('WEBGL_multi_draw')&&!(test&&query.has('instanced'))),porsche(),session.init()])
+const [stage,car]=await Promise.all([city(scene,pass,renderer.extensions.has('WEBGL_multi_draw')&&!(test&&query.has('instanced'))),porsche(),session.init()]).catch(error=>{link?.fail();throw error})
 const drive=session.d,glass:T.Mesh[]=[]
 scene.add(car.root)
 car.root.traverse(o=>{
@@ -84,7 +99,7 @@ silhouette.position.set(0,-.12,0)
 silhouette.castShadow=true
 car.root.add(silhouette)
 const read=()=>journey.cursor(drive)
-let state:'cover'|'driving'|'paused'|'finished'='cover',assist=true,recover=false
+let state:'cover'|'driving'|'paused'|'finished'|'crossing'='cover',assist=true,recover=false
 let clock=0,last=0,acc=0,snap=true,auto=arrival,disposed=false,encounter:ReturnType<typeof stage.update>=null
 let locks=0,maxLateral=0
 function render(seconds:number){
@@ -145,7 +160,7 @@ function start(){
   if(state!=='cover')return
   if(!arrival)enableSound()
   else {
-    // The Tour URL carries preferences but no transferable Jolt pose.
+    // Prepare the paper world's own suspension and tyre contacts.
     // Run the short capture under the whiteout before exposing the exit.
     while(read().station<93&&drive.tick<1200)step(session.preset())
     session.run.motor.clearEvents()
@@ -155,7 +170,7 @@ function start(){
 }
 function pause(kind='Paused'){
  if(dialog.open)return
- if(state==='driving'){state=session.finished?'finished':'paused';sound.pause();reset()}
+ if(state==='driving'){state=session.finished?'finished':'paused';clearInput();sound.pause();reset()}
  dialog.querySelector('h2')!.textContent=kind
  el('resume').textContent=state==='cover'?'Back':'Resume'
  el('resume').hidden=state==='finished'
@@ -177,6 +192,15 @@ function command(code:string){
  if(code==='KeyR')recover=true
 }
 controls.bind(el('touch'))
+el('touch').addEventListener('pointerdown',e=>{
+  if((e.target as Element).closest('[data-key="KeyW"]'))fingers.add(e.pointerId)
+})
+for(const name of ['pointerup','pointercancel','lostpointercapture'] as const){
+  window.addEventListener(name,e=>{
+    if(fingers.delete(e.pointerId)&&!fingers.size&&!inherited)next?.release()
+  },true)
+}
+link?.onRelease(release)
 begin.onclick=start
 el('how').onclick=()=>pause('Controls')
 el('pause').onclick=()=>pause()
@@ -194,9 +218,10 @@ window.onkeydown=e=>{
    if(e.code==='KeyM')return pause('Route')
    command(e.code)
  }
+ if(motion.test(e.code))held.add(e.code)
  enableSound();controls.down(e)
 }
-window.onkeyup=e=>{controls.up(e.code);cams.held.delete(e.code)}
+window.onkeyup=e=>{held.delete(e.code);controls.up(e.code);cams.held.delete(e.code)}
 window.onblur=()=>{if(state==='driving')pause()}
 document.onvisibilitychange=()=>{if(document.hidden&&state==='driving')pause()}
 window.addEventListener('pagehide',e=>{
@@ -216,7 +241,33 @@ function step(input:Sample){
  recover=false
 }
 let sent=false
+async function leave(){
+ sent=true
+ state='crossing'
+ sound.pause()
+ el('flash').style.opacity='1'
+ el('hud').hidden=true
+ const ok=await next!.cross(()=>({
+   speed:drive.car.speed,held:[...held],throttle:inherited||fingers.size>0,
+   muted,metric,view:cams.index===1?1:0
+ }))
+ if(!ok){
+   state='finished'
+   pause('Lost Ages unavailable')
+   el('map').textContent='The next chapter could not start. Restart the paper passage to try again.'
+   return
+ }
+ disposed=true
+ sound.close();drive.car.engine.dispose();stage.dispose();reflection.dispose();renderer.dispose()
+ renderer.forceContextLoss()
+}
 function handoff(url:string|undefined=import.meta.env.VITE_LOST_AGES_URL){
+ if(tour&&url&&!sent){
+   const d=read()
+   if(d.station>=2350&&!next)next=clockGate(url,limited)
+   if(next&&d.dimension==='lost-ages')void leave()
+   return
+ }
  if(!url||sent||read().dimension!=='lost-ages')return
  if(!URL.canParse(url,location.href))return
  const target=new URL(url,location.href)
@@ -231,11 +282,16 @@ function frame(now:number){
  requestAnimationFrame(frame)
  if(state==='cover'){if(now-last>50){clock+=.05;last=now;cover()}return}
  if(state!=='driving'||test)return
- const elapsed=last?(now-last)/1000:0;last=now
+ // Keep real blur and visibility pauses. The next chapter can stall a
+ // foreground renderer during shader compilation. Never simulate the gap
+ // as a burst of inputs across a ramp or treat it as a pause request.
+ const gap=last?(now-last)/1000:0;last=now
+ const elapsed=next&&document.hasFocus()&&!document.hidden?Math.min(gap,.1):gap
  if(elapsed>2&&drive.tick>0)return pause()
  if(elapsed>2){last=now;return}
  acc+=elapsed
  const live=controls.read(command)
+ if(inherited)live.gas=1
  if(auto&&(read().station>102||live.gas||live.turn))auto=false
  while(acc>=dt&&!session.finished){
    step(auto?session.preset():{...live,assist,recover,choice:-1});acc-=dt
@@ -325,5 +381,25 @@ if(arrival){
   await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())))
 }else cover()
 begin.disabled=false;begin.textContent='Begin drive    →'
-if(arrival)start()
+if(link){
+  const data=await link.enter()
+  muted=data.muted;metric=data.metric;preferences()
+  cams.index=data.view===1?1:0
+  // A restart inside an already active frame must not await a second parent message.
+  const retry=new URL(location.href)
+  retry.searchParams.delete('journey')
+  for(const [key,val] of Object.entries({tour:1,muted:+muted,metric:+metric}))retry.searchParams.set(key,String(val))
+  history.replaceState(null,'',retry)
+  for(const code of data.held)if(motion.test(code)){
+    held.add(code)
+  }
+  inherited=!!data.throttle
+  enableSound()
+}
+if(arrival){
+  start()
+  // start resets the input buffer. Restore the parent's keys only after that reset.
+  for(const code of held)controls.down(new KeyboardEvent('keydown',{code}))
+  render(0)
+}
 requestAnimationFrame(frame)

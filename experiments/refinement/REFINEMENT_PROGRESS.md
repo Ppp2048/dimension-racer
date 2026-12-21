@@ -1,5 +1,7 @@
 # Environment refinement • 16 December 2026
 
+**Linked Tour** · [The clock passage](../04-unfinished-world/TOUR.md) places Unfinished World after Glitched Reality and before Lost Ages in an isolated preview. The original standalone chapter and art are unchanged.
+
 **19 December 2026 · [Unfinished World, Crescent](../04-unfinished-world/REPORT.md)** — Added Lancet and Conservatory alongside the Folio kit. Verified the Blender export, nine centred Jolt jumps, ink animation, Tour arrival, exit contract and fallback. Native 1080p p95 improved from 33.4 to 16.9 ms on Iris Xe. Next checks should cover off-centre landings and sustained GPU clocks.
 
 **19 December 2026 · [Unfinished World, Folio revision](../04-unfinished-world/REPORT.md)** — Validated 23 Blender modules, the incoming Tour link, isolated exit contract and three Jolt crests. Iris Xe averaged 59.94 FPS at 720p and 57.73 FPS at 1080p after prewarming and distance shading. Check off-centre landings and city frame times next. The original library and previous evidence remain available.
