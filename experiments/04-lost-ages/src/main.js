@@ -1,12 +1,14 @@
 import {waiting,arrive,unavailable,carryThrottle} from './arrival.js'
 import {DefaultLoadingManager} from 'three'
-import {start,step,stages} from './desert.js'
+import {wildsGate} from './wilds.js'
+import {start,step,stages,END} from './desert.js'
 import {kingdom} from './kingdom.js'
 import {instruments} from './instruments.js'
 import {Sound} from './sound.js'
 
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
+const gate=wildsGate(import.meta.env.VITE_WILDS_URL)
 const model=['porsche','gt','car'][Number(params.get('car'))]||'porsche'
 const limited=params.has('limited')?params.get('limited')==='1':matchMedia('(prefers-reduced-motion: reduce)').matches
 const sound=new Sound(),keys=new Set(),touches=new Map(),panel=$('panel')
@@ -83,9 +85,28 @@ function tick(now){
     step(drive,input,dt)
     draw(drive,dt,input.brake||input.handbrake,wide)
     hud(drive,metric);sound.update(drive,input)
-    if(drive.finished)menu()
+    if(gate&&drive.s>END-1050)gate.prepare()
+    if(drive.finished){
+      if(gate){void transfer();return}
+      menu()
+    }
   }
   requestAnimationFrame(tick)
+}
+async function transfer(){
+  document.body.dataset.mode='transfer'
+  sound.setMuted(true)
+  const entered=await gate.enter(drive,keys,touches,{muted,metric,limited,view:Number(wide)})
+  if(!entered){
+    document.body.dataset.mode='play'
+    menu()
+    $('heading').textContent='Living Wilds unavailable'
+    requestAnimationFrame(tick)
+    return
+  }
+  sound.ctx?.close().catch(()=>{})
+  draw=null
+  $('game').getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext()
 }
 async function boot(){
   DefaultLoadingManager.onProgress=(_,i,n)=>document.querySelector('progress').value=94*i/n

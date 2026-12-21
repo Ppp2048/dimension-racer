@@ -1,0 +1,86 @@
+// Keep the rainforest paused and hidden until the existing mouth collider
+// accepts the car. No menu, second start button or simulation behind the sand.
+export function wildsGate(destination){
+  if(!destination)return null
+  const url=new URL(destination,location.href)
+  url.searchParams.set('wilds','')
+  url.searchParams.set('journey',location.origin)
+  url.searchParams.set('arrival','mouth')
+  let frame,ready,cancelWait,entering=false
+  const matches=e=>e.source===frame.contentWindow&&e.origin===url.origin
+  const send=data=>frame.contentWindow.postMessage(data,url.origin)
+  function waitFor(type,timeout){
+    return new Promise(resolve=>{
+      function finish(ok){
+        clearTimeout(timer)
+        window.removeEventListener('message',receive)
+        frame.onerror=null
+        cancelWait=null
+        resolve(ok)
+      }
+      function receive(e){
+        if(!matches(e))return
+        if(e.data?.type===type)finish(true)
+        if(e.data?.type==='dimension:failed')finish(false)
+      }
+      const timer=setTimeout(()=>finish(false),timeout)
+      frame.onerror=cancelWait=()=>finish(false)
+      addEventListener('message',receive)
+    })
+  }
+  function prepare(){
+    if(frame)return
+    frame=document.createElement('iframe')
+    frame.className='wilds'
+    frame.title='Living Wilds'
+    frame.inert=true
+    frame.allow='autoplay; fullscreen'
+    frame.referrerPolicy='origin'
+    ready=waitFor('dimension:ready',45000)
+    frame.src=url.href
+    document.documentElement.append(frame)
+  }
+  async function enter(drive,keys,touches,options){
+    if(entering||!drive.finished)return false
+    entering=true
+    prepare()
+    let release
+    function fail(){
+      cancelWait?.()
+      release?.()
+      frame.remove()
+      frame=null
+      entering=false
+      return false
+    }
+    // Even a cold or unreachable preview must return to the restart menu.
+    const deadline=setTimeout(()=>cancelWait?.(),8000)
+    const available=await ready
+    clearTimeout(deadline)
+    if(!available)return fail()
+    const pointer=[...touches].find(([,key])=>key==='ArrowUp')
+    if(pointer){
+      const events=['pointerup','pointercancel','lostpointercapture','dimension:release']
+      release=e=>{
+        if(e?.pointerId!==undefined&&e.pointerId!==pointer[0])return
+        send({type:'dimension:release'})
+        for(const name of events)removeEventListener(name,release,true)
+      }
+      for(const name of events)addEventListener(name,release,true)
+    }
+    const presented=waitFor('dimension:presented',4500)
+    const held=[...keys].filter(k=>/^(Arrow(Left|Right|Up|Down)|Key[WASD]|Space)$/.test(k))
+    frame.inert=false
+    frame.focus()
+    send({type:'dimension:enter',speed:drive.speed,held,throttle:!!pointer,...options})
+    if(!await presented)return fail()
+    frame.style.pointerEvents='auto'
+    frame.style.opacity='1'
+    await frame.animate([
+      {opacity:0,filter:'brightness(.45)'},
+      {opacity:1,filter:'brightness(1)'}
+    ],{duration:options.limited?90:520,easing:'ease-out'}).finished.catch(()=>{})
+    return true
+  }
+  return {prepare,enter}
+}

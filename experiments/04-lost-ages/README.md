@@ -54,14 +54,22 @@ The last script sculpts and grooms the original walker and packs its coat with m
 
 `npm test` checks the gate mesh, resets and finish at 30, 60 and 120 Hz, slide response, seal travel, camel clearance and recovery paths. Run `GAME_URL=http://127.0.0.1:5196/ npm run verify` with Chrome and the preview running for the HUD, camel warning, turn guidance, reset, touch, drift and finish tests. In a short stationary Chrome test on Apple M4 Pro via ANGLE Metal, the 48-frame mean intervals were 16.6 ms at 720p and 16.4 ms at 1080p. Phones were emulated. Continuous frame rate on other devices remains unmeasured.
 
-## Four separate checkouts
+## The pharaoh’s mouth
 
-Keep each build in its own checkout. Build and serve this one first. For the linked Tour, configure the other environments in their respective experiment directories as follows. Install dependencies and hydrate LFS in each project first.
+The linked build preloads the Flooded Kingdom after 1,950 m. Crossing the centre of the open mouth at 3,000 m transfers speed, the held controls, chase view, units and mute preference. Living Wilds uses its own Porsche and rainforest HUD. A failed preload returns to the results and restart menu. The original standalone finish remains available by building without VITE_WILDS_URL.
+
+With the linked previews running, use `node verify-wilds.mjs`, `TOUCH=1 node verify-wilds.mjs` and `FAIL=1 node verify-wilds.mjs` to check both input paths and offline recovery. Run the earlier `npm run verify` on the standalone build.
+
+## Five separate checkouts
+
+Keep each build in its own checkout. Start the Living Wilds preview first, then build and serve Lost Ages. For the linked Tour, configure the other environments in their respective experiment directories as follows. Install dependencies and hydrate LFS in each project first.
 
 | Branch | Build command | Preview port |
 | --- | --- | --- |
+| codex/05-living-wilds | Follow experiments/wilds-journey/README.md, linked arrival | 5250 |
+| codex/04-lost-ages | `VITE_WILDS_URL=http://127.0.0.1:5250/ npm run build` | 5196 |
 | codex/03-glitched-reality | `VITE_LOST_AGES_URL=http://127.0.0.1:5196/ npm run build` | 5195 |
 | codex/02-celestial-divide-3km | `VITE_GLITCH_URL=http://127.0.0.1:5195/ npm run build` | 5197 |
-| codex/01-alpine-pass-3km | `VITE_CELESTIAL_URL=http://127.0.0.1:5197/ npm run build` | 5198 |
+| codex/01-alpine-strada | `VITE_CELESTIAL_URL=http://localhost:5197/ npm run build` | 5198 |
 
-Use `npm run preview -- --port PORT --strictPort` for each build. Open the [Alpine start](http://127.0.0.1:5198/). Tour prepares the next world in a hidden frame while you drive. The next clock starts only after the crossing. Keep holding W to drive through. The vehicle, units, motion and mute choices travel with you. If the browser blocks autoplay, tap or press a driving control to resume sound. The initial page stays open, so allow framing and use the default referrer policy or send the referring origin. The standalone builds omit the next URL and retain their own finish menus. There is no merge into the production application.
+Use `npm run preview -- --port PORT --strictPort` for each build. Open the [Alpine start](http://127.0.0.1:5198/). Tour prepares the next world in a hidden frame while you drive. The next clock starts only after the crossing. Keep holding W to drive through. The Alpine car crosses into Celestial. Later worlds use their own vehicles. If the browser blocks autoplay, tap or press a driving control to resume sound. The initial page stays open, so allow framing and use the default referrer policy or send the referring origin. The standalone builds omit the next URL and retain their own finish menus. There is no merge into the production application.

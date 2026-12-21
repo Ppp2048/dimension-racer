@@ -23,6 +23,7 @@ export function arrive(){
 export function carryThrottle(contacts){
   contacts.set('crossing','ArrowUp')
   function release(e){
+    if(e.type==='blur'&&document.body.dataset.mode==='transfer')return
     if(e.type==='message'&&(e.source!==parent||e.origin!==host||e.data?.type!=='dimension:release'))return
     contacts.delete('crossing')
     for(const event of events)window.removeEventListener(event,release)
