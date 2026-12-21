@@ -177,3 +177,6 @@ fs.appendFileSync('work/style.css',`
 body[data-mode=standby] #setup,body[data-mode=play] #metrics,body[data-mode=play] #hints{display:none}
 @media(pointer:coarse){body[data-mode=play] #speed{bottom:22%}}
 `)
+
+import {cockpit} from './cockpit.mjs'
+cockpit(patch)

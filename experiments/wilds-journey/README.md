@@ -89,3 +89,9 @@ node --test --test-concurrency=1 arrival.test.mjs entry.test.mjs forest.test.mjs
 ```
 
 Set `VITE_WILDS_URL=http://127.0.0.1:5250/` when building Lost Ages. Use a dedicated origin serving the root of this build and allow framing from the previous course. The linked mode requires the referring parent origin to match the journey parameter. The parent waits for readiness and a presented frame. A direct visit never waits for an arrival message.
+
+### Shared vehicles and instruments
+
+Open `?wilds&vehicle=rift` for the truck, `kestrel` for the rally car or `vesper` for the GT. The other choices are `porsche` (default), `gt` and `car`. Linked visits use the choice from Lost Ages. Keep the drive GLBs in sync with that branch. The three original vehicle generators and dimension sheets are under art/fleet in the Lost Ages experiment. The builds share vehicle visuals and individual wheel sizes. Jolt continues to simulate the existing chassis.
+
+The radar follows the car's heading. Its elevation and creek colours come from the renderer. Press M or tap the radar to pause and open the full course. Gold marks the remaining drive. The 3,900 m course includes the 90 m entrance and 810 m return beyond the 3 km forest. After preparation, run `node --test instruments.test.mjs` for map checks.

@@ -1,0 +1,40 @@
+@font-face{font-family:Barlow;src:url('/grove/drive/barlow-latin-600-normal.woff2');font-weight:600}
+@font-face{font-family:'IBM Plex Mono';src:url('/grove/drive/ibm-plex-mono-latin-500-normal.woff2');font-weight:500}
+.wild #race{--margin:clamp(22px,3.75vw,90px);--gold:#ffcd70;font:600 16px Barlow,sans-serif;background:linear-gradient(180deg,#0005,transparent 19%,transparent 71%,#02060759)}
+.wild #race :is(#status,#metrics,#clock,#hints,#config,#badge){display:none}
+.wild #bar{justify-content:flex-end}
+.wild #pause,.wild #cycle,.wild #muteDrive{font:600 15px Barlow,sans-serif;position:absolute;top:3.4vh;right:var(--margin);height:40px;width:40px;text-shadow:0 1px 4px #000;border:none;background:transparent;padding:0}
+.wild #cycle{right:calc(var(--margin) + 85px)}
+.wild #muteDrive{right:calc(var(--margin) + 43px)}
+.wild #race button:hover{color:var(--gold)}
+.wild #race svg{width:1.28em;height:1.28em;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.wild .navBlock{position:absolute;left:var(--margin);top:4.7vh;min-width:clamp(215px,17vw,350px)}
+.wild #route{margin:0;display:flex;align-items:center;gap:13px;font:inherit;font-size:clamp(11px,.86vw,16px);letter-spacing:.16em;text-transform:uppercase}
+.wild #route:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#fffc,#fff3)}
+.wild .target{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:clamp(17px,1.37vw,25px)}
+.wild .target svg{color:var(--gold);width:1em;height:1em;filter:drop-shadow(0 1px 3px black)}
+.wild #remaining{margin-left:auto;font-size:.8em;font-variant-numeric:tabular-nums}
+.wild #race #courseArrow{position:absolute;left:50%;transform-origin:center;top:4.5vh;margin-left:-.5em;color:var(--gold);width:1em;height:1em;font-size:clamp(25px,4.2vmin,44px);filter:drop-shadow(0 1px 3px #27130499)}
+.wild #radar,.wild #cluster{position:absolute;inset:auto auto 3.5vh auto;width:clamp(142px,min(14.7vw,24vh),328px);height:auto;aspect-ratio:1}
+.wild #radar{left:calc(var(--margin) - .5vw);cursor:pointer}
+.wild #cluster{right:calc(var(--margin) - .8vw);width:clamp(162px,min(16.2vw,27vh),360px);display:grid;place-items:center;container-type:inline-size}
+.wild #dial{position:absolute;inset:0;width:100%;height:100%}
+.wild #speed{position:relative;bottom:auto;display:flex;flex-direction:column;align-items:center;margin-top:10%;font:inherit}
+.wild #speed em{display:block;border:1px solid #fffc;border-radius:4px;font:500 9cqw/1.17 'IBM Plex Mono',monospace;width:13cqw;height:auto;text-align:center;margin:0;color:white;background:none}
+.wild #speed strong{font:300 32cqw/1 'Helvetica Neue','Arial Narrow',sans-serif;letter-spacing:-.04em;transform:scaleX(.8);margin-right:.035em;font-variant-numeric:tabular-nums}
+.wild #unit,.wild #driveType{font-size:5.35cqw;text-transform:uppercase;letter-spacing:.16em}
+.wild #driveType{position:absolute;bottom:7.6%;color:var(--gold)}
+.wild #touch button{height:clamp(54px,11vh,84px);flex:none;width:clamp(56px,13vw,102px);background:#07111c91;border:1px solid #ffffff8f;border-radius:11px;font:600 16px Barlow,sans-serif;backdrop-filter:blur(5px)}
+.wild #touch button:nth-child(-n+2){font-size:34px}
+.wild #touch button[data-key=Space]{margin-left:auto}
+.wild #touch button:last-child{color:#10171d;background:#ffcd70cf}
+@media(pointer:coarse){.wild #cluster,.wild #radar{bottom:calc(3vh + clamp(54px,11vh,84px));width:min(26vw,30vh)}}
+@media(max-height:550px){.wild #radar,.wild #cluster{width:23vh}.wild #touch button{height:46px}.wild .navBlock{top:6vh;min-width:168px}.wild .target{font-size:15px}}
+.wild #muteDrive[aria-pressed=true] .waves,.wild #muteDrive:not([aria-pressed=true]) .silence{display:none}
+body:not(.wild) :is(#courseArrow,#radar,#dial,#driveType,#drift,#muteDrive,.target){display:none}
+body:not(.wild) #survey,.wild #map svg{display:none}
+.wild #map{background:#09141bef;color:#fff;width:min(620px,94vw,120vh);padding:clamp(12px,3vh,26px);font:600 16px Barlow,sans-serif;border-radius:6px}
+.wild #map h2{font:inherit;text-transform:uppercase;letter-spacing:.17em;margin:0 0 1.8vh}
+.wild #map p{margin:1vh 0 1.6vh;color:white}
+.wild #survey{position:static;display:block;width:100%;height:auto;max-height:49vh;object-fit:contain}
+.wild #map .close{background:#ffcd70;color:#10171d;border-radius:4px;font:inherit;min-height:34px;height:6vh;padding:0 1.5em}

@@ -1,0 +1,18 @@
+Porsche 911 Turbo S Coupé 2026
+Blender study by Morax Hub, from https://amirchyk.gumroad.com/l/porsche-911-turbo-s
+The supplied Blender file was adapted for Dimension SP. The runtime version
+has a simplified mesh, a new coordinate frame, regrouped wheel hierarchies,
+real-time materials, and brake and running lights. Original credit follows.
+
+Attribution • retained and adapted mesh
+“Porsche 911 Turbo S 2020” by fewdd / SeKali, Sketchfab, distributed via Objaverse.
+https://sketchfab.com/3d-models/porsche-911-turbo-s-2020-68d8ef218d7e42adbd4425dc43629705
+Licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+The base 992.1 exterior was rescaled, fitted, separated into panels, reworked into quads,
+UV unwrapped and re-shaded. Changes include 2026 front active flaps and LED optics,
+rear lighting, tailpipes and diffuser, new wheels, brakes, interior, details and studio.
+Retain this credit with copies of the adapted asset. No endorsement is implied.
+The Velocity and Obsidian meshes were made for Dimension SP. Obsidian
+takes design cues from the four-view car image provided with the brief.
+Rift 88, Kestrel 27 and Vesper 09 are original models built for Dimension SP.

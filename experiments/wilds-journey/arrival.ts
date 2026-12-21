@@ -3,7 +3,7 @@
 import {mass,type Vehicle} from '../jolt-vehicle-integration/vehicle.ts'
 import type {Controls} from '../strada-adoption/input.ts'
 
-type Crossing={speed:number,view:number,metric:boolean,muted:boolean,held:string[],throttle:boolean}
+type Crossing={lens?:import("./fleet").Lens,rpm?:number,gear?:number,speed:number,view:number,metric:boolean,muted:boolean,held:string[],throttle:boolean}
 
 export function launchVelocity(car:Vehicle,speed:number){
   if(!Number.isFinite(speed))throw Error('Missing crossing speed')
