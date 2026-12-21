@@ -250,13 +250,13 @@ async function boot(){
     drive={...createDrive(),origin:0}
     type='Tour'
     render()
-    const {held,throttle,speed,gear,model,view,metric,limited,muted,lens,offset,yaw,steer,wheels}=await arrive()
+    const {held,throttle,speed,gear,model,view,metric,limited,muted,lens,offset,yaw,steer,wheels,surface}=await arrive()
     Object.assign(prefs,{model,view,metric,limited,muted})
     active=true
     launch()
     Object.assign(drive,{speed,gear,started:speed>0})
     if(lens&&vehicle){
-      Object.assign(drive,{offset,yaw,steer:Math.max(-1,Math.min(1,steer/.33)),entry:entryPose(lens,view),wheels})
+      Object.assign(drive,{offset,yaw,steer:Math.max(-1,Math.min(1,steer/.33)),entry:entryPose(lens,view),wheels,surface})
     }
     for(const code of held)keys.add(code)
     if(throttle)carryThrottle(fingers)

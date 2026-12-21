@@ -21,7 +21,17 @@ export function optics(renderer,scene,camera,video) {
       uniform float speed,gate,aspect,blast,storm,emergence;
       varying vec2 loc;
       ${projection}
-      vec3 field(vec2 uv,float level){return textureLod(plate,uv,level).rgb;}
+      // A sub-pixel triangle can extrapolate occlusion below zero at
+      // an MSAA sample. Never spread a non-finite mip through the bloom.
+      vec3 field(vec2 uv,float level){
+        vec3 c=textureLod(plate,uv,level).rgb;
+        if(any(isnan(c))||any(isinf(c))){
+          c=texelFetch(plate,ivec2(uv*vec2(textureSize(plate,0))),0).rgb;
+          if(any(isnan(c))||any(isinf(c)))return vec3(.012);
+          if(level>2.)return vec3(0.);
+        }
+        return c;
+      }
       void main(){
         vec2 ray=loc-vec2(.5,.56);
         float edge=smoothstep(.23,.62,length(ray));

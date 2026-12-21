@@ -6,7 +6,9 @@ This standalone Asgard course runs 3 km from the entry bridge to Last Gate. It o
 
 When the matching Alpine 01 build on codex/01-alpine-strada enters through tunnel three, the current Strada vehicle occupies garage slot one for that session. The source supplies geometry and paint data during preload, followed by the live car and camera pose at the exit. Only the expected parent window and origin may supply these messages. Direct play and the other two garage slots retain their local cars.
 
-The transferred geometry uses Celestial lighting and reflections. Original Alpine damage, active aero, cockpit instruments and the movie's baked-in car are outside this handoff. The livery functions and material tags come from the supplied Strada source under the [included MIT license](STRADA-LICENSE.txt).
+The linked hero car uses Alpine's Motor vertex and fragment shaders, lamp hardcoat, original bead and grain maps, and active Corsa wing. Water, grit, dampness and lamp strength come from the last Alpine frame. Celestial supplies its own sunlight, depth shadow, local environment probe and display grade. The cockpit instruments and collision damage stay in Alpine. The film retains its recorded vehicle.
+
+The [included MIT license](STRADA-LICENSE.txt) covers the source and assets. Hydrate Git LFS for public/strada before building. The deployed world uses local, reviewed code. To refresh it, run `node tools/sync-strada.mjs /path/to/01-alpine-strada` with Node 24 after installing dependencies in both experiments. The sync compares the generated GLSL against all three original cars. Review any intentional changes to the shader hashes in tests/strada.test.js, then run the linked Alpine crossing check to verify the actual WebGL submissions including lamp covers.
 
 ## Play
 

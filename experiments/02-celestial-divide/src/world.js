@@ -109,6 +109,7 @@ export async function createWorld(canvas,video,vehicle=null) {
   const brakeGlow=new T.PointLight(0xff1a05,1.1,3)
   brakeGlow.position.set(0,.19,2.67)
 
+  fleet[0].bindSun?.(sun.shadow)
   const polish=bodyReflections(renderer,scene,fleet)
   atmosphere(scene)
   const storm=stageFinale(scene,weather.field)
@@ -152,7 +153,7 @@ export async function createWorld(canvas,video,vehicle=null) {
     if(entry&&options.mode==='play')entry.age+=dt
     const spill=entry?1-T.MathUtils.smoothstep(entry.age,0,2.4):0
     const veil=entry?1-T.MathUtils.smoothstep(entry.age,0,.78):0
-    car.update(speed,steer,brake,dt,tempest,drive.wheels)
+    car.update(speed,steer,brake,dt,tempest,drive.wheels,drive.surface,spill)
     if(drive.wheels)delete drive.wheels
     scene.environmentIntensity=.75-.66*tempest-.32*spill
     weather.update(time,tempest)
@@ -205,6 +206,7 @@ export async function createWorld(canvas,video,vehicle=null) {
     camera.rotateZ(options.limited||options.mode!=='play'?0:-drive.steer*speed*.00032)
     if(entry&&entry.view===view&&options.mode==='play')entry.match(camera,car.root)
     camera.updateProjectionMatrix()
+    car.illuminate?.(camera,sun,fill,scene.fog,time,s,tempest,flash)
     reflect(renderer,camera,{...p,s},true,options.tour)
     polish(car,s,offset)
     finish(options.limited||options.mode&&options.mode!=='play'?0:speed,crossing,flash,tempest,car.root,model===0?framing:0,veil)

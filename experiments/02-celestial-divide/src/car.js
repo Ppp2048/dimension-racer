@@ -97,24 +97,22 @@ export function bodyReflections(renderer,scene,fleet){
   const local={value:target.texture}
   const decorated=new Set()
   for(const car of fleet){
+    if(car.probe)car.probe.value=target.texture
     car.root.traverse(mesh=>{
       if(!mesh.isMesh)return
       const mat=mesh.material
       const glass=mat.name==='Glass'||mat.name==='Obsidian glass'
-      const imported=mat.name==='Strada'
-      if(!glass&&mat.name!=='Pearl'&&!imported)return
+      if(!glass&&mat.name!=='Pearl')return
       if(decorated.has(mat))return
       decorated.add(mat)
-      const surface=mat.onBeforeCompile
-      mat.customProgramCacheKey=()=>imported?'strada-coat':glass?'glazing':'clearcoat'
+      mat.customProgramCacheKey=()=>glass?'glazing':'clearcoat'
       mat.onBeforeCompile=shader=>{
-        if(imported)surface(shader)
         shader.uniforms.localView=local
         shader.fragmentShader='uniform samplerCube localView;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
           vec3 ray=inverseTransformDirection(reflect(-normalize(vViewPosition),normal),viewMatrix);
           float grazing=1.-saturate(dot(normalize(vViewPosition),normal));
           vec3 scenery=textureLod(localView,ray,${glass?'0.25':'1.3'}).rgb;
-          outgoingLight+=scenery*${imported?'(tag==0?.48:tag==1?.88:.015)*occlusion*':''}(.12+pow(grazing,2.)) * ${glass?'1.12':'.44'};
+          outgoingLight+=scenery*(.12+pow(grazing,2.)) * ${glass?'1.12':'.44'};
           #include <opaque_fragment>`)
       }
     })
@@ -125,7 +123,7 @@ export function bodyReflections(renderer,scene,fleet){
     if(Math.abs(previous-s)<threshold&&Math.abs(side-x)<1.8&&active===car)return
     previous=s;side=x;active=car
     camera.position.copy(car.root.position)
-    camera.position.y+=1.08
+    camera.position.y+=car.probe?1.224:1.08
     car.root.visible=false
     const auto=renderer.shadowMap.autoUpdate
     renderer.shadowMap.autoUpdate=false
