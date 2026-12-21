@@ -71,3 +71,21 @@ foreach ($file in 'nursery.py','atelier.py','heirloom.py','delta.py') {
 Nursery packs the texture pairs and processes the scans. Atelier constructs the first asset library. Heirloom opens it and saves a separate library with arches, foliage, winged guardians and sanctuary pieces. The scene is assembled along the driving survey in the browser. No changes to the production entry or the original environment scenes are required.
 
 Delta reads LivingGates.blend and reuses the construction helpers in atelier.py. It refuses to replace the new Blender scene or its GLB. Keep both original and extended libraries.
+
+## Dimension SP linked arrival
+
+This variant on `codex/05-living-wilds` extends the existing playable `codex/living-wilds` checkpoint. It keeps the 90 m entrance, 3 km forest survey, Porsche and return to Valdora. The linked visit starts inside The Mouth with the speed from Lost Ages. A single impulse through Jolt's centre of mass aligns the car to the tunnel. The assisted free drive then owns the controls. The direct setup and replay tools remain available at [the standalone preview](http://127.0.0.1:5250/?wilds).
+
+From this experiment directory with Node 24 and Git LFS, run
+
+```sh
+(cd ../.. && npm ci && git lfs pull --include="experiments/wilds-journey/assets/**,experiments/human-dimension/public/**,experiments/visual-fidelity/kit/**,experiments/presentation-prototype/porsche/911.glb")
+(cd ../jolt-vehicle-integration && npm ci)
+node prepare.mjs
+../../node_modules/.bin/tsc -p tsconfig.json --noEmit
+node --test --test-concurrency=1 arrival.test.mjs entry.test.mjs forest.test.mjs surface.test.mjs
+../../node_modules/.bin/vite build
+../../node_modules/.bin/vite preview
+```
+
+Set `VITE_WILDS_URL=http://127.0.0.1:5250/` when building Lost Ages. Use a dedicated origin serving the root of this build and allow framing from the previous course. The linked mode requires the referring parent origin to match the journey parameter. The parent waits for readiness and a presented frame. A direct visit never waits for an arrival message.

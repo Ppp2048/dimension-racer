@@ -147,3 +147,33 @@ patch('env/renderer.js',['loadObservatory(this.u)',`Promise.all([loadCascata(thi
 import {biome} from './biome.mjs'
 biome(patch)
 console.log('Journey survey',before.key,portals)
+
+// Hook into the composed page only. Keep the shared simulator and its
+// original standalone setup available on the contributor's branch.
+patch('main.ts',
+ ["const limit=query", "const arrival=linkedArrival(query)\nconst limit=query"],
+ ["sound.muted=muted\n  const audio","sound.muted=arrival?.pending||muted\n  const audio"],
+ ["    state='running';initMs",`    if(arrival?.pending){
+      const data=await arrival.enter(session.d.car,controls)
+      select('units').value=data.metric?'km/h':'mph'
+      cams.index=data.view===1?1:0
+      select('view').value=String(cams.index)
+      muted=sound.muted=data.muted
+      sound.apply()
+      sound.resume()
+      el('badge').textContent='05'
+      el('config').textContent='Living Wilds'
+      scene.drive(session.d,0,false,1,true,true)
+      arrival.presented()
+    }
+    state='running';initMs`],
+ ["console.error(e instanceof Error","arrival?.fail();console.error(e instanceof Error"],
+ ["vehicle=await scene.prepare()", "vehicle=await scene.prepare().catch(e=>{arrival?.fail();throw e})"])
+fs.appendFileSync('work/main.ts',`
+import {linkedArrival} from '../arrival'
+if(arrival)void start(mode)
+`)
+fs.appendFileSync('work/style.css',`
+body[data-mode=standby] #setup,body[data-mode=play] #metrics,body[data-mode=play] #hints{display:none}
+@media(pointer:coarse){body[data-mode=play] #speed{bottom:22%}}
+`)
