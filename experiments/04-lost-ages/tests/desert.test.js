@@ -140,3 +140,18 @@ test('compressed dromedary has the full coat and colour attributes used by the g
     assert.ok(g.boundingBox.max.y>1.6&&g.boundingBox.max.y<4)
   }
 })
+
+test('clock arrivals retain speed on the first tick and ease into sand drag',()=>{
+  for(const hz of [30,60,120])for(const speed of [21,49,65.46,83]){
+    const d=start()
+    d.vs=d.speed=speed
+    step(d,{throttle:true},1/hz)
+    assert.ok(Math.abs(d.speed-speed)<1.1)
+    assert.ok(d.s>0)
+    for(let i=1;i<3*hz;i++)step(d,{throttle:true},1/hz)
+    assert.ok(d.speed<=65.2)
+    const held=d.speed
+    for(let i=0;i<hz;i++)step(d,{},1/hz)
+    assert.ok(d.speed<held-2)
+  }
+})

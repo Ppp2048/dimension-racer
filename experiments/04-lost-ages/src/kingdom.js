@@ -319,6 +319,7 @@ export async function kingdom(canvas,model,limited){
   const animate=wind(scene,noise,mobile)
   const look=new T.Vector3()
   const eclipseLight=new T.Color(0xff8151),eclipseDust=new T.Color(0xa6553b)
+  const eye=new T.Vector3(),rotation=new T.Quaternion()
   function draw(d,dt,brake,wide){
     const {x,s,h,time,speed,storm}=d
     const fx=Math.sin(h),fs=Math.cos(h)
@@ -330,6 +331,7 @@ export async function kingdom(canvas,model,limited){
     const cross=(height(x+fs,s-fx)-height(x-fs,s+fx))*.5
     car.root.position.set(x,ground+.04,-s)
     car.root.rotation.set(Math.atan(grade),-h,Math.atan(cross)+d.steer*d.slip*.045,'YXZ')
+    if(d.paperLens&&time===0&&Number.isFinite(d.paperLens.travel))car.setTravel(d.paperLens.travel)
     car.update(speed,d.steer,brake,dt)
     for(const patch of terrain.children)patch.visible=Math.abs(s-patch.userData.s)<970
     const sunX=Math.round(x/32)*32,sunZ=-Math.round(s/32)*32-28
@@ -365,6 +367,19 @@ export async function kingdom(canvas,model,limited){
     camera.lookAt(look)
     camera.rotateX(.045)
     camera.fov=emergence*14+(wide?65:53)+(limited?0:speed*.136)
+    const lens=d.paperLens
+    if(lens){
+      const duration=limited?.6:1.9
+      if(time>=duration||wide!==d.paperView)delete d.paperLens
+      else{
+        const weight=1-T.MathUtils.smoothstep(time,.16,duration)
+        eye.fromArray(lens.eye).applyQuaternion(car.root.quaternion).add(car.root.position)
+        rotation.fromArray(lens.rotation).premultiply(car.root.quaternion)
+        camera.position.lerp(eye,weight)
+        camera.quaternion.slerp(rotation,weight)
+        camera.fov=T.MathUtils.lerp(camera.fov,lens.fov,weight)
+      }
+    }
     camera.updateProjectionMatrix()
     animate(d,dt,limited)
     film(d)

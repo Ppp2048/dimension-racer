@@ -36,3 +36,7 @@ export function carryThrottle(contacts){
 export function unavailable(){
   if(waiting)parent.postMessage({type:'dimension:failed'},host)
 }
+
+export function presented(){
+  if(waiting)parent.postMessage({type:'dimension:presented'},host)
+}

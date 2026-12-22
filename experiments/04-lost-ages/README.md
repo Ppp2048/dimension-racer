@@ -60,7 +60,11 @@ The linked build preloads the Flooded Kingdom after 1,950 m. Crossing the centre
 
 With the linked previews running, use `node verify-wilds.mjs`, `TOUCH=1 node verify-wilds.mjs` and `FAIL=1 node verify-wilds.mjs` to check both input paths and offline recovery. Run the earlier `npm run verify` on the standalone build.
 
-## Five separate checkouts
+## Clock portal arrival
+
+A linked Unfinished World sends `arrival=paper` with the selected vehicle. Lost Ages draws the first frame using the incoming speed, wheel travel, RPM, gear and car-relative camera before acknowledging it to the clock. The lens settles over 1.9 seconds (0.6 with reduced motion). Sand drag eases away excess speed. The older direct rift entry still uses its own emergence effect.
+
+## Six separate checkouts
 
 Keep each build in its own checkout. Start the Living Wilds preview first, then build and serve Lost Ages. For the linked Tour, configure the other environments in their respective experiment directories as follows. Install dependencies and hydrate LFS in each project first.
 
@@ -68,11 +72,12 @@ Keep each build in its own checkout. Start the Living Wilds preview first, then 
 | --- | --- | --- |
 | codex/05-living-wilds | Follow experiments/wilds-journey/README.md, linked arrival | 5250 |
 | codex/04-lost-ages | `VITE_WILDS_URL=http://127.0.0.1:5250/ npm run build` | 5196 |
-| codex/03-glitched-reality | `VITE_LOST_AGES_URL=http://127.0.0.1:5196/ npm run build` | 5195 |
+| codex/04-paper-passage | From experiments/04-unfinished-world run `VITE_LOST_AGES_URL=http://localhost:5196/ ../../node_modules/.bin/vite build` | 5260 |
+| codex/03-glitched-reality | `VITE_LOST_AGES_URL=http://127.0.0.1:5260/ npm run build` | 5195 |
 | codex/02-celestial-divide-3km | `VITE_GLITCH_URL=http://127.0.0.1:5195/ npm run build` | 5197 |
 | codex/01-alpine-strada | `VITE_CELESTIAL_URL=http://localhost:5197/ npm run build` | 5198 |
 
-Use `npm run preview -- --port PORT --strictPort` for each build. Open the [Alpine start](http://127.0.0.1:5198/). Tour prepares the next world in a hidden frame while you drive. The next clock starts only after the crossing. Keep holding W to drive through. The Alpine car crosses into Celestial. Lost Ages and Living Wilds share a second vehicle selection. If the browser blocks autoplay, tap or press a driving control to resume sound. The initial page stays open, so allow framing and use the default referrer policy or send the referring origin. The standalone builds omit the next URL and retain their own finish menus. There is no merge into the production application.
+Use `npm run preview -- --port PORT --strictPort` for the numbered environments. For Unfinished World run `../../node_modules/.bin/vite preview --host 127.0.0.1 --port 5260 --strictPort` from the same directory as its build. Open the [Alpine start](http://127.0.0.1:5198/). Tour prepares the next world in a hidden frame while you drive. The next clock starts only after the crossing. Keep holding W to drive through. The Alpine car crosses into Celestial. The active Glitched Reality vehicle continues through the paper chapter to Lost Ages. The desert garage can change the vehicle before Living Wilds. If the browser blocks autoplay, tap or press a driving control to resume sound. The initial page stays open, so allow framing and use the default referrer policy or send the referring origin. The standalone builds omit the next URL and retain their own finish menus. There is no merge into the production application.
 
 ### Vehicle studio
 

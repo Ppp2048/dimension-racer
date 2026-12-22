@@ -187,7 +187,9 @@ function advance(d,input,dt){
     along-=Math.min(Math.max(0,along-approach),dt*22)
   }
   const thrust=brake?(along>1?-19:-6):throttle?11:0
-  along=clamp(along+dt*(thrust-8*slope*clamp(v,0,1)-along*(.054+.0017*v)), -9,65)
+  // Ease excess clock-exit velocity into the desert speed range.
+  const cap=along>65?65+(along-65)*Math.exp(-dt*1.7):65
+  along=clamp(along+dt*(thrust-8*slope*clamp(v,0,1)-along*(.054+.0017*v)), -9,cap)
   if(handbrake)along*=Math.exp(-dt*.46)
   if(!throttle&&!brake)along=Math.sign(along)*Math.max(0,Math.abs(along)-dt*1.3)
   d.vx=along*fx+side*fs

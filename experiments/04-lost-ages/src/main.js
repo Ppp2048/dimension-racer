@@ -1,4 +1,4 @@
-import {waiting,arrive,unavailable,carryThrottle} from './arrival.js'
+import {waiting,arrive,unavailable,carryThrottle,presented} from './arrival.js'
 import {DefaultLoadingManager} from 'three'
 import {wildsGate} from './wilds.js'
 import {start,step,stages,END} from './desert.js'
@@ -153,7 +153,15 @@ async function boot(){
     draw(drive,0,false,wide)
     hud(drive,metric)
     const state=await arrive()
-    if(Number.isFinite(state.speed))entrySpeed=Math.min(40,Math.max(23,state.speed*.51))
+    if(params.get('arrival')==='paper'&&Number.isFinite(state.speed)){
+      // The clock opens onto level sand. Keep the car moving through the
+      // cut and let sand drag take over on the first controllable tick.
+      drive.vs=drive.speed=Math.max(0,Math.min(90,state.speed))
+      drive.rpm=state.rpm??drive.rpm
+      drive.gear=state.gear??drive.gear
+      drive.paperLens=state.lens
+      drive.paperView=state.view===1
+    }else if(Number.isFinite(state.speed))entrySpeed=Math.min(40,Math.max(23,state.speed*.51))
     muted=state.muted
     metric=state.metric
     wide=state.view===1
@@ -171,6 +179,7 @@ async function boot(){
     audio()
     draw(drive,0,false,wide)
     hud(drive,metric)
+    if(params.get('arrival')==='paper')presented()
   }
   requestAnimationFrame(now=>{previous=now;tick(now)})
 }
