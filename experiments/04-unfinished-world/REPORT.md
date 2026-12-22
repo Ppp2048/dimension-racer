@@ -1,6 +1,6 @@
 # Unfinished World • Crescent refinement
 
-**Linked Tour** · [The clock passage](TOUR.md) places Unfinished World after Glitched Reality and before Lost Ages in an isolated preview. The original standalone chapter and art are unchanged.
+**Linked Tour** · [The clock passage](TOUR.md) links Glitched Reality, Unfinished World and Lost Ages. The selected car keeps its wheel motion, the dashboard uses the shared dial, and the map follows the paper route. The original branch and its art remain intact.
 
 [Play and reproduce the checks](README.md) · [Scenery kit](evidence3/library.jpg) · [Sources](SOURCES.md)
 

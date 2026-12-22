@@ -330,7 +330,7 @@ export async function city(scene:T.Scene,pass:Pass,multiDraw:boolean){
    hole(arrival?100:d,time)
    return actors.update(d,time,p)
  }
- return {update,step:actors.step,observations:actors.observations,parts:Object.keys(kit),dispose(){
+ return {sites,update,step:actors.step,observations:actors.observations,parts:Object.keys(kit),dispose(){
    actors.dispose()
    const geometries=new Set<T.BufferGeometry>(Object.values(kit)),materials=new Set<T.Material>([pen,paper,kraft])
    scene.traverse(o=>{

@@ -1,11 +1,18 @@
 import {chromium} from '@playwright/test'
 import {mkdirSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const out='work/tour'
+const touch=process.env.TOUCH==='1',record=process.env.RECORD==='1'
+const model=Number(process.env.VEHICLE||0),vehicle=['porsche','gt','car'][model]
+const viewport=touch?{width:844,height:390}:{width:1280,height:720}
+const out=touch?'work/tour-touch':'work/tour'
 mkdirSync(out,{recursive:true})
 const browser=await chromium.launch({channel:'chrome',args:['--enable-gpu','--ignore-gpu-blocklist']})
 try{
- const p=await browser.newPage({viewport:{width:1280,height:720}})
+ const p=await browser.newPage({viewport,hasTouch:touch,isMobile:touch,recordVideo:record?{dir:out,size:viewport}:undefined})
+ await p.addInitScript(({model,touch})=>{
+   if(location.port==='5195')localStorage.setItem('dimension-sp.glitch.v1.preferences',JSON.stringify({model,metric:touch,view:0}))
+   addEventListener('message',e=>{if(e.data?.type==='dimension:enter')window.entry=e.data})
+ },{model,touch})
  const errors=[]
  const monitor=setInterval(async()=>{
    const f=p.frames().find(f=>f.url().includes(':5260/'))
@@ -36,11 +43,19 @@ try{
  await p.waitForSelector('body[data-mode=play]',{state:'attached',timeout:45000})
  await p.click('#pause')
  await p.click('#practice')
- await p.keyboard.down('w')
+ const cdp=await p.context().newCDPSession(p)
+ if(touch){
+   const {x,y,width,height}=await p.locator('[data-key=ArrowUp]').boundingBox()
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:x+width/2,y:y+height/2}]})
+ }else await p.keyboard.down('w')
  const child=async parent=>(await parent.waitForSelector('iframe',{state:'attached',timeout:45000})).contentFrame()
  const book=await child(p)
  await book.waitForSelector('#hud',{timeout:50000})
- console.log('Book active')
+ assert.equal(await book.getAttribute('body','data-vehicle'),vehicle)
+ const incoming=await book.evaluate(()=>window.entry)
+ assert.ok(incoming.rpm>0&&incoming.speed>0&&Number.isFinite(incoming.travel))
+ assert.equal(incoming.throttle,touch)
+ console.log('Book active',vehicle,incoming.speed)
  for(const [name,s] of Object.entries({page:192,pencil:512,street:1400,dragon:1910,jump:2975,clock:3720})){
    await book.waitForFunction(at=>document.querySelector('progress').value>=at,s,{timeout:90000})
    console.log(name,await book.textContent('#speed'))
@@ -53,11 +68,25 @@ try{
  const speed=Number(await sand.textContent('#speed'))
  console.log('Lost Ages',speed)
  assert.ok(speed>30)
- await p.keyboard.up('w')
- await sand.waitForFunction(v=>Number(document.querySelector('#speed').textContent)<v-2,speed)
+ const crossing=await sand.evaluate(()=>window.entry)
+ assert.equal(new URL(sand.url()).searchParams.get('vehicle'),vehicle)
+ assert.ok(crossing.rpm>0&&crossing.speed>0&&Number.isFinite(crossing.lens.travel))
+ assert.equal(crossing.throttle,touch)
+ assert.ok(Math.abs(speed/(touch?3.6:2.237)-crossing.speed)<12)
+ if(touch)await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+ else await p.keyboard.up('w')
+ await p.waitForTimeout(600)
+ console.log('Released',await sand.evaluate(()=>[document.body.dataset.mode,document.hasFocus(),document.getElementById('speed').textContent]))
+ await snap('released')
+ await sand.waitForFunction(v=>Number(document.querySelector('#speed').textContent)<v-2,speed,{timeout:5000})
  await sand.click('#pause')
+ assert.equal(await sand.inputValue('#garage'),vehicle)
  await sand.click('#resume')
  assert.equal(book.childFrames().length,1)
  assert.deepEqual(errors,[])
  console.log('Clock, throttle release, pause and resume passed')
+ if(record){
+   await p.close()
+   await p.video().saveAs(out+'/drive.webm')
+ }
 }finally{await browser.close()}

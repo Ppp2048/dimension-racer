@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><title>Unfinished World · Dimension Racer</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css"></head>
 <body>
-<canvas aria-label="Porsche drive through Unfinished World"></canvas>
+<canvas aria-label="Drive through Unfinished World"></canvas>
 <div id="flash"></div>
 <main id="cover">
 <header><svg width="46" height="34" viewBox="0 0 46 34" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M2 29 16 5h25L27 29zM9 29 21 10h10L21 24h-5M32 29 45 6"/></svg>Dimension Racer</header>
@@ -15,12 +15,18 @@
 <footer><button id="how">Controls</button><button id="audio">Sound on</button><button id="quality">Native</button></footer>
 </main>
 <div id="hud" hidden>
-<div id="top"><span id="title"></span><button id="cycle">Chase · C</button><button id="pause" aria-label="Pause">Ⅱ</button></div>
-<div id="bottom"><div><strong id="speed"></strong> <span id="unit">km/h</span> <b id="gear"></b></div><div id="data"></div></div>
-<div id="touch"><button data-key="KeyA">‹</button><button data-key="KeyD">›</button><button data-key="KeyS">Brake</button><button data-key="KeyW">Gas</button></div>
+<div class="navBlock"><div id="title"></div><div class="target"><svg viewBox="0 0 24 24"><path d="M3 12 12 3 21 12 12 21Z"/><circle cx="12" cy="12" r="2"/></svg><span id="waypoint"></span><span id="remaining"></span></div></div>
+<svg id="courseArrow" viewBox="0 0 48 48"><path fill="currentColor" d="M24 3L43 39L24 29 5 39Z"/></svg>
+<button id="cycle" aria-label="Camera"><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+<button id="muteDrive" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="silence" d="m16 9 6 6m0-6-6 6"/></svg></button>
+<button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 4v16m8-16v16"/></svg></button>
+<canvas id="radar" role="button" tabindex="0" width="480" height="480" aria-label="Open route map"></canvas>
+<div id="cluster"><canvas id="dial" width="520" height="520" aria-label="Engine RPM"></canvas>
+<div class="digital"><em id="gear"></em><strong id="speed">0</strong><span id="unit">km/h</span></div><span id="driveType"></span></div>
+<div id="touch"><button data-key="KeyA" aria-label="Left">‹</button><button data-key="KeyD" aria-label="Right">›</button><button data-key="Space">Drift</button><button data-key="KeyS">Brake</button><button data-key="KeyW">Go</button></div>
 <progress max="3880" value="0"></progress></div>
 <dialog><small>Dimension Racer &nbsp; / &nbsp; 04</small><h2></h2>
-<section id="map"></section>
+<canvas hidden id="survey" width="1050" height="380" aria-label="Paper route to the clock"></canvas><section id="map"></section>
 <section id="keys">W / S &nbsp; Accelerate, brake & reverse<br>A / D &nbsp; Steer &emsp; Space &nbsp; Handbrake<br>F &nbsp; Steering assist &emsp; R &nbsp; Recover<br>C &nbsp; Camera &emsp; Q / E / B &nbsp; Look<br>L &nbsp; Lights &emsp; V &nbsp; Sound<br>M &nbsp; Route &emsp; Esc &nbsp; Pause</section>
 <button id="resume">Resume</button> <button id="again">Restart</button></dialog>
 <script type="module" src="./main.ts"></script></body></html>

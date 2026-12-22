@@ -1,6 +1,6 @@
 # Environment refinement • 16 December 2026
 
-**Linked Tour** · [The clock passage](../04-unfinished-world/TOUR.md) places Unfinished World after Glitched Reality and before Lost Ages in an isolated preview. The original standalone chapter and art are unchanged.
+**Linked Tour** · [The clock passage](../04-unfinished-world/TOUR.md) links Glitched Reality, Unfinished World and Lost Ages. The selected car keeps its wheel motion, the dashboard uses the shared dial, and the map follows the paper route. The original branch and its art remain intact.
 
 **19 December 2026 · [Unfinished World, Crescent](../04-unfinished-world/REPORT.md)** — Added Lancet and Conservatory alongside the Folio kit. Verified the Blender export, nine centred Jolt jumps, ink animation, Tour arrival, exit contract and fallback. Native 1080p p95 improved from 33.4 to 16.9 ms on Iris Xe. Next checks should cover off-centre landings and sustained GPU clocks.
 
