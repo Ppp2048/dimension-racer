@@ -7,7 +7,7 @@ export function crossingFrame(destination,arrival){
     const url=new URL(destination,location.href)
     url.searchParams.set('journey',location.origin)
     url.searchParams.set('arrival',arrival)
-    // Lost Ages builds a single vehicle and binds motion settings at startup.
+    // The next world builds a single vehicle and binds motion settings at startup.
     if(arrival==='rift'){
       url.searchParams.set('car',model)
       url.searchParams.set('limited',Number(limited))
@@ -72,7 +72,7 @@ export function crossingFrame(destination,arrival){
     frame.focus()
     frame.contentWindow.postMessage({
       type:'dimension:enter',model,limited,metric,muted,view,held,throttle:!!throttle,
-      speed:drive.speed,gear:drive.gear
+      speed:drive.speed,gear:drive.gear,rpm:drive.rpm,travel:drive.wheelTravel
     },origin)
     const duration=limited?120:680
     const glare=limited||arrival==='rift'?1:2.7

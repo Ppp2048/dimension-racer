@@ -80,5 +80,5 @@ export async function loadCar(model) {
     tail.emissiveIntensity = braking ? 7 : (porsche?2.7:1.32);
   }
   update(0, 0, false, 0);
-  return { root, update, shadowMat };
+  return { root, update, shadowMat, get travel(){return travel} };
 }

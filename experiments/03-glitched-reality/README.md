@@ -52,3 +52,7 @@ The standalone production build passed 8 simulation and asset tests, 28,410 heig
 ## Last Gate arrival
 
 A linked Celestial Divide Tour sends the thunder flag on entry. Glitched Reality receives the same vehicle and speed, holds its course for 1.18 seconds and blends back to the selected camera. The first chase shot carries the roll of the filmed crash into a brief airborne recovery. Gold light fades across the car and sky as the camera pulls back and the motor rises under the portal sound. Reduced motion omits this movement and lighting. Real input state is retained until steering returns. Lost Ages starts preparing after the arrival. Direct starts, races and earlier clients bypass the landing sequence.
+
+## Optional clock passage
+
+For the six-world preview set `VITE_LOST_AGES_URL=http://127.0.0.1:5260/` when building this chapter. That variable points to the immediate successor. Serve the linked build from `codex/04-paper-passage` on 5260 with its own destination set to Lost Ages. The black hole passes the selected car, speed, gear, RPM, wheel travel, view, preferences and held inputs. The direct route to Lost Ages remains available by setting the variable to the desert URL instead.

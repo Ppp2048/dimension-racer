@@ -78,6 +78,7 @@ export async function createWorld(canvas){
     const car=cars[model]
     car.root.visible=true
     pose(car,d,dt,input.brake||input.handbrake,limited)
+    if(d.finished)d.wheelTravel=car.travel
     rivals.forEach((rival,i)=>{
       if(Math.abs(rival.s-s)>235||rival.s>=LENGTH)return
       cars[i+3].root.visible=true

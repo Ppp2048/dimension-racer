@@ -131,6 +131,9 @@ document.addEventListener('keydown',e=>{
   activateAudio()
 })
 window.addEventListener('keyup',e=>keys.delete(e.code))
+// A long touch can end two worlds later. Suppress the compatibility
+// mouse click that would focus this retired frame and pause its successor.
+$('touch').addEventListener('touchstart',e=>e.preventDefault(),{passive:false})
 for(const button of document.querySelectorAll('[data-key]')){
   button.onpointerdown=e=>{
     activateAudio()
