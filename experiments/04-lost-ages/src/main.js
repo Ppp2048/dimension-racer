@@ -1,7 +1,7 @@
-import {waiting,arrive,unavailable,carryThrottle,presented} from './arrival.js'
+import {waiting,arrive,unavailable,carryTouches,presented} from './arrival.js'
 import {DefaultLoadingManager} from 'three'
 import {wildsGate} from './wilds.js'
-import {start,step,stages,END} from './desert.js'
+import {start,step,stages,END,enterClock} from './desert.js'
 import {kingdom} from './kingdom.js'
 import {instruments} from './instruments.js'
 import {Sound} from './sound.js'
@@ -97,13 +97,17 @@ addEventListener('keydown',e=>{
   if(!playing()||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return
   if(e.code==='Escape'){e.preventDefault();menu();return}
   if(e.code==='KeyR')drive=start(stages.findLast(([s])=>s<=drive.s)?.[0]||0)
-  if(e.code==='KeyC')wide=!wide
+  if(e.code==='KeyC'){
+    if(drive.bonnet){drive.bonnet=false;delete drive.paperLens}
+    else wide=!wide
+  }
   if(e.code==='KeyM')muted=!muted
   if(e.code==='KeyH')document.body.classList.toggle('clean')
   keys.add(e.code);audio()
 })
 addEventListener('keyup',e=>keys.delete(e.code))
 addEventListener('blur',menu)
+addEventListener('pagehide',e=>{if(!e.persisted)sound.motor?.postMessage({close:true})})
 for(const b of document.querySelectorAll('[data-key]')){
   b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);touches.set(e.pointerId,b.dataset.key);audio()}
   b.onlostpointercapture=b.onpointercancel=b.onpointerup=e=>touches.delete(e.pointerId)
@@ -138,6 +142,7 @@ async function transfer(){
     requestAnimationFrame(tick)
     return
   }
+  sound.motor?.postMessage({close:true})
   sound.ctx?.close().catch(()=>{})
   draw=null
   $('game').getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext()
@@ -156,9 +161,9 @@ async function boot(){
     if(params.get('arrival')==='paper'&&Number.isFinite(state.speed)){
       // The clock opens onto level sand. Keep the car moving through the
       // cut and let sand drag take over on the first controllable tick.
-      drive.vs=drive.speed=Math.max(0,Math.min(90,state.speed))
-      drive.rpm=state.rpm??drive.rpm
-      drive.gear=state.gear??drive.gear
+      enterClock(drive,state)
+      sound.motor=state.motor
+      drive.bonnet=state.view>=2
       drive.paperLens=state.lens
       drive.paperView=state.view===1
     }else if(Number.isFinite(state.speed))entrySpeed=Math.min(40,Math.max(23,state.speed*.51))
@@ -166,7 +171,7 @@ async function boot(){
     metric=state.metric
     wide=state.view===1
     for(const code of state.held)keys.add(code)
-    if(state.throttle)carryThrottle(touches)
+    carryTouches(touches,state.touches??(state.throttle?['ArrowUp']:[]))
   }
   if(params.get('arrival')==='rift'){
     drive.speed=drive.vs=entrySpeed

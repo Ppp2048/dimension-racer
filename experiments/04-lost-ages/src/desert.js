@@ -158,6 +158,22 @@ export function vortex(i,time){
 export function start(s=0){
   return {x:0,s,h:0,vx:0,vs:0,steer:0,speed:0,gear:1,rpm:900,hits:0,slip:0,time:0,storm:0,walkTime:0,finished:false}
 }
+// The gate tangent is the desert's forward axis. Preserve sideslip
+// independently from yaw, so drifting across the threshold stays a drift.
+export function enterClock(d,state){
+  const finite=(v,otherwise=0)=>Number.isFinite(v)?v:otherwise
+  d.x=clamp(finite(state.offset),-5.4,5.4)
+  d.vx=clamp(finite(state.lateral),-90,90)
+  d.vs=clamp(finite(state.along,state.speed),-90,90)
+  d.speed=hypot(d.vx,d.vs)
+  d.h=finite(state.heading)
+  d.steer=clamp(finite(state.steer),-1,1)
+  d.slip=clamp(finite(state.slip),0,1)
+  d.rpm=clamp(finite(state.rpm,d.rpm),850,8500)
+  d.gear=state.gear??d.gear
+  d.clock={rpm:d.rpm,gear:d.gear,slip:d.slip}
+}
+
 function advance(d,input,dt){
   const {throttle,brake,steer=0,handbrake}=input
   const v=d.speed
@@ -255,6 +271,13 @@ function advance(d,input,dt){
   d.slip=clamp(Math.abs(side)/8+d.storm*clamp(v/52,0,.52)+(handbrake?.42:0),0,1)
   d.gear=along<-.4?'R':Math.min(6,1+Math.floor(d.speed/11))
   d.rpm=900+Math.max(throttle?1650:0,Math.min(7400,7200*d.speed/(11*(Number(d.gear)||1))))
+  if(d.clock){
+    const weight=1-smooth(d.time/.85)
+    d.rpm+=weight*(d.clock.rpm-d.rpm)
+    d.slip+=weight*(d.clock.slip-d.slip)
+    if(d.time<.36)d.gear=d.clock.gear
+    if(!weight)delete d.clock
+  }
 }
 export function step(d,input,delta){
   const steps=Math.ceil(delta*100)

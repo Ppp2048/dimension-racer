@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Raycaster,Vector3} from 'three'
 import {route} from '../src/navigation.js'
-import {objects,CROSSING,mouthOpen,height,walkerX,END,stages,start,step,vortex,whirlwinds} from '../src/desert.js'
+import {enterClock,objects,CROSSING,mouthOpen,height,walkerX,END,stages,start,step,vortex,whirlwinds} from '../src/desert.js'
 
 test('a 3 km open crossing and all resets can reach the mouth at different time steps',()=>{
   assert.equal(END,3000)
@@ -154,4 +154,16 @@ test('clock arrivals retain speed on the first tick and ease into sand drag',()=
     for(let i=0;i<hz;i++)step(d,{},1/hz)
     assert.ok(d.speed<held-2)
   }
+})
+
+test('a sliding clock exit keeps its lateral velocity, wheel angle and revs',()=>{
+  const d=start()
+  enterClock(d,{offset:1.4,heading:.06,steer:-.3,slip:.58,along:52,lateral:5,speed:52.24,rpm:5350,gear:5})
+  assert.deepEqual([d.x,d.h,d.steer,d.slip,d.vs,d.vx,d.rpm,d.gear],[1.4,.06,-.3,.58,52,5,5350,5])
+  step(d,{steer:-.3},1/60)
+  assert.ok(d.x>1.46&&d.s>.84&&d.vx>4.5)
+  assert.ok(Math.abs(d.rpm-5350)<5&&d.h<.06)
+  for(let i=0;i<60;i++)step(d,{brake:true},1/60)
+  assert.equal(d.clock,undefined)
+  assert.ok(d.speed<40)
 })

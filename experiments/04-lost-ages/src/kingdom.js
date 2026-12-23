@@ -367,13 +367,23 @@ export async function kingdom(canvas,model,limited){
     camera.lookAt(look)
     camera.rotateX(.045)
     camera.fov=emergence*14+(wide?65:53)+(limited?0:speed*.136)
+    if(d.bonnet){
+      // Stay ahead of the windscreen. An interior-to-chase interpolation
+      // through an opaque roof would cover the road.
+      camera.position.set(0,1.17+lift,-1.12).applyQuaternion(car.root.quaternion).add(car.root.position)
+      camera.quaternion.copy(car.root.quaternion)
+      camera.rotateX(-.04)
+      camera.fov=64+Math.min(6,speed*.09)
+    }
     const lens=d.paperLens
     if(lens){
       const duration=limited?.6:1.9
       if(time>=duration||wide!==d.paperView)delete d.paperLens
       else{
         const weight=1-T.MathUtils.smoothstep(time,.16,duration)
-        eye.fromArray(lens.eye).applyQuaternion(car.root.quaternion).add(car.root.position)
+        eye.fromArray(lens.eye)
+        if(d.bonnet)eye.z=Math.min(-.68,eye.z)
+        eye.applyQuaternion(car.root.quaternion).add(car.root.position)
         rotation.fromArray(lens.rotation).premultiply(car.root.quaternion)
         camera.position.lerp(eye,weight)
         camera.quaternion.slerp(rotation,weight)

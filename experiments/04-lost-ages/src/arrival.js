@@ -11,25 +11,30 @@ export function arrive(){
     function enter(event){
       if(event.source!==parent||event.origin!==host||event.data?.type!=='dimension:enter')return
       window.removeEventListener('message',enter)
-      resolve(event.data)
+      resolve({...event.data,motor:event.ports[0]})
     }
     window.addEventListener('message',enter)
     parent.postMessage({type:'dimension:ready',title:document.title},host)
   })
 }
 
-// Pointer-up stays in the originating frame. Relay its release through any
-// intervening worlds. A new touch or a focus loss also drops the inherited hold.
-export function carryThrottle(contacts){
-  contacts.set('crossing','ArrowUp')
+// Each finger remains captured by the original world. Releasing one
+// must not also cancel steering or a second finger on the accelerator.
+export function carryTouches(contacts,keys){
+  const pending=new Set(keys)
+  if(!pending.size)return
+  for(const key of pending)contacts.set('crossing:'+key,key)
   function release(e){
     if(e.type==='blur'&&document.body.dataset.mode==='transfer')return
     if(e.type==='message'&&(e.source!==parent||e.origin!==host||e.data?.type!=='dimension:release'))return
-    contacts.delete('crossing')
-    for(const event of events)window.removeEventListener(event,release)
-    window.dispatchEvent(new Event('dimension:release'))
+    for(const key of e.type==='message'?[e.data.key??'ArrowUp']:pending){
+      if(!pending.delete(key))continue
+      contacts.delete('crossing:'+key)
+      if(key==='ArrowUp')window.dispatchEvent(new Event('dimension:release'))
+    }
+    if(!pending.size)for(const event of events)window.removeEventListener(event,release)
   }
-  const events=['message','pointerdown','pointercancel','blur']
+  const events=['message','blur']
   for(const event of events)window.addEventListener(event,release)
 }
 

@@ -66,6 +66,9 @@ export class Sound {
       return
     }
 
+    // The source motor stays live. This context only adds local sand,
+    // wind and gate sounds when a driving session is already audible.
+    if(this.motor)return
     try {
       await this.ctx.audioWorklet.addModule(asset('engine-worklet.js'))
       const motor = new AudioWorkletNode(this.ctx, 'dimension-motor', {
@@ -88,6 +91,7 @@ export class Sound {
 
   setMuted(muted) {
     this.muted = muted
+    this.motor?.postMessage({muted})
     this.master?.gain.setTargetAtTime(muted ? 0 : 0.62, this.ctx.currentTime, 0.018)
   }
 
@@ -99,13 +103,15 @@ export class Sound {
       this.roar.gain.setTargetAtTime(.023+d.speed*.0014+d.storm*.45+stone*1.4,this.ctx.currentTime,.09)
     }
     this.echo?.gain.setTargetAtTime(.1+d.storm*.31,this.ctx.currentTime,.17)
-    this.send?.({
+    const packet={
       rpm: d.rpm,
       speed: d.speed / 83,
       power: d.shift || input.brake || input.handbrake ? 0 : Number(input.throttle) || 0,
       slip: d.slip,
       hit: d.hits > this.hits
-    })
+    }
+    if(this.motor)this.motor.postMessage({...packet,muted:this.muted,echo:.1+d.storm*.31})
+    else this.send?.(packet)
     this.hits = d.hits
   }
 }
