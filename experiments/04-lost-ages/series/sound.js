@@ -1,3 +1,4 @@
+import {recording} from './recordings.js'
 import {profile} from './dynamics.js'
 
 // Harmonic balance at crank orders for a four-stroke motor. The final
@@ -28,44 +29,26 @@ export function engine(ctx,destination,id){
   air.connect(whine).connect(destination)
   motor.start()
   air.start()
-  let stopped=false,sample
-  const recording=ctx.createGain()
-  recording.gain.value=0
-  if(id==='aventador'&&globalThis.location?.protocol?.startsWith('http')){
-    recording.connect(destination)
-    fetch(new URL('aventador-engine.wav',document.baseURI)).then(r=>{
-      if(!r.ok)throw Error('Aventador sample unavailable')
-      return r.arrayBuffer()
-    }).then(data=>ctx.decodeAudioData(data)).then(buffer=>{
-      if(stopped||ctx.state==='closed')return
-      sample=ctx.createBufferSource()
-      sample.buffer=buffer
-      sample.loop=true
-      sample.connect(recording)
-      sample.start()
-    }).catch(e=>console.warn('Engine recording unavailable',e))
-  }
+  let stopped=false
+  const take=recording(ctx,destination,id)
   return {update({rpm=900,power=0,speed=0,slip=0}={}){
     if(stopped)return
     const t=ctx.currentTime,load=Math.min(1,Math.max(0,Number(power)))
     const hz=Math.max(700,Math.min(redline,rpm))/60
-    if(sample){
-      sample.playbackRate.setTargetAtTime(Math.max(.65,Math.min(2.7,hz/27.5)),t,.08)
-      recording.gain.setTargetAtTime(.29+.43*load,t,.045)
-    }
+    take?.update(rpm,load)
     motor.frequency.setTargetAtTime(hz*.5,t,.027)
     pipe.frequency.setTargetAtTime(145+tone*hz*(cylinders*.5+load*3.5),t,.038)
-    level.gain.setTargetAtTime((sample?.46:1)*(.043+.074*load+.008*Math.min(1,slip)),t,.035)
+    level.gain.setTargetAtTime((take?.ready?.09:1)*(.043+.074*load+.008*Math.min(1,slip)),t,.035)
     const electric=whistle<0
     air.frequency.setTargetAtTime(electric?175+Math.abs(speed*whistle):410+hz*whistle,t,.14)
     whine.gain.setTargetAtTime(whistle?load*(electric?.013:.006)*Math.min(1,hz/70):0,t,.08)
   },stop(){
     if(stopped)return
     stopped=true
-    if(sample)sample.stop(ctx.currentTime+.07)
-    for(const gain of [level,whine,recording])gain.gain.setTargetAtTime(0,ctx.currentTime,.01)
+    take?.stop()
+    for(const gain of [level,whine])gain.gain.setTargetAtTime(0,ctx.currentTime,.01)
     motor.stop(ctx.currentTime+.07)
     air.stop(ctx.currentTime+.07)
-    motor.onended=()=>{level.disconnect();whine.disconnect();recording.disconnect()}
+    motor.onended=()=>{level.disconnect();whine.disconnect()}
   }}
 }

@@ -1,5 +1,7 @@
 # Dimension SP vehicle preview
 
+See [current cockpit, pause and sound checks](REVIEW.md). Older test records below describe prior revisions.
+
 Use Node 24 and Git LFS. Pull LFS objects before building. This branch contains the Lost Ages preview, the [garage](garage/README.md), [vehicle intake](VEHICLE-SOURCES.md), [sound and handling notes](series/DRIVING.md), and five sets of integration files. The other world branches stay independent.
 
 For each entry in connections/pins.json, make a separate clean checkout of the indicated branch and commit. Run `python3 connections/install.py alpine /path/to/alpine-checkout` here, substituting the world key and corresponding repository root for each. This copies shared vehicles and runtime code into the target experiment. Keep [Zonda credits](public/ZONDA-CREDITS.txt) with every distribution. Use npm ci in each experiment with its own lockfile, or in the checkout root for Paper and Wilds. Run node prepare.mjs in Wilds before building.
@@ -32,7 +34,7 @@ Paper and Wilds also require npm ci inside experiments/jolt-vehicle-integration.
 - The 57 series tests include isolated dynamics simulations. The actual routes still use different physics implementations. Full-impact and handling parity, real-world engine sound fidelity, device performance and authentic interior geometry remain open. The Zonda F sound study is a proxy for the R.
 
 Run art/fleet/plates.py with Python and ReportLab using the studio output folder, archived before renders and browser screenshot directory as its three arguments. The pre-revision models and working Blender files are retained locally.
-## Revised vehicle checks
+## Previous running gear checks
 
 The builds use the new [running gear](art/fleet/rolling.py), [braking adapters](series/tyres.mjs) and [impact model](series/damage.js). See [vehicle intake](VEHICLE-SOURCES.md) for rights and original design decisions. No additional third-party wheel models were imported.
 

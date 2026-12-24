@@ -1,3 +1,4 @@
+import {tourPanel} from './series/pause.js'
 import {receiver,clockGate} from './passage'
 import * as T from 'three'
 import { Session,type Sample } from '../strada-adoption/playable/session'
@@ -192,6 +193,8 @@ function pause(kind='Paused'){
  el('survey').hidden=kind!=='Route'
  if(kind==='Route')dashboard.overview(read().station)
  else el('map').textContent=state==='finished'? (drive.tick*dt).toFixed(2)+' s   /   3.88 km':''
+ dialog.classList.add('sp-compact')
+ tourPanel(dialog,4,state==='paused'&&kind==='Paused',undefined)
  dialog.showModal()
 }
 dialog.onclose=()=>{

@@ -3,13 +3,21 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dimension SP / Garage</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css"></head>
 <body>
-<div id="boot"><div class="route"><small>DIMENSION SP &nbsp; / &nbsp; GRAND TOUR</small><strong>PASSO<br>SERA</strong>
-<p>01 &nbsp; Alpine Pass &nbsp; · &nbsp; ITALIA</p><div class="track"></div>
-<div class="stations">ALPINE &nbsp; / &nbsp; CELESTIAL &nbsp; / &nbsp; GLITCH &nbsp; / &nbsp; PAPER &nbsp; / &nbsp; LOST AGES &nbsp; / &nbsp; WILDS</div></div></div>
+<div id="boot" aria-hidden="true">
+  <img src="/grand-tour.jpg" alt="" fetchpriority="high">
+  <div class="route"><small>GRAND TOUR &nbsp; / &nbsp; 01 — 06</small>
+    <strong>DIMENSION <span>SP</span></strong>
+    <b>ALPINE PASS</b>
+  </div>
+  <div class="telemetry"><span id="phase">OPENING GARAGE</span><span id="percent"></span>
+    <div class="track"><div></div></div>
+  </div>
+</div>
 <canvas aria-label="Orbit the selected car. Drag to rotate and scroll to zoom."></canvas>
 <header><strong><i></i> DIMENSION <em>SP</em></strong><span>GARAGE &nbsp; / &nbsp; <b id="index"></b></span></header>
 <section id="loading" aria-live="polite"><span id="label">OPENING GARAGE</span><progress max="1"></progress></section>
-<div id="views"><button id="orbit" aria-pressed="true">Exterior</button><button id="cabin" aria-pressed="false">Cabin</button><button id="wheel" aria-pressed="false">Wheel</button><button id="light" aria-pressed="false">Lights</button></div>
+<div id="views"><button id="orbit" aria-pressed="true">Exterior</button><button id="cabin" aria-pressed="false">Cabin</button><button id="driver" aria-pressed="false">Driver</button><button id="wheel" aria-pressed="false">Wheel</button><button id="light" aria-pressed="false">Lights</button></div>
+<aside id="listen" hidden><button id="hear" aria-pressed="false">Listen</button><a id="credit" href="/ENGINE-CREDITS.txt" target="_blank" rel="noopener"></a></aside>
 <footer>
 <div class="title"><button id="back" aria-label="Previous car">‹</button><h1></h1><button id="next" aria-label="Next car">›</button></div>
 <div class="actions"><select aria-label="Vehicle"></select>

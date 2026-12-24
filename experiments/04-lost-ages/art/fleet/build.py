@@ -455,7 +455,8 @@ def finalize():
         kind={'Seat centre':'perforated','Carbon leather':'grain','Pearl':'twill' if woven else 'orange peel'}.get(m.name) if collection else None
         if collection and name in gear and m==disc:kind='ceramic disc' if ceramic else 'steel disc'
         if kind:relief(m,kind)
-        if kind or m in (rubber,treadmat):
+        walnut=collection and name=='fastback' and m.name=='Dashboard insert'
+        if walnut or kind or m in (rubber,treadmat):
             uv=geo.uv_layers.new()
             for poly in geo.polygons:
                 normal=poly.normal
@@ -464,6 +465,8 @@ def finalize():
                     v=geo.vertices[geo.loops[i].vertex_index].co
                     if kind in ('ceramic disc','steel disc'):
                         uv.data[i].uv=(.5+v.y*2.3,.5+v.z*2.3)
+                    elif walnut:
+                        uv.data[i].uv=(v.x*1.13,v.z*2.4+v.y*.75)
                     elif woven:
                         # Fold the same diagonal weave down both haunches.
                         u=v.x+(.85-v.z)*(.72 if v.x>0 else -.72)*smooth((abs(v.x)-.55)/.4)

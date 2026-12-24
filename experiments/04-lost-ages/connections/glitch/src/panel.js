@@ -18,7 +18,8 @@ const icons={
 }
 const $=id=>document.getElementById(id)
 const panel=$('panel'),content=$('content')
-import {labels as cars} from './garage.js'
+import {tourPanel} from '../series/pause.js'
+import {labels as cars,vehicles} from './garage.js'
 export {cars}
 export function menu({get,mode,launch,savePhoto,change,resume,format}) {
   let rows=[],index=0,page='pause',cursor
@@ -61,7 +62,7 @@ export function menu({get,mode,launch,savePhoto,change,resume,format}) {
     $('back').innerHTML='<kbd>Esc</kbd> '+(key==='pause'?'Resume':key==='finish'?'New drive':'Back')
     if(key==='pause'){
       row('continue','play','Resume',resume)
-      row('switch','car','Change car',()=>show('cars'),cars[model].replace('Porsche ',''))
+      row('switch','car','Change car',()=>panel.querySelector('.sp-feature').click(),cars[model].replace('Porsche ',''))
       row('route','route','Route map',()=>show('route'),dist(LENGTH))
       row('practice','spot','Approach black hole',()=>launch('Tour',ROAD-230))
       if(saved>5&&saved<LENGTH-10&&Math.abs(saved-drive.s)>10)row('saved','spot','Saved drive',()=>launch('Tour',saved),dist(saved))
@@ -112,6 +113,14 @@ export function menu({get,mode,launch,savePhoto,change,resume,format}) {
       row('home','route','Route map',()=>show('route'))
     }
     if(key!=='pause'&&key!=='finish')row('return','back','Back',back)
+    tourPanel(panel,3,key==='pause',async id=>{
+      const index=vehicles.indexOf(id)
+      if(index<0)return false
+      mode('cars')
+      const ok=await change('model',index)
+      show('pause',1)
+      return ok
+    })
     if(!panel.open)panel.showModal()
     focus(at)
   }

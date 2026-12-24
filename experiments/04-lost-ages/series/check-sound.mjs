@@ -17,7 +17,7 @@ try{
      checks.push([id,Math.sqrt(power),Math.max(...waveform)])
    }
    return checks
- },['dynamics.js','sound.js'].map(name=>readFileSync(new URL(name,import.meta.url),'utf8').replace(/^import .*$/m,'')).join('\n'))
+ },['recordings.js','dynamics.js','sound.js'].map(name=>readFileSync(new URL(name,import.meta.url),'utf8').replace(/^import .*$/gm,'')).join('\n'))
  console.log(results)
  assert.ok(results.every(([,rms,peak])=>rms>.005&&peak<1))
  assert.equal(new Set(results.map(([,rms])=>rms.toFixed(5))).size,8)

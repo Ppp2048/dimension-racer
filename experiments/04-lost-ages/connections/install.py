@@ -23,9 +23,19 @@ root = target / 'experiments' / folder
 if not root.is_dir():
     sys.exit('Missing target experiment')
 files = {p.relative_to(here/world):p for p in (here/world).rglob('*') if p.is_file()}
-shared = ['renderer.js','session.js','damage.js','dynamics.js']
+for folder,ext,header in [('audio','wav',b'RIFF'),('previews','jpg',b'\xff\xd8')]:
+    items = list((project/'series'/folder).glob('*.'+ext))
+    if len(items) != (16 if folder == 'audio' else 9):
+        sys.exit('Missing '+folder+' files in series')
+    for src in items:
+        with src.open('rb') as f:
+            if f.read(len(header)) != header:
+                sys.exit('Run git lfs pull on cars first')
+        files[Path('series')/folder/src.name] = src
+files[Path(assets)/'ENGINE-CREDITS.txt'] = project/'public/ENGINE-CREDITS.txt'
+shared = ['pause.js','pause.css','roster.js','recordings.js','renderer.js','session.js','damage.js','dynamics.js']
 if world in ('paper','wilds','alpine'):
-    shared.append('tyres.mjs')
+    shared.extend(['tyres.mjs','route-audio.mjs'])
 if world in ('glitch','celestial'):
     shared.extend(['native.js','native.test.js','sound.js'])
     for name in ['aventador-engine.wav','ENGINE-CREDITS.txt']:

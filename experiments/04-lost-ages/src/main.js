@@ -1,3 +1,5 @@
+import {tourPanel} from '../series/pause.js'
+import {fleet as activeCars} from '../series/roster.js'
 import {waiting,arrive,unavailable,carryTouches,presented} from './arrival.js'
 import {DefaultLoadingManager} from 'three'
 import {wildsGate} from './wilds.js'
@@ -39,7 +41,7 @@ function garage(area,info){
   label.textContent='Vehicle'
   const select=document.createElement('select')
   select.id='garage'
-  for(const [key,name] of Object.entries(fleet))select.add(new Option(name,key,false,key===model))
+  for(const [key,name] of Object.entries(activeCars))select.add(new Option(name,key,false,key===model))
   label.append(select)
   area.append(label)
   const help=info.textContent
@@ -72,7 +74,7 @@ function menu(){
   document.body.dataset.mode=end?'finish':'pause'
   sound.setMuted(true)
   $('heading').textContent=end?'Beyond the veil':'Lost Ages'
-  $('identity').textContent='04   /   Egypt'
+  $('identity').textContent='05   /   Egypt'
   const area=$('content')
   area.replaceChildren()
   const option=(id,label,action)=>{
@@ -85,6 +87,15 @@ function menu(){
   area.appendChild(p)
   if(!end)option('resume','Resume',()=>resume())
   garage(area,p)
+  const swap=async id=>{
+    const select=$('garage')
+    select.value=id
+    await select.onchange()
+    if(model!==id)return false
+    tourPanel(panel,5,true,swap)
+    return true
+  }
+  tourPanel(panel,5,!end,swap)
   option('restart','Restart crossing',()=>resume(0))
   option('gate','Approach pharaoh’s mouth',()=>resume(stages.at(-1)[0]))
   option('camel','Camel crossing',()=>resume(690))

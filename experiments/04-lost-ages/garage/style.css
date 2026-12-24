@@ -33,18 +33,33 @@ output{float:right;color:var(--gold)}
 progress{display:block;width:100%;height:4px;margin-top:1rem;accent-color:var(--gold)}
 @media(max-width:720px){.actions{flex-wrap:wrap}select,form{width:100%}form>*{flex:auto}input{width:7em}}
 @media(max-height:540px){header,footer{padding:1rem var(--s)}#views{top:1rem;right:var(--s);left:auto}header span,#hint{display:none}h1{font-size:2.4rem}.actions{margin-top:.7rem}output{position:absolute;bottom:5.5rem;right:var(--s)}button,select,input{height:2.9rem}}
-#boot{position:fixed;inset:0;z-index:2;background:radial-gradient(ellipse at 72% 43%,#ffe4a8 0%,#d98a54 18%,transparent 50%),linear-gradient(#161f2c 2%,#526079 22%,#b86445 49%,#15181b 76%);pointer-events:none;transition:opacity .38s ease;overflow:hidden}
-#boot::before,#boot::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#211e27,#4f4450);clip-path:polygon(0 39%,14% 27%,27% 44%,43% 32%,60% 52%,72% 47%,75% 50%,91% 32%,96% 35%,100% 31%,100% 100%,0 100%)}
-#boot::after{background:linear-gradient(#1e2832,#090d11 84%);clip-path:polygon(0 27%,7% 34%,12% 31%,33% 59%,49% 61%,63% 69%,82% 59%,88% 54%,100% 52%,100% 100%,0 100%)}
-#boot.done{opacity:0}
-.route{position:absolute;bottom:8vh;left:6vw;width:88vw;z-index:3}
-.route strong{font:600 min(15vw,19vh)/.87 'Barlow Condensed';display:block;letter-spacing:-.035em;font-style:italic;margin:2.3vh 0 4vh}
-.route small,.stations{letter-spacing:.12em}
-.route p{color:var(--gold)}
-.stations{font-size:.85em;color:#ced2d6}
-.track{height:2px;background:#ffffff55;margin:1.3em 0;overflow:hidden}
-.track::after{display:block;content:'';width:25%;height:100%;background:#fff;animation:advance 1.1s linear infinite}
-@keyframes advance{from{transform:translateX(-100%)}to{transform:translateX(400%)}}
-@media(prefers-reduced-motion:reduce){.track::after{animation:none}#boot{transition:none}}
-
+#boot{position:fixed;inset:0;z-index:3;background:#0c0e11;pointer-events:none;transition:opacity .45s ease;overflow:hidden;--accent:#ffbd40;--inset:max(5vw,env(safe-area-inset-left))}
+#boot img,#boot::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 51%}
+#boot img{animation:approach 11s ease-out both}
+#boot::after{content:"";background:linear-gradient(110deg,#080a10de,transparent 62%),linear-gradient(0deg,#060810ef,transparent 32%)}
+#boot.done{opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+.route,.telemetry{position:absolute;left:var(--inset);z-index:1;letter-spacing:.13em}
+.route{top:10vh}
+.route small{display:flex;align-items:center;font-size:1em}
+.route small::before{content:"";display:inline-block;transform:skew(-24deg);background:var(--accent);width:.45em;height:1.12em;box-shadow:.72em 0 var(--accent),1.44em 0 var(--accent);margin-right:3em}
+.route strong{font:600 min(9vw,14vh)/1 'Barlow Condensed',sans-serif;display:block;transform:skew(-11deg);letter-spacing:-.032em;margin:.1em 0 .16em}
+.route strong span{color:var(--accent)}
+.route b{letter-spacing:.38em;font-weight:500}
+.telemetry{bottom:max(8vh,env(safe-area-inset-bottom));right:var(--inset);display:flex;justify-content:space-between;flex-wrap:wrap}
+.track{width:100%;height:3px;background:#ffffff45;margin-top:1em;overflow:hidden}
+.track div{height:100%;background:var(--accent);transform-origin:left;transform:scaleX(var(--amount,0));transition:transform .22s ease}
+@keyframes approach{from{transform:scale(1.085)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#boot img{animation:none}#boot,#boot.done,.track div{transition:none}}
 #hint a{display:none;color:inherit;margin-left:1em;pointer-events:auto}body[data-vehicle=zonda] #hint a{display:inline-block}
+#listen{position:fixed;right:var(--s);top:calc(var(--s) + 3.3rem);display:flex;align-items:center;background:#0b1016df}
+#listen[hidden]{display:none}
+#credit{color:#ffe5b3;font-size:.8rem;padding:0 1em;text-decoration:none;max-width:22em}
+#credit:hover{text-decoration:underline}
+body[data-view=driver] footer{padding-top:1rem;background:linear-gradient(transparent,#07090ccb)}
+body[data-view=driver] .actions,body[data-view=driver] #hint{display:none}
+body[data-view=driver] h1{font-size:2rem}
+@media(max-width:1000px),(max-height:540px){
+#listen{right:var(--s);top:calc(1rem + 3.8rem)}
+#credit{max-width:17em}
+#views button,#listen button{padding:0 .7em;height:2.7rem}
+}

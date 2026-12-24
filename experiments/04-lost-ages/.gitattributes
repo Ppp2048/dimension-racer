@@ -1,3 +1,4 @@
 public/*.webp filter=lfs diff=lfs merge=lfs -text
 
 public/aventador-engine.wav filter=lfs diff=lfs merge=lfs -text
+series/audio/*.wav filter=lfs diff=lfs merge=lfs -text

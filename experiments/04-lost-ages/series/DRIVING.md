@@ -2,6 +2,8 @@
 
 The [Wavey Dynamics discussion of geometric and elastic weight transfer](https://waveydynamics.com/blog/weight-transfer-rc/) informed the separation of contact load and body roll. The [PhysX vehicle discussion](https://forums.developer.nvidia.com/t/physx-3-2-4-vehicles-how-to-interpret-values-from-pxvehiclewheelsdyndata-gettirelatslip-and-pxv/34462) provides background on tire slip. This experiment uses a two-axle approximation with smoothed acceleration, a bounded combined force on each axle, nonlinear slip response, steering assist, damped roll and pitch, and spring compression estimates. A normal impulse reduces impact energy and damage limits available power. The model assumes a stationary barrier and suppresses backwards rebound. It does not compute panel deformation or resolve intervehicle contacts. Grip, spring rates, masses, gearing and effective power are gameplay estimates. Terrain coefficients describe broad surface types. Individual route adapters may use only the tuning multipliers and their native physics.
 
+See [current recorded engine layers](../public/ENGINE-CREDITS.txt) and [verification](../REVIEW.md). The section below describes the underlying fallback.
+
 The audio generator uses a periodic wave with harmonics at engine orders. A four-stroke engine firing evenly produces one pulse per cylinder every two crank revolutions. The two cross-plane V8 designs also use half orders. The throttle drives amplitude, low-pass cutoff and optional turbo or electric whine. No manufacturer recordings are bundled. Search returned video metadata and descriptions. Playback and audio were unavailable, so the timbres have not been verified by ear against these clips.
 
 | Vehicle | Design basis | Listening reference for later comparison |

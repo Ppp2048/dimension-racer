@@ -2,9 +2,41 @@ import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {studio} from './studio.js'
+import {recording,donors} from '../series/recordings.js'
+import collection from '../art/fleet/collection.json'
+import extras from '../art/fleet/extra.json'
 import {fleet} from './fleet.js'
 
 const $=q=>document.querySelector(q)
+const dimensions=Object.fromEntries([...collection,...extras].map(s=>[s.id,s]))
+let audio,take,timer
+function silence(){
+  clearInterval(timer)
+  take?.stop()
+  take=null
+  $('#hear').setAttribute('aria-pressed','false')
+  $('#hear').textContent='Listen'
+}
+$('#hear').onclick=async()=>{
+  if(take)return silence()
+  audio??=new AudioContext()
+  void audio.resume()
+  const playing=take=recording(audio,audio.destination,current)
+  $('#hear').textContent='Stop'
+  $('#hear').setAttribute('aria-pressed','true')
+  await playing.pending
+  if(playing!==take)return
+  if(!playing.ready){silence();output.value='Recording unavailable';return}
+  const start=audio.currentTime
+  timer=setInterval(()=>{
+    const elapsed=audio.currentTime-start
+    if(elapsed>=5.5)return silence()
+    const rise=Math.max(0,Math.min(1,(elapsed-.6)/2.5,(5-elapsed)/1.9))
+    playing.update(1000+rise*4600,elapsed<3.1?rise:0)
+  },32)
+}
+addEventListener('pagehide',silence)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)silence()})
 const params=new URLSearchParams(location.search)
 const renderer=new T.WebGLRenderer({canvas:$('canvas'),antialias:true})
 renderer.toneMapping=T.ACESFilmicToneMapping
@@ -16,6 +48,18 @@ orbit.enableDamping=true
 orbit.enablePan=false
 const shadow=studio(scene,renderer)
 const loader=new GLTFLoader()
+const boot=$('#boot')
+let dismiss
+function progress(value,stage){
+  boot.style.setProperty('--amount',value)
+  $('#percent').textContent=Math.round(value*100)+'%'
+  $('#phase').textContent=stage
+}
+function reveal(){
+  clearTimeout(dismiss)
+  const min=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1250
+  dismiss=setTimeout(()=>boot.classList.add('done'),Math.max(0,min-performance.now()))
+}
 const keys=Object.keys(fleet)
 const select=$('select'),room=$('input'),output=$('output')
 for(const [id,label] of Object.entries(fleet))select.add(new Option(label,id))
@@ -24,12 +68,27 @@ let car,width,length,height,current,version=0,mode='orbit',lights=false,dirty=tr
 function frame(view){
   if(!car)return
   mode=view
-  for(const id of ['orbit','wheel','cabin'])$('#'+id).setAttribute('aria-pressed',String(id===view))
+  document.body.dataset.view=view
+  camera.fov=view==='driver'?Math.max(59,Math.min(90,2*Math.atan(1.2/camera.aspect)*180/Math.PI)):37
+  camera.updateProjectionMatrix()
+  orbit.minAzimuthAngle=-Infinity;orbit.maxAzimuthAngle=Infinity
+  orbit.minPolarAngle=0
+  for(const id of ['orbit','wheel','cabin','driver'])$('#'+id).setAttribute('aria-pressed',String(id===view))
   orbit.maxDistance=9+length
   orbit.minDistance=.28
   orbit.maxPolarAngle=Math.PI*.495
-  for(const child of car.children)child.visible=view!=='cabin'||child.name==='Cockpit'
-  if(view==='cabin'){
+  for(const child of car.children)child.visible=!['cabin','driver'].includes(view)||child.name==='Cockpit'
+  if(view==='driver'){
+    const pod=car.getObjectByName('Cockpit')
+    const {seat,dash}=dimensions[current]
+    const classic=current==='fastback'
+    camera.position.copy(pod.localToWorld(new T.Vector3(-.304,classic?.983:.929,seat+.03)))
+    orbit.target.copy(pod.localToWorld(new T.Vector3(-.218,classic?.65:.59,dash)))
+    orbit.minAzimuthAngle=-.4;orbit.maxAzimuthAngle=.36
+    orbit.minPolarAngle=.88;orbit.maxPolarAngle=1.5
+    const dist=camera.position.distanceTo(orbit.target)
+    orbit.minDistance=dist*.79;orbit.maxDistance=dist*1.08
+  }else if(view==='cabin'){
     camera.position.set(.86,height*1.4,1.46)
     orbit.target.set(0,height*.43,-.12)
   }else if(view==='wheel'){
@@ -68,6 +127,9 @@ function dispose(root){
   root.removeFromParent()
 }
 async function choose(id){
+  silence()
+  $('#listen').hidden=true
+  $('#driver').disabled=true
   const ticket=++version
   select.value=id
   $('h1').textContent=fleet[id]
@@ -80,13 +142,21 @@ async function choose(id){
   $('#solo').disabled=$('#join').disabled=true
   try{
     const {scene:next}=await loader.loadAsync('/'+id+'.glb',e=>{
-      if(ticket===version&&e.total)bar.value=.9*e.loaded/e.total
+      if(ticket===version&&e.total){
+        bar.value=.9*e.loaded/e.total
+        progress(bar.value,e.loaded===e.total?'PREPARING SHOWROOM':'LOADING VEHICLE')
+      }
     })
     if(ticket!==version){dispose(next);return}
     if(car)dispose(car)
     car=next
     scene.add(car)
     current=id
+    $('#driver').disabled=!dimensions[id]
+    if(donors[id]){
+      $('#listen').hidden=false
+      $('#credit').textContent=(id==='aventador'||id==='daytona'?'Recording · ':'Proxy · ')+donors[id][0]
+    }
     const bounds=new T.Box3().setFromObject(car).getSize(new T.Vector3())
     width=bounds.x;height=bounds.y;length=bounds.z
     shadow.scale.set(width*1.48,length*1.32,1)
@@ -100,7 +170,8 @@ async function choose(id){
     document.body.dataset.vehicle=id
     $('#solo').disabled=$('#join').disabled=false
     $('#loading').hidden=true
-    $('#boot').classList.add('done')
+    progress(1,'GARAGE READY')
+    reveal()
     try{localStorage.setItem('sp-selection',id)}catch{}
   }catch(error){
     if(ticket!==version)return
@@ -114,7 +185,7 @@ function step(n){choose(keys[(select.selectedIndex+n+keys.length)%keys.length])}
 $('#next').onclick=()=>step(1)
 $('#back').onclick=()=>step(-1)
 select.onchange=()=>choose(select.value)
-for(const id of ['orbit','wheel','cabin'])$('#'+id).onclick=()=>frame(id)
+for(const id of ['orbit','wheel','cabin','driver'])$('#'+id).onclick=()=>frame(id)
 $('#light').onclick=()=>{lights=!lights;illuminate()}
 addEventListener('keydown',e=>{
   if(e.target.matches('select,input'))return
@@ -128,7 +199,10 @@ function drive(code){
   const url=new URL(target||'http://127.0.0.1:'+port,location.href)
   url.searchParams.set('vehicle',current)
   if(code)url.searchParams.set('room',code)
-  $('#boot').classList.remove('done')
+  clearTimeout(dismiss)
+  silence()
+  progress(1,'ENTERING '+(port==='5198'?'ALPINE PASS':'LOST AGES'))
+  boot.classList.remove('done')
   requestAnimationFrame(()=>requestAnimationFrame(()=>location.assign(url)))
 }
 $('#solo').onclick=()=>drive()
