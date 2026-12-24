@@ -1,0 +1,42 @@
+{
+  "id": "carbon",
+  "mode": "accelerated checkpoints",
+  "cars": [
+    "5198",
+    "5197",
+    "5195",
+    "5260",
+    "5196",
+    "5250",
+    "5198"
+  ],
+  "entries": [
+    {
+      "port": "5197",
+      "actual": "carbon",
+      "speed": 100
+    },
+    {
+      "port": "5195",
+      "actual": "carbon",
+      "speed": 92
+    },
+    {
+      "port": "5260",
+      "actual": "carbon",
+      "speed": 130
+    },
+    {
+      "port": "5196",
+      "actual": "carbon",
+      "speed": 147
+    },
+    {
+      "port": "5250",
+      "actual": "carbon",
+      "speed": 163
+    }
+  ],
+  "returnedKmh": 8.363468276456928,
+  "seconds": 32.575
+}
