@@ -20,6 +20,12 @@ for(const port of (process.env.PORTS||'5198 5197 5195 5260 5196 5250').split(' '
     await p.click('#pause')
   }
   await p.waitForSelector('.sp-feature')
+  await p.locator('.sp-feature').evaluate(async tile=>{
+    const photo=new Image()
+    photo.src=JSON.parse(getComputedStyle(tile).backgroundImage.split('url(').at(-1).split(')')[0])
+    await photo.decode()
+    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
+  })
   await p.screenshot({path:'/tmp/pause'+port+'.jpg'})
   await p.click('.sp-feature')
   await p.waitForFunction(()=>[...document.querySelectorAll('#sp-picker img')].every(i=>i.naturalWidth))
