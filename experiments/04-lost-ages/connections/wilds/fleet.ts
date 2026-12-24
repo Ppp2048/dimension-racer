@@ -44,7 +44,7 @@ export function frameCar(camera:T.PerspectiveCamera,car:T.Group,seconds:number,i
 }
 
 export async function forestCar(){
-  const {root:body,wheels,update:spin,setTravel}=await loadCar(model)
+  const {root:body,wheels,damage,update:spin,setTravel}=await loadCar(model)
   const root=new T.Group()
   root.name=names[model]
   root.add(body)
@@ -57,15 +57,17 @@ export async function forestCar(){
     triangles+=(obj.geometry.index?.count??obj.geometry.attributes.position.count)/3
   })
   const rest=wheels.map((w:T.Object3D)=>w.position.y)
-  const parked=()=>{body.position.y=0;spin(0,0,false,0)}
+  const parked=()=>{damage.repair();body.position.y=0;spin(0,0,false,0)}
   function update(a:Vehicle,seconds:number){
     root.position.copy(a.pose.p)
     root.quaternion.copy(a.pose.q)
     body.position.y=-.738
     brake=a.braking
     if(match?.age===0)setTravel(match.lens.travel)
-    spin(a.speed,-a.steer/.33,brake,seconds)
+    const event=(a as Vehicle & {seriesContact?:{deltaV:number,point:number[]}|null}).seriesContact
+    if(event)damage.contact(event)
     wheels.forEach((w:T.Object3D,i:number)=>{w.position.y=rest[i]+.738-a.wheels[3-i]})
+    spin(a.speed,-a.steer/.33,brake,seconds)
   }
   const telemetry=()=>({lit,brake,triangles,head:lamps.length,tail:1,
     axle:wheels.map((w:T.Object3D)=>w.position.y),steer:wheels.map((w:T.Object3D)=>w.rotation.y),

@@ -18,19 +18,29 @@ def dial(x,y,h,r):
     rod(red,(x,y+.019,h),(x-r*.48,y+.019,h+r*.46),.0018,6)
     rod(steel,(x,y+.016,h),(x,y+.024,h),.006)
 box(black,(0,(dash+seat)*.5,.231),(1.405,seat-dash+.701,.045),.012)
-box(cap,(0,dash-.048,z-.033),(1.399,.308,.193),.055)
-box(facia,(0,dash+.108,z-.038),(1.36,.036,.12),.013)
-box(cap,(0,dash-.027,z+.064),(1.391,.34,.079),.024)
-box(cap,(0,dash+.089,z-.133),(1.325,.075,.082),.023)
+# Sculpted binnacle, rolled knee panel and wraparound stitched dashboard.
+def crown(t):
+    raised=.056*exp(-((t+dx)/.196)**4)
+    if classic:raised+=.04*exp(-((t-dx)/.212)**4)
+    return raised-.026*t*t
+def station(t):return dash+.066*t*t-.011*exp(-((t+dx)/.188)**2)
+sections=np.linspace(-.707,.707,61)
+loft(cap,[[(t,station(t)+dy,z+h+crown(t)*max(0,min(1,(h+.08)*7))) for dy,h in [
+    (-.231,-.10),(-.216,.025),(-.179,.064),(-.126,.081),(-.021,.094),(.079,.09),(.137,.074),(.163,.062),(.16,.046),(.109,.031),(.096,-.09),(.129,-.113),(.128,-.138),(.081,-.166),(-.085,-.167)]] for t in sections])
+loft(facia,[[(t,station(t)+.106+d,z+h+crown(t)*k) for d,h,k in [(-.018,-.105,0),(.003,-.107,0),(.011,-.098,0),(.014,.021,.66),(-.006,.038,.74)]] for t in sections])
+tube(steel,[(t,station(t)+.116,z-.1) for t in sections],.004)
+for d in [.101,.113]:
+    for t in np.linspace(-.68,.68,90):
+        tube(bright,[(v,station(v)+d,z+.087-(d-.079)*.28+.003+crown(v)) for v in (t,t+.009)],.00098,5)
 for side in [-1,1]:
     box(cap,(side*.707,(seat+dash)*.5+.09,.458),(.066,seat-dash+.497,.453),.018)
     box(pad,(side*.67,seat-.145,.475),(.024,.607,.205),.007)
     box(cap,(side*.62,seat-.126,.413),(.133,.424,.058),.016)
     rod(steel,(side*.624,seat-.279,.473),(side*.624,seat-.15,.524),.012)
-    for x in [.599,.092]:
-        rod(steel,(side*x,dash+.114,z),(side*x,dash+.133,z),.038,22)
-        rod(black,(side*x,dash+.132,z),(side*x,dash+.141,z),.033,22)
-        for j in [-2,-1,0,1,2]:box(alloy,(side*x,dash+.142,z+j*.009),(.051,.006,.003),0)
+    for x in [.599,.193]:
+        rod(steel,(side*x,dash+.109,z-.016),(side*x,dash+.161,z-.016),.043,22)
+        rod(black,(side*x,dash+.160,z-.016),(side*x,dash+.164,z-.016),.037,22)
+        for j in [-2,-1,0,1,2]:box(alloy,(side*x,dash+.166,z-.016+j*.009),(.056,.006,.003),0)
     x=side*dx
     box(cap,(x,seat,.302),(.496,.478,.119),.032)
     for j in [-1,1]:
@@ -41,9 +51,15 @@ for side in [-1,1]:
     def cushion(h,w,y,r):
         return [(x+w*a,seat+y+r*b,h) for a,b in [(-1,0),(-.87,-.66),(-.65,-.24),(0,-.18),(.65,-.24),(.87,-.66),(1,0),(.865,.74),(0,1),(-.865,.74)]]
     loft(cap,[cushion(.314,.226,.163,.08),cushion(.487,.252,.185,.124),cushion(.689,.246,.246,.138),cushion(.776,.244,.27,.114),cushion(.84,.187,.292,.08)])
-    box(pad,(x,seat-.029,.359),(.281,.373,.04),.011)
+    # Dished cushions, bolsters and curved lumbar ribs.
+    loft(pad,[[(x+t*.151,seat+v,.37+.024*t*t+.012*cos(14*v)) for t in np.linspace(-1,1,13)] for v in np.linspace(-.22,.15,19)],False,False)
+    for k in [-1,1]:
+        loft(cap,[[(x+k*(w+.03*cos(a)),seat+dy+.062*sin(a),h) for a in np.linspace(0,pi*2,17)[:-1]] for w,dy,h in [
+            (.166,.069,.379),(.183,.046,.428),(.188,.07,.56),(.203,.108,.687),(.191,.152,.765),(.135,.227,.823)]])
+        tube(bright,[(x+k*.161,seat+dy,h) for dy,h in [(-.006,.401),(-.008,.438),(.026,.57),(.061,.697),(.103,.748)]],.0025)
+
     for j in range(10):
-        box(pad,(x,seat+.116+.0109*j,.405+j*.04),(.286,.073,.045),.011)
+        loft(pad,[[(x+t*.15,seat+.116+j*.0109-.033*t*t+.031*cos(a),.409+j*.04+.022*sin(a)) for a in np.linspace(0,2*pi,11)[:-1]] for t in np.linspace(-1,1,9)])
         if classic:box(cap,(x,seat-.195+.035*j,.383),(.27,.007,.006),.001)
     for j in [-1,1]:rod(steel,(x+j*.067,seat+.311,.813),(x+j*.067,seat+.311,.909),.011)
     loft(cap,[cushion(h,w,.31,r) for h,w,r in [(.838,.09,.036),(.857,.118,.06),(top-.034,.126,.064),(top,.088,.039)]])
@@ -70,6 +86,15 @@ if name in ('amg','zonda','carbon'):
             rod(bright if j==1 else red,(x+k*.077,y+.012,h+.026*j),(x+k*.077,y+.026,h+.026*j),.009)
         box(alloy,(x+k*.087,y-.034,h+.012),(.032,.012,.123),.006)
 radius=.166 if classic else .144
+for sign in [-1,1]:
+    if not classic:
+        # Thumb rests and molded stalks
+        rod(cap,(x+sign*.109,y,h-.026),(x+sign*.116,y,h+.058),.028,16,.017)
+        rod(black,(x+sign*.027,y-.064,h),(x+sign*.153,y-.054,h+.042),.009)
+        rod(alloy,(x+sign*.135,y-.055,h+.038),(x+sign*.17,y-.052,h+.046),.014)
+    for a in np.linspace(-.5,.74,19):
+        p=V((x+sign*(radius-.009)*cos(a),y+.013,h+(radius-.009)*sin(a)))
+        rod(bright,p,p+V((-sign*sin(a),0,cos(a)))*.005,.0009,4)
 tube(facia if classic else cap,[(x+radius*cos(a),y,h+radius*max(-1 if classic else -.81,sin(a))) for a in np.linspace(0,2*pi,63)],.016,9)
 for a in [0,pi,1.5*pi]:
     u=V((cos(a),0,sin(a)))
@@ -92,15 +117,19 @@ for i in range(3):rod(steel,((i-1)*.07,dash+.233,z-.19),((i-1)*.07,dash+.257,z-.
 box(cap,(0,seat-.165,.334),(.206,.785,.185),.03)
 box(alloy,(0,seat-.206,.436),(.172,.431,.023),.006)
 for j in range(6):box(black,(-.052+j*.021,seat-.305,.451),(.012,.082,.008),.002)
-rod(steel,(0,seat-.337,.45),(0,seat-.294,.552),.011)
-rod(facia,(0,seat-.31,.538),(0,seat-.286,.577),.027,16,.023)
+if name in ('carbon','daytona','aventador'):
+    for k in [-1,0,1]:
+        rod(alloy,(k*.037,seat-.189,.446),(k*.037,seat-.189,.461),.016,18)
+        rod(red if k==0 else steel,(k*.037,seat-.189,.461),(k*.037,seat-.189,.464),.011,18)
+else:
+    rod(steel,(0,seat-.303,.45),(0,seat-.26,.532),.011)
+    rod(facia,(0,seat-.276,.518),(0,seat-.252,.557),.027,16,.023)
 for j in [-1,0,1]:
     box(steel,(x+j*.097,dash+.025,.317),(.059,.035,.084),.008)
     for i in [-1,0,1]:box(black,(x+j*.097,dash+.045,.317+.019*i),(.05,.01,.006),.002)
 
 # Vent surrounds, switch banks and the curved stitched dash brow.
-for u in np.linspace(-.64,.64,46):
-    box(bright,(u,dash+.139,z+.092-.025*u*u),(.016,.004,.003),0)
+
 for k in [-1,1]:
     if name in ('amg','zonda'):
         rod(alloy,(k*.65,seat+.386,.273),(k*.589,seat+.386,top),.023)

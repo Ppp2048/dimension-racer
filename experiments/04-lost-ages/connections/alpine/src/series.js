@@ -49,7 +49,11 @@ export async function equip(game,key){
   car.series={key,index:index+3}
   car.traverse(o=>{if(o.isMesh)o.layers.disableAll()})
   car.add(root)
-  game.seriesPose=()=>{
+  let wear=0
+  game.seriesPose=s=>{
+    if(wear&&!s.bodyWear)rig.damage.repair()
+    wear=s.bodyWear
+    if(wear)rig.damage.contact(s.contact)
     if(game.car!==car)return
     car.shell.visible=false
     for(const part of [chassis,cabin]){
@@ -71,7 +75,7 @@ export async function equip(game,key){
 // Replacing it releases the old renderers and prevents unbounded nesting.
 addEventListener('message',event=>{
   const id=event.data?.vehicle
-  if(event.origin!=='http://127.0.0.1:5250'||event.data?.type!=='dimension:circuit'||!keys.includes(id))return
+  if(event.origin!==new URL(import.meta.env.VITE_WILDS_URL||'http://127.0.0.1:5250',location.href).origin||event.data?.type!=='dimension:circuit'||!keys.includes(id))return
   const url=new URL(location.href)
   url.searchParams.set('vehicle',id)
   location.replace(url)

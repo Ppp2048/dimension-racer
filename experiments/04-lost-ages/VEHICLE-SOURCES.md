@@ -6,7 +6,7 @@ See [attribution and modifications](public/ZONDA-CREDITS.txt) for the Zonda. No 
 
 | Candidate | Publisher | Listing terms | Review |
 |---|---|---|---|
-| [Pagani Zonda R](https://sketchfab.com/3d-models/pagani-zonda-r-6cf8c75a54794fdf895c2d005cbde426) | Govind B Raj | CC Attribution | Adapted the GLB under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reduced 494,430 triangles to 233,986 and rebuilt the rig. |
+| [Pagani Zonda R](https://sketchfab.com/3d-models/pagani-zonda-r-6cf8c75a54794fdf895c2d005cbde426) | Govind B Raj | CC Attribution | Adapted the GLB under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reduced 494,430 triangles to 245,170 and rebuilt the rig. |
 | [Koeinsegg Jesko](https://sketchfab.com/3d-models/koeinsegg-jesko-a59ede9a455743ee8cd65d361e7f4d34) | Blend Labs | CC Attribution | Inspected Blender file with automatic scripts disabled. Red trim and different wheels. Upstream imported geometry unresolved. Excluded. |
 | [Lamborghini Aventador Roadster - www.vecarz.com](https://sketchfab.com/3d-models/lamborghini-aventador-roadster-wwwvecarzcom-f2d7da886a6840b6a1e9ccc6e09675f4) | vecarz | CC Attribution-NonCommercial | Community sourcing and additional usage limits. No redistribution approval established. |
 | [Mercedes-AMG GT3 Red Bull Racing](https://sketchfab.com/3d-models/mercedes-amg-gt3-red-bull-racing-035f061cb6624effbc483d5f9b5ecaba) | VTX | CC Attribution-NonCommercial-ShareAlike | VTX credits [toddeppe](https://sketchfab.com/3d-models/mercedes-benz-amg-gt3-red-bull-83c34fe5c0d64d838bc3c5e0f2d7f56a), whose listing credits VeCarz. Underlying rights unresolved. |

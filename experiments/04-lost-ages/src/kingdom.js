@@ -332,6 +332,7 @@ export async function kingdom(canvas,model,limited){
     car.root.position.set(x,ground+.04,-s)
     car.root.rotation.set(Math.atan(grade),-h,Math.atan(cross)+d.steer*d.slip*.045,'YXZ')
     if(d.paperLens&&time===0&&Number.isFinite(d.paperLens.travel))car.setTravel(d.paperLens.travel)
+    car.damage?.sync(d)
     car.update(speed,d.steer,brake,dt)
     for(const patch of terrain.children)patch.visible=Math.abs(s-patch.userData.s)<970
     const sunX=Math.round(x/32)*32,sunZ=-Math.round(s/32)*32-28

@@ -5,7 +5,7 @@ const setup={
   nocturne:[1510,341,1.14,7100,1.05,12,.71,.49,2.56,1.665,.51,1.85,0],
   fastback:[1630,254,.97,6000,.92,9,.91,.59,2.744,1.5,.56,1.38,0],
   carbon:[1480,955,1.34,8500,1.08,15,.81,.42,2.70,1.684,.44,2.45,0],
-  zonda:[1325,443,1.23,7000,1.04,13.1,.72,.45,2.73,1.68,.43,2.12,0],
+  zonda:[1190,552,1.32,8000,1.04,14.2,.72,.45,2.785,1.63,.43,2.12,0],
   aventador:[1700,515,1.22,8500,.97,13,.73,.44,2.7,1.71,.43,2.08,.31],
   amg:[1330,404,1.49,7600,1.12,15,.93,.38,2.63,1.69,.49,2.84,0],
   hybrid:[2080,395,1.02,6100,.88,10,1.16,.76,2.95,1.84,.50,1.44,.49],
@@ -24,7 +24,10 @@ export function tune(id,surface){
   const p=profile(id)
   const [mu,resistance]=Object.hasOwn(surfaces,surface)?surfaces[surface]:surfaces.alpine
   const loose=surface==='sand'||surface==='wilds'
-  const tyre=loose&&id==='hybrid'?1.34:1
+  // Loose ground penalizes the smooth racing belt, with a smaller
+  // penalty for shallow track grooves. Values are handling estimates.
+  const tyre=!loose?1:id==='hybrid'?1.34:id==='amg'?(surface==='sand'?.63:.72):
+    ['zonda','carbon','daytona'].includes(id)?.84:1
   return {thrust:clamp((p.power/p.mass/.275)**.42,.76,1.4),
     brake:p.brake/12,grip:p.grip*mu*tyre/1.16,steer:p.steer,
     drag:p.drag/.76*1520/p.mass,rolling:resistance/tyre}

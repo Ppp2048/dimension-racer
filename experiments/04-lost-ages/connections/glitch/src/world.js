@@ -59,6 +59,7 @@ export async function createWorld(canvas){
     root.rotation.set(p.pitch+fly*.75,-p.h-(d.yaw||0)+fly*fly*(limited?0:2),limited?0:fly*fly*3.3,'YXZ')
     root.scale.setScalar(1-fly**2)
     car.shadowMat.opacity=.28*(1-ramp(fly,0,.13))
+    car.damage?.sync(d)
     car.update(d.speed,d.steer,brake,dt)
   }
   const rivalsFleet=cars.splice(3,2)

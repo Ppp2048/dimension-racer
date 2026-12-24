@@ -1,5 +1,16 @@
 import {Euler,Quaternion,Vector3} from 'three'
 
+// Endpoints belong to the deployment, never to an invitation URL.
+export function relayURL(config,page){
+  const local=['localhost','127.0.0.1'].includes(page.hostname)
+  if(!config)return local&&page.protocol==='http:'?new URL('ws://127.0.0.1:5272/'):null
+  try{
+    const url=new URL(config)
+    if(url.protocol!=='wss:'||url.username||url.password||url.search||url.hash)return null
+    return url
+  }catch{return null}
+}
+
 let active
 const idle=Object.assign(()=>{},{dispose(){}})
 
@@ -8,10 +19,11 @@ const idle=Object.assign(()=>{},{dispose(){}})
 export function attach(root,vehicle,world,loader){
   const room=new URLSearchParams(location.search).get('room')
   if(!room||!/^[A-Za-z0-9_-]{1,40}$/.test(room))return idle
+  const endpoint=relayURL(import.meta.env?.VITE_RELAY_URL,location)
   const peers=new Map()
   const params=new URLSearchParams({room,vehicle,world})
   const eye=new Vector3(),q=new Quaternion(),angles=new Euler()
-  let socket,retry=0,last=-Infinity,scene
+  let socket,retry=0,last=-Infinity,scene,wait=1000
   const badge=document.createElement('span')
   badge.style.cssText='position:fixed;top:2.4vh;left:50%;transform:translateX(-50%);pointer-events:none;background:#0b1016b5;color:#f4ddad;padding:.4em .72em;font:600 clamp(10px,1vw,14px) monospace;border-radius:4px;z-index:3'
   badge.setAttribute('role','status')
@@ -70,16 +82,23 @@ export function attach(root,vehicle,world,loader){
   }
   function connect(){
     if(active!==update)return
+    if(!endpoint)return status('relay-unconfigured')
     status('connecting')
-    const ws=socket=new WebSocket('ws://127.0.0.1:5272/?'+params)
-    ws.onopen=()=>{if(socket===ws)status('connected')}
+    endpoint.search=params.toString()
+    let ws
+    try{ws=socket=new WebSocket(endpoint.href)}
+    catch{return status('unavailable')}
+    ws.onopen=()=>{if(socket===ws){wait=1000;status('connected')}}
     ws.onmessage=event=>{
       if(socket!==ws)return
-      const p=JSON.parse(event.data)
+      let p
+      try{p=JSON.parse(event.data)}catch{return}
+      if(!p||typeof p.id!=='string')return
       if(p.type==='leave')return drop(p.id)
-      if(p.type!=='state')return
+      if(p.type!=='state'||typeof p.vehicle!=='string'||
+        ![p.x,p.y,p.z,p.roll,p.pitch,p.yaw,p.speed,p.steer].every(Number.isFinite))return
       const peer=peers.get(p.id)
-      if(!peer){void add(p.id,p);return}
+      if(!peer){if(peers.size<7)void add(p.id,p);return}
       peer.packet=p
       peer.at=performance.now()
     }
@@ -87,7 +106,10 @@ export function attach(root,vehicle,world,loader){
       if(socket!==ws)return
       clear()
       status(event.code===1008?'unavailable':'offline')
-      if(event.code!==1008)retry=setTimeout(connect,1800)
+      if(event.code!==1008){
+        retry=setTimeout(connect,wait+Math.random()*500)
+        wait=Math.min(30000,wait*2)
+      }
     }
   }
   function dispose(){

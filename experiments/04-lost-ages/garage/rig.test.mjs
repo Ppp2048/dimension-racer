@@ -31,6 +31,34 @@ const server=await createServer({
   }
   rig.update(4,0,false,.01)
   checks.push(brake.emissiveIntensity===off)
+  const original=new Map()
+  scene.traverse(o=>{if(o.isMesh)original.set(o,o.geometry)})
+  const contact={point:[.46,.46,-2],deltaV:14}
+  rig.damage.contact({...contact,deltaV:1})
+  checks.push([...original].every(([o,g])=>o.geometry===g))
+  rig.damage.contact(contact)
+  const measure=()=>{
+   let max=0
+   for(const [o,g] of original){
+    if(o.geometry===g)continue
+    const a=o.geometry.attributes.position.array,b=g.attributes.position.array
+    for(let i=0;i<a.length;i++)max=Math.max(max,Math.abs(a[i]-b[i]))
+   }
+   return max
+  }
+  const first=measure()
+  rig.damage.contact(contact)
+  checks.push(first>0,measure()===first)
+  rig.damage.contact({...contact})
+  checks.push(measure()>first)
+  for(const point of [[1,.45,0],[0,.45,2],[-1,.45,1]]){
+   rig.damage.repair()
+   rig.damage.contact({point,deltaV:12})
+   checks.push(measure()>0)
+  }
+  scene.getObjectByName('Cockpit').traverse(o=>{if(o.isMesh)checks.push(o.geometry===original.get(o))})
+  rig.damage.repair()
+  checks.push([...original].every(([o,g])=>o.geometry===g))
   return checks
  }`},
  configureServer(s){s.middlewares.use('/inspect',(req,res)=>{res.setHeader('Content-Type','text/html');res.end('<script type="module" src="/vehiclecheck.js"></script>')})}

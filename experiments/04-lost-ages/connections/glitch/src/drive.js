@@ -14,7 +14,7 @@ const damp = (a, b, rate, dt) => a + (b - a) * (1 - Math.exp(-rate * dt))
 export function createDrive() {
   return {
     s: 0, offset: 0, speed: 0, lateral: 0, steer: 0, yaw: 0,
-    gear: 1, rpm: 900, shift: 0, slip: 0, impact: 0, contactOffset: 0,
+    gear: 1, rpm: 900, shift: 0, slip: 0, impact: 0, contactOffset: 0, strikePoint:null,
     started: false, finished: false, hits: 0, impacts:0, elapsed: 0, penalty: 0
   }
 }
@@ -86,6 +86,7 @@ function advance(d, throttle, brake, steering, skid, dt, car) {
     if (!d.contactOffset && d.speed > 2) {
       d.contactOffset = d.offset
       d.hits++
+      d.strikePoint={deltaV:Math.hypot(d.lateral,.2*d.speed),point:[side,.46,-1.22]}
       penalize(d, 1.5)
       d.impact = Math.min(1, 0.2 + Math.abs(d.lateral) * 0.14)
       d.speed *= 0.8 - 0.18 * d.impact
@@ -104,6 +105,7 @@ function advance(d, throttle, brake, steering, skid, dt, car) {
   const impact=strike(d.s,d.s+next,d.offset)
   if(impact){
     d.impacts++
+    d.strikePoint={deltaV:d.speed*.49,point:[-impact.side*.48,.46,-2]}
     d.hits++
     d.speed*=.51
     d.lateral=impact.side*4.1

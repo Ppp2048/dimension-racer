@@ -87,6 +87,9 @@ export function crossingFrame(destination,getVehicle){
     // Blend matched lenses through the moving portal. Avoid a full-screen
     // white cut, and wait for the destination's actual first painted frame.
     await presented
+    // Hide the outgoing instruments only once the destination has painted.
+    const oldHUD=document.getElementById('hud')
+    if(oldHUD)oldHUD.hidden=true
     frame.style.opacity='1'
     await frame.animate([{opacity:0},{opacity:1}],{
       duration:payload.limited?100:220,easing:'ease-in-out'

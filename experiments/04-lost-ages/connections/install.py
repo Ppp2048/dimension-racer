@@ -23,9 +23,13 @@ root = target / 'experiments' / folder
 if not root.is_dir():
     sys.exit('Missing target experiment')
 files = {p.relative_to(here/world):p for p in (here/world).rglob('*') if p.is_file()}
-shared = ['renderer.js','session.js']
+shared = ['renderer.js','session.js','damage.js','dynamics.js']
+if world in ('paper','wilds','alpine'):
+    shared.append('tyres.mjs')
 if world in ('glitch','celestial'):
-    shared.extend(['native.js','native.test.js','dynamics.js','sound.js'])
+    shared.extend(['native.js','native.test.js','sound.js'])
+    for name in ['aventador-engine.wav','ENGINE-CREDITS.txt']:
+        files[Path(assets)/name] = project/'public'/name
 for name in shared:
     files[Path('series') / name] = project / 'series' / name
 for config in ('collection','extra'):

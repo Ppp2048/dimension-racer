@@ -11,7 +11,7 @@ def label(x,y,s,size=11,color='#31383b',font='Helvetica'):
  c.setFillColor(HexColor(color));c.setFont(font,size);c.drawString(x,y,s)
 def start(title,section):
  label(38,820,'DIMENSION    /    SP     +     '+section,12,'#96511e','Helvetica-Bold')
- label(1100,820,'%02d    /    28'%c.getPageNumber(),11)
+ label(1100,820,'%02d    /    32'%c.getPageNumber(),11)
  label(36,770,title,34,'#171a1d','Helvetica-Bold')
  c.setStrokeColor(HexColor('#d3c5b5'));c.line(38,751,1162,751)
  label(38,18,'Vehicle development     /     Work in progress',10)
@@ -50,16 +50,21 @@ for spec in specs:
  'aventador':'Open roof proportions and the interior are estimates. No source mesh was imported.',
  'daytona':'The side channels and rear slats are modeled interpretations. The cabin is approximate.'}
  label(38,202,notes[k],13)
- label(38,164,'Studio light is fixed. The next plates show the same build under six different in-game lighting setups.',12)
+ label(38,164,'The next page shows landscape touch emulation in each environment. Frames show the approach to each level.',12)
+ label(38,117,{'carbon':'Staggered 265 / 325 mm   ·   20 / 21 inch rims   ·   Drilled discs',
+ 'amg':'Slicks   ·   Slotted steel discs','fastback':'Five lug hubs   ·   Smooth discs   ·   Restomod',
+ 'hybrid':'Block tread   ·   All-terrain setup','aventador':'Directional tread   ·   Drilled discs',
+ 'zonda':'Adapted source wheels retained','nocturne':'Street grooves   ·   Drilled discs',
+ 'daytona':'Staggered grooves   ·   Drilled discs'}[k],14,'#96511e','Helvetica-Bold')
  c.showPage()
  start(spec['name'],'GAMEPLAY    /    DRIVE START')
  for i,(port,name) in enumerate([(5198,'Alpine Pass'),(5197,'Celestial Divide'),(5195,'Glitched Reality'),(5260,'Unfinished World'),(5196,'Lost Ages'),(5250,'Living Wilds')]):
   img(game/f'{k}-{port}.jpg',38+568*(i%2),547-240*(i//2),552,193,name.upper())
  c.showPage()
-for spec in specs[:4]:
- k=spec['id'];old='jesko' if k=='carbon' else k
- start(spec['name'],'REVISION COMPARISON')
- for i,v in enumerate(['hero','chase']):
+for spec in specs:
+ k=spec['id'];old=k
+ start(spec['name'],'WHEEL AND INTERIOR COMPARISON')
+ for i,v in enumerate(['detail','dash']):
   y=430-355*i
   img(before/f'{old}-{v}.jpg',38,y,551,295,'BEFORE    /    ARCHIVED PROTOTYPE')
   img(folder/f'{k}-{v}.jpg',610,y,551,295,'AFTER    /    CURRENT STUDY')

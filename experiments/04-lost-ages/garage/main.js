@@ -124,7 +124,8 @@ addEventListener('keydown',e=>{
 function drive(code){
   if(!car||current!==select.value)return
   const port=keys.indexOf(current)<8?'5198':'5196'
-  const url=new URL('http://127.0.0.1:'+port)
+  const target=port==='5198'?import.meta.env.VITE_ALPINE_URL:import.meta.env.VITE_LOST_AGES_URL
+  const url=new URL(target||'http://127.0.0.1:'+port,location.href)
   url.searchParams.set('vehicle',current)
   if(code)url.searchParams.set('room',code)
   $('#boot').classList.remove('done')

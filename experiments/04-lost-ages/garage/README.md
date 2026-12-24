@@ -8,7 +8,28 @@ Use Node 24. Install the parent experiment's dependencies with `npm ci`, then ru
 - For a shared local drive use the same room code and starting world in two windows and select **Join drive**. The relay only shares poses between clients in the same world. Rooms are case insensitive, have eight slots, and expire on the last disconnect.
 - Run `npm test` for socket isolation and peer-state tests, `npm run build` for a static build and `npm run verify` against the running preview for the loading screen, model selection and room URL checks. The last check ends at navigation. Test actual driving separately.
 
-The relay listens only on 127.0.0.1:5272. Its message format is specified in relay.mjs. It is a local development service for visual multiplayer. It does not establish authority over race results, host internet sessions or resolve peer collisions.
+## Remote driving sessions
+
+Without configuration the relay binds only to 127.0.0.1:5272. HTTP previews on localhost or 127.0.0.1 connect there by default. Hosted pages without a configured endpoint show a relay-unconfigured badge when joining. Solo play requires no relay.
+
+To connect computers over the internet, run one relay on a reachable server with Node 24, a DNS name and a trusted certificate for that name. Copy relay.mjs, fleet.js, package.json and package-lock.json there and run `npm ci --omit=dev`. Allow the selected TCP port through the firewall. Use a non-root process, keep PEM files off the web root and restrict the key to that process. The following example uses placeholder values.
+
+```sh
+export RELAY_HOST=0.0.0.0 RELAY_PORT=5272
+export RELAY_CERT=/etc/dimension/fullchain.pem RELAY_KEY=/etc/dimension/privkey.pem
+export RELAY_ORIGINS='https://alpine.example,https://celestial.example,https://glitch.example,https://paper.example,https://sand.example,https://wilds.example'
+node relay.mjs
+```
+
+List exact browser origins, including any non-default ports, without a trailing slash. Only the origins serving the driving frames need to be listed. If friends use their own local preview builds with a shared remote relay, the corresponding allowed origins for the default layout are `http://127.0.0.1:5198,http://localhost:5197,http://127.0.0.1:5195,http://127.0.0.1:5260,http://localhost:5196,http://127.0.0.1:5196,http://127.0.0.1:5250`. Verify `curl -f https://relay.example:5272/health` from the client network. Restart after renewing certificates.
+
+On each build machine, export `VITE_RELAY_URL=wss://relay.example:5272/` **before building every world**, then restart previews with the new builds. Keep this value public and free of credentials. The endpoint is a deployment setting and cannot be overridden by a shared room link. Configure the driving pages' connect-src policy to allow the relay if they have a Content Security Policy. Hosting the game itself separately also requires replacing any local navigation origins and configuring the embedding permissions for the world frames.
+
+Test with two machines in the same world. Enter a common random room code, select different cars and join. Check for a 2 / 8 badge, separate by more than five metres, turn, brake and compare positions. Close a tab and verify the count returns to one. Each world has its own room namespace. Rejoining after a disconnect uses exponential backoff. A closed or full room does not take over local input.
+
+This is pose synchronization for casual sessions. Players transmit vehicle state up to about 30 times per second. Local simulation remains authoritative for each driver's own car. The server enforces selected vehicle IDs, bounded messages, per-peer forwarding limits, 256 concurrent WebSockets and eight participants per room and world. The room code and browser origin checks do not authenticate individual players. Keep access restricted to the playtest group, avoid logging invitation query strings and use one relay replica. There is no ranking authority, server-side anti-cheat or peer collision resolution.
+
+Run `npm test` with OpenSSL available for local socket and encrypted transport checks. The encrypted check generates a short-lived certificate inside a temporary directory, trusts it only in the test clients, and tests allowed and rejected origins, bidirectional state and capacity. This does not verify a public deployment.
 
 ## Design notes
 
@@ -17,3 +38,7 @@ The garage uses a timber-lined studio, louvred doors, a reflective turntable, an
 The [official Forza Horizon 6 FAQ](https://support.forza.net/hc/en-us/articles/48409181275539-Forza-Horizon-6-FAQ) supplied showroom feature context. The [Houzz gallery](https://www.houzz.com/photos/query/luxury-car-garage) was accessible in text form. The [start clip](https://www.youtube.com/shorts/i7xkoXWZBiE) and [garage video](https://www.youtube.com/watch?v=Sf5nDoo2QI0) were unavailable to this review. No claim of a frame match is made.
 
 For two driving clients in Lost Ages, run `node drive.test.mjs` with the relay active. The test starts a temporary Vite server, drives separate browser contexts, checks both selected car meshes and moving wheels, and verifies steering, brake lights and departure. To exercise a stock scene before wiring, use `ATTACH=1 node drive.test.mjs`, which adds a Vite-only hook. This isolated run does not certify the built deployment. A room badge shows connected occupancy. Cars at the same spawn are hidden until separated by five metres.
+
+## Public build origins
+
+Set VITE_ALPINE_URL and VITE_LOST_AGES_URL when building the garage. Set VITE_CELESTIAL_URL and VITE_WILDS_URL on Alpine and VITE_ALPINE_URL on Wilds. Use the environment URLs shown in CARS.md for the other builds, substituting the actual secure endpoints. Glitch uses VITE_LOST_AGES_URL to point to Paper. Paper uses that variable to point to Lost Ages. Each browser must allow embedding the subsequent worlds. Keep the private key exclusively on the server.

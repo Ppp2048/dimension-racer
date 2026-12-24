@@ -46,5 +46,5 @@ export async function loadCar(model) {
 
   }
   update(0, 0, false, 0);
-  return { root, update, wheels, get travel(){return rig.travel}, setTravel(metres){rig.setTravel(metres)} };
+  return { damage:rig.damage, root, update, wheels, get travel(){return rig.travel}, setTravel(metres){rig.setTravel(metres)} };
 }

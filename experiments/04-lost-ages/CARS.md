@@ -21,7 +21,7 @@ Run Blender in background with script art/fleet/build.py and arguments after -- 
 
 Design study included [CG Fast Track](https://www.cgfasttrack.com/tutorials/blender-car-series-vol-1-modeling), [Forza customization](https://forza.net/news/forza-horizon-6-sandbox), [Koenigsegg](https://www.koenigsegg.com/technical-specifications-jesko-attack), [Pagani](https://www.pagani.com/zonda-r/), [Toyota](https://www.toyota.com/content/dam/toyota/brochures/pdf/2021/gr-supra_ebrochure.pdf), [Mustang brochure](https://www.motorologist.com/wp-content/uploads/1969-Ford-Mustang-brochure.pdf) and [Lamborghini](https://www.lamborghini.com/models/aventador/aventador-svj-roadster). Model proportions and cabins are estimates. Enpix and Forza video metadata were accessible but footage and transcripts were not verified. No X workflow was independently confirmed.
 
-## Verification record
+## Previous verification record at 7963f92
 
 Paper and Wilds also require npm ci inside experiments/jolt-vehicle-integration. Install in each respective checkout. These instructions target the separate local experiment previews. Reinstallation from clean clones has not been tested.
 

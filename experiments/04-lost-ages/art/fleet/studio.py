@@ -57,7 +57,15 @@ for view,at in views.items():
         cam.data.lens=67
         aim(cam,(-spec['track']*.5-.12,spec['base']*.5,spec['wheel']*.55))
     if view=='cabin':cam.data.lens=47;aim(cam,(0,.02,.54))
-    if view=='dash':cam.location.y=-spec["seat"]-.098;cam.data.lens=17;aim(cam,(-.14,-spec["dash"],.558))
+    if view in ('dash','cabin'):
+        # Use the actual cockpit parent. Hybrid is lifted and Zonda moved forward.
+        pod=bpy.data.objects['Cockpit'].matrix_world
+        if view=='dash':
+            cam.location=pod @ Vector((-.26,-spec["seat"]-.12,.929 if name!='fastback' else .983))
+            cam.data.lens=15
+            aim(cam,pod @ Vector((-.158,-spec['dash'],.59 if name!='fastback' else .65)))
+        else:
+            aim(cam,pod @ Vector((0,-spec['seat']+.08,.568)))
     w=800 if quick else 2304 if view in ['hero','chase','cabin','dash','detail'] else 1536
     scene.cycles.samples=3 if quick else 11 if w>=2000 else 7
     scene.render.resolution_x=w;scene.render.resolution_y=9*w//16

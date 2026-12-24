@@ -157,7 +157,7 @@ export function vortex(i,time){
   return {x:x+swing*sin(.245*time+i*2.3),s:s+27*cos(.28*time+i),scale}
 }
 export function start(s=0){
-  return {x:0,s,h:0,vx:0,vs:0,steer:0,speed:0,gear:1,rpm:900,hits:0,slip:0,time:0,storm:0,walkTime:0,finished:false}
+  return {x:0,s,h:0,vx:0,vs:0,steer:0,speed:0,gear:1,rpm:900,hits:0,strikePoint:null,slip:0,time:0,storm:0,walkTime:0,finished:false}
 }
 // The gate tangent is the desert's forward axis. Preserve sideslip
 // independently from yaw, so drifting across the threshold stays a drift.
@@ -203,7 +203,10 @@ function advance(d,input,dt,car){
     const approach=Math.sqrt(23*Math.max(0,CROSSING-9-d.s))
     along-=Math.min(Math.max(0,along-approach),dt*22)
   }
-  const thrust=brake?(along>1?-19*car.brake:-6):throttle?11*car.thrust:0
+  // The all-terrain tread digs in on loose sand. Water and airborne
+  // sediment reduce the longitudinal force available at the contact patch.
+  const stopping=car.custom?Math.min(12*car.brake,8.7*car.grip*(wet?.78:1)*(1-.23*d.storm)):19
+  const thrust=brake?(along>1?-stopping:-6):throttle?11*car.thrust:0
   // Ease excess clock-exit velocity into the desert speed range.
   const cap=along>65?65+(along-65)*Math.exp(-dt*1.7):65
   along=clamp(along+dt*(thrust-8*slope*clamp(v,0,1)-along*(.054+.0017*v*car.drag)), -9,cap)
@@ -247,7 +250,11 @@ function advance(d,input,dt,car){
     const depth=(lateral?px:py)+.01
     d.x+=depth*nx;d.s+=depth*ns
     const hit=Math.min(0,d.vx*nx+d.vs*ns)
-    if(hit<-4)d.hits++
+    if(hit<-4){
+      d.hits++
+      const right=-nx*cos(d.h)+ns*sin(d.h),forward=-nx*sin(d.h)-ns*cos(d.h)
+      d.strikePoint={deltaV:-hit*1.14,point:[right,.5,-2.16*forward]}
+    }
     d.vx-=1.14*hit*nx;d.vs-=1.14*hit*ns
   }
   // Keep missed approaches recoverable. The player can reverse away from
@@ -256,7 +263,7 @@ function advance(d,input,dt,car){
     if(Math.abs(d.x)>5.45){
       if(d.s<END-17){
         d.s=END-19
-        if(d.vs>4)d.hits++
+        if(d.vs>4){d.hits++;d.strikePoint={deltaV:d.vs*1.24,point:[0,.5,-2]}}
         if(d.vs>0)d.vs*=-.24
       }else{
         d.x=Math.sign(d.x)*5.45

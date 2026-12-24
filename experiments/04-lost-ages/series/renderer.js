@@ -1,3 +1,4 @@
+import {crushRig} from './damage.js'
 import {attach} from './session.js'
 
 // Shared physical material and axle rig. Each world supplies its actual light
@@ -42,5 +43,5 @@ export function vehicleRig(root,model,world,loadCar){
       net(speed,steer,!!braking,dt)
     }
   }
-  return {update,setTravel(v){travel=v},get travel(){return travel}}
+  return {damage:crushRig(root),update,setTravel(v){travel=v},get travel(){return travel}}
 }

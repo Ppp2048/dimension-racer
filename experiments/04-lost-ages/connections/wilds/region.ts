@@ -18,7 +18,7 @@ export function advance(d:Drive){
      const q=new URLSearchParams(location.search)
      const vehicle=q.get('vehicle')
      if(vehicle&&['carbon','fastback','nocturne','zonda','amg','daytona','hybrid','aventador'].includes(vehicle)){
-       const destination=new URL('http://127.0.0.1:5198/')
+       const destination=new URL(import.meta.env.VITE_ALPINE_URL||'http://127.0.0.1:5198/',location.href)
        destination.searchParams.set('vehicle',vehicle)
        if(q.get('room'))destination.searchParams.set('room',q.get('room')!)
        if(window.top===window)location.replace(destination)

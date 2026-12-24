@@ -155,6 +155,7 @@ export async function createWorld(canvas,video,vehicle=null) {
     if(entry&&options.mode==='play')entry.age+=dt
     const spill=entry?1-T.MathUtils.smoothstep(entry.age,0,2.4):0
     const veil=entry?1-T.MathUtils.smoothstep(entry.age,0,.78):0
+    car.damage?.sync(drive)
     car.update(speed,steer,brake,dt,tempest,drive.wheels,drive.surface,spill)
     if(drive.wheels)delete drive.wheels
     scene.environmentIntensity=.75-.66*tempest-.32*spill

@@ -111,6 +111,7 @@ def lathe(m,p,profile,N=52):
     for x,r in profile:
         rows.append([V(p)+V((x,r*sin(a*2*pi/N),r*cos(a*2*pi/N))) for a in range(N)])
     loft(m,rows,True,False)
+exec((src/'rolling.py').read_text())
 def rotor(cx,s,x,lip):
     # Annular sectors with genuine drilled openings and through walls.
     verts=[];faces=[]
@@ -143,24 +144,34 @@ def tire(cx,s,spare=False):
     if name=='hybrid':lip=.278
     tread=.04 if truck or name=="hybrid" else .018 if raid else .003
     def roundpart(m,profile,n=52):lathe(m,cx,[(s*x,y) for x,y in profile],n)
-    profile=[(-h*.79,lip*.88),(-h*.93,lip),(-h,lip+.02),(-h,r-tread-.081),(-h*.95,r-tread-.032),(-h*.82,r-tread),(0,r-tread),(h*.82,r-tread),(h*.95,r-tread-.032),(h,r-tread-.079),(h,lip+.02),(h*.93,lip),(h*.79,lip*.88)]
-    roundpart(rubber,profile,64)
-    for q in [.01,.024,.048]:
-        roundpart(treadmat,[(h,lip+q),(h+.004,lip+q+.002),(h,lip+q+.006)])
-    if not sport or name=='hybrid':
-        for i in range(44 if truck else 56):
-            a=i*2*pi/(44 if truck else 56)
-            radial=V((0,sin(a),cos(a)));tangent=V((0,cos(a),-sin(a)))
-            box(rubber,cx+X*(s*h)+radial*r*.78,(.009,r*.038,r*.113),.002,X,tangent,radial)
-        for i in range(24 if truck else 38):
-            for j in [-1,1]:
-                a=(i+(j+1)*.18)*2*pi/(24 if truck else 38)
-                normal=V((0,sin(a),cos(a)));tangent=V((0,cos(a),-sin(a)))
-                tilt=j*(.48 if truck else .32)
-                box(treadmat,cx+X*(h*j*.465)+normal*(r-tread*.72),(h*1.01,.103 if truck else .048,tread*1.47),.006,X*cos(tilt)+tangent*sin(tilt),tangent*cos(tilt)-X*sin(tilt),normal)
+    bespoke=collection and name in gear
+    front=wheel_parent.name.startswith('WheelF')
+    if bespoke:
+        lip=gear[name][0]
+        if name=='carbon':
+            # Staggered 265/35 R20 and 325/30 R21 widths and rim profiles.
+            # Keep rolling radius and all four pivots from the existing rig.
+            h,lip=(.1325,.254) if front else (.1625,.2667)
+        wheel_surface(s,h,lip)
     else:
-        for j in [-.58,-.25,.25,.58]:
-            roundpart(black,[(h*j-.005,r-tread+.0009),(h*j+.005,r-tread+.0009)])
+        profile=[(-h*.79,lip*.88),(-h*.93,lip),(-h,lip+.02),(-h,r-tread-.081),(-h*.95,r-tread-.032),(-h*.82,r-tread),(0,r-tread),(h*.82,r-tread),(h*.95,r-tread-.032),(h,r-tread-.079),(h,lip+.02),(h*.93,lip),(h*.79,lip*.88)]
+        roundpart(rubber,profile,64)
+        for q in [.01,.024,.048]:
+            roundpart(treadmat,[(h,lip+q),(h+.004,lip+q+.002),(h,lip+q+.006)])
+        if not sport or name=='hybrid':
+            for i in range(44 if truck else 56):
+                a=i*2*pi/(44 if truck else 56)
+                radial=V((0,sin(a),cos(a)));tangent=V((0,cos(a),-sin(a)))
+                box(rubber,cx+X*(s*h)+radial*r*.78,(.009,r*.038,r*.113),.002,X,tangent,radial)
+            for i in range(24 if truck else 38):
+                for j in [-1,1]:
+                    a=(i+(j+1)*.18)*2*pi/(24 if truck else 38)
+                    normal=V((0,sin(a),cos(a)));tangent=V((0,cos(a),-sin(a)))
+                    tilt=j*(.48 if truck else .32)
+                    box(treadmat,cx+X*(h*j*.465)+normal*(r-tread*.72),(h*1.01,.103 if truck else .048,tread*1.47),.006,X*cos(tilt)+tangent*sin(tilt),tangent*cos(tilt)-X*sin(tilt),normal)
+        else:
+            for j in [-.58,-.25,.25,.58]:
+                roundpart(black,[(h*j-.005,r-tread+.0009),(h*j+.005,r-tread+.0009)])
     if spare:
         rod(black,cx-X*.012,cx+X*.012,lip,40)
         return
@@ -169,9 +180,10 @@ def tire(cx,s,spare=False):
     roundpart(bronze,[(h*.96,lip),(h*.99,lip-.008),(h*.99,lip-.038),(h*.96,lip-.044)])
     def hub(m,x,r,length,n=32):rod(m,cx+X*(s*x),cx+X*(s*(x+length)),r,n)
     hub(black,-h*.88,lip*.93,.015)
-    if collection:rotor(cx,s,h*.19,lip)
+    if bespoke:brake_pack(s,h,lip,front)
+    elif collection:rotor(cx,s,h*.19,lip)
     else:hub(steel,h*.19,lip*.79,.021,44)
-    if collection:
+    if collection and not bespoke:
         # Swept caliper sits over the outside edge of the rotor.
         parent=fixed
         for i in range(7):
@@ -182,12 +194,14 @@ def tire(cx,s,spare=False):
         parent=wheel_parent
     hub(black,h*.19,lip*.4,.03)
     hub(alloy,h*.28,lip*.36,h*.55,12)
-    hub(trim if collection and name=='carbon' else bronze,h*.83,lip*(.154 if collection and name=='carbon' else .22),.024,8)
-    for count,rad,size,x in [(10,.267,.013,h*.835),(24,.93,.009,h),(32,.695,.006,h*.19+.022)]:
-        if collection and (count==32 or name=='carbon'):continue
-        for i in range(count):
-            a=i*2*pi/count;p=cx+V((s*x,lip*rad*sin(a),lip*rad*cos(a)))
-            rod(black if count==32 else steel,p,p+X*(s*.009),size,6)
+    if bespoke:axle_face(s,h,lip)
+    else:
+        hub(trim if collection and name=='carbon' else bronze,h*.83,lip*(.154 if collection and name=='carbon' else .22),.024,8)
+        for count,rad,size,x in [(10,.267,.013,h*.835),(24,.93,.009,h),(32,.695,.006,h*.19+.022)]:
+            if collection and (count==32 or name=='carbon'):continue
+            for i in range(count):
+                a=i*2*pi/count;p=cx+V((s*x,lip*rad*sin(a),lip*rad*cos(a)))
+                rod(black if count==32 else steel,p,p+X*(s*.009),size,6)
     spokes=({'amg':10,'aventador':5,'daytona':5,'hybrid':10,'nocturne':10,'carbon':5,'zonda':9,'fastback':5}[name] if collection else 7) if sport else 10
     for i in range(spokes):
         a=i*2*pi/spokes
@@ -417,6 +431,7 @@ def ends():
             box(trim,(s*1.087,L-.13,1.14),(.009,.32,.021),.002)
     if sport:
         for i in range(2):box(black,(0,L-.21+i*.16,1.105+.055*i),(2.14,.175,.038),.01)
+exec((src/'finish.py').read_text())
 def finalize():
     # Bake rounded edges, preserve hard creases and join by material and pivot.
     groups=defaultdict(list)
@@ -437,19 +452,25 @@ def finalize():
         for me in data:bm.from_mesh(me)
         geo=bpy.data.meshes.new(m.name);bm.to_mesh(geo);bm.free();geo.update()
         woven=collection and name in ('carbon','zonda') and m==paint
-        if woven or m in (rubber,treadmat):
+        kind={'Seat centre':'perforated','Carbon leather':'grain','Pearl':'twill' if woven else 'orange peel'}.get(m.name) if collection else None
+        if collection and name in gear and m==disc:kind='ceramic disc' if ceramic else 'steel disc'
+        if kind:relief(m,kind)
+        if kind or m in (rubber,treadmat):
             uv=geo.uv_layers.new()
             for poly in geo.polygons:
                 normal=poly.normal
                 axis=max(range(3),key=lambda i:abs(normal[i]))
                 for i in poly.loop_indices:
                     v=geo.vertices[geo.loops[i].vertex_index].co
-                    if woven:
+                    if kind in ('ceramic disc','steel disc'):
+                        uv.data[i].uv=(.5+v.y*2.3,.5+v.z*2.3)
+                    elif woven:
                         # Fold the same diagonal weave down both haunches.
                         u=v.x+(.85-v.z)*(.72 if v.x>0 else -.72)*smooth((abs(v.x)-.55)/.4)
                         uv.data[i].uv=((u+v.y)*2.762,(u-v.y)*2.762)
                     else:
-                        uv.data[i].uv=(v[(axis+1)%3]*1.68,v[(axis+2)%3]*1.68)
+                        repeat=14 if kind else 1.68
+                        uv.data[i].uv=(v[(axis+1)%3]*repeat,v[(axis+2)%3]*repeat)
         obj=bpy.data.objects.new(par.name+' • '+m.name,geo);obj.parent=par
         bpy.context.collection.objects.link(obj);geo.materials.append(m)
         for me in data:bpy.data.meshes.remove(me)
@@ -470,8 +491,9 @@ for spec in design:
     ivory=mat('Ceramic','#f8eed9',.14,.31)
     parent=hull=empty('Chassis')
     if collection:
-        caliper=mat('Caliper',spec['accent'] if name!='fastback' else '#29292a',.48,.25)
-        disc=mat('Drilled rotor','#969698',.68,.39)
+        caliper=mat('Caliper',gear[name][5] if name in gear else spec['accent'],.44,.21 if name in ('daytona','carbon','nocturne') else .3)
+        ceramic=name in ('daytona','carbon','aventador')
+        disc=mat('Drilled rotor','#767579' if ceramic else '#a2a1a1',.49 if ceramic else .77,.44 if ceramic else .35)
         def run_part(part):
             path=src/(part+'.py')
             exec(compile(path.read_text(),str(path),'exec'),dict(globals()))
@@ -485,6 +507,7 @@ for spec in design:
             carbon_weave(paint)
             trim.node_tree.nodes.get('Principled BSDF').inputs['Metallic'].default_value=.74
         run_part(name)
+        finish_body()
         parent=empty('Cockpit',(0,0,.29 if name=='hybrid' else 0))
         run_part('cabin')
         parent=hull

@@ -62,5 +62,5 @@ export async function loadCar(model) {
 
   }
   update(0, 0, false, 0);
-  return { root, update, shadowMat, get travel(){return rig.travel} };
+  return { damage:rig.damage, root, update, shadowMat, get travel(){return rig.travel} };
 }
