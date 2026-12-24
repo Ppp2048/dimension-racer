@@ -6,6 +6,8 @@ export function wildsGate(destination,model){
   url.searchParams.set('wilds','')
   url.searchParams.set('vehicle',model)
   url.searchParams.set('journey',location.origin)
+  const room=new URLSearchParams(location.search).get('room')
+  if(room)url.searchParams.set('room',room)
   url.searchParams.set('arrival','mouth')
   let frame,ready,cancelWait,entering=false
   const matches=e=>e.source===frame.contentWindow&&e.origin===url.origin

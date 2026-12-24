@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dimension SP / Garage</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css"></head>
+<body>
+<div id="boot"><div class="route"><small>DIMENSION SP &nbsp; / &nbsp; GRAND TOUR</small><strong>PASSO<br>SERA</strong>
+<p>01 &nbsp; Alpine Pass &nbsp; · &nbsp; ITALIA</p><div class="track"></div>
+<div class="stations">ALPINE &nbsp; / &nbsp; CELESTIAL &nbsp; / &nbsp; GLITCH &nbsp; / &nbsp; PAPER &nbsp; / &nbsp; LOST AGES &nbsp; / &nbsp; WILDS</div></div></div>
+<canvas aria-label="Orbit the selected car. Drag to rotate and scroll to zoom."></canvas>
+<header><strong><i></i> DIMENSION <em>SP</em></strong><span>GARAGE &nbsp; / &nbsp; <b id="index"></b></span></header>
+<section id="loading" aria-live="polite"><span id="label">OPENING GARAGE</span><progress max="1"></progress></section>
+<div id="views"><button id="orbit" aria-pressed="true">Exterior</button><button id="cabin" aria-pressed="false">Cabin</button><button id="wheel" aria-pressed="false">Wheel</button><button id="light" aria-pressed="false">Lights</button></div>
+<footer>
+<div class="title"><button id="back" aria-label="Previous car">‹</button><h1></h1><button id="next" aria-label="Next car">›</button></div>
+<div class="actions"><select aria-label="Vehicle"></select>
+<form><input maxlength="16" pattern="[a-zA-Z0-9_\-]+" placeholder="Room code" aria-label="Room code for multiplayer"><button id="join">Join drive</button><button id="solo" type="button">Drive solo <span>↗</span></button></form></div>
+<div id="hint">Drag to orbit · Scroll to zoom</div><output></output>
+</footer>
+<script type="module" src="./main.js"></script></body></html>

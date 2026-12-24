@@ -1,11 +1,13 @@
 # Vehicle asset intake
 
-The five enabled Sketchfab downloads returned HTTP 401 for anonymous Download API requests. The official Zonda Download 3D Model button opened the Sketchfab login form. Public metadata does not establish ownership or the contents of the original file. No model files have been imported from these sources.
+Anonymous Download API requests returned HTTP 401. The signed-in Sketchfab Download 3D Model action succeeded for all five enabled listings. Blender opened the Zonda GLB and the Koenigsegg Blender source. All four downloaded ZIPs passed archive integrity checks. Only the Zonda geometry was used. The other seven vehicles are original approximations. Archive integrity does not verify creator ownership.
+
+See [attribution and modifications](public/ZONDA-CREDITS.txt) for the Zonda. No manufacturer endorsement or clearance of logos or third-party liveries is implied. The GT3 has a custom finish. The black coupe is interpreted as a modified GR Supra. The gold-trimmed carbon coupe follows the supplied photograph and is the sole selectable Koenigsegg. Exact trim and unseen interior details remain uncertain.
 
 | Candidate | Publisher | Listing terms | Review |
 |---|---|---|---|
-| [Pagani Zonda R](https://sketchfab.com/3d-models/pagani-zonda-r-6cf8c75a54794fdf895c2d005cbde426) | Govind B Raj | CC Attribution | Blender claimed. Inspect topology, cabin and original format after login. |
-| [Koeinsegg Jesko](https://sketchfab.com/3d-models/koeinsegg-jesko-a59ede9a455743ee8cd65d361e7f4d34) | Blend Labs | CC Attribution | Exterior and interior claimed. Compare against the latest gold-trim photograph before use. |
+| [Pagani Zonda R](https://sketchfab.com/3d-models/pagani-zonda-r-6cf8c75a54794fdf895c2d005cbde426) | Govind B Raj | CC Attribution | Adapted the GLB under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reduced 494,430 triangles to 233,986 and rebuilt the rig. |
+| [Koeinsegg Jesko](https://sketchfab.com/3d-models/koeinsegg-jesko-a59ede9a455743ee8cd65d361e7f4d34) | Blend Labs | CC Attribution | Inspected Blender file with automatic scripts disabled. Red trim and different wheels. Upstream imported geometry unresolved. Excluded. |
 | [Lamborghini Aventador Roadster - www.vecarz.com](https://sketchfab.com/3d-models/lamborghini-aventador-roadster-wwwvecarzcom-f2d7da886a6840b6a1e9ccc6e09675f4) | vecarz | CC Attribution-NonCommercial | Community sourcing and additional usage limits. No redistribution approval established. |
 | [Mercedes-AMG GT3 Red Bull Racing](https://sketchfab.com/3d-models/mercedes-amg-gt3-red-bull-racing-035f061cb6624effbc483d5f9b5ecaba) | VTX | CC Attribution-NonCommercial-ShareAlike | VTX credits [toddeppe](https://sketchfab.com/3d-models/mercedes-benz-amg-gt3-red-bull-83c34fe5c0d64d838bc3c5e0f2d7f56a), whose listing credits VeCarz. Underlying rights unresolved. |
 | [All - Terrain Hybrid Car](https://sketchfab.com/3d-models/all-terrain-hybrid-car-dea6b1b67d1a4290afaf226a6e0be264) | Chaos | None listed | Downloads disabled. Credits DennisH2010 for low-poly base. No permission established. |

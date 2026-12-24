@@ -1,0 +1,6 @@
+[
+{"id":"nocturne","name":"Toyota GR Supra Widebody","paint":"#222730","accent":"#bb3224","base":2.56,"track":1.665,"wheel":0.706,"tyre":0.321,"height":1.282,"body":2.015,"length":4.57,"belt":0.802,"sill":0.108,"dash":-0.56,"seat":0.22},
+{"id":"fastback","name":"1969 Ford Mustang Mach 1","paint":"#454349","accent":"#17191c","base":2.744,"track":1.50,"wheel":0.684,"tyre":0.255,"height":1.29,"body":1.82,"length":4.76,"belt":0.835,"sill":0.17,"dash":-0.555,"seat":0.185},
+{"id":"carbon","name":"Koenigsegg Carbon","paint":"#29292b","accent":"#f4c34d","base":2.70,"track":1.684,"wheel":0.710,"tyre":0.307,"height":1.21,"body":2.03,"length":4.61,"belt":0.765,"sill":0.106,"dash":-0.551,"seat":0.09},
+{"id":"zonda","name":"Pagani Zonda R","paint":"#191b21","accent":"#c5ad77","base":2.73,"track":1.68,"wheel":0.696,"tyre":0.312,"height":1.14,"body":2.054,"length":4.434,"belt":0.750,"sill":0.105,"dash":-0.753,"seat":-0.159}
+]

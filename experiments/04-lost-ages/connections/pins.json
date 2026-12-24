@@ -1,0 +1,32 @@
+{
+  "alpine": [
+    "codex/01-alpine-strada",
+    "33077911a3ca9993aaed0256e5874a7145ea6912",
+    "01-alpine-strada",
+    "public"
+  ],
+  "celestial": [
+    "codex/02-celestial-divide-3km",
+    "948f3465667a5536b02d6934f4efd60c92fa7e89",
+    "02-celestial-divide",
+    "public"
+  ],
+  "glitch": [
+    "codex/03-glitched-reality",
+    "d2ce3f2a161e595f1710eb72972ed53c8b488947",
+    "03-glitched-reality",
+    "public"
+  ],
+  "paper": [
+    "codex/04-paper-passage",
+    "98216ebdce5e64706c862de224b6e7b1efdc45a1",
+    "04-unfinished-world",
+    "drive"
+  ],
+  "wilds": [
+    "codex/05-living-wilds",
+    "71a9e1c7eee9a43d1aca095b3bf8051aba259b82",
+    "wilds-journey",
+    "assets/drive"
+  ]
+}

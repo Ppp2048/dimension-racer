@@ -1,3 +1,4 @@
+import {engineBus,vehicle} from '../series/native.js'
 import {mouthOpen} from './desert.js'
 import {asset} from './assets.js'
 // The simulation never depends on audio availability. An unsupported worklet
@@ -69,23 +70,24 @@ export class Sound {
     // The source motor stays live. This context only adds local sand,
     // wind and gate sounds when a driving session is already audible.
     if(this.motor)return
+    const bus=engineBus(this.ctx,this.master)
     try {
       await this.ctx.audioWorklet.addModule(asset('engine-worklet.js'))
       const motor = new AudioWorkletNode(this.ctx, 'dimension-motor', {
         numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2]
       })
-      motor.connect(this.master)
+      motor.connect(bus.bed)
       const delay=this.ctx.createDelay()
       delay.delayTime.value=.098
       this.echo=this.ctx.createGain()
       this.echo.gain.value=0
-      motor.connect(delay).connect(this.echo).connect(this.master)
+      bus.mix.connect(delay).connect(this.echo).connect(this.master)
       const returnGain=this.ctx.createGain()
       returnGain.gain.value=.47
       delay.connect(returnGain).connect(delay)
-      this.send = params => motor.port.postMessage(params)
+      this.send = bus.wrap(params => motor.port.postMessage(params))
     } catch {
-      this.send = fallback(this.ctx, this.master)
+      this.send = bus.wrap(fallback(this.ctx,bus.bed))
     }
   }
 
@@ -104,6 +106,7 @@ export class Sound {
     }
     this.echo?.gain.setTargetAtTime(.1+d.storm*.31,this.ctx.currentTime,.17)
     const packet={
+      vehicle:vehicle(),
       rpm: d.rpm,
       speed: d.speed / 83,
       power: d.shift || input.brake || input.handbrake ? 0 : Number(input.throttle) || 0,

@@ -1,0 +1,6 @@
+[
+{"id":"aventador","name":"Lamborghini Aventador Roadster","paint":"#252833","accent":"#d3932d","base":2.70,"track":1.70,"wheel":0.702,"tyre":0.314,"height":1.136,"body":2.03,"length":4.78,"belt":0.768,"sill":0.108,"dash":-0.72,"seat":-0.036},
+{"id":"amg","name":"Mercedes-AMG GT3","paint":"#15203a","accent":"#e53027","base":2.63,"track":1.71,"wheel":0.69,"tyre":0.315,"height":1.238,"body":2.049,"length":4.746,"belt":0.854,"sill":0.095,"dash":-0.203,"seat":0.456},
+{"id":"hybrid","name":"All-Terrain Hybrid Concept","paint":"#293537","accent":"#f18a1c","base":2.995,"track":1.993,"wheel":1.01,"tyre":0.414,"height":1.705,"body":2.28,"length":4.6,"belt":1.085,"sill":0.375,"dash":-0.614,"seat":0.13},
+{"id":"daytona","name":"Ferrari Daytona SP3","paint":"#500f16","accent":"#d9a848","base":2.65,"track":1.683,"wheel":0.719,"tyre":0.306,"height":1.142,"body":2.05,"length":4.686,"belt":0.744,"sill":0.102,"dash":-0.66,"seat":-0.003}
+]

@@ -1,3 +1,4 @@
+import {handling} from '../series/native.js'
 // Metres, north is positive s (-Z in Three). There is no centreline.
 export const END=3000
 export const CROSSING=882
@@ -174,18 +175,18 @@ export function enterClock(d,state){
   d.clock={rpm:d.rpm,gear:d.gear,slip:d.slip}
 }
 
-function advance(d,input,dt){
+function advance(d,input,dt,car){
   const {throttle,brake,steer=0,handbrake}=input
   const v=d.speed
   const forward=d.vs*cos(d.h)+d.vx*sin(d.h)
-  d.steer+=(steer-d.steer)*(1-Math.exp(-dt*7))
-  d.h+=d.steer*clamp(v/6,0,1)*(handbrake?1.27:.82)/(1+v*.016)*dt*(forward<-.2?-1:1)
+  d.steer+=(steer-d.steer)*(1-Math.exp(-dt*7*car.steer))
+  d.h+=d.steer*car.steer*clamp(v/6,0,1)*(handbrake?1.27:.82)/(1+v*.016)*dt*(forward<-.2?-1:1)
   const fx=sin(d.h),fs=cos(d.h)
   let along=d.vs*fs+d.vx*fx
   let side=d.vx*fs-d.vs*fx
   // A gust breaks rear grip before turning the whole car. Grip returns
   // gradually as the plume thins, so countersteering remains useful.
-  const traction=(handbrake?.62:3.12)*(1-.72*d.storm)
+  const traction=(handbrake?.62:3.12)*(1-.72*d.storm)*car.grip
   const channel=river(d.s)
   const wet=channel.width>0&&Math.abs(d.x-channel.x)<channel.width
   if(wet)along*=Math.exp(-dt*.51)
@@ -202,10 +203,10 @@ function advance(d,input,dt){
     const approach=Math.sqrt(23*Math.max(0,CROSSING-9-d.s))
     along-=Math.min(Math.max(0,along-approach),dt*22)
   }
-  const thrust=brake?(along>1?-19:-6):throttle?11:0
+  const thrust=brake?(along>1?-19*car.brake:-6):throttle?11*car.thrust:0
   // Ease excess clock-exit velocity into the desert speed range.
   const cap=along>65?65+(along-65)*Math.exp(-dt*1.7):65
-  along=clamp(along+dt*(thrust-8*slope*clamp(v,0,1)-along*(.054+.0017*v)), -9,cap)
+  along=clamp(along+dt*(thrust-8*slope*clamp(v,0,1)-along*(.054+.0017*v*car.drag)), -9,cap)
   if(handbrake)along*=Math.exp(-dt*.46)
   if(!throttle&&!brake)along=Math.sign(along)*Math.max(0,Math.abs(along)-dt*1.3)
   d.vx=along*fx+side*fs
@@ -271,6 +272,7 @@ function advance(d,input,dt){
   d.slip=clamp(Math.abs(side)/8+d.storm*clamp(v/52,0,.52)+(handbrake?.42:0),0,1)
   d.gear=along<-.4?'R':Math.min(6,1+Math.floor(d.speed/11))
   d.rpm=900+Math.max(throttle?1650:0,Math.min(7400,7200*d.speed/(11*(Number(d.gear)||1))))
+  if(car.custom)d.rpm=900+(d.rpm-900)*(car.redline-900)/7400
   if(d.clock){
     const weight=1-smooth(d.time/.85)
     d.rpm+=weight*(d.clock.rpm-d.rpm)
@@ -280,9 +282,10 @@ function advance(d,input,dt){
   }
 }
 export function step(d,input,delta){
+  const car=handling('sand')
   const steps=Math.ceil(delta*100)
   for(let i=0;i<steps&&!d.finished;i++){
     d.time+=delta/steps
-    advance(d,input,delta/steps)
+    advance(d,input,delta/steps,car)
   }
 }

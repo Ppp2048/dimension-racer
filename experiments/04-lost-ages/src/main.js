@@ -8,9 +8,10 @@ import {Sound} from './sound.js'
 
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
-const fleet={porsche:'Porsche 911 Turbo S',gt:'Velocity',car:'Obsidian',rift:'Rift 88',kestrel:'Kestrel 27',vesper:'Vesper 09'}
+const fleet={porsche:'Porsche 911 Turbo S',gt:'Velocity',car:'Obsidian',rift:'Rift 88',kestrel:'Kestrel 27',vesper:'Vesper 09',nocturne:'Toyota GR Supra Widebody',fastback:'1969 Ford Mustang Mach 1',carbon:'Koenigsegg Carbon',zonda:'Pagani Zonda R',aventador:'Lamborghini Aventador Roadster',amg:'Mercedes-AMG GT3',hybrid:'All-Terrain Hybrid Concept',daytona:'Ferrari Daytona SP3'}
 const choice=params.get('vehicle')
 let model=Object.hasOwn(fleet,choice)?choice:Object.keys(fleet)[Number(params.get('car'))]||'porsche'
+document.body.dataset.vehicle=model
 let gate=wildsGate(import.meta.env.VITE_WILDS_URL,model)
 const limited=params.has('limited')?params.get('limited')==='1':matchMedia('(prefers-reduced-motion: reduce)').matches
 const sound=new Sound(),keys=new Set(),touches=new Map(),panel=$('panel')
@@ -50,6 +51,7 @@ function garage(area,info){
     try{
       await draw.changeVehicle(next)
       model=next
+      document.body.dataset.vehicle=model
       gate?.cancel()
       gate=wildsGate(import.meta.env.VITE_WILDS_URL,model)
       draw(drive,0,false,wide)

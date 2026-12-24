@@ -1,3 +1,4 @@
+import {vehicleRig} from '../series/renderer.js'
 import {asset} from './assets.js'
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -15,28 +16,12 @@ function gradient(stops) {
 
 /** Metre-scale, facing -Z, tyre contact plane y=0. Inputs: m/s, right-positive steer, brake, seconds. */
 export async function loadCar(model) {
-  const truck=model==='rift',custom=truck||model==='vesper'||model==='kestrel';
+  const truck=model==='rift',custom=!['porsche','gt','car'].includes(model);
   const gt=model==='gt', porsche=model==='porsche';
   const { scene: root } = await new GLTFLoader().loadAsync(asset(model+'.glb'));
   const wheels = ['WheelFL', 'WheelFR', 'WheelRL', 'WheelRR'].map(name => root.getObjectByName(name));
   const radii=wheels.map(w=>w.position.y);
-  let tail;
-  root.traverse(obj => {
-    if (!obj.isMesh) return;
-    obj.castShadow = obj.receiveShadow = true;
-    const mat = obj.material;
-    if (mat.name === 'Tail') tail = mat;
-    if (mat.name === 'Head') mat.emissiveIntensity = 2;
-    if(mat.name==='Lens'){
-      mat.transparent=true;
-      mat.opacity=.21;
-      mat.depthWrite=false;
-    }
-    if (mat.name === 'Pearl') {
-      mat.envMapIntensity = 1.5;
-    }
-  });
-
+  const rig=vehicleRig(root,model,'sand',loadCar)
   const contactMap = gradient([[0,1], [.58,.93], [.79,.5], [1,0]]);
   const shadowMat = new THREE.MeshBasicMaterial({
     color: 0x070912, map: contactMap, transparent: true, opacity: .89, depthWrite: false,
@@ -71,16 +56,12 @@ export async function loadCar(model) {
     }
   }
 
-  let travel = 0;
+
   function update(speed, steer, braking, dt) {
-    travel += speed*dt;
-    wheels.forEach((wheel, i) => {
-      const radius=porsche?(i<2?.339:.355):custom?radii[i]:.351;
-      wheel.rotation.set(-travel/radius % (Math.PI * 2), i < 2 ? -steer * .33 : 0, 0, 'YXZ');
-    });
+    rig.update(speed,steer,braking,dt)
     halo.opacity = braking ? .92 : .31;
-    tail.emissiveIntensity = braking ? 7 : (porsche?2.7:1.32);
+
   }
   update(0, 0, false, 0);
-  return { root, update, shadowMat, get travel(){return travel}, setTravel(metres){travel=metres} };
+  return { root, update, shadowMat, get travel(){return rig.travel}, setTravel(metres){rig.setTravel(metres)} };
 }
