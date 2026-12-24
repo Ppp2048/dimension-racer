@@ -1,3 +1,4 @@
+import {retire} from './series/swap.js'
 import * as T from 'three'
 import {loadCar} from './desert-car.js'
 import type {Vehicle} from '../jolt-vehicle-integration/vehicle.ts'
@@ -5,7 +6,7 @@ import type {Vehicle} from '../jolt-vehicle-integration/vehicle.ts'
 export const names={porsche:'Porsche 911 Turbo S',gt:'Velocity',car:'Obsidian',rift:'Rift 88',kestrel:'Kestrel 27',vesper:'Vesper 09',nocturne:'Toyota GR Supra Widebody',fastback:'1969 Ford Mustang Mach 1',carbon:'Koenigsegg Carbon',zonda:'Pagani Zonda R',aventador:'Lamborghini Aventador Roadster',amg:'Mercedes-AMG GT3',hybrid:'All-Terrain Hybrid Concept',daytona:'Ferrari Daytona SP3'}
 const query=new URLSearchParams(location.search)
 const key=query.get('vehicle')||'porsche'
-export const model=(Object.hasOwn(names,key)?key:'porsche') as keyof typeof names
+export let model=(Object.hasOwn(names,key)?key:'porsche') as keyof typeof names
 export type Lens={eye:number[],rotation:number[],fov:number,travel:number}
 let match:{lens:Lens,age:number,view:number}|undefined
 export function inherit(lens:Lens|undefined,view:number){
@@ -43,9 +44,30 @@ export function frameCar(camera:T.PerspectiveCamera,car:T.Group,seconds:number,i
   match.age+=seconds
 }
 
+let replace:(id:keyof typeof names)=>Promise<void>
+export async function switchForest(id:keyof typeof names){
+  await replace(id)
+  document.body.dataset.vehicle=id
+  document.getElementById('vehicle')!.textContent=names[id]
+}
 export async function forestCar(){
-  const {root:body,wheels,damage,update:spin,setTravel}=await loadCar(model)
   const root=new T.Group()
+  let active=await createBody(model,root)
+  replace=async id=>{
+    const previous=active
+    const loaded=await createBody(id,root)
+    if(!previous.telemetry().lit)loaded.toggle()
+    retire(previous.body)
+    active=loaded
+    model=id
+    root.name=names[id]
+    window.dispatchEvent(new Event('sp-forest-body'))
+  }
+  return {root,parked:()=>active.parked(),toggle:()=>active.toggle(),
+    telemetry:()=>active.telemetry(),update:(a:Vehicle,seconds:number)=>active.update(a,seconds)}
+}
+async function createBody(model:keyof typeof names,root:T.Group){
+  const {root:body,wheels,damage,update:spin,setTravel}=await loadCar(model)
   root.name=names[model]
   root.add(body)
   body.rotation.y=Math.PI
@@ -72,7 +94,7 @@ export async function forestCar(){
   const telemetry=()=>({lit,brake,triangles,head:lamps.length,tail:1,
     axle:wheels.map((w:T.Object3D)=>w.position.y),steer:wheels.map((w:T.Object3D)=>w.rotation.y),
     spin:wheels.map((w:T.Object3D)=>w.rotation.x)})
-  return {root,update,telemetry,parked,toggle(){
+  return {body,update,telemetry,parked,toggle(){
     lit=!lit
     for(const m of lamps)m.emissiveIntensity=lit?2:0
   }}

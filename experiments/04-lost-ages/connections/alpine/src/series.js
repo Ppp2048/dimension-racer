@@ -2,6 +2,7 @@ import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 
+import {retire} from '../series/swap.js'
 import {vehicleRig} from '../series/renderer.js'
 const keys=['nocturne', 'fastback', 'carbon', 'zonda', 'aventador', 'amg', 'hybrid', 'daytona']
 export async function equip(game,key){
@@ -15,7 +16,7 @@ export async function equip(game,key){
     return {root:scene,...vehicleRig(scene,id,'alpine',peer)}
   }
   const rig=vehicleRig(root,key,'alpine',peer)
-  document.body.dataset.vehicle=key
+
   let last=performance.now()
   const chassis=root.getObjectByName('Chassis'),cabin=root.getObjectByName('Cockpit')
   const room=new RoomEnvironment(),pmrem=new T.PMREMGenerator(game.r)
@@ -46,7 +47,9 @@ export async function equip(game,key){
   })
   // A stock setup change exits the special edition. Never alter the traffic pool.
   const car=game.car
-  car.series={key,index:index+3}
+  car.series?.dispose()
+  car.series={key,index:index+3,dispose(){retire(root);env.dispose()}}
+  document.body.dataset.vehicle=key
   car.traverse(o=>{if(o.isMesh)o.layers.disableAll()})
   car.add(root)
   let wear=0

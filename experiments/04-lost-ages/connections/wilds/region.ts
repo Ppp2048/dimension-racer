@@ -16,7 +16,7 @@ export function advance(d:Drive){
  if(wild&&d.course.dimension!==world(d.lane)){
    if(world(d.lane)==='human'&&d.course.dimension==='living-wilds'){
      const q=new URLSearchParams(location.search)
-     const vehicle=q.get('vehicle')
+     const vehicle=document.body.dataset.vehicle||q.get('vehicle')
      if(vehicle&&['carbon','fastback','nocturne','zonda','amg','daytona','hybrid','aventador'].includes(vehicle)){
        const destination=new URL(import.meta.env.VITE_ALPINE_URL||'http://127.0.0.1:5198/',location.href)
        destination.searchParams.set('vehicle',vehicle)

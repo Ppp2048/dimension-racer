@@ -1,3 +1,4 @@
+import {selected} from './swap.js'
 import {fleet} from './roster.js'
 import './pause.css'
 
@@ -31,7 +32,7 @@ function chooseCar(stage,current,swap){
   modal.querySelector('.sp-top span').textContent=stages[stage-1]
   const back=modal.querySelector('.sp-top button'),note=modal.querySelector('.sp-note')
   const grid=modal.querySelector('section')
-  note.textContent=swap?'Your current position will be kept.':'Changing cars restarts this stage.'
+  note.textContent='Your current position will be kept.'
   const buttons=[]
   for(const [id,name] of Object.entries(fleet)){
     if(stage===1&&id==='porsche')continue // No Alpine rig for the legacy Porsche.
@@ -44,21 +45,14 @@ function chooseCar(stage,current,swap){
     if(id===current)button.setAttribute('aria-current','true')
     button.onclick=async()=>{
       if(current===id)return modal.close()
-      if(!swap){
-        const url=new URL(location.href)
-        url.searchParams.delete('arrival')
-        url.searchParams.delete('car')
-        url.searchParams.set('vehicle',id)
-        location.assign(url.href)
-        return
-      }
-      grid.inert=true
+      back.disabled=grid.inert=true
       note.textContent='Preparing '+name+'…'
       try{
         if(await swap(id)===false)throw Error('Unavailable')
+        selected(id)
         modal.close()
       }catch{
-        grid.inert=false
+        back.disabled=grid.inert=false
         note.textContent='Vehicle unavailable. Choose another car.'
       }
     }
@@ -68,7 +62,7 @@ function chooseCar(stage,current,swap){
   back.onclick=()=>modal.close()
   function keys(event){
     event.stopImmediatePropagation()
-    if(event.key==='Escape'){event.preventDefault();modal.close();return}
+    if(event.key==='Escape'){event.preventDefault();if(!grid.inert)modal.close();return}
     const index=buttons.indexOf(document.activeElement)
     const delta={ArrowUp:-3,ArrowDown:3,ArrowLeft:-1,ArrowRight:1}[event.key]
     if(delta&&index>=0){
@@ -76,6 +70,7 @@ function chooseCar(stage,current,swap){
       buttons[(index+delta+buttons.length)%buttons.length].focus()
     }
   }
+  modal.oncancel=e=>{if(grid.inert)e.preventDefault()}
   modal.onclose=()=>{window.removeEventListener('keydown',keys,true);modal.remove()}
   window.addEventListener('keydown',keys,true)
   document.body.append(modal)

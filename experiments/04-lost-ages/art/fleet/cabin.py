@@ -321,3 +321,4 @@ rod(copper,(x,y+.04,h),(x,y+.043,h),.025,32)
 rod(gold if name=='daytona' else black,(x,y+.043,h),(x,y+.045,h),.022,32)
 if name=='amg':
     for j in range(3):rod(steel,(x,y+.045,h),(x+.021*sin(j*2*pi/3),y+.046,h+.021*cos(j*2*pi/3)),.0021,6)
+exec((src/'trim.py').read_text())

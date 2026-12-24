@@ -452,7 +452,7 @@ def finalize():
         for me in data:bm.from_mesh(me)
         geo=bpy.data.meshes.new(m.name);bm.to_mesh(geo);bm.free();geo.update()
         woven=collection and name in ('carbon','zonda') and m==paint
-        kind={'Seat centre':'perforated','Carbon leather':'grain','Pearl':'twill' if woven else 'orange peel'}.get(m.name) if collection else None
+        kind={'Composite inlay':'twill','Seat centre':'perforated','Carbon leather':'grain','Pearl':'twill' if woven else 'orange peel'}.get(m.name) if collection else None
         if collection and name in gear and m==disc:kind='ceramic disc' if ceramic else 'steel disc'
         if kind:relief(m,kind)
         walnut=collection and name=='fastback' and m.name=='Dashboard insert'

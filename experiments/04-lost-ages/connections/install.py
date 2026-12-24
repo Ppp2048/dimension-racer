@@ -33,7 +33,7 @@ for folder,ext,header in [('audio','wav',b'RIFF'),('previews','jpg',b'\xff\xd8')
                 sys.exit('Run git lfs pull on cars first')
         files[Path('series')/folder/src.name] = src
 files[Path(assets)/'ENGINE-CREDITS.txt'] = project/'public/ENGINE-CREDITS.txt'
-shared = ['pause.js','pause.css','roster.js','recordings.js','renderer.js','session.js','damage.js','dynamics.js']
+shared = ['swap.js','pause.js','pause.css','roster.js','recordings.js','renderer.js','session.js','damage.js','dynamics.js']
 if world in ('paper','wilds','alpine'):
     shared.extend(['tyres.mjs','route-audio.mjs'])
 if world in ('glitch','celestial'):

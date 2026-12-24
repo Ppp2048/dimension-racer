@@ -34,13 +34,10 @@ for(const port of (process.env.PORTS||'5198 5197 5195 5260 5196 5250').split(' '
   await p.waitForSelector('#sp-picker',{state:'detached'})
   await p.click('.sp-feature')
   await p.click('[data-car=fastback]')
-  if(['5198','5260','5250'].includes(port)){
-    await p.waitForURL(/vehicle=fastback/)
-    if(port==='5198')await p.waitForSelector('#load',{state:'hidden',timeout:50000})
-  }else{
-    await p.waitForSelector('#sp-picker',{state:'detached'})
-    await p.click('#resume,#continue')
-  }
+  await p.waitForSelector('#sp-picker',{state:'detached'})
+  assert.equal(await p.locator('.sp-feature').isVisible(),true)
+  if(port==='5198')await p.keyboard.press('Escape')
+  else await p.click('#resume,#continue')
   await p.waitForFunction(()=>document.body.dataset.vehicle==='fastback')
   assert.deepEqual(errors,[])
   console.log('PASS',port)

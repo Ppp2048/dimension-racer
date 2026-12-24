@@ -5,16 +5,16 @@ export function routeAudio(alpine=false){
  const file=alpine?'/src/audio.js':'/strada-adoption/playable/audio/audio.ts'
  const changes=alpine?[
    ['this.engine=bus(ac,body,.81)',`this.engine=bus(ac,body,.81)
-    this.take=recording(ac,body,new URLSearchParams(location.search).get('vehicle'))`],
+    this.take=selectedRecording(ac,body)`],
    ['this.perspective(camera)\n    this.cues.tailSpeed',`this.perspective(camera)
+    this.take?.update(s.rpm,s.throttle)
     if(this.take?.ready){
-      this.take.update(s.rpm,s.throttle)
       this.engine.gain.setTargetAtTime(.15,this.ac.currentTime,.04)
-    }
+    }else this.engine.gain.setTargetAtTime(.81,this.ac.currentTime,.04)
     this.cues.tailSpeed`]
  ]:[
    ['this.output.gain.value=0',`this.output.gain.value=0
-          this.take=recording(ctx,this.output,new URLSearchParams(location.search).get('vehicle'))`],
+          this.take=selectedRecording(ctx,this.output)`],
    ['p[15]=v.engine/100;',`this.take?.update(s.rpm,s.throttle*(1-s.shiftCut),v.engine/100)
     p[15]=v.engine/100*(this.take?.ready?.13:1);`],
    ['this.output?.disconnect()','this.take?.stop();this.take=undefined;this.output?.disconnect()']
@@ -26,6 +26,6 @@ export function routeAudio(alpine=false){
      code=code.replace(match,replacement)
    }
    const path=fileURLToPath(new URL('./recordings.js',import.meta.url))
-   return 'import {recording} from '+JSON.stringify(path)+';\n'+code
+   return 'import {selectedRecording} from '+JSON.stringify(path)+';\n'+code
  }}
 }

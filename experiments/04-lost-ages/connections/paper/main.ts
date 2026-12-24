@@ -1,3 +1,4 @@
+import {retire} from './series/swap.js'
 import {tourPanel} from './series/pause.js'
 import {receiver,clockGate} from './passage'
 import * as T from 'three'
@@ -8,7 +9,7 @@ import { Controls } from '../strada-adoption/input'
 import { FramePacer } from '../strada-adoption/pacing'
 import { Sound } from '../strada-adoption/playable/audio/audio'
 import { dt } from '../jolt-vehicle-integration/vehicle'
-import {paperCar,model,index,names} from './garage'
+import {activate,paperCar,model,index,names} from './garage'
 import {instruments} from './instruments.js'
 import {enterRift,arrival as settle,clockMotion} from './continuity'
 import './cockpit.css'
@@ -59,7 +60,7 @@ el('audio').onclick=()=>{muted=!muted;preferences()}
 preferences();window.addEventListener('resize',resize);resize()
 const session=new Session('B','pass')
 const pass=session.alpine!,journey=bindBook(pass,tour)
-const [stage,car]=await Promise.all([city(scene,pass,renderer.extensions.has('WEBGL_multi_draw')&&!(test&&query.has('instanced'))),paperCar(),session.init()]).catch(error=>{link?.fail();throw error})
+let [stage,car]=await Promise.all([city(scene,pass,renderer.extensions.has('WEBGL_multi_draw')&&!(test&&query.has('instanced'))),paperCar(),session.init()]).catch(error=>{link?.fail();throw error})
 const drive=session.d,glass:T.Mesh[]=[]
 scene.add(car.root)
 document.body.dataset.vehicle=model
@@ -88,7 +89,7 @@ car.root.traverse(o=>{
     o.material.envMap=reflection;o.material.envMapIntensity=o.material.name==='Pearl'?1.5:.64
   }
 })
-const construct=assembly(car.body)
+let construct=assembly(car.body)
 let build=construct(1000)
 const shade=new T.Mesh(new T.PlaneGeometry(3.8,6.5),new T.ShaderMaterial({
  uniforms:{weight:{value:1}},transparent:true,depthWrite:false,
@@ -182,6 +183,37 @@ function start(entry?:import('./passage').Entry){
   el('cover').hidden=true;el('hud').hidden=false
   state='driving';reset()
 }
+async function replaceCar(id:keyof typeof names){
+ const replacement=await paperCar(id)
+ const paint=assembly(replacement.body)
+ const panes:T.Mesh[]=[]
+ replacement.root.traverse(o=>{
+   if(!(o instanceof T.Mesh))return
+   if(/Glass|glass|Lens/.test(o.material.name))panes.push(o)
+   o.castShadow=false
+   if(o.material instanceof T.MeshStandardMaterial){
+     o.material.envMap=reflection
+     o.material.envMapIntensity=o.material.name==='Pearl'?1.5:.64
+   }
+ })
+ replacement.root.position.copy(car.root.position)
+ replacement.root.quaternion.copy(car.root.quaternion)
+ replacement.root.visible=car.root.visible
+ if(!car.telemetry().lit)replacement.toggle()
+ replacement.setTravel(car.lens(camera).travel??0)
+ replacement.root.add(silhouette)
+ scene.add(replacement.root)
+ retire(car.root)
+ car=replacement
+ construct=paint
+ glass.splice(0,glass.length,...panes)
+ activate(id)
+ next?.cancel()
+ next=undefined
+ document.body.dataset.vehicle=id
+ canvas.setAttribute('aria-label',names[id]+' through Unfinished World')
+ tourPanel(dialog,4,true,replaceCar)
+}
 function pause(kind='Paused'){
  if(dialog.open)return
  if(state==='driving'){state=session.finished?'finished':'paused';clearInput();sound.pause();motor?.postMessage({muted:true});reset()}
@@ -194,13 +226,15 @@ function pause(kind='Paused'){
  if(kind==='Route')dashboard.overview(read().station)
  else el('map').textContent=state==='finished'? (drive.tick*dt).toFixed(2)+' s   /   3.88 km':''
  dialog.classList.add('sp-compact')
- tourPanel(dialog,4,state==='paused'&&kind==='Paused',undefined)
+ tourPanel(dialog,4,state==='paused'&&kind==='Paused',replaceCar)
  dialog.showModal()
 }
-dialog.onclose=()=>{
+function resumePause(){
+ if(dialog.open)return
  if(state==='paused'){reset();state='driving';sound.resume()}
  if(state==='finished')location.reload()
 }
+dialog.onclose=resumePause
 function command(code:string){
  if(code==='KeyC'){cams.index=(cams.index+1)%views.length;snap=true;pacer.reset()}
  if(['KeyQ','KeyE','KeyB'].includes(code))cams.held.add(code)
@@ -228,7 +262,10 @@ link?.onRelease(key=>{inherited.delete(key);release(key)})
 begin.onclick=()=>start()
 el('how').onclick=()=>pause('Controls')
 el('pause').onclick=()=>pause()
-el('resume').onclick=()=>dialog.close()
+el('resume').onclick=()=>{
+ dialog.close()
+ if(state==='paused')resumePause()
+}
 el('again').onclick=()=>location.reload()
 el('muteDrive').onclick=()=>command('KeyV')
 el('radar').onclick=()=>pause('Route')
@@ -334,7 +371,7 @@ function frame(now:number){
  if(pacer.present(now,0)||read().dimension==='lost-ages')render(elapsed)
  if(motor){
    const m=session.run.motor
-   motor.postMessage({muted,rpm:engineRPM(),speed:Math.abs(drive.car.speed)/83,
+   motor.postMessage({vehicle:model,muted,rpm:engineRPM(),speed:Math.abs(drive.car.speed)/83,
      power:m.throttle*(1-m.shiftCut),slip:m.slip,hit:m.strike>0,echo:.055})
  }
  if(sound.mode!=='off')sound.update(drive,session.run.motor,camera,cams.index===4&&!cams.look.rear)

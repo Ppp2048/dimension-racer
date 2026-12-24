@@ -77,13 +77,13 @@ function frame(view){
   orbit.maxDistance=9+length
   orbit.minDistance=.28
   orbit.maxPolarAngle=Math.PI*.495
-  for(const child of car.children)child.visible=!['cabin','driver'].includes(view)||child.name==='Cockpit'
+  for(const child of car.children)child.visible=view!=='cabin'||child.name==='Cockpit'
   if(view==='driver'){
     const pod=car.getObjectByName('Cockpit')
     const {seat,dash}=dimensions[current]
     const classic=current==='fastback'
-    camera.position.copy(pod.localToWorld(new T.Vector3(-.304,classic?.983:.929,seat+.03)))
-    orbit.target.copy(pod.localToWorld(new T.Vector3(-.218,classic?.65:.59,dash)))
+    camera.position.copy(pod.localToWorld(new T.Vector3(-.304,classic?.993:.942,seat+.048)))
+    orbit.target.copy(pod.localToWorld(new T.Vector3(-.218,classic?.653:.575,dash)))
     orbit.minAzimuthAngle=-.4;orbit.maxAzimuthAngle=.36
     orbit.minPolarAngle=.88;orbit.maxPolarAngle=1.5
     const dist=camera.position.distanceTo(orbit.target)

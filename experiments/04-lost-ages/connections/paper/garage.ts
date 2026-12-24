@@ -6,15 +6,19 @@ export const names={porsche:'Porsche 911 Turbo S',gt:'Velocity',car:'Obsidian',r
 const query=new URLSearchParams(location.search)
 const keys=Object.keys(names) as (keyof typeof names)[]
 const requested=query.get('vehicle')||keys[Number(query.get('car'))]
-export const model=keys.find(k=>k===requested)??'porsche'
-export const index=keys.indexOf(model)
+export let model=keys.find(k=>k===requested)??'porsche'
+export let index=keys.indexOf(model)
 
 export type Lens={eye:number[],rotation:number[],fov:number,exitFov?:number,travel?:number}
-export async function paperCar(){
-  const rig=await loadCar(model)
+export function activate(key:keyof typeof names){
+  model=key
+  index=keys.indexOf(key)
+}
+export async function paperCar(modelKey=model){
+  const rig=await loadCar(modelKey)
   const {root:body,wheels,damage,update:spin,setTravel}=rig
   const root=new T.Group()
-  root.name=names[model]
+  root.name=names[modelKey]
   root.add(body)
   body.rotation.y=Math.PI
   body.name='Body'

@@ -70,6 +70,7 @@ export function clockGate(destination:string|undefined,limited:boolean,index:num
   })
   const forwarded=new Set<string>()
   return {
+    cancel(){cancel();frame.remove()},
     release(key:string){
       if(forwarded.delete(key))send({type:'dimension:release',key})
     },

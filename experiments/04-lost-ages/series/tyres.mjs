@@ -36,8 +36,8 @@ export function seriesTyres(world){
    if(!id.endsWith(module))return
    for(const [match,replacement] of replacements){
      if(code.split(match).length!==2)throw Error('Review upstream tyre model in '+id+' at '+match)
-     code=code.replace(match,replacement)
+     code=code.replace(match,replacement.replaceAll('seriesRubber.', 'rubber().'))
    }
-   return 'const seriesTable='+JSON.stringify(table)+';const seriesKey=new URLSearchParams(globalThis.location?.search).get("vehicle");const seriesRubber=Object.hasOwn(seriesTable,seriesKey)?seriesTable[seriesKey]:{friction:1,brake:1,bias:0};\n'+code
+   return 'const seriesTable='+JSON.stringify(table)+';const stockRubber={friction:1,brake:1,bias:0};const initialKey=new URLSearchParams(globalThis.location?.search).get("vehicle");function rubber(){return seriesTable[globalThis.document?.body?.dataset.vehicle??initialKey]??stockRubber}\n'+code
  }}
 }

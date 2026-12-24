@@ -7,10 +7,11 @@ import assert from 'node:assert/strict'
 import {mkdirSync,writeFileSync} from 'node:fs'
 import {fleet} from './fleet.js'
 const ids=process.argv.length>2?process.argv.slice(2):Object.keys(fleet).slice(0,8)
+const swaps=process.env.SWAPS==='1'
 const {OUT='captures/full-loop',REALTIME,FULL}=process.env
 const fast=!REALTIME&&!FULL
 const browser=await chromium.launch({channel:'chrome',headless:!FULL,args:['--enable-gpu','--ignore-gpu-blocklist']})
-for(const id of ids){
+for(let id of ids){
  assert.ok(Object.hasOwn(fleet,id))
  const root=OUT+'/'+id
  mkdirSync(root,{recursive:true})
@@ -53,10 +54,29 @@ for(const id of ids){
       callback(clock)
     })
   })
+  const select=async(frame,target)=>{
+    if(!swaps)return
+    const here=await frame.evaluate(()=>performance.timeOrigin)
+    await frame.click('.sp-feature',{timeout:6000})
+    await frame.click('[data-car='+target+']')
+    await frame.waitForSelector('#sp-picker',{state:'detached',timeout:9000})
+    assert.equal(await frame.getAttribute('body','data-vehicle'),target)
+    assert.equal(await frame.evaluate(()=>performance.timeOrigin),here)
+    log('swapped to',target)
+    id=target
+  }
   await p.goto('http://127.0.0.1:5198/?diagnostics&vehicle='+id)
   await p.waitForFunction(()=>window.ready,null,{timeout:60000})
   assert.equal(await p.evaluate(()=>app.game.car.series.key),id)
   if(!FULL)await p.evaluate(()=>{app.prefs.traffic=false;app.restart(7160,'drive')})
+  if(swaps){
+    await p.keyboard.down('w')
+    await p.waitForTimeout(450)
+    await p.keyboard.up('w')
+    await p.keyboard.press('Escape')
+    await select(p,'fastback')
+    await p.keyboard.press('Escape')
+  }
   await p.keyboard.down('w')
   await p.waitForFunction(()=>state.d>=7352,null,{timeout:FULL?900000:60000})
   log('tunnel 3')
@@ -66,6 +86,7 @@ for(const id of ids){
     if(!FULL){
       await p.waitForTimeout(1000)
       await f.click('#pause')
+      await select(f,({finale:'amg',practice:'daytona',gate:'aventador'})[button])
       await f.click('#'+button);log(button)
     }
     await p.keyboard.down('w')
@@ -75,11 +96,23 @@ for(const id of ids){
   await p.keyboard.up('w')
   await skip(glitch,'practice')
   const paper=await next(glitch,'5260','#hud')
+  if(swaps){
+    await p.keyboard.up('w')
+    await paper.click('#pause')
+    await select(paper,'zonda')
+    await paper.click('#resume')
+  }
   await p.keyboard.down('w')
   const sand=await next(paper,'5196')
   await p.keyboard.up('w')
   await skip(sand,'gate')
   const jungle=await next(sand,'5250')
+  if(swaps){
+    await p.keyboard.up('w')
+    await jungle.click('#pause')
+    await select(jungle,'hybrid')
+    await jungle.click('#resume')
+  }
   await p.keyboard.down('w')
   await jungle.waitForFunction(()=>document.querySelector('#route').textContent==='Living Wilds',null,{timeout:30000})
   log('forest')
@@ -91,10 +124,10 @@ for(const id of ids){
   await p.waitForFunction(()=>state.kmh>8,null,{timeout:16000})
   const returnedKmh=await p.evaluate(()=>state.kmh)
   await snapshot('returned')
-  assert.deepEqual(cars,['5198','5197','5195','5260','5196','5250','5198'])
+  if(!swaps)assert.deepEqual(cars,['5198','5197','5195','5260','5196','5250','5198'])
   assert.deepEqual(issues,[])
   const mode=fast?'accelerated checkpoints':FULL?'manual':'checkpoints'
-  const results={id,mode,cars,entries,returnedKmh,seconds:(Date.now()-start)/1000}
+  const results={id,mode,swaps,cars,entries,returnedKmh,seconds:(Date.now()-start)/1000}
   writeFileSync(root+'/pass.json',JSON.stringify(results,null,2)+'\n')
   log('PASS',mode,returnedKmh)
  }catch(e){
