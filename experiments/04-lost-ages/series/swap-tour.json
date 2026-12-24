@@ -1,0 +1,45 @@
+{
+  "id": "hybrid",
+  "mode": "accelerated checkpoints",
+  "swaps": true,
+  "cars": [
+    "5198",
+    "5197",
+    "5195",
+    "5195",
+    "5260",
+    "5260",
+    "5196",
+    "5250",
+    "5198"
+  ],
+  "entries": [
+    {
+      "port": "5197",
+      "actual": "fastback",
+      "speed": 101
+    },
+    {
+      "port": "5195",
+      "actual": "amg",
+      "speed": 96
+    },
+    {
+      "port": "5260",
+      "actual": "daytona",
+      "speed": 130
+    },
+    {
+      "port": "5196",
+      "actual": "zonda",
+      "speed": 147
+    },
+    {
+      "port": "5250",
+      "actual": "aventador",
+      "speed": 133
+    }
+  ],
+  "returnedKmh": 8.955659076197414,
+  "seconds": 35.144
+}
