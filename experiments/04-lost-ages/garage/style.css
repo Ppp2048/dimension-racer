@@ -46,3 +46,5 @@ progress{display:block;width:100%;height:4px;margin-top:1rem;accent-color:var(--
 .track::after{display:block;content:'';width:25%;height:100%;background:#fff;animation:advance 1.1s linear infinite}
 @keyframes advance{from{transform:translateX(-100%)}to{transform:translateX(400%)}}
 @media(prefers-reduced-motion:reduce){.track::after{animation:none}#boot{transition:none}}
+
+#hint a{display:none;color:inherit;margin-left:1em;pointer-events:auto}body[data-vehicle=zonda] #hint a{display:inline-block}
