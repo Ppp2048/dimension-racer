@@ -1,0 +1,338 @@
+[
+  {
+    "id": "nocturne",
+    "mode": "accelerated checkpoints",
+    "cars": [
+      "5198",
+      "5197",
+      "5195",
+      "5260",
+      "5196",
+      "5250",
+      "5198"
+    ],
+    "entries": [
+      {
+        "port": "5197",
+        "actual": "nocturne",
+        "speed": 100
+      },
+      {
+        "port": "5195",
+        "actual": "nocturne",
+        "speed": 94
+      },
+      {
+        "port": "5260",
+        "actual": "nocturne",
+        "speed": 144
+      },
+      {
+        "port": "5196",
+        "actual": "nocturne",
+        "speed": 147
+      },
+      {
+        "port": "5250",
+        "actual": "nocturne",
+        "speed": 98
+      }
+    ],
+    "returnedKmh": 8.510514709837079,
+    "seconds": 32.368
+  },
+  {
+    "id": "fastback",
+    "mode": "accelerated checkpoints",
+    "cars": [
+      "5198",
+      "5197",
+      "5195",
+      "5260",
+      "5196",
+      "5250",
+      "5198"
+    ],
+    "entries": [
+      {
+        "port": "5197",
+        "actual": "fastback",
+        "speed": 99
+      },
+      {
+        "port": "5195",
+        "actual": "fastback",
+        "speed": 94
+      },
+      {
+        "port": "5260",
+        "actual": "fastback",
+        "speed": 133
+      },
+      {
+        "port": "5196",
+        "actual": "fastback",
+        "speed": 146
+      },
+      {
+        "port": "5250",
+        "actual": "fastback",
+        "speed": 82
+      }
+    ],
+    "returnedKmh": 8.450091449110882,
+    "seconds": 32.864
+  },
+  {
+    "id": "carbon",
+    "mode": "accelerated checkpoints",
+    "cars": [
+      "5198",
+      "5197",
+      "5195",
+      "5260",
+      "5196",
+      "5250",
+      "5198"
+    ],
+    "entries": [
+      {
+        "port": "5197",
+        "actual": "carbon",
+        "speed": 100
+      },
+      {
+        "port": "5195",
+        "actual": "carbon",
+        "speed": 91
+      },
+      {
+        "port": "5260",
+        "actual": "carbon",
+        "speed": 130
+      },
+      {
+        "port": "5196",
+        "actual": "carbon",
+        "speed": 145
+      },
+      {
+        "port": "5250",
+        "actual": "carbon",
+        "speed": 163
+      }
+    ],
+    "returnedKmh": 8.027630133225152,
+    "seconds": 33.615
+  },
+  {
+    "id": "zonda",
+    "mode": "accelerated checkpoints",
+    "cars": [
+      "5198",
+      "5197",
+      "5195",
+      "5260",
+      "5196",
+      "5250",
+      "5198"
+    ],
+    "entries": [
+      {
+        "port": "5197",
+        "actual": "zonda",
+        "speed": 101
+      },
+      {
+        "port": "5195",
+        "actual": "zonda",
+        "speed": 91
+      },
+      {
+        "port": "5260",
+        "actual": "zonda",
+        "speed": 130
+      },
+      {
+        "port": "5196",
+        "actual": "zonda",
+        "speed": 145
+      },
+      {
+        "port": "5250",
+        "actual": "zonda",
+        "speed": 90
+      }
+    ],
+    "returnedKmh": 8.34890910487345,
+    "seconds": 32.237
+  },
+  {
+    "id": "aventador",
+    "mode": "accelerated checkpoints",
+    "cars": [
+      "5198",
+      "5197",
+      "5195",
+      "5260",
+      "5196",
+      "5250",
+      "5198"
+    ],
+    "entries": [
+      {
+        "port": "5197",
+        "actual": "aventador",
+        "speed": 100
+      },
+      {
+        "port": "5195",
+        "actual": "aventador",
+        "speed": 96
+      },
+      {
+        "port": "5260",
+        "actual": "aventador",
+        "speed": 136
+      },
+      {
+        "port": "5196",
+        "actual": "aventador",
+        "speed": 147
+      },
+      {
+        "port": "5250",
+        "actual": "aventador",
+        "speed": 94
+      }
+    ],
+    "returnedKmh": 8.265352780199972,
+    "seconds": 32.859
+  },
+  {
+    "id": "amg",
+    "mode": "accelerated checkpoints",
+    "cars": [
+      "5198",
+      "5197",
+      "5195",
+      "5260",
+      "5196",
+      "5250",
+      "5198"
+    ],
+    "entries": [
+      {
+        "port": "5197",
+        "actual": "amg",
+        "speed": 100
+      },
+      {
+        "port": "5195",
+        "actual": "amg",
+        "speed": 92
+      },
+      {
+        "port": "5260",
+        "actual": "amg",
+        "speed": 130
+      },
+      {
+        "port": "5196",
+        "actual": "amg",
+        "speed": 147
+      },
+      {
+        "port": "5250",
+        "actual": "amg",
+        "speed": 97
+      }
+    ],
+    "returnedKmh": 8.384397613949053,
+    "seconds": 33.183
+  },
+  {
+    "id": "hybrid",
+    "mode": "accelerated checkpoints",
+    "cars": [
+      "5198",
+      "5197",
+      "5195",
+      "5260",
+      "5196",
+      "5250",
+      "5198"
+    ],
+    "entries": [
+      {
+        "port": "5197",
+        "actual": "hybrid",
+        "speed": 100
+      },
+      {
+        "port": "5195",
+        "actual": "hybrid",
+        "speed": 91
+      },
+      {
+        "port": "5260",
+        "actual": "hybrid",
+        "speed": 137
+      },
+      {
+        "port": "5196",
+        "actual": "hybrid",
+        "speed": 147
+      },
+      {
+        "port": "5250",
+        "actual": "hybrid",
+        "speed": 103
+      }
+    ],
+    "returnedKmh": 8.03288330427051,
+    "seconds": 32.115
+  },
+  {
+    "id": "daytona",
+    "mode": "accelerated checkpoints",
+    "cars": [
+      "5198",
+      "5197",
+      "5195",
+      "5260",
+      "5196",
+      "5250",
+      "5198"
+    ],
+    "entries": [
+      {
+        "port": "5197",
+        "actual": "daytona",
+        "speed": 100
+      },
+      {
+        "port": "5195",
+        "actual": "daytona",
+        "speed": 93
+      },
+      {
+        "port": "5260",
+        "actual": "daytona",
+        "speed": 130
+      },
+      {
+        "port": "5196",
+        "actual": "daytona",
+        "speed": 145
+      },
+      {
+        "port": "5250",
+        "actual": "daytona",
+        "speed": 137
+      }
+    ],
+    "returnedKmh": 8.34890910487345,
+    "seconds": 32.562
+  }
+]
