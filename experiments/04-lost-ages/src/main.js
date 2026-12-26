@@ -1,3 +1,5 @@
+import {reversing} from '../series/pedals.js'
+import {telemetry} from '../series/tour.js'
 import {tourPanel} from '../series/pause.js'
 import {withPad} from '../series/phone.js'
 import {fleet as activeCars} from '../series/roster.js'
@@ -30,7 +32,7 @@ function audio(){
   }
 }
 function resume(s){
-  if(s!==undefined){drive=start(s);sound.reset(s)}
+  if(s!==undefined){drive=restart(s);sound.reset(s)}
   clear()
   panel.close()
   document.body.dataset.mode='play'
@@ -68,6 +70,15 @@ function garage(area,info){
     }
   }
 }
+// Chase, wide, bonnet, driver, and round again.
+function nextView(){
+  delete drive.paperLens
+  if(drive.bonnet===2){drive.bonnet=false;wide=false}
+  else if(drive.bonnet)drive.bonnet=2
+  else if(wide){wide=false;drive.bonnet=true}
+  else wide=true
+}
+function restart(s){return Object.assign(start(s),{bonnet:drive?.bonnet})}
 function menu(){
   if(!draw||!playing())return
   clear()
@@ -94,10 +105,10 @@ function menu(){
     resume:()=>resume(),restart:()=>resume(0),
     jumps:[['Camel crossing',()=>resume(690)],['Enter the sandstorm',()=>resume(544)],['Pharaoh’s mouth',()=>resume(stages.at(-1)[0])]],
     map:{places:stages.map(([s,name])=>[name,()=>resume(s),metric?(s/1000).toFixed(2)+' km':(s/1609.344).toFixed(2)+' mi'])},
-    photo:{frame:()=>draw(drive,0,false,wide),view(){if(drive.bonnet){drive.bonnet=false;delete drive.paperLens}else wide=!wide}},
+    photo:{frame:()=>draw(drive,0,false,wide),view:nextView},
     settings:()=>[['Sound',muted?'Off':'On',()=>{muted=!muted;$('sound').classList.toggle('muted',muted)}],['Units',metric?'km/h':'mph',()=>{metric=!metric;hud(drive,metric)}],
-      ['Camera',wide?'Wide':'Chase',()=>{wide=!wide}]],
-    controls:[['Accelerate','W / ↑'],['Brake and reverse','S / ↓'],['Steer','A D / ← →'],['Drift','Space'],['Back to last landmark','R'],['Camera','C'],['Hide display','H'],['Sound','M'],['Pause','Esc']],
+      ['Camera',drive.bonnet===2?'Driver':drive.bonnet?'Bonnet':wide?'Wide':'Chase',nextView]],
+    controls:[['Accelerate','W / ↑'],['Brake','S / ↓'],['Reverse','X'],['Steer','A D / ← →'],['Drift','Space'],['Back to last landmark','R'],['Camera','C'],['Hide display','H'],['Sound','M'],['Pause','Esc']],
     credits:'./ZONDA-CREDITS.txt'
   }
   tourPanel(panel,5,!end,swap,own)
@@ -114,10 +125,9 @@ $('sound').onclick=()=>{muted=!muted;audio()}
 addEventListener('keydown',e=>{
   if(!playing()||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return
   if(e.code==='Escape'){e.preventDefault();menu();return}
-  if(e.code==='KeyR')drive=start(stages.findLast(([s])=>s<=drive.s)?.[0]||0)
+  if(e.code==='KeyR')drive=restart(stages.findLast(([s])=>s<=drive.s)?.[0]||0)
   if(e.code==='KeyC'){
-    if(drive.bonnet){drive.bonnet=false;delete drive.paperLens}
-    else wide=!wide
+    nextView()
   }
   if(e.code==='KeyM')muted=!muted
   if(e.code==='KeyH')document.body.classList.toggle('clean')
@@ -137,13 +147,14 @@ function tick(now){
   previous=now
   if(playing()||leaving&&draw){
     const held=k=>keys.has(k)||Array.from(touches.values()).includes(k)
-    const input=withPad({throttle:held('ArrowUp')||held('KeyW'),brake:held('ArrowDown')||held('KeyS'),handbrake:held('Space'),
+    const input=withPad({throttle:held('ArrowUp')||held('KeyW'),brake:held('ArrowDown')||held('KeyS'),handbrake:held('Space'),reverse:reversing(),
       steer:Number(held('ArrowRight')||held('KeyD'))-Number(held('ArrowLeft')||held('KeyA'))})
     // Drive on through the tunnel until the forest is ready, then into it.
     const early=gate&&!leaving&&!gate.loaded&&drive.s>END+20
     if(early){waited+=dt;if(waited>.25)gate.hurry()}else waited=0
     drive.hold=leaving||early&&waited<22
     step(drive,input,dt)
+    telemetry.metric=metric
     draw(drive,dt,input.brake||input.handbrake,wide)
     hud(drive,metric);sound.update(drive,input)
     if(gate&&drive.s>END-1900)gate.prepare()
@@ -157,7 +168,7 @@ function tick(now){
 async function transfer(){
   document.body.dataset.mode='transfer'
   sound.setMuted(true)
-  const entered=await gate.enter(drive,keys,touches,{muted,metric,limited,view:Number(wide),lens:drive.lens,gear:drive.gear,rpm:drive.rpm})
+  const entered=await gate.enter(drive,keys,touches,{muted,metric,limited,view:drive.bonnet===2?3:drive.bonnet?2:Number(wide),lens:drive.lens,gear:drive.gear,rpm:drive.rpm})
   leaving=false
   if(!entered){
     drive.finished=true
@@ -188,7 +199,7 @@ async function boot(){
       // cut and let sand drag take over on the first controllable tick.
       enterClock(drive,state)
       sound.motor=state.motor
-      drive.bonnet=state.view>=2
+      drive.bonnet=state.view===3?2:state.view===2
       drive.paperLens=state.lens
       drive.paperView=state.view===1
     }else if(Number.isFinite(state.speed))entrySpeed=Math.min(40,Math.max(23,state.speed*.51))

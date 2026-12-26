@@ -65,7 +65,7 @@ export async function loadCar(model) {
 
   }
   update(0, 0, false, 0);
-  return { damage:rig.damage, root, update };
+  return { sit:rig.sit, damage:rig.damage, root, update };
 }
 
 // A small local reflection probe adds the moving skyline, gate lights and

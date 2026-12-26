@@ -1,4 +1,5 @@
 import {GLSL3,HalfFloatType,ShaderMaterial,UnsignedByteType,Vector2,Vector3,Vector4,WebGLRenderTarget} from 'three'
+import {lamps as car} from './lamps.js'
 import {FullScreenQuad} from 'three/addons/postprocessing/Pass.js'
 
 // The light that makes the Alpine Pass feel real, shared with the other
@@ -14,6 +15,13 @@ const common=`
 export const airGLSL=`${common}
   uniform sampler2D airMap,airGlow,airFrame;uniform vec2 airPixel,airTexel;uniform float airBounce;
   uniform vec3 airSun,airShade,airView;uniform vec4 airPower;uniform float airHaze;
+  uniform vec3 airLampA,airLampB,airTail,airAhead,airUp;uniform vec4 airLit4;
+  // One headlamp: a wide low beam that is cut off above, and fades with distance.
+  float beam(vec3 p,vec3 from){
+    vec3 v=p-from;float r=length(v);v/=r;
+    float a=dot(v,airAhead),up=dot(v,airUp);
+    return smoothstep(.80,.985,a)*(1.-smoothstep(-.012,.045,up))*(1.-smoothstep(40.,85.,r))/(1.+r*r/190.);
+  }
   vec3 breathe(vec3 c,vec2 uv){
     float d=metres(uv),open=step(airClip.y*.96,d);
     vec3 sum=vec3(0.),lit=vec3(0.);
@@ -33,6 +41,12 @@ export const airGLSL=`${common}
     vec3 hue=max(c,0.);hue=(hue+.02)/(max(hue.r,max(hue.g,hue.b))+.02);
     c*=mix(airShade,vec3(1.),1.-air.x*airPower.x*(1.-open));
     c+=hue*lit/sum.z*airBounce*(1.-open);
+    if(airLit4.x+airLit4.y+airLit4.z>.001&&open<.5){
+      vec3 at3=vec3((uv*2.-1.)*airHalf*d,-d),b3=at3-airTail;
+      c+=hue*vec3(1.,.93,.82)*airLit4.x*(beam(at3,airLampA)+beam(at3,airLampB));
+      float behind=max(0.,-dot(b3,airAhead)+.05),spill=behind/(1.+dot(b3,b3)*1.7)*(1.-smoothstep(2.5,6.,length(b3)));
+      c+=hue*(vec3(1.,.03,.012)*airLit4.y+vec3(.9,.95,1.)*airLit4.z)*spill;
+    }
     vec3 ray=normalize(vec3((uv*2.-1.)*airHalf,-1.));
     float facing=max(0.,dot(ray,airView)),lobe=facing*facing;lobe*=lobe;
     float haze=(1.-exp(-d*airHaze))*(1.-open);
@@ -49,7 +63,7 @@ export const airGLSL=`${common}
  *  @param {any} camera
  *  @param {any} target rendered scene with a depth texture and mipmaps
  *  @param {{contact?:number,beams?:number,lamps?:number,crisp?:number,haze?:number,shade?:number[],bounce?:number}} [look] */
-export function air(renderer,scene,camera,target,{contact=1,beams=.5,lamps=.5,crisp=.45,haze=.0012,shade=[.12,.13,.17],bounce=.9}={}){
+export function air(renderer,scene,camera,target,{contact=1,beams=.5,lamps=.5,crisp=.45,haze=.0012,shade=[.12,.13,.17],bounce=.9,head=.5}={}){
   const type=renderer.extensions.has('EXT_color_buffer_float')?HalfFloatType:UnsignedByteType
   const make=()=>new WebGLRenderTarget(1,1,{type,depthBuffer:false,count:2})
   const first=make(),second=make(),size=new Vector2(),v=new Vector3(),from=new Vector3()
@@ -58,7 +72,8 @@ export function air(renderer,scene,camera,target,{contact=1,beams=.5,lamps=.5,cr
     airGlow:{value:second.textures[1]},airLit:{value:first.textures[1]},airBounce:{value:bounce},
     airClip:{value:new Vector2()},airHalf:{value:new Vector2()},airPixel:{value:new Vector2()},airTexel:{value:new Vector2()},
     airSun:{value:new Vector3()},airShade:{value:new Vector3(...shade)},airView:{value:new Vector3()},airSpot:{value:new Vector3()},
-    airPower:{value:new Vector4(contact,beams,lamps,crisp)},airHaze:{value:haze},airAspect:{value:1}
+    airPower:{value:new Vector4(contact,beams,lamps,crisp)},airHaze:{value:haze},airAspect:{value:1},
+    airLampA:{value:new Vector3()},airLampB:{value:new Vector3()},airTail:{value:new Vector3()},airAhead:{value:new Vector3()},airUp:{value:new Vector3()},airLit4:{value:new Vector4()}
   }
   const pass=body=>new FullScreenQuad(new ShaderMaterial({uniforms,vertexShader,glslVersion:GLSL3,fragmentShader:'layout(location=0) out vec4 airOut;layout(location=1) out vec4 airLight;'+body,depthTest:false,depthWrite:false,toneMapped:false}))
   const gather=pass(`${common}
@@ -145,6 +160,14 @@ export function air(renderer,scene,camera,target,{contact=1,beams=.5,lamps=.5,cr
       else uniforms.airSpot.value.z=0
       uniforms.airSun.value.set(sun.color.r,sun.color.g,sun.color.b).multiplyScalar(Math.min(1.5,sun.intensity/4))
     }
+    const lit=uniforms.airLit4.value,root=car.root
+    if(root&&performance.now()-car.when<400){
+      const see=(o,p)=>o.value.copy(p).applyMatrix4(root.matrixWorld).applyMatrix4(camera.matrixWorldInverse)
+      see(uniforms.airLampA,car.front[0]);see(uniforms.airLampB,car.front[1]);see(uniforms.airTail,car.rear)
+      uniforms.airAhead.value.set(0,-.035,car.nose).normalize().transformDirection(root.matrixWorld).transformDirection(camera.matrixWorldInverse)
+      uniforms.airUp.value.set(0,1,0).transformDirection(root.matrixWorld).transformDirection(camera.matrixWorldInverse)
+      lit.set((typeof head==='function'?head():head)*car.on,.10+.9*car.brake,.9*car.reverse,0)
+    }else lit.set(0,0,0,0)
     renderer.setRenderTarget(first);gather.render(renderer)
     renderer.setRenderTarget(second);spread.render(renderer)
     renderer.setRenderTarget(null)

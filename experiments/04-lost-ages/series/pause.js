@@ -6,7 +6,7 @@ import {worlds} from './worlds.js'
 import {STARS,BOARDS,journal,stars,boardCount} from './journal.js'
 import {pref,setPref} from './prefs.js'
 import {canFill,toggleFull} from './fullscreen.js'
-import {openPhone,phoneCode,phoneLink} from './phone.js'
+import {canPhone,openPhone,phoneCode,phoneLink} from './phone.js'
 import './pause.css'
 
 const image=id=>new URL(`./previews/${id}-hero.jpg`,import.meta.url).href
@@ -121,7 +121,7 @@ export function tourPanel(panel,stage,enabled,swap,own){
       if(home)row('world','Change world',()=>visitGarage(home)).classList.add('sp-travel')
       if(own?.map||native.map)row('map','Route map',own?.map?()=>go('map'):native.map)
       if(own?.photo||native.photo)row('photo','Photo mode',own?.photo?()=>go('photo'):native.photo)
-      row('phone','Phone controller',openPhone,phoneLink().phone?'On':'')
+      if(canPhone)row('phone','Phone controller',openPhone,phoneLink().phone?'On':'')
       row('settings','Settings',()=>go('settings'))
       row('controls','Controls',own?.controls?()=>go('controls'):native.controls)
       row('restart','Restart',own?.restart||native.restart)

@@ -54,3 +54,11 @@ Phones that open the game itself are asked to use a bigger screen; `?touch` skip
 
 ## Name and logo
 `../series/brand.js` draws Drift Delirium's logo. After a change, run `node ../brand/build.mjs`.
+
+## Cabins, pedals and lamps
+
+Each car has its own cabin, built by `art/cabins/build.py` in Blender into `public/cabins/<car>.bin` and lit by `series/cabin`. Press C until the view reaches the driver's seat. The dials show the real speed, revs and gear.
+
+`series/pedals.js` keeps brake (S or down arrow) and reverse (X) apart in every world. The phone has a Reverse button beside Drift, and a gamepad uses its left bumper. With the Alpine manual gearbox, X still shifts up.
+
+`series/lamps.js` finds each car's head and tail lamps and adds reversing lamps. `series/air.js` lays the beams and the brake glow on the road in Celestial Divide, Glitched Reality and Lost Ages.

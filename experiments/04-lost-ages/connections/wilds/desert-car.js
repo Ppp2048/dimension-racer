@@ -1,5 +1,7 @@
 import {vehicleRig} from './series/renderer.js'
+import {cabinsAt} from './series/cabin/index.js'
 const asset=name=>import.meta.env.BASE_URL+'grove/drive/'+name
+cabinsAt(asset('cabins/'))
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
@@ -63,5 +65,5 @@ export async function loadCar(model) {
 
   }
   update(0, 0, false, 0);
-  return { damage:rig.damage, root, update, wheels, setTravel(metres){rig.setTravel(metres)} };
+  return { sit:rig.sit, damage:rig.damage, root, update, wheels, setTravel(metres){rig.setTravel(metres)} };
 }

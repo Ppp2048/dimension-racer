@@ -1,37 +1,51 @@
 @font-face{font-family:'SP Condensed';font-style:italic;font-weight:800;font-display:swap;src:url('./fonts/barlow-condensed-latin-800-italic.woff2') format('woff2')}
-#sp-loading{--in:clamp(20px,4.6vw,110px);--gold:#ffc24b;position:fixed;inset:0;z-index:60;overflow:hidden;background:#0a0d12;color:#fff;opacity:1;transition:opacity .55s ease;font:500 clamp(13px,1.05vw,22px)/1.4 "SP Condensed","Barlow Condensed",Barlow,system-ui;letter-spacing:.02em;text-align:left;text-transform:none;user-select:none;cursor:default}
+/* The garage and every world share this screen, so moving between them reads as one. */
+#sp-loading{--in:clamp(22px,4vw,96px);--gold:#ffbd40;--tone:var(--gold);position:fixed;inset:0;z-index:60;overflow:hidden;background:#07090d;color:#fff;transition:opacity .5s ease;font:italic 800 clamp(16px,1.35vw,30px)/1.25 "SP Condensed","Barlow Condensed",Barlow,system-ui}
+#sp-loading[data-world=celestial]{--tone:#a9bcff}
+#sp-loading[data-world=glitch]{--tone:#ff7d4d}
+#sp-loading[data-world=paper]{--tone:#f4f2ec}
+#sp-loading[data-world=desert]{--tone:#ff9a2e}
+#sp-loading[data-world=wilds]{--tone:#8fd968}
 #sp-loading.leaving{opacity:0;pointer-events:none}
-#sp-loading *{box-sizing:border-box;font-family:"SP Condensed","Barlow Condensed",Barlow,system-ui;text-transform:none}
-#sp-loading strong{letter-spacing:-.01em}
-#sp-loading [hidden]{display:none}
-#sp-loading>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:sp-drift 24s cubic-bezier(.2,.5,.4,1) both;transform-origin:62% 58%}
-/* A little larger and to the right, so the title stays clear of the car. */
-#sp-loading>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.13);transform-origin:0 62%;opacity:0;transition:opacity .45s ease;pointer-events:none}
-#sp-loading>video.on{opacity:1}
-#sp-loading::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#05080ef0 2%,#05080e8c 24%,transparent 48%),linear-gradient(100deg,#05080eb5,transparent 46%)}
-#sp-loading>div{position:absolute;z-index:1}
-.sp-l-brand{top:var(--in);left:var(--in);--brand:var(--gold)}
-.sp-l-brand svg{display:block;height:1.75em;width:auto}
-.sp-l-title{left:var(--in);bottom:calc(var(--in) + 6.4em);max-width:62vw;animation:sp-in .7s .08s cubic-bezier(.2,.8,.2,1) both}
-.sp-l-title small{display:inline-block;padding:.22em .8em;background:var(--gold);color:#14181f;font-size:1em;font-weight:700;letter-spacing:.06em;transform:skewX(-12deg)}
-#sp-loading .sp-l-title strong{display:block;font:italic 700 clamp(44px,7.4vw,170px)/.88 "SP Condensed","Barlow Condensed",Barlow,system-ui;letter-spacing:-.022em;text-transform:uppercase;margin:.1em 0 .1em -.03em;text-shadow:0 .04em .3em #0008}
-.sp-l-title p{margin:0;font-size:1.35em;color:#f1efe8}
-.sp-l-car{right:var(--in);bottom:calc(var(--in) + 6.4em);text-align:right;animation:sp-in .7s .2s cubic-bezier(.2,.8,.2,1) both}
-.sp-l-car small{color:#d5d8dd;font-size:1em}
-.sp-l-car strong{display:block;font:italic 700 1.9em/1.05 "SP Condensed","Barlow Condensed",Barlow,system-ui}
-.sp-l-car ul{list-style:none;display:flex;justify-content:flex-end;gap:1.1em;margin:.35em 0 0;padding:0;color:#e9e6dd}
-.sp-l-foot{left:var(--in);right:var(--in);bottom:var(--in);display:grid;grid-template-columns:1fr auto auto;align-items:end;gap:.9em 1.4em}
-.sp-l-tip{margin:0;font-size:1.15em;color:#f4f2ec}
-.sp-l-count{font:italic 700 1.7em/1 "SP Condensed","Barlow Condensed",Barlow,system-ui;font-variant-numeric:tabular-nums}
-.sp-l-bar{grid-column:1/-1;height:5px;background:#ffffff38;transform:skewX(-30deg);overflow:hidden}
-.sp-l-bar i{display:block;height:100%;width:100%;margin:0;background:var(--gold);transform:scaleX(0);transform-origin:0 0}
-#sp-loading button{all:unset;grid-column:2;padding:.5em 1.3em;background:var(--gold);color:#12161c;font:italic 700 1.35em/1 "SP Condensed","Barlow Condensed",Barlow,system-ui;transform:skewX(-12deg);cursor:pointer;animation:sp-ask 1.5s ease-in-out infinite}
+#sp-loading *{box-sizing:border-box;font-family:inherit;font-style:inherit;text-transform:none;letter-spacing:normal}
+#sp-loading [hidden]{display:none!important}
+#sp-loading :is(.sp-l-still,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sp-l-still{animation:sp-drift 24s cubic-bezier(.2,.5,.4,1) both}
+#sp-loading video{opacity:0;pointer-events:none}
+#sp-loading video.on{opacity:1}
+.sp-l-shade{position:absolute;inset:0;background:linear-gradient(0deg,#04060af2,#04060ab8 24%,transparent 56%),linear-gradient(180deg,#04060a99,transparent 20%)}
+.sp-l-brand{position:absolute;top:var(--in);left:var(--in);--brand:var(--gold)}
+.sp-l-brand svg{display:block;height:clamp(30px,3.6vw,76px);width:auto}
+/* The chosen car, in a frame cut like the logo. */
+.sp-l-car{position:absolute;top:var(--in);right:var(--in);display:flex;align-items:center;gap:1em;text-align:right;flex-direction:row-reverse;animation:sp-car .5s .12s cubic-bezier(.1,.8,.2,1) both}
+.sp-l-car img{width:clamp(150px,15vw,330px);aspect-ratio:16/9;object-fit:cover;clip-path:polygon(9% 0,100% 0,91% 100%,0 100%)}
+.sp-l-car strong{display:block;font-size:1.35em;line-height:1.05;text-shadow:0 1px 10px #000a}
+.sp-l-car span{display:block;margin-top:.25em;font-size:1em;color:#eceef0;text-shadow:0 1px 8px #000c}
+/* The name is sliced along the logo's cut. Its halves slam together on arrival. */
+.sp-l-title{position:absolute;left:var(--in);right:var(--in);bottom:calc(var(--in) + 7.2em)}
+.sp-l-title strong{display:block;position:relative;width:max-content;max-width:100%;font-size:min(11.5vw,21vh);line-height:.84;letter-spacing:-.02em!important;text-transform:uppercase!important;font-weight:800;white-space:nowrap}
+.sp-l-title b{display:block;font-weight:800;letter-spacing:inherit!important;text-transform:inherit!important;color:#fff;clip-path:polygon(-20% -20%,120% -20%,120% 36%,-20% 62%);translate:.045em 0;animation:sp-up .42s cubic-bezier(.1,.85,.15,1) both}
+.sp-l-title b+b{position:absolute;inset:0;color:var(--tone);clip-path:polygon(-20% 65%,120% 39%,120% 120%,-20% 120%);translate:-.03em 0;animation-name:sp-down}
+.sp-l-title p{margin:.55em 0 0;font-size:1.55em;line-height:1.1}
+.sp-l-foot{position:absolute;left:var(--in);right:var(--in);bottom:var(--in);display:grid;grid-template-columns:1fr auto auto;align-items:end;gap:.75em 1.4em}
+.sp-l-tip{margin:0;font-size:1.2em;color:#f3f3ef}
+.sp-l-count{font-size:2.7em;line-height:.8;font-variant-numeric:tabular-nums;color:var(--tone)}
+#sp-loading ol{width:100%;grid-column:1/-1;list-style:none;display:flex;gap:6px;margin:0;padding:0}
+#sp-loading li{flex:1;min-width:0;margin:0;padding:0;color:#c6cbd1;font-size:1em;line-height:1.15}
+#sp-loading li i{position:relative;display:block;width:100%;height:9px;margin:0 0 .5em;padding:0;border:0;background:#ffffff3d;transform:skewX(-38deg);overflow:hidden}
+#sp-loading li i::after{content:"";position:absolute;inset:0;background:var(--tone);transform:scaleX(var(--fill,0));transform-origin:0 0}
+#sp-loading li.past i::after{--fill:1;background:#ffffffb8}
+#sp-loading li.here{flex:2.1;color:#fff}
+#sp-loading button{all:unset;grid-column:2/-1;padding:.45em 1.1em;background:var(--tone);color:#0c0f14;font:italic 800 1.5em/1 "SP Condensed","Barlow Condensed",system-ui;transform:skewX(-12deg);cursor:pointer;animation:sp-ask 1.2s steps(1) infinite}
+#sp-loading button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #sp-loading.ready .sp-l-count{display:none}
 /* The world's own loader stays underneath for errors. */
 .sp-booting :is(#load,#loading,#cover,#setup){visibility:hidden}
 @keyframes sp-drift{from{transform:scale(1.1) translateX(1.2%)}to{transform:scale(1.01)}}
-@keyframes sp-in{from{opacity:0;transform:translateX(-2.2vw)}to{opacity:1;transform:none}}
-@keyframes sp-ask{50%{opacity:.72}}
-@media(max-width:1000px),(max-aspect-ratio:1/1){.sp-l-title{max-width:none;right:var(--in)}.sp-l-car{display:none}}
-@media(max-height:480px){.sp-l-title{bottom:calc(var(--in) + 4.6em)}.sp-l-car{bottom:calc(var(--in) + 4.6em)}.sp-l-title strong{font-size:min(8vw,19vh)}}
+@keyframes sp-up{from{transform:translateX(105vw)}}
+@keyframes sp-down{from{transform:translateX(-105vw)}}
+@keyframes sp-car{from{transform:translateX(40vw)}}
+@keyframes sp-ask{50%{background:#fff}}
+@media(max-width:900px),(max-aspect-ratio:1/1){#sp-loading li:not(.here) span{display:none}.sp-l-car div{display:none}.sp-l-title strong{white-space:normal;font-size:min(17vw,16vh)}}
+@media(max-height:520px){.sp-l-title{bottom:calc(var(--in) + 5.8em)}.sp-l-tip{font-size:1em}.sp-l-car img{width:120px}}
 @media(prefers-reduced-motion:reduce){#sp-loading,#sp-loading *{animation:none!important;transition:none}}

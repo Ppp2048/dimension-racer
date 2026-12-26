@@ -12,7 +12,7 @@ export function optics(renderer,scene,camera,video) {
   const size=new T.Vector2()
   const target=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthTexture:new T.DepthTexture(1,1),samples:matchMedia('(pointer:coarse)').matches?2:4,
     generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter})
-  const sky=air(renderer,scene,camera,target,{contact:1.15,beams:.7,lamps:.42,crisp:.45,haze:.0032,shade:[.16,.15,.26]})
+  const sky=air(renderer,scene,camera,target,{contact:1.15,beams:.7,lamps:.42,crisp:.45,haze:.0032,head:.09,shade:[.16,.15,.26]})
   const uniforms={...sky.uniforms,...match.uniforms,sceneDepth:{value:target.depthTexture},emergence:{value:0},storm:{value:0},blast:{value:0},plate:{value:target.texture},speed:{value:0},gate:{value:0},aspect:{value:1}}
   const quad=new FullScreenQuad(new T.ShaderMaterial({
     uniforms,depthTest:false,depthWrite:false,

@@ -1,3 +1,5 @@
+import {onePedal} from './series/pedals.js'
+import {telemetry} from './series/tour.js'
 import {steady} from './series/steady.js'
 import {retire} from './series/swap.js'
 import {tourPanel} from './series/pause.js'
@@ -142,7 +144,7 @@ const director=cinema(shots.paper),toward=new T.Vector3()
 function render(seconds:number){
   const d=read(),s=d.station,time=drive.tick*dt,a=drive.car
   const view=cams.position(camera,drive,seconds,snap)
-  snap=false;car.update(a,seconds);car.root.visible=view.visible
+  snap=false;telemetry.metric=metric;car.update(a,seconds);car.root.visible=view.visible
   const r=pass.rows[Math.round(s)]
   car.frame(camera,cams.index)
   entryBlend?.match(camera,car.body,drive.tick,cams.index,cams.look.enabled)
@@ -175,7 +177,8 @@ function render(seconds:number){
   el('flash').style.opacity=String(Math.max(flash,smooth(gate-22,gate+1,s)))
   el('hud').style.opacity=String(1-smooth(gate-18,gate+1,s))
   // The car is drawn as it travels: its outline first, then the shading.
-  hand.update(s,time,car.root,view.interior)
+  car.sit(view.interior,camera,{look:-cams.look.angle,dt:seconds})
+ hand.update(s,time,car.root,view.interior)
   shoot(scene,camera,s,car.root,smooth(100,980,s),limited,hand.marks)
   dashboard.update(a,s,metric,engineRPM(),session.run.motor.gear,assist,muted)
   el('cycle').title=views[cams.index]+' · C'
@@ -259,7 +262,7 @@ const own={
  photo:{frame:()=>render(0),view(){command('KeyC')}},
  settings:()=>[['Sound',muted?'Off':'On',()=>command('KeyV')],['Units',metric?'km/h':'mph',()=>{metric=!metric;render(0)}],
   ['Camera',views[cams.index],()=>command('KeyC')],['Steering assist',assist?'On':'Off',()=>command('KeyF')],['Lights','On / Off',()=>command('KeyL')]],
- controls:[['Accelerate','W / ↑'],['Brake and reverse','S / ↓'],['Steer','A D / ← →'],['Handbrake','Space'],['Recover','R'],['Camera','C'],['Look around','Q E B'],['Steering assist','F'],['Lights','L'],['Sound','V'],['Route map','M'],['Pause','Esc']]
+ controls:[['Accelerate','W / ↑'],['Brake','S / ↓'],['Reverse','X'],['Steer','A D / ← →'],['Handbrake','Space'],['Recover','R'],['Camera','C'],['Look around','Q E B'],['Steering assist','F'],['Lights','L'],['Sound','V'],['Route map','M'],['Pause','Esc']]
 }
 function pause(kind='Paused'){
  if(dialog.open)return
@@ -361,7 +364,7 @@ async function leave(){
  const ok=await next!.cross(()=>({
    ...clockMotion(drive.car,pass.rows[Math.round(read().station)]),
    held:[...held],touches:touches(),throttle:touches().includes('ArrowUp'),motor,
-   muted,metric,view:cams.index,gear:session.run.motor.gear,rpm:engineRPM(),lens:car.lens(camera)
+   muted,metric,view:cams.index===4?3:Math.min(2,cams.index),gear:session.run.motor.gear,rpm:engineRPM(),lens:car.lens(camera)
  }))
  if(!ok){
    motor?.postMessage({close:true})
@@ -405,9 +408,10 @@ function frame(now:number){
  if(elapsed>2&&drive.tick>0)return pause()
  if(elapsed>2){last=now;return}
  acc+=elapsed
- const live=controls.read(command)
+ let live=controls.read(command)
  if(inherited.has('ArrowUp'))live.gas=1
  if(inherited.has('ArrowDown'))live.gas=-1
+ live=onePedal(live,drive.car.speed)
  if(inherited.has('Space'))live.slide=true
  if(inherited.has('ArrowLeft'))live.turn=1
  if(inherited.has('ArrowRight'))live.turn=-1
@@ -515,7 +519,7 @@ const data=await link?.enter()
 if(data&&link){
   motor=data.motor
   muted=data.muted;metric=data.metric;preferences()
-  cams.index=data.view===2?2:data.view===1?1:0
+  cams.index=[0,1,2,4][data.view]??0
   // A restart inside an already active frame must not await a second parent message.
   const retry=new URL(location.href)
   retry.searchParams.delete('journey')

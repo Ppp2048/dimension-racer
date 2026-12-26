@@ -17,9 +17,9 @@ const tips=[
  'Heavy cars take longer to stop. Brake before the bend, not in it.',
  'Your stars and driver level follow you through every world.'
 ]
-// The loading film: one car, all six worlds, 2.5 seconds each in tour order.
-const film=()=>new URL('./loading/film.mp4',import.meta.url).href
-const scene=2.5
+// The loading film: six worlds in tour order, 2.4 seconds each, cut on the beat.
+export const film=()=>new URL('./loading/film.mp4',import.meta.url).href
+const scene=2.4
 function play(root,index){
  // The still stays for players who asked for less motion or less data.
  if(matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.connection?.saveData)return
@@ -28,11 +28,11 @@ function play(root,index){
  v.preload='auto';v.disableRemotePlayback=true
  v.tabIndex=-1;v.setAttribute('aria-hidden','true')
  // Begin in the world that is being loaded.
- v.addEventListener('loadedmetadata',()=>{v.currentTime=index*scene+.5;v.play().catch(()=>{})},{once:true})
+ v.addEventListener('loadedmetadata',()=>{v.currentTime=index*scene;v.play().catch(()=>{})},{once:true})
  v.addEventListener('playing',()=>v.classList.add('on'),{once:true})
  v.addEventListener('error',()=>v.remove(),{once:true})
  v.src=film()
- root.querySelector('img').after(v)
+ root.querySelector('.sp-l-still').after(v)
  return v
 }
 const $=q=>document.querySelector(q)
@@ -52,56 +52,70 @@ const probes={
   return {done:cover.hidden,ready:!start.disabled,failed:/unavailable|failed|could not/i.test(start.textContent+($('#note')?.textContent||'')),value:null}
  }
 }
+// One look for every wait: the garage puts it up on the way out and the next world carries on from it.
+export function curtain(id,car){
+ const world=worlds.find(w=>w.id===id),here=worlds.indexOf(world),root=document.createElement('div')
+ root.id='sp-loading'
+ root.dataset.world=id
+ root.setAttribute('role','status')
+ root.innerHTML='<img class="sp-l-still" alt=""><div class="sp-l-shade"></div><div class="sp-l-brand">'+logo()+'</div><div class="sp-l-car"><img alt=""><div><strong></strong><span></span></div></div><div class="sp-l-title"><strong><b></b><b aria-hidden="true"></b></strong><p></p></div><div class="sp-l-foot"><p class="sp-l-tip"></p><button type="button" hidden>Press any key to drive</button><span class="sp-l-count">0%</span><ol></ol></div>'
+ const q=s=>root.querySelector(s)
+ q('.sp-l-still').src=art(id)
+ for(const b of root.querySelectorAll('.sp-l-title b'))b.textContent=world.name
+ q('.sp-l-title p').textContent=world.line
+ // The tour as one road in six parts. This world's part fills while it loads.
+ worlds.forEach((w,i)=>{
+  const li=document.createElement('li')
+  li.innerHTML='<i></i><span></span>'
+  li.querySelector('span').textContent=w.name
+  li.className=i<here?'past':i===here?'here':''
+  if(i===here)li.setAttribute('aria-current','step')
+  q('ol').append(li)
+ })
+ if(Object.hasOwn(fleet,car)){
+  q('.sp-l-car img').src=new URL(`./previews/${car}-hero.jpg`,import.meta.url).href
+  q('.sp-l-car strong').textContent=fleet[car]
+  const s=specs(car)
+  if(s)q('.sp-l-car span').textContent=s.power+' hp, '+(s.awd?'all-wheel drive':'rear-wheel drive')
+ }else q('.sp-l-car').hidden=true
+ document.body.append(root)
+ const video=play(root,here)
+ let tip=Math.floor(Math.random()*tips.length)
+ const turn=()=>{q('.sp-l-tip').textContent=tips[tip++%tips.length]}
+ turn()
+ const rotate=setInterval(turn,5200)
+ return {root,q,
+  fill(x){q('.here i').style.setProperty('--fill',x.toFixed(4));q('.sp-l-count').textContent=Math.round(x*100)+'%'},
+  close(){
+   clearInterval(rotate)
+   root.classList.add('leaving')
+   setTimeout(()=>{
+    // Give the video decoder back to the game.
+    if(video){video.pause();video.removeAttribute('src');video.load()}
+    root.remove()
+   },620)
+  }}
+}
 function open(id){
- const world=worlds.find(w=>w.id===id)
  const params=new URLSearchParams(location.search)
  const probe=probes[id==='alpine'?'alpine':id==='paper'||id==='wilds'?'cover':'stage']
  const covered=probe===probes.cover,go=params.has('go')
  // Without ?go these two worlds keep their own title page.
  if(covered&&!go)return
- const root=document.createElement('div')
- root.id='sp-loading'
- root.dataset.world=id
- root.setAttribute('role','status')
- root.innerHTML='<img alt=""><div class="sp-l-brand">'+logo()+'</div><div class="sp-l-title"><small></small><strong></strong><p></p></div><div class="sp-l-car"><small>Your car</small><strong></strong><ul></ul></div><div class="sp-l-foot"><p class="sp-l-tip"></p><button type="button" hidden>Press any key to drive</button><span class="sp-l-count"></span><div class="sp-l-bar"><i></i></div></div>'
- const q=s=>root.querySelector(s)
- q('img').src=art(id)
- q('.sp-l-title small').textContent='World '+(worlds.indexOf(world)+1)+' of '+worlds.length
- q('.sp-l-title strong').textContent=world.name
- q('.sp-l-title p').textContent=world.line
- const car=params.get('vehicle')
- if(Object.hasOwn(fleet,car)){
-  q('.sp-l-car strong').textContent=fleet[car]
-  const s=specs(car)
-  if(s)for(const text of [s.power+' hp',s.mass.toLocaleString('en')+' kg',s.awd?'All-wheel drive':'Rear-wheel drive']){
-   const li=document.createElement('li');li.textContent=text;q('ul').append(li)
-  }
- }else q('.sp-l-car').hidden=true
- document.body.append(root)
- const video=play(root,worlds.indexOf(world))
+ const screen=curtain(id,params.get('vehicle')),{root,q}=screen
  document.documentElement.classList.add('sp-booting')
- let tip=Math.floor(Math.random()*tips.length)
- const turn=()=>{q('.sp-l-tip').textContent=tips[tip++%tips.length]}
- turn()
- const rotate=setInterval(turn,5200)
  const began=performance.now()
  let shown=0,asking=false,closed=false,previous=began
  function close(){
   if(closed)return
   closed=true
-  clearInterval(rotate)
   document.documentElement.classList.remove('sp-booting')
   for(const type of ['keydown','pointerdown'])removeEventListener(type,press,true)
-  root.classList.add('leaving')
+  screen.close()
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    removeEventListener('keyup',lift,true)
    for(const [code,key] of held)(document.activeElement||document.body).dispatchEvent(new KeyboardEvent('keydown',{code,key,bubbles:true}))
   }))
-  setTimeout(()=>{
-   // Give the video decoder back to the game.
-   if(video){video.pause();video.removeAttribute('src');video.load()}
-   root.remove()
-  },620)
  }
  // A driver may already hold the throttle. Hand held keys to the world.
  const held=new Map()
@@ -126,8 +140,7 @@ function open(id){
   const guess=1-Math.exp(-(now-began)/5200)
   const goal=state.ready?1:clamp(state.value??guess*.94,0,.99)
   shown=Math.max(shown,shown+(goal-shown)*(1-Math.exp(-dt*(state.ready?14:5))))
-  q('.sp-l-bar i').style.transform='scaleX('+shown.toFixed(4)+')'
-  q('.sp-l-count').textContent=Math.round(shown*100)+'%'
+  screen.fill(shown)
   if(state.ready&&!started){
    started=asking=true
    root.classList.add('ready')

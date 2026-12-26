@@ -32,14 +32,14 @@ export function recover(d) {
   penalize(d, 3)
 }
 
-function advance(d, throttle, brake, steering, skid, dt, car) {
+function advance(d, throttle, brake, steering, skid, dt, car, reverse) {
   d.impact *= Math.exp(-6 * dt)
   // Move the stick at the speed of a hand, a little slower for heavy steering.
   d.stick = damp(d.stick || 0, steering, steering ? 7.5 * car.steer : 11, dt)
   const v = d.speed, bend = curvature(d.s)
   // The pull at the end takes the controls away little by little.
   const pull=ramp(d.s,CAPTURE,CAPTURE+75),free=1-pull
-  roadStep(d, { throttle, brake: brake * free, steer: d.stick * free, hand: skid ? free : 0 }, dt, {
+  roadStep(d, { throttle, brake: brake * free, steer: d.stick * free, hand: skid ? free : 0, reverse: reverse && pull < .05 }, dt, {
     surface: 'glitch', bend, curve: curvature, carry: .55, tight: .0036,
     push: boost('glitch', v, throttle, brake, dt, d.rpm, d.gear)
   })
@@ -88,6 +88,7 @@ function advance(d, throttle, brake, steering, skid, dt, car) {
     d.finished = true
   } else {
     d.s += next
+    if (d.s < 0) { d.s = 0; d.speed = Math.max(0, d.speed) }
     d.elapsed += dt
   }
 }
@@ -105,6 +106,6 @@ export function step(d, input, dt) {
   const duration = Math.min(dt, 0.25)
   const count = Math.ceil(duration * 120)
   for (let i = 0; i < count && !d.finished; i++) {
-    advance(d, throttle, brake, steer, input.handbrake, duration / count, car)
+    advance(d, throttle, brake, steer, input.handbrake, duration / count, car, !!input.reverse)
   }
 }

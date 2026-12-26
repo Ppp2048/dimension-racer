@@ -1,6 +1,6 @@
 import {ids} from './dynamics.js'
 
-export const telemetry={rpm:900,gear:1}
+export const telemetry={rpm:900,gear:1,metric:true}
 // A strip gives one fixed burst. Lifting off or braking cuts the thrust
 // but the clock keeps running, as it would on a real shot of nitrous.
 export const SHOT=1.7,THRUST=9
@@ -143,6 +143,8 @@ export function boost(world,speed,gas,brake,dt,rpm,gear){
  const {mode,vehicle}=document.body.dataset
  if(['standby','transfer','loading','pause','menu'].includes(mode))return 0
  telemetry.speed=speed
+ telemetry.gas=Number(gas)||0
+ telemetry.brake=Number(brake)||0
  telemetry.world=world
  telemetry.at=performance.now()
  if(!panel&&speed<2.99)return 0

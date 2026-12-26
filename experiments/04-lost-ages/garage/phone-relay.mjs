@@ -22,7 +22,7 @@ const round=x=>Math.round(x*1000)/1000
 export function fromPhone(m){
   if(m&&typeof m==='object'){
     if(typeof m.k==='string')return KEYS.has(m.k)?{k:m.k}:null
-    if('s' in m)return {s:round(clamp(m.s,-1,1)),g:round(clamp(m.g,0,1)),b:round(clamp(m.b,0,1)),h:m.h?1:0}
+    if('s' in m)return {s:round(clamp(m.s,-1,1)),g:round(clamp(m.g,0,1)),b:round(clamp(m.b,0,1)),h:m.h?1:0,r:m.r?1:0}
   }
   return null
 }

@@ -12,12 +12,13 @@ function open(url,origin){
 }
 async function until(f){for(let i=0;i<100;i++){if(f())return;await wait(20)}assert.fail('Timed out: '+f)}
 test('only driving and menu messages pass',()=>{
-  assert.deepEqual(fromPhone({s:9,g:.5,b:-3,h:true,evil:'x'}),{s:1,g:.5,b:0,h:1})
-  assert.deepEqual(fromPhone({s:NaN,g:'1',b:null}),{s:0,g:0,b:0,h:0})
+  assert.deepEqual(fromPhone({s:9,g:.5,b:-3,h:true,evil:'x'}),{s:1,g:.5,b:0,h:1,r:0})
+  assert.deepEqual(fromPhone({s:NaN,g:'1',b:null}),{s:0,g:0,b:0,h:0,r:0})
   assert.deepEqual(fromPhone({k:'pause'}),{k:'pause'})
   for(const bad of [{k:'__proto__'},{k:'KeyQ'},null,'x',{},[1]])assert.equal(fromPhone(bad),null)
   assert.equal(fromGame({v:20,m:'<b>',w:'<script>',g:2,r:100}).w,'')
   assert.equal(fromGame({buzz:9999}).buzz,400)
+  assert.equal(fromPhone({s:0,g:0,b:0,h:0,r:1}).r,1)
 })
 test('a phone drives the game and hears the speed',async()=>{
   const link=phones({local:0,lan:0,host:'127.0.0.1'}),{local,page}=await link.ready

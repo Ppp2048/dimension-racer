@@ -6,6 +6,9 @@ import {crushRig} from './damage.js'
 import {attach} from './session.js'
 import {coat} from './surroundings.js'
 import {stance} from './physics.js'
+import {cabin} from './cabin/index.js'
+import {worlds} from './worlds.js'
+import {lampRig} from './lamps.js'
 
 // Shared physical material and axle rig. Each world supplies its actual light
 // probes, exposure and placement, including Alpine's dynamic reflection map.
@@ -48,6 +51,15 @@ export function vehicleRig(root,model,world,loadCar){
       o.position.copy(p).sub(pivot).applyQuaternion(tilt).add(pivot)
     }
   }
+  // The driver's seat is built the first time somebody sits in it.
+  let seat,glow
+  const place=worlds.find(w=>w.id===world||world==='sand'&&w.id==='desert')?.name||'',hands=model==='fastback'?3.1:2.3
+  /** Call every frame once the world has placed its own camera. True while the driver sees out of the car. */
+  function sit(on,camera,options){
+    if(!on){seat?.show(false);return false}
+    seat??=cabin(root,model,world)
+    return !!seat?.seat(camera,options)
+  }
   function update(speed,steer,braking,dt,driver){
     travel+=speed*dt
     if(wheel)wheel.quaternion.setFromAxisAngle(axis,-steer*ratio).multiply(initial)
@@ -65,13 +77,16 @@ export function vehicleRig(root,model,world,loadCar){
     for(const m of tail)m.emissiveIntensity=braking?7:model==='porsche'?2.7:1.32
     if(dt>0&&!root.userData.remoteVehicle&&!root.userData.rival){
       settle(dt)
+      glow??=lampRig(root)
+      glow.update(!!braking,telemetry.gear==='R'||telemetry.gear<0||speed<-.3,dt)
       cluster??=instruments(root,model)
       cluster?.(speed,telemetry.rpm,telemetry.gear,dt)
       follow??=follower(root,model,world)
       follow(speed,dt)
       net??=attach(root,model,world,loadCar)
       net(speed,steer,!!braking,dt)
+      seat?.update({speed,rpm:telemetry.rpm,gear:telemetry.gear,turnBy:-steer*hands,gas:telemetry.gas,brake:braking?Math.max(.6,telemetry.brake||0):0,dt,name:place,imperial:telemetry.metric===false})
     }
   }
-  return {damage:crushRig(root,model),update,setTravel(v){travel=v},get travel(){return travel}}
+  return {damage:crushRig(root,model),update,sit,seated:()=>!!seat?.seated,setTravel(v){travel=v},get travel(){return travel}}
 }

@@ -200,12 +200,14 @@ export function enterClock(d,state){
 
 const inTheWay=d=>caravans[0].places.some(p=>Math.abs(d.x-walkerX(d)-p-.35)<4.1)
 function advance(d,input,dt,car){
-  const {throttle,brake,steer=0,handbrake}=input
+  const {throttle,steer=0,handbrake}=input,reverse=!!input.reverse&&!throttle
+  let {brake}=input
   const v=d.speed
   const forward=d.vs*cos(d.h)+d.vx*sin(d.h)
   d.stick=(d.stick||0)+(steer-(d.stick||0))*(1-Math.exp(-dt*(steer?7.5:11)*car.steer))
   // Backing out of trouble is a simple crawl. Everything else is the shared car.
-  const crawl=forward<-.05||brake&&!throttle&&forward<.7
+  const crawl=forward<-.05||reverse&&forward<.7
+  if(reverse&&!crawl)brake=1
   if(crawl){
     d.steer=d.stick
     d.h-=d.steer*clamp(-forward/6,0,1)*.82*dt
@@ -235,8 +237,9 @@ function advance(d,input,dt,car){
   }
   const extra=boost('desert',along,throttle,brake,dt,d.rpm,d.gear)*.72*car.grip-8*slope*clamp(v,0,1)
   if(crawl){
-    along=clamp(along+dt*((brake?-6:throttle?9:0)+extra-along*.054),-9,65)
-    if(!throttle&&!brake)along=Math.sign(along)*Math.max(0,Math.abs(along)-dt*1.3)
+    along=clamp(along+dt*((reverse?-6:throttle?9:0)+extra-along*.054),-9,65)
+    if(brake&&!reverse)along=Math.sign(along)*Math.max(0,Math.abs(along)-dt*11)
+    else if(!throttle&&!reverse)along=Math.sign(along)*Math.max(0,Math.abs(along)-dt*1.3)
     if(d.body)d.body.r=0
     d.gear=along<-.4?'R':1
     d.rpm=900+Math.min(5200,Math.abs(along)*420)

@@ -91,7 +91,7 @@ export function menu({get,mode,launch,savePhoto,change,resume,format}) {
     }else if(key==='settings'){
       row('audio','settings','Sound',()=>refresh('muted',!muted),muted?'Off':'On')
       row('unit','settings','Units',()=>refresh('metric',!metric),metric?'km/h':'mph')
-      row('camera','photo','Camera',()=>refresh('view',(view+1)%3),['Chase','Wide','Bonnet'][view])
+      row('camera','photo','Camera',()=>refresh('view',(view+1)%4),['Chase','Wide','Bonnet','Driver'][view])
       row('effects','settings','Reduced motion',()=>refresh('limited',!limited),limited?'On':'Off')
     }else if(key==='photo'){
       row('angle','photo','View',()=>refresh('photo',(photo+1)%4),['Rear quarter','Front quarter','Low chase','Overhead'][photo])

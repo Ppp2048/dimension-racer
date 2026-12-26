@@ -1,3 +1,5 @@
+import {reversing} from '../series/pedals.js'
+import {telemetry} from '../series/tour.js'
 import {keyFull} from '../series/fullscreen.js'
 import {withPad} from '../series/phone.js'
 import {patience} from '../series/patient.js'
@@ -114,6 +116,7 @@ function launch(event='Tour',s=0,replay=false){
 }
 const rank=()=>1+rivals.filter(r=>r.s>drive.s).length
 function render(dt=0,input={}){
+  telemetry.metric=prefs.metric
   draw(drive,input,dt,time,prefs.view,mode==='cars'?preview:prefs.model,
     {mode,photo,rivals,tour:type==='Tour',limited:prefs.limited})
   dirty=false
@@ -150,7 +153,7 @@ document.addEventListener('keydown',e=>{
     activateAudio()
     return
   }
-  if(key==='KeyC')change('view',(prefs.view+1)%3)
+  if(key==='KeyC')change('view',(prefs.view+1)%4)
   if(key==='KeyR'&&drive.started&&!drive.finale){recover(drive);flash(type==='Trial'?'Recovered +3 s':'Recovered')}
   if(key==='KeyH'&&!matchMedia('(pointer:coarse)').matches)document.body.classList.toggle('clean')
   keys.add(key)
@@ -181,7 +184,7 @@ window.addEventListener('resize',()=>dirty=true)
 function readInput(){
   const down=(a,b)=>keys.has(a)||keys.has(b)||[...fingers.values()].includes(b)
   return withPad({throttle:+down('KeyW','ArrowUp'),brake:+down('KeyS','ArrowDown'),
-    steer:Number(down('KeyD','ArrowRight'))-Number(down('KeyA','ArrowLeft')),handbrake:keys.has('Space')})
+    steer:Number(down('KeyD','ArrowRight'))-Number(down('KeyA','ArrowLeft')),handbrake:keys.has('Space'),reverse:reversing()})
 }
 function tick(now){
   const dt=Math.min(.25,Math.max(0,(now-previous)/1000))

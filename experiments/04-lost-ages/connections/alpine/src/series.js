@@ -77,6 +77,7 @@ export async function equip(game,key){
   car.series?.dispose()
   car.series={key,index:own?0:index+3,dispose(){retire(root);env.dispose()}}
   document.body.dataset.vehicle=key
+  game.cockpit?.dress?.(key).catch(e=>console.warn(e))
   car.traverse(o=>{
     if(!o.isMesh)return
     o.userData.shown??=o.layers.mask

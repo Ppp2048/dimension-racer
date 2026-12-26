@@ -5,7 +5,7 @@ import {seriesTyres} from './series/tyres.mjs'
 import {defineConfig} from 'vite'
 import {ownProcess} from './series/own-process.mjs'
 const edits={
-  'main.js':["    this.applyPrefs()\n    this.state.reset()", "    if(params.has('metric'))this.prefs.imperial=params.get('metric')!=='1'\n    this.applyPrefs()\n    await (await import('./series.js')).equip(game,params.get('vehicle')||'porsche')\n    this.state.reset()"],
+  'main.js':["    const input=this.input.read()\n","    const input=alpinePedals(this.input.read(),s)\n","import {clamp","import {alpinePedals} from '../series/pedals.js'\nimport {clamp","    this.applyPrefs()\n    this.state.reset()", "    if(params.has('metric'))this.prefs.imperial=params.get('metric')!=='1'\n    this.applyPrefs()\n    await (await import('./series.js')).equip(game,params.get('vehicle')||'porsche')\n    this.state.reset()"],
   'renderer.js':["    this.car.updateMatrixWorld()","    this.seriesSpeed=s.vel; this.seriesPose?.(s)\n    this.car.updateMatrixWorld()",
     "    cam.updateProjectionMatrix();cam.updateMatrixWorld()\n    this.u.eyePos.value.copy(cam.position)\n    this.car.visible","    this.director??=cinema(shots.alpine)\n    this.director.apply(cam,{s:d,car:this.car.position,forward:new T.Vector3(Math.sin(a),0,-Math.cos(a)),ready:!orbit&&!glance&&!driving&&this.camIndex<2&&Math.abs(vel)>3})\n    cam.updateProjectionMatrix();cam.updateMatrixWorld()\n    this.u.eyePos.value.copy(cam.position)\n    this.car.visible",
     "import * as T from 'three'\n","import * as T from 'three'\nimport {cinema} from '../series/cinema.js'\nimport {shots} from '../series/shots.js'\n"],
@@ -17,7 +17,7 @@ const edits={
 const mark='<div class="brand" style="width:min(30vw,50vh)">'+stack({ink:'currentColor',road:'#ffbf42'})+'</div>'
 const names={
   'icons.js':[[/export const brand='[^\n]*/,'export const brand='+JSON.stringify(mark)]],
-  'menu.js':[[/Passo Sera/g,'Alpine Pass']],
+  'menu.js':[[/Passo Sera/g,'Alpine Pass'],[/\['Brake \/ Reverse',\['S','↓'\]\]/,"['Brake',['S','↓']],['Reverse',['X']]"],[/\['Paddles down \/ up',\['Z','X'\]\]/,"['Manual gearbox down / up',['Z','X']]"],[/Hold the brake at a stop to reverse\. /,'Hold Reverse to back up. ']],
   'duo.js':[[/online version of Strada/,'online version of Drift Delirium'],[/Strada · Private drive/,'Drift Delirium · Private drive']],
   'main.js':[[/'Strada - '/,"'Drift Delirium - '"]],
   'third-tunnel.js':[[/Continuing on Passo Sera/,'Continuing on Alpine Pass']]

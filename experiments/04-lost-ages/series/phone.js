@@ -1,5 +1,6 @@
 import {telemetry} from './tour.js'
 import {qrPicture} from './qr.js'
+import {gameLink} from './direct.js'
 
 /*
   Your phone as the controller. The page shows a QR code, the phone opens the
@@ -10,10 +11,13 @@ import {qrPicture} from './qr.js'
 const doc=globalThis.document,CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 const outer=!doc||window===window.parent
 const relay=import.meta.env?.VITE_PHONE_RELAY||'ws://127.0.0.1:5273'
+// A relay runs beside a local game. A published one names its own, or 'direct' when its site only introduces the two.
+export const localGame=/^(localhost|127\.0\.0\.1)$/.test(globalThis.location?.hostname||'')
+export const canPhone=localGame||!!import.meta.env?.VITE_PHONE_RELAY
 const keys={pause:'Escape',back:'Escape',ok:'Enter',up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight',camera:'KeyC',reset:'KeyR',sound:'KeyM',look:'KeyB'}
 let link={state:'off',page:'',phone:false},socket,code,retry,tries=0
 let want=null,stamp=-1e9,rest=0,read=0
-const now={steer:0,gas:0,brake:0,hand:0}
+const now={steer:0,gas:0,brake:0,hand:0,back:0}
 const garage=()=>!!doc.getElementById('worlds')&&!!doc.getElementById('strip')
 const sheet=()=>[...doc.querySelectorAll('dialog[open],.sp-sheet')].some(e=>e.getClientRects().length)
 // Driving buttons on the phone, unless something on screen has to be chosen.
@@ -29,14 +33,14 @@ export const phoneLink=()=>link
 /** What the phone is asking for, eased between its messages, or null without a phone. */
 export function phonePad(){
   const t=performance.now()
-  if(!want||t-stamp>500||doc.hidden){now.steer=now.gas=now.brake=now.hand=0;rest=3;return null}
+  if(!want||t-stamp>500||doc.hidden){now.steer=now.gas=now.brake=now.hand=now.back=0;rest=3;return null}
   // Worlds only trust a gamepad that has been seen at rest, so show that after every menu.
   if(menuUp()||between())rest=3
-  if(rest>0){rest--;now.steer=now.gas=now.brake=now.hand=0;return now}
+  if(rest>0){rest--;now.steer=now.gas=now.brake=now.hand=now.back=0;return now}
   const k=1-Math.exp(-Math.min(80,t-read)/28)
   read=t
   now.steer+=(want.s-now.steer)*k
-  now.gas=want.g;now.brake=want.b;now.hand=want.h
+  now.gas=want.g;now.brake=want.b;now.hand=want.h;now.back=want.r?1:0
   return now
 }
 const button=v=>({value:v,pressed:v>.5,touched:v>0})
@@ -48,7 +52,7 @@ function pads(){
   const p=phonePad()
   if(!p)return real
   const buttons=Array.from({length:17},()=>button(0))
-  buttons[0]=button(p.hand);buttons[6]=button(past(p.brake));buttons[7]=button(past(p.gas))
+  buttons[0]=button(p.hand);buttons[4]=button(p.back);buttons[6]=button(past(p.brake));buttons[7]=button(past(p.gas))
   return [{id:'Drift Delirium phone',index:7,connected:true,mapping:'standard',timestamp:stamp,axes:[past(p.steer),0,0,0],buttons,vibrationActuator:null},...real]
 }
 const nativePads=globalThis.navigator?.getGamepads?.bind(navigator)
@@ -110,7 +114,7 @@ function connect(){
   code||=Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>CHARS[b%32]).join('')
   store(code)
   if(link.state==='off')set({state:'opening'})
-  const ws=socket=new WebSocket(relay+'/?game='+code)
+  const ws=socket=relay==='direct'?gameLink(code):new WebSocket(relay+'/?game='+code)
   ws.onopen=()=>{tries=0}
   ws.onmessage=e=>{
     let m;try{m=JSON.parse(e.data)}catch{return}
@@ -122,6 +126,7 @@ function connect(){
     if(socket!==ws)return
     socket=null;want=null
     if(!code)return
+    if(ws.idle)return set({state:'lost',phone:false}) // Nobody scanned the code for ten minutes.
     set({state:++tries>2?'lost':'opening',phone:false})
     retry=setTimeout(connect,Math.min(5000,400*tries))
   }
@@ -189,6 +194,7 @@ if(doc){
 
 // ---- the panel with the QR code
 const style=`#sp-phone{border:0;padding:0;margin:auto;width:min(720px,94vw);max-height:94vh;overflow:auto;border-radius:14px;background:#10161d;color:#f3f6f8;font:500 17px/1.45 system-ui;box-shadow:0 30px 90px #000b}
+#sp-phone [hidden]{display:none!important}
 #sp-phone::backdrop{background:#05080cb8}
 #sp-phone>div{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:30px;padding:30px;align-items:center}
 #sp-phone figure{margin:0;border-radius:10px;overflow:hidden;background:#fff;aspect-ratio:1;display:grid;place-items:center;color:#44505c;text-align:center}
@@ -216,7 +222,7 @@ export function openPhone(){
   const paint=()=>{
     const local=/^https?:\/\/(\d+\.){3}\d+/.test(link.page)
     box.querySelector('.safe').hidden=!local||!link.page.startsWith('https')
-    box.querySelector('li').hidden=!local
+    box.querySelector('li').hidden=!local&&relay!=='direct'
     if(link.page!==shown){shown=link.page;frame.innerHTML=shown?qrPicture(shown):'Preparing the code'}
     say.textContent=link.phone?'Phone connected. It is driving now.':link.state==='lost'?'The phone link is not running on this computer.':link.state==='ready'?link.page?'Waiting for your phone':'This computer is not on a network.':'Preparing the code'
     drop.hidden=!link.phone

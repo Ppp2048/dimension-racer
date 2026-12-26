@@ -1,4 +1,6 @@
 import {vehicleRig} from '../series/renderer.js'
+import {cabinsAt} from '../series/cabin/index.js'
+cabinsAt(id=>new URL(`./cabins/${id}.bin`,import.meta.url).href)
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
@@ -46,5 +48,5 @@ export async function loadCar(model) {
 
   }
   update(0, 0, false, 0);
-  return { damage:rig.damage, root, update, wheels, get travel(){return rig.travel}, setTravel(metres){rig.setTravel(metres)} };
+  return { sit:rig.sit, damage:rig.damage, root, update, wheels, get travel(){return rig.travel}, setTravel(metres){rig.setTravel(metres)} };
 }

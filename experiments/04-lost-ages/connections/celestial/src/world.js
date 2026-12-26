@@ -227,7 +227,7 @@ export async function createWorld(canvas,video,vehicle=null) {
       const shake=options.limited?0:impact*Math.sin(time*86)*.085
       const v=speed/83
       camera.fov=(view===1?62:50)+v*10+(portrait?15:0)
-      if(view===2) {
+      if(view>=2) {
         camera.position.copy(place(s+1.88,offset+1.88*yaw,1.02))
         target.copy(place(s+29,offset+6*yaw,.49))
       } else {
@@ -250,8 +250,9 @@ export async function createWorld(canvas,video,vehicle=null) {
     camera.rotateZ(options.limited||options.mode!=='play'?0:-drive.steer*speed*.00032)
     if(entry&&entry.view===view&&options.mode==='play')entry.match(camera,car.root)
     const road=place(s+6,0,0).sub(place(s-2,0,0))
-    director.apply(camera,{s,car:car.root.position,forward:road,dt,ready:(!options.mode||options.mode==='play')&&view!==2&&!framing})
-    camera.updateProjectionMatrix()
+    director.apply(camera,{s,car:car.root.position,forward:road,dt,ready:(!options.mode||options.mode==='play')&&view<2&&!framing})
+    const inside=car.sit?.(view===3&&(!options.mode||options.mode==='play')&&!framing,camera,{dt})
+    if(!inside)camera.updateProjectionMatrix()
     car.illuminate?.(camera,sun,fill,scene.fog,time,s,tempest,flash)
     const driving=!options.mode||options.mode==='play'
     distance(scene,camera.position)

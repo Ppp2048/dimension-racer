@@ -6,7 +6,7 @@ try{
  const clients=await Promise.all(['carbon','fastback'].map(async id=>{
   const p=await b.newPage({viewport:{width:960,height:540}})
   p.on('pageerror',e=>console.error(e.message))
-  await p.goto('http://127.0.0.1:5271/')
+  await p.goto('http://127.0.0.1:5271/?garage')
   await p.selectOption('select',id)
   await p.waitForSelector('body[data-vehicle="'+id+'"] #join:enabled')
   await p.fill('input',room)

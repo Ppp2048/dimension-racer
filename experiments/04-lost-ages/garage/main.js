@@ -1,4 +1,5 @@
 import {instruments} from '../series/instruments.js'
+import {cabin,cabinsAt} from '../series/cabin/index.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -9,15 +10,19 @@ import extras from '../art/fleet/extra.json'
 import {fleet} from './fleet.js'
 import {specs} from '../series/specs.js'
 import {address,art,worlds} from '../series/worlds.js'
-import {openPhone,phoneCode,phoneLink} from '../series/phone.js'
+import {canPhone,localGame,openPhone,phoneCode,phoneLink} from '../series/phone.js'
+import {curtain} from '../series/loading.js'
+import {closeTitle,openTitle,titleOpen} from './title.js'
 import {BOARDS,boardCount,floorOf,journal,levelOf,stars,STARS} from '../series/journal.js'
 
 const $=q=>document.querySelector(q)
 const dimensions=Object.fromEntries([...collection,...extras].map(s=>[s.id,s]))
-let audio,take,timer,cluster
+let audio,take,timer,cluster,seat
+cabinsAt('/cabins/')
+const glance={look:0,nod:0},idle={rpm:900,gear:0,name:'Garage'}
 function silence(){
   clearInterval(timer)
-  cluster?.(0,0,0);dirty=true
+  cluster?.(0,0,0);idle.rpm=900;idle.gas=0;dirty=true
   take?.stop()
   take=null
   $('#hear').setAttribute('aria-pressed','false')
@@ -38,7 +43,7 @@ $('#hear').onclick=async()=>{
     const elapsed=audio.currentTime-start
     if(elapsed>=5.5)return silence()
     const rise=Math.max(0,Math.min(1,(elapsed-.6)/2.5,(5-elapsed)/1.9))
-    cluster?.(0,1000+rise*4600,0,.032);dirty=true
+    cluster?.(0,1000+rise*4600,0,.032);idle.rpm=1000+rise*4600;idle.gas=rise;dirty=true
     playing.update(1000+rise*4600,elapsed<3.1?rise:0)
   },32)
 }
@@ -97,7 +102,7 @@ function sheet(id){
   const s=specs(id),list=$('#spec dl')
   list.replaceChildren()
   $('#spec .rating b').textContent=s?s.rating:'—'
-  $('#facts').textContent=s?s.power+' hp  ·  '+s.mass.toLocaleString('en')+' kg  ·  '+(s.awd?'All-wheel drive':'Rear-wheel drive'):'Drives in Lost Ages only'
+  $('#facts').textContent=s?s.power+' hp  ·  '+s.mass.toLocaleString('en')+' kg  ·  '+(s.awd?'All-wheel drive':'Rear-wheel drive'):''
   if(s)for(const [name,v] of Object.entries(s.bars)){
     const dt=document.createElement('dt'),dd=document.createElement('dd'),bar=document.createElement('i')
     dt.textContent=name
@@ -132,16 +137,11 @@ function frame(view){
   orbit.minDistance=.28
   orbit.maxPolarAngle=Math.PI*.495
   for(const child of car.children)child.visible=view!=='cabin'||child.name==='Cockpit'
+  orbit.enabled=view!=='driver'
+  if(view!=='driver')seat?.show(false)
   if(view==='driver'){
-    const pod=car.getObjectByName('Cockpit')
-    const {seat,dash}=dimensions[current]
-    const classic=current==='fastback'
-    camera.position.copy(pod.localToWorld(new T.Vector3(-.326,classic?.992:current==='zonda'?.892:current==='amg'?.925:.947,seat+.076)))
-    orbit.target.copy(pod.localToWorld(new T.Vector3(-.221,classic?.66:.605,dash)))
-    orbit.minAzimuthAngle=-.4;orbit.maxAzimuthAngle=.36
-    orbit.minPolarAngle=.88;orbit.maxPolarAngle=1.5
-    const dist=camera.position.distanceTo(orbit.target)
-    orbit.minDistance=dist*.79;orbit.maxDistance=dist*1.08
+    glance.look=glance.nod=0
+    seat.load().then(()=>{if(mode==='driver'){seat.show(true);dirty=true}})
   }else if(view==='cabin'){
     camera.position.set(.86,height*1.4,1.46)
     orbit.target.set(0,height*.43,-.12)
@@ -161,7 +161,7 @@ function frame(view){
     camera.position.y+=height*.43
     orbit.target.set(0,height*.25,0)
   }
-  orbit.update()
+  if(view!=='driver')orbit.update()
   place()
   dirty=true
 }
@@ -220,12 +220,12 @@ async function choose(id){
   $('#driver').disabled=true
   const ticket=++version
   select.value=id
-  $('h1').textContent=fleet[id]
+  $('#spec h1').textContent=fleet[id]
   sheet(id)
   $('#index').textContent=[keys.indexOf(id)+1,keys.length].map(x=>String(x).padStart(2,'0')).join('  /  ')
   output.value=''
   $('#loading').hidden=false
-  $('#label').textContent='PREPARING '+fleet[id].toUpperCase()
+  $('#label').textContent='Bringing in the '+fleet[id]
   const bar=$('progress')
   bar.hidden=false;bar.value=0
   $('#solo').disabled=$('#join').disabled=true
@@ -233,17 +233,18 @@ async function choose(id){
     const {scene:next}=await loader.loadAsync('/'+id+'.glb',e=>{
       if(ticket===version&&e.total){
         bar.value=.9*e.loaded/e.total
-        progress(bar.value,e.loaded===e.total?'PREPARING SHOWROOM':'LOADING VEHICLE')
+        progress(bar.value,e.loaded===e.total?'Lighting the garage':'Opening the garage')
       }
     })
     if(ticket!==version){dispose(next);return}
-    if(car)dispose(car)
+    if(car){seat?.dispose();dispose(car)}
     car=next
+    seat=cabin(car,id,'garage')
     cluster=instruments(car,id)
     cluster?.(0,0,0)
     scene.add(car)
     current=id
-    $('#driver').disabled=!dimensions[id]
+    $('#driver').disabled=!seat
     if(donors[id]){
       $('#listen').hidden=false
       $('#credit').textContent=(id==='aventador'||id==='daytona'?'Recording · ':'Proxy · ')+donors[id][0]
@@ -262,7 +263,7 @@ async function choose(id){
     document.body.dataset.vehicle=id
     $('#solo').disabled=$('#join').disabled=false
     $('#loading').hidden=true
-    progress(1,'GARAGE READY')
+    progress(1,'Ready')
     reveal()
     try{localStorage.setItem('sp-selection',id)}catch{}
   }catch(error){
@@ -280,23 +281,27 @@ select.onchange=()=>choose(select.value)
 for(const id of ['orbit','wheel','cabin','driver'])$('#'+id).onclick=()=>frame(id)
 $('#light').onclick=()=>{lights=!lights;illuminate()}
 addEventListener('keydown',e=>{
-  if(e.target.matches('select,input')||map.open||document.getElementById('sp-phone'))return
+  if(titleOpen()||e.target.matches('select,input')||map.open||document.getElementById('sp-phone'))return
   if(e.key==='Enter'&&!e.target.matches('button,a'))return travel()
   if(e.key==='ArrowRight')step(1)
   if(e.key==='ArrowLeft')step(-1)
 })
+let leaving=false
 function drive(code,world){
-  if(!car||current!==select.value)return
+  // From the opening screen a drive can start before the garage has finished loading.
+  if(leaving||!titleOpen()&&(!car||current!==select.value))return
+  leaving=true
   world??='alpine'
   clearTimeout(dismiss)
   silence()
-  boot.querySelector('img').src=art(world)
-  boot.querySelector('.route b').textContent=worlds.find(w=>w.id===world).name
-  progress(1,'Leaving the garage')
-  boot.classList.remove('done')
-  const url=address(world,current,code,import.meta.env,metric,phoneCode())
+  if(map.open)map.close()
+  curtain(world,select.value)
+  closeTitle()
+  const url=address(world,select.value,code,import.meta.env,metric,phoneCode())
   requestAnimationFrame(()=>requestAnimationFrame(()=>location.assign(url)))
 }
+// A published game has no other kind of room, so its codes are always online ones.
+const roomCode=()=>{const c=room.value.trim().toUpperCase();return !c||localGame||c.startsWith('NET-')?c:('NET-'+c).slice(0,16)}
 const map=$('#worlds'),deck=$('#cards')
 const cards=worlds.map((world,i)=>{
   const b=document.createElement('button')
@@ -306,14 +311,14 @@ const cards=worlds.map((world,i)=>{
   b.querySelector('small').textContent=i+1
   b.querySelector('strong').textContent=world.name
   b.querySelector('span').textContent=world.line
-  b.onclick=()=>drive(room.value.trim().toUpperCase(),world.id)
+  b.onclick=()=>drive(roomCode(),world.id)
   deck.append(b)
   return b
 })
 function travel(){
-  if(!car||current!==select.value||map.open)return
+  if(map.open||!titleOpen()&&(!car||current!==select.value))return
   const book=journal()
-  map.querySelector('.top p').textContent='Driving the '+fleet[current]+(room.value.trim()?' in room '+room.value.trim().toUpperCase():'')
+  map.querySelector('.top p').textContent='Driving the '+fleet[select.value]+(room.value.trim()?' in room '+roomCode():'')
   cards.forEach((b,i)=>{
     const id=worlds[i].id,n=stars(id,book)
     b.querySelector('em').textContent=('★ '+n+' / '+STARS+' stars').replaceAll(' ','\u00a0')+'  '+('◆ '+boardCount(id,book)+' / '+BOARDS+' boards').replaceAll(' ','\u00a0')
@@ -322,12 +327,13 @@ function travel(){
   ;cards[0].focus()
 }
 $('#solo').onclick=travel
+$('#phone').hidden=!canPhone
 $('#phone').onclick=openPhone
 addEventListener('sp-phone',()=>{
   $('#phone').setAttribute('aria-pressed',String(phoneLink().phone))
   $('#phone span').textContent=phoneLink().phone?'Phone connected':'Phone'
 })
-$('#tour').onclick=()=>drive(room.value.trim().toUpperCase(),'alpine')
+$('#tour').onclick=()=>drive(roomCode(),'alpine')
 $('#closeWorlds').onclick=()=>map.close()
 map.addEventListener('keydown',e=>{
   const live=cards.filter(b=>!b.disabled),i=live.indexOf(document.activeElement)
@@ -339,11 +345,11 @@ map.addEventListener('keydown',e=>{
 // Only NET- rooms leave this computer, so say which kind is being typed.
 room.oninput=()=>{
   const code=room.value.trim()
-  output.value=!code?'':/^NET-/i.test(code)?'Online room: friends join with the same code.':'This computer only. Start the code with NET- to play online.'
+  output.value=!code?'':!localGame||/^NET-/i.test(code)?'Online room: friends join with the same code.':'This computer only. Start the code with NET- to play online.'
 }
 $('form').onsubmit=e=>{
   e.preventDefault()
-  const code=room.value.trim().toUpperCase()
+  const code=roomCode()
   if(!code){room.focus();output.value='Enter a shared room code.';return}
   drive(code)
 }
@@ -359,17 +365,30 @@ function resize(){
 addEventListener('resize',resize)
 resize()
 orbit.addEventListener('change',()=>dirty=true)
+// In the seat a drag turns the head, not the car.
+$('canvas').addEventListener('pointermove',e=>{
+  if(mode!=='driver'||!e.buttons)return
+  glance.look=Math.max(-1.5,Math.min(1.5,glance.look+e.movementX*.0028))
+  glance.nod=Math.max(-.75,Math.min(.5,glance.nod+e.movementY*.0022))
+})
 let before=0
 renderer.setAnimationLoop(now=>{
   const dt=Math.min(.05,(now-before)/1000);before=now
   glide(dt)
-  orbit.update(dt)
+  if(mode==='driver'){
+    if(!seat?.ready)return
+    seat.update({...idle,dt,rpm:idle.rpm+Math.sin(now*.004)*9});seat.seat(camera,{...glance,dt})
+    dirty=true
+  }else orbit.update(dt)
   if(!dirty)return
   dirty=false
   renderer.render(scene,camera)
 })
 let preferred=params.get('vehicle')
 try{preferred||=localStorage.getItem('sp-selection')}catch{}
-choose(Object.hasOwn(fleet,preferred)?preferred:'carbon').then(()=>{if(params.has('worlds')&&current)travel()})
+const first=Object.hasOwn(fleet,preferred)?preferred:'carbon'
+choose(first).then(()=>{if(params.has('worlds')&&current)travel()})
+// Players coming back from a world go straight to the garage.
+if(!['vehicle','worlds','garage'].some(p=>params.has(p)))openTitle({car:fleet[first],tour:()=>drive(roomCode(),'alpine'),world:travel})
 
-addEventListener('pageshow',event=>{if(event.persisted){$('#boot').classList.add('done');progressCard()}})
+addEventListener('pageshow',event=>{if(event.persisted){leaving=false;document.getElementById('sp-loading')?.remove();$('#boot').classList.add('done');progressCard()}})

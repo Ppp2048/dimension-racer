@@ -604,7 +604,7 @@ export async function kingdom(canvas,model,limited){
       else{
         const weight=1-T.MathUtils.smoothstep(time,.16,duration)
         eye.fromArray(lens.eye)
-        if(d.bonnet)eye.z=Math.min(-.68,eye.z)
+        if(d.bonnet===true)eye.z=Math.min(-.68,eye.z)
         eye.applyQuaternion(car.root.quaternion).add(car.root.position)
         rotation.fromArray(lens.rotation).premultiply(car.root.quaternion)
         camera.position.lerp(eye,weight)
@@ -613,7 +613,7 @@ export async function kingdom(canvas,model,limited){
       }
     }
     director.apply(camera,{s,car:car.root.position,forward:nose.set(fx,0,-fs),dt,ready:!d.bonnet&&!d.finished&&d.started!==false})
-    camera.updateProjectionMatrix()
+    if(!car.sit?.(d.bonnet===2&&!d.finished,camera,{dt}))camera.updateProjectionMatrix()
     animate(d,dt,limited)
     film(d)
     if(d.finished){

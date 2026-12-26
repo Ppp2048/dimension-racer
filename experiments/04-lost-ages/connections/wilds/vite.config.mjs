@@ -13,7 +13,7 @@ const straightIn={name:'wilds-straight-in',transformIndexHtml:()=>[{tag:'script'
     location.replace(location.pathname+'?wilds&go'+(rest?'&'+rest:''))
   })()`}]}
 export default defineConfig({plugins:[ownProcess(),straightIn,{name:'wilds-pause',enforce:'pre',transform(code,id){
-  if(id.endsWith('/work/scene.ts'))return code.replace('frameCar(camera,car.root,seconds,cameras.index,cameras.look.enabled)','frameCar(camera,car.root,seconds,cameras.index,cameras.look.enabled,d)').replace('inspect,load,home,drive,','inspect,renderer,load,home,drive,').replace('detailed.root.traverse(o=>{',`
+  if(id.endsWith('/work/scene.ts'))return code.replace('frameCar(camera,car.root,seconds,cameras.index,cameras.look.enabled)','frameCar(camera,car.root,seconds,cameras.index,cameras.look.enabled,d,cameras.look)').replace('inspect,load,home,drive,','inspect,renderer,load,home,drive,').replace('detailed.root.traverse(o=>{',`
       if(wild)window.addEventListener('sp-forest-body',()=>{
         glass.length=0
         detailed.root.traverse(o=>{
@@ -52,6 +52,9 @@ export default defineConfig({plugins:[ownProcess(),straightIn,{name:'wilds-pause
     ['await session.init()\n','await session.init()\n    if(patient)await rest(scene.renderer)\n'],
     ['vehicle=await scene.prepare()','if(patient)await rest(scene.renderer)\nvehicle=await scene.prepare()'])
   code="import {patient,rehearse,rest} from '../patient.ts';import {reliefCalmly} from '../relief.js';import {survey} from '../instruments.js'\n"+code
+  swap(['const live=controls.read(command)','const live=onePedal(controls.read(command),session.d.car.speed)'])
+  code="import {onePedal} from '../series/pedals.js'\n"+code
+  swap(['cams.index=data.view===1?1:0','cams.index=[0,1,2,4][data.view]??0'])
   swap(["select('units').onchange=refresh","select('units').onchange=refresh\nif(query.has('metric'))select('units').value=query.get('metric')==='1'?'km/h':'mph'"])
   const anchor='button(\'resume\').hidden=state!==\'paused\''
   if(!code.includes(anchor))throw Error('Review pause hook')
@@ -68,7 +71,7 @@ export default defineConfig({plugins:[ownProcess(),straightIn,{name:'wilds-pause
       photo:{frame:()=>scene.drive(session.d,0,session.section==='wet',1,true,true),view:()=>command('KeyC')},
       settings:()=>[['Sound',muted?'Off':'On',()=>command('KeyV')],['Units',imperial()?'mph':'km/h',()=>{select('units').value=imperial()?'km/h':'mph'}],
         ['Camera',views[cams.index],()=>command('KeyC')],['Steering assist',assist?'On':'Off',()=>command('KeyF')],['Lights','On / Off',()=>scene.lights()]],
-      controls:[['Accelerate','W / ↑'],['Brake and reverse','S / ↓'],['Steer','A D / ← →'],['Handbrake','Space'],['Recover','R'],['Camera','C'],['Look around','Q E B'],['Steering assist','F'],['Lights','L'],['Sound','V'],['Route map','M'],['Pause','Esc']],
+      controls:[['Accelerate','W / ↑'],['Brake','S / ↓'],['Reverse','X'],['Steer','A D / ← →'],['Handbrake','Space'],['Recover','R'],['Camera','C'],['Look around','Q E B'],['Steering assist','F'],['Lights','L'],['Sound','V'],['Route map','M'],['Pause','Esc']],
       credits:'/THIRD_PARTY_NOTICES.txt'
     }
     tourPanel(panel,6,wild&&state==='paused',change,own)

@@ -13,7 +13,7 @@ export function exposure(renderer,scene,camera,dust,mobile,limited){
     samples:mobile?2:4,depthTexture:new T.DepthTexture(1,1),generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter
   })
   const resolution=new T.Vector2()
-  const sky=air(renderer,scene,camera,plate,{contact:1,beams:.4,lamps:.4,crisp:.5,haze:.0016,shade:[.2,.11,.07],bounce:1.5})
+  const sky=air(renderer,scene,camera,plate,{contact:1,beams:.4,lamps:.4,crisp:.5,haze:.0016,shade:[.2,.11,.07],bounce:1.5,head:.3})
   const uniforms={...sky.uniforms,
     frame:{value:plate.texture},dust:{value:dust},aspect:{value:1},
     clock:{value:0},wind:{value:0},exitTime:{value:1},velocity:{value:0}

@@ -11,7 +11,7 @@ export function optics(renderer,scene,camera) {
     depthTexture:new T.DepthTexture(1,1),generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter})
   const well=scene.getObjectByName('Singularity')
   const center=new T.Vector3(),lens=new T.Vector4()
-  const sky=air(renderer,scene,camera,target,{contact:1.2,beams:.75,lamps:.42,crisp:.45,haze:.0036,shade:[.13,.11,.17]})
+  const sky=air(renderer,scene,camera,target,{contact:1.2,beams:.75,lamps:.42,crisp:.45,haze:.0036,head:.32,shade:[.13,.11,.17]})
   const uniforms={...sky.uniforms,afterglow:{value:0},depthMap:{value:target.depthTexture},lens:{value:lens},strength:{value:0},plate:{value:target.texture},speed:{value:0},gate:{value:0},aspect:{value:1}}
   const quad=new FullScreenQuad(new T.ShaderMaterial({
     uniforms,depthTest:false,depthWrite:false,

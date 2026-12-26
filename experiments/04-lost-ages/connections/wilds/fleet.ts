@@ -1,3 +1,4 @@
+import {telemetry as dash} from './series/tour.js'
 import {retire} from './series/swap.js'
 import * as T from 'three'
 import {loadCar} from './desert-car.js'
@@ -29,7 +30,7 @@ function direct(camera:T.PerspectiveCamera,car:T.Group,dt:number,busy:boolean,d:
     camera.updateProjectionMatrix();camera.updateMatrixWorld()
   }
 }
-export function frameCar(camera:T.PerspectiveCamera,car:T.Group,seconds:number,index:number,looking:boolean,d?:any){
+export function frameCar(camera:T.PerspectiveCamera,car:T.Group,seconds:number,index:number,looking:boolean,d?:any,look?:{angle:number,rear:boolean}){
   const lift=model==='rift'?2.12:model==='kestrel'?.58:0
   if(lift){
     // Move along the active view's axis so a rear glance still frames the shell.
@@ -41,8 +42,9 @@ export function frameCar(camera:T.PerspectiveCamera,car:T.Group,seconds:number,i
     camera.updateMatrixWorld()
   }
   if(d&&index<=1)direct(camera,car,seconds,looking||!!match,d)
+  if(sitting(index===4&&!look?.rear,camera,{look:-(look?.angle||0),dt:seconds})){match=undefined;return}
   if(!match)return
-  if(index!==match.view||looking||match.age>2.5){match=undefined;return}
+  if(index!==match.view||index===4||looking||match.age>2.5){match=undefined;return}
   const {lens,age}=match
   const weight=1-T.MathUtils.smoothstep(age,.22,2.5)
   const shell=car.children[0]
@@ -58,6 +60,7 @@ export function frameCar(camera:T.PerspectiveCamera,car:T.Group,seconds:number,i
   match.age+=seconds
 }
 
+let sitting:(on:boolean,camera:T.PerspectiveCamera,options:object)=>boolean=()=>false
 let replace:(id:keyof typeof names)=>Promise<void>
 export async function switchForest(id:keyof typeof names){
   await replace(id)
@@ -67,8 +70,10 @@ export async function switchForest(id:keyof typeof names){
 export async function forestCar(){
   const root=new T.Group()
   let active=await createBody(model,root)
+  sitting=(on,camera,options)=>active.sit(on,camera,options)
   replace=async id=>{
     const previous=active
+    previous.sit(false,null,{})
     const loaded=await createBody(id,root)
     if(!previous.telemetry().lit)loaded.toggle()
     retire(previous.body)
@@ -81,7 +86,7 @@ export async function forestCar(){
     telemetry:()=>active.telemetry(),update:(a:Vehicle,seconds:number)=>active.update(a,seconds)}
 }
 async function createBody(model:keyof typeof names,root:T.Group){
-  const {root:body,wheels,damage,update:spin,setTravel}=await loadCar(model)
+  const {root:body,wheels,damage,update:spin,setTravel,sit}=await loadCar(model)
   root.name=names[model]
   root.add(body)
   body.rotation.y=Math.PI
@@ -103,12 +108,13 @@ async function createBody(model:keyof typeof names,root:T.Group){
     const event=(a as Vehicle & {seriesContact?:{deltaV:number,point:number[]}|null}).seriesContact
     if(event)damage.contact(event)
     wheels.forEach((w:T.Object3D,i:number)=>{w.position.y=rest[i]+.738-a.wheels[3-i]})
+    dash.metric=(document.getElementById('units') as HTMLSelectElement|null)?.value!=='mph'
     spin(a.speed,-a.steer/.33,brake,seconds)
   }
   const telemetry=()=>({lit,brake,triangles,head:lamps.length,tail:1,
     axle:wheels.map((w:T.Object3D)=>w.position.y),steer:wheels.map((w:T.Object3D)=>w.rotation.y),
     spin:wheels.map((w:T.Object3D)=>w.rotation.x)})
-  return {body,update,telemetry,parked,toggle(){
+  return {body,sit,update,telemetry,parked,toggle(){
     lit=!lit
     for(const m of lamps)m.emissiveIntensity=lit?2:0
   }}

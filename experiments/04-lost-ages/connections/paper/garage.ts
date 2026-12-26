@@ -16,7 +16,7 @@ export function activate(key:keyof typeof names){
 }
 export async function paperCar(modelKey=model){
   const rig=await loadCar(modelKey)
-  const {root:body,wheels,damage,update:spin,setTravel}=rig
+  const {root:body,wheels,damage,update:spin,setTravel,sit}=rig
   const root=new T.Group()
   root.name=names[modelKey]
   root.add(body)
@@ -60,7 +60,7 @@ export async function paperCar(modelKey=model){
     }else camera.position.y+=lift
     camera.updateMatrixWorld()
   }
-  return {root,body,update,frame,lens,setTravel,telemetry,parked,toggle(){
+  return {root,body,sit,update,frame,lens,setTravel,telemetry,parked,toggle(){
     lit=!lit
     for(const m of lamps)m.emissiveIntensity=lit?2:0
   }}

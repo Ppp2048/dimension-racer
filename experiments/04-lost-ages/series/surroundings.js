@@ -41,3 +41,5 @@ export function brightness(value){
   level=MathUtils.clamp(value,0,4)
   if(view)coats.forEach((own,m)=>{m.envMapIntensity=own*level})
 }
+/** The photograph and its present brightness, for surfaces with their own shading. */
+export const worldView=()=>({map:view,level})

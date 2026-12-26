@@ -1,9 +1,11 @@
 import {ids,profile} from './dynamics.js'
+// The 911 drives on each world's own physics. These figures only describe it.
+const porsche={mass:1640,power:478,grip:1.17,steer:1.02,brake:12.6,drag:.69,height:.46,hz:1.9,awd:.32}
 // Bars come from the numbers the physics uses, so they match how a car drives.
 const span=(v,lo,hi)=>Math.max(.08,Math.min(1,(v-lo)/(hi-lo)))
 export function specs(id){
- if(!ids.includes(id))return null
- const p=profile(id)
+ if(id!=='porsche'&&!ids.includes(id))return null
+ const p=id==='porsche'?porsche:profile(id)
  const bars={
   Speed:span(Math.cbrt(p.power/p.drag),5.8,11),
   Acceleration:span(Math.sqrt(p.power/p.mass)*(1+.25*p.awd)*Math.sqrt(p.grip),.3,.98),

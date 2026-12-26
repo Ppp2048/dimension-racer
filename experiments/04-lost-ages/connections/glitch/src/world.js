@@ -116,7 +116,7 @@ export async function createWorld(canvas){
       rivalsFleet[i].root.visible=true
       pose(rivalsFleet[i],rival,dt,false,limited)
     })
-    const wide=view===1,driver=view===2
+    const wide=view===1,driver=view>=2
     const target=place(s+9,offset*.91,1.18)
     const bend=Math.abs(Math.sin(frame(s+7).h-frame(s-7).h))
     if(bend>.25)target.lerp(place(s+2,offset,1.9),ramp(bend,.25,.94)*.82)
@@ -176,7 +176,8 @@ export async function createWorld(canvas){
         rotation:q.multiply(camera.quaternion).toArray(),fov:camera.fov}
     }
     if(d.finished&&d.lens)d.lens.exitFov=camera.fov
-    camera.updateProjectionMatrix()
+    const inside=car.sit?.(view===3&&mode==='play'&&s<CAPTURE&&!(d.thunder&&time<1.3&&!limited),camera,{dt})
+    if(!inside)camera.updateProjectionMatrix()
     const {fold,slip}=distortion(time,limited||mode!=='play',ramp(s,CAPTURE-15,ROAD))
     canvas.style.opacity=String(1-ramp(fly,.83,1))
     reflect(camera,s,power,limited,collapse,fold,offset,speed,slip,time)

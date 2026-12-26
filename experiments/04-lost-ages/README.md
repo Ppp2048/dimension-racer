@@ -15,7 +15,7 @@ npm run build
 npm run preview -- --port 5196
 ```
 
-Press W to accelerate, A and D to steer, Space to slide and S to brake or reverse. R returns you to the last landmark. C toggles the wide camera, M toggles audio, H hides the HUD and Esc pauses. The pause menu includes shortcuts for a sandstorm, the camel crossing and the final gate. Landscape touch controls include a drift button.
+Press W to accelerate, A and D to steer, Space to slide, S to brake and X to reverse. The brake holds the car once it has stopped. R returns you to the last landmark. C changes the camera, from behind the car to the driver's seat, M toggles audio, H hides the HUD and Esc pauses. The pause menu includes shortcuts for a sandstorm, the camel crossing and the final gate. Landscape touch controls include a drift button.
 
 ## Crossing guide
 
