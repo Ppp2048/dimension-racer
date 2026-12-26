@@ -1,3 +1,4 @@
+import {reflecting} from './reflection.js'
 import {vehicleRig} from '../series/renderer.js'
 import {asset} from './assets.js'
 import * as THREE from 'three';
@@ -72,14 +73,17 @@ export async function loadCar(model) {
 // Updating by distance avoids doing six extra passes when the car is parked.
 export function bodyReflections(renderer,scene,fleet){
   const mobile=matchMedia('(pointer:coarse)').matches
-  const target=new THREE.WebGLCubeRenderTarget(mobile?64:128,{
+  // Two views take turns. One is on the paint while the other is drawn, a
+  // side per frame, so that no single frame carries all six.
+  const make=()=>new THREE.WebGLCubeRenderTarget(mobile?64:128,{
     generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter
   })
+  let target=make(),next=make()
   const camera=new THREE.CubeCamera(.35,96,target)
   const local={value:target.texture}
-  const decorated=new Set()
+  const decorated=new Set(),probes=new Set()
   function decorate(car){
-    if(car.probe)car.probe.value=target.texture
+    if(car.probe){car.probe.value=target.texture;probes.add(car.probe)}
     car.root.traverse(mesh=>{
       if(!mesh.isMesh)return
       const mat=mesh.material
@@ -100,20 +104,57 @@ export function bodyReflections(renderer,scene,fleet){
     })
   }
   fleet.forEach(decorate)
-  let previous=-999,side=0,active
+  let previous=-999,side=0,active,face=6
+  function shoot(renderer,car,job){
+    // Dim the brake glow, but leave the light itself in the scene. A change in
+    // the number of lights makes every material in the world start over.
+    const parts=car.root.children.filter(o=>o.visible&&!o.isLight),lights=car.root.children.filter(o=>o.isLight)
+    const power=lights.map(o=>o.intensity)
+    for(const o of parts)o.visible=false
+    for(const o of lights)o.intensity=0
+    const auto=renderer.shadowMap.autoUpdate
+    renderer.shadowMap.autoUpdate=false
+    try{reflecting(scene,false,job)}
+    finally{
+      for(const o of parts)o.visible=true
+      lights.forEach((o,i)=>o.intensity=power[i])
+      renderer.shadowMap.autoUpdate=auto
+    }
+  }
+  function turn(){
+    ;[target,next]=[next,target]
+    local.value=target.texture
+    for(const probe of probes)probe.value=target.texture
+  }
   function polish(car,s,x){
     const threshold=mobile?32:9
+    if(face<6&&active===car&&Math.abs(previous-s)<60){
+      const was=renderer.getRenderTarget()
+      shoot(renderer,car,()=>{
+        next.texture.generateMipmaps=face===5
+        renderer.setRenderTarget(next,face)
+        renderer.render(scene,camera.children[face])
+      })
+      renderer.setRenderTarget(was)
+      if(++face===6)turn()
+      return
+    }
     if(Math.abs(previous-s)<threshold&&Math.abs(side-x)<1.8&&active===car)return
+    // A new car, a restart or a first view needs all of it at once.
+    const fresh=active!==car||Math.abs(previous-s)>60
     previous=s;side=x;active=car
     camera.position.copy(car.root.position)
     camera.position.y+=car.probe?1.224:1.08
-    car.root.visible=false
-    const auto=renderer.shadowMap.autoUpdate
-    renderer.shadowMap.autoUpdate=false
-    try{camera.update(renderer,scene)}
-    finally{car.root.visible=true;renderer.shadowMap.autoUpdate=auto}
+    camera.updateMatrixWorld()
+    face=fresh?6:0
+    if(!fresh)return polish(car,s,x)
+    camera.renderTarget=next
+    shoot(renderer,car,()=>camera.update(renderer,scene))
+    turn()
   }
   polish.decorate=decorate
+  // Forget the last view, so the next drawing refreshes it.
+  polish.again=()=>{previous=-999}
   return polish
 }
 

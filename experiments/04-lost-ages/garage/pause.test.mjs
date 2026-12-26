@@ -10,7 +10,7 @@ for(const port of (process.env.PORTS||'5198 5197 5195 5260 5196 5250').split(' '
  try{
   await p.goto('http://127.0.0.1:'+port+'/?diagnostics&'+(port==='5260'?'':'test&')+'wilds&vehicle=carbon')
   if(port==='5198'){
-    await p.waitForSelector('#load',{state:'hidden',timeout:50000})
+    await p.waitForSelector('#load.done,#load[hidden]',{state:'attached',timeout:50000})
     await p.keyboard.down('w');await p.waitForTimeout(500);await p.keyboard.up('w')
     await p.keyboard.press('Escape')
   }else{
@@ -22,7 +22,7 @@ for(const port of (process.env.PORTS||'5198 5197 5195 5260 5196 5250').split(' '
   await p.waitForSelector('.sp-feature')
   await p.locator('.sp-feature').evaluate(async tile=>{
     const photo=new Image()
-    photo.src=JSON.parse(getComputedStyle(tile).backgroundImage.split('url(').at(-1).split(')')[0])
+    photo.src=JSON.parse(getComputedStyle(tile,'::before').backgroundImage.split('url(').at(-1).split(')')[0])
     await photo.decode()
     await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
   })
@@ -37,7 +37,7 @@ for(const port of (process.env.PORTS||'5198 5197 5195 5260 5196 5250').split(' '
   await p.waitForSelector('#sp-picker',{state:'detached'})
   assert.equal(await p.locator('.sp-feature').isVisible(),true)
   if(port==='5198')await p.keyboard.press('Escape')
-  else await p.click('#resume,#continue')
+  else await p.click('[data-row=resume]')
   await p.waitForFunction(()=>document.body.dataset.vehicle==='fastback')
   assert.deepEqual(errors,[])
   console.log('PASS',port)

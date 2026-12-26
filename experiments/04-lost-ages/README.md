@@ -1,4 +1,4 @@
-# Dimension SP · 04 Lost Ages
+# Drift Delirium · 04 Lost Ages
 
 A fictional Egyptian kingdom after the black hole. Drive 3,000 metres north across open dunes to the chamber inside the pharaoh’s mouth. Follow the gold arrow between the pennants. The minimap draws a path around monuments, triangles mark pyramids and orange circles follow moving dust funnels. Steering is free across the 550 m basin. The ground, vehicle suspension angles, tyre tracks and obstacles use the same height field.
 

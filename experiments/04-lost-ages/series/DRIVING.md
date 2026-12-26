@@ -24,3 +24,7 @@ From the parent directory run `node --test series/dynamics.test.js` and `node se
 Celestial Divide, Glitched Reality and Lost Ages apply per-vehicle tuning directly to their existing route solvers. The portal pull, collisions, route limits and desert winds still use their native logic. These routes adjust thrust, braking, drag, turn response, grip and engine limits. They do not replace the native solver with the independent suspension experiment above. The selected voice mixes into the existing delay chain and follows pause and mute. The stock motor bed remains at 19% for tire and collision noise, so a faint original motor can remain audible. The Glitched Reality audio bridge transfers the same voice to the paper stage and desert when active.
 
 Run `node --test series/native.test.js` in each of these three experiments. This test supplies the vehicle key via a stand-in document dataset and calls the actual route integration functions. It tests speed, steering, braking, slip recovery and a forced contact for every car. Each experiment also checks speed variation across the fleet. The 27 checks across the three routes passed on Node 24. No GPU, garage or browser portal is exercised by this test.
+
+## Real figures since 26 December 2026
+
+The tables above describe the earlier tuning. The cars now use the figures in `cars.js` through `physics.js`: power, mass, gears, shift time, weight split, height of the centre of gravity, tyre grip and the slip angle where the tyre peaks. `CARS.md` says which of them are estimates.

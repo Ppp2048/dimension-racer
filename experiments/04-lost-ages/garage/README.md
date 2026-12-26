@@ -1,10 +1,10 @@
-# Dimension SP · Garage
+# Drift Delirium · Garage
 
 Use Node 24. Install the parent experiment's dependencies with `npm ci`, then run `npm ci` inside this directory. The parent folder supplies Three.js, Playwright, Vite, fonts and the vehicle assets in `public`. Start the game previews before entering a drive.
 
 - Run `npm run relay` in one terminal and `npm run dev` in another.
 - Open [the garage](http://127.0.0.1:5271/). Drag to orbit, scroll to zoom, use the arrow keys or vehicle list, and inspect the front wheel or isolated cabin where available. Driver opens a seated dashboard view inside the full car. Listen plays the two recorded layers and shows the donor in the credit link.
-- **Drive solo** launches the selected model. The eight additions start in Alpine Pass on port 5198. The legacy Porsche starts in Lost Ages on port 5196.
+- **Drive solo** launches the selected model. All nine cars start in Alpine Pass on port 5198, or in any world picked from the map.
 - For a shared local drive use the same room code and starting world in two windows and select **Join drive**. The relay only shares poses between clients in the same world. Rooms are case insensitive, have eight slots, and expire on the last disconnect.
 - Run `npm test` for socket isolation and peer-state tests, `npm run build` for a static build and `npm run verify` against the running preview for the loading screen, model selection and room URL checks. The last check ends at navigation. Test actual driving separately.
 
@@ -41,6 +41,16 @@ For two driving clients in Lost Ages, run `node drive.test.mjs` with the relay a
 
 ## In-place vehicle changes
 
-Pause during free drive and select the current car tile. Pick a vehicle to load it into the paused scene, then resume. The eight tour cars are available on every route. The earlier Porsche is available outside Alpine. Standard race restrictions are unchanged.
+Pause during free drive and select the current car tile. Pick a vehicle to load it into the paused scene, then resume. All nine cars are available on every route. In Alpine the Porsche keeps that world's own body and cabin. Standard race restrictions are unchanged.
 
 Run `node garage/live-swap.mjs` from the experiment directory with the six previews running. It compares page start time and HUD speed across selections, verifies the chosen vehicle and audio responses, and resumes on the same page. Use `SWAPS=1 OUT=captures/swap-tour node garage/full-loop.mjs carbon` for accelerated portal checkpoints with a different choice in each stage.
+
+## Phone controller
+Choose Phone in the garage, or Phone controller in any pause menu, and scan the code. `phone-relay.mjs` starts with the garage.
+The game talks to it on 127.0.0.1:5273; phones on the same Wi-Fi open port 5274 over HTTPS with a certificate made on this computer,
+so the phone warns once. Only driving and menu messages pass, and only with the ten-character code.
+When published, run `phone-relay.mjs` on a small always-on server with `PORT`, `PHONE_PAGE` and `PHONE_ORIGINS`, and build the worlds with `VITE_PHONE_RELAY`.
+Phones that open the game itself are asked to use a bigger screen; `?touch` skips that for testing.
+
+## Name and logo
+`../series/brand.js` draws Drift Delirium's logo. After a change, run `node ../brand/build.mjs`.

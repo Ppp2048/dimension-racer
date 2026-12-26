@@ -12,20 +12,20 @@ export function watchfires(scene,sites,noise){
   const clock={value:0}
   const geometry=new T.InstancedBufferGeometry().copy(new T.PlaneGeometry())
   geometry.instanceCount=sites.length
-  const anchors=sites.flatMap(({x,y,s})=>[x,y,-s])
-  geometry.setAttribute('hearth',new T.InstancedBufferAttribute(new Float32Array(anchors),3))
+  const anchors=sites.flatMap(({x,y,s,size=1})=>[x,y,-s,size])
+  geometry.setAttribute('hearth',new T.InstancedBufferAttribute(new Float32Array(anchors),4))
   const flames=new T.Mesh(geometry,new T.ShaderMaterial({
     uniforms:{clock,dust:{value:noise}},
     transparent:true,blending:T.AdditiveBlending,depthWrite:false,
     vertexShader:`
-      attribute vec3 hearth;
+      attribute vec4 hearth;
       varying vec2 screen;
       varying float seed,clear;
       void main(){
-        vec4 p=viewMatrix*vec4(hearth,1.);
+        vec4 p=viewMatrix*vec4(hearth.xyz,1.);
         seed=hearth.x*.21+hearth.z*.58;
         clear=1.-smoothstep(130.,370.,-p.z);
-        p.xy+=position.xy*13.;
+        p.xy+=position.xy*13.*hearth.w;
         gl_Position=projectionMatrix*p;
         screen=position.xy*13.;
       }`,
@@ -64,7 +64,7 @@ export function watchfires(scene,sites,noise){
     lights.forEach((lamp,i)=>{
       const site=sites[start+i]
       lamp.position.set(site.x,site.y+.42,-site.s+.54)
-      lamp.intensity=strength*(188+13*Math.sin(5*time+site.x)+7*Math.sin(time*11))
+      lamp.intensity=(site.power??1)*strength*(188+13*Math.sin(5*time+site.x)+7*Math.sin(time*11))
     })
   }
 }

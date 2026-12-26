@@ -43,6 +43,7 @@ for side in (-1,1):
     box(black,(side*.485,dash-.067,z+.089+crown(side*.485)),(.176,.043,.009),.004)
     for k in range(3):
         box(alloy,(side*.485,dash-.08+.012*k,z+.094+crown(side*.485)),(.158,.003,.003),0)
+parent=mesh.__globals__['parent']=steering
 # Turned horn bezel and steering boss. Race wheels expose their quick release.
 for r0,m0 in [(.0257,satin),(.024,black)]:
     rod(m0,(x,y+.045,h),(x,y+.047+(m0==black)*.001,h),r0,40)
@@ -74,11 +75,13 @@ if not classic:
         for k in [-1,1]:
             for j in range(3 if italian else 4):
                 legend((['PIT','RAD','ABS','LIM'] if k<0 else ['TC','MAP','DRS','BOX'])[j],(x+k*(.055+.022*j),y+.039,h+.012*(j-1)),.006,black)
+    parent=mesh.__globals__['parent']=pod
     if name in ('carbon','aventador') or race:
         for i,label in enumerate(['IGN','FAN','PIT','TC','RUN','ABS','R','N','D','UP','SET','DN']):
             a,b=(i%3-1)*.048,seat-.316+(i//3)*.046
             if name=='aventador' and i in (7,10):continue
             legend(label,(a,b,.483),.008,ink,True)
+parent=mesh.__globals__['parent']=pod
 if classic:
     for side in [-1,1]:
         cx=x+side*.075
@@ -105,9 +108,34 @@ for k in [-1,1]:
 rod(black,(x,dash+.195,h-.018),(x,y-.042,h),.036,24,.031)
 for j in range(4):
     rod(cap,(x,y-.085+j*.01,h-.006),(x,y-.079+j*.01,h-.006),.039,28,.036)
+parent=mesh.__globals__['parent']=steering
 if not classic:
     for k in [-1,1]:
         tube(satin,[(x+k*u,y+.023,h+v) for u,v in [(.037,-.041),(.078,-.034),(.12,-.033),(.131,-.026)]],.0017,6)
     if not race:
         loft(cap,[[(x+rx*cos(a)*(1+.14*sin(a)),y+d,h+rz*sin(a)) for a in np.linspace(0,2*pi,37)[:-1]] for d,rx,rz in [(-.02,.079,.054),(.015,.077,.06),(.029,.071,.059),(.036,.06,.054),(.041,.04,.037)]])
         tube(thread,[(x+.063*cos(a),y+.032,h+.051*sin(a)) for a in np.linspace(.61,pi-.61,28)],.00085,5)
+
+# Close off the tunnel, add lateral trim rails, shoe wear strips and knee pads.
+parent=mesh.__globals__['parent']=pod
+for k in [-1,1]:
+    tube(satin,[(k*.114,seat+v,u) for v,u in [(-.52,.548),(-.46,.456),(-.34,.432),(-.13,.418),(.045,.418)]],.003,8)
+    box(cap,(k*.122,seat-.208,.359),(.038,.468,.11),.015)
+    tube(thread,[(k*.141,seat-.422+i*.03,.39) for i in range(15)],.001,6)
+    # Windshield corners and the ridge where the door card meets the crash pad.
+    tube(cap,[(k*.672,dash-.132+i*.018,z+.022-i*.001) for i in range(27)],.028,12)
+    tube(satin,[(k*.654,dash+.08+i*.021,z-.018-i*.002) for i in range(26)],.0025,8)
+    for j in range(4):
+        box(alloy,(k*(.297+.04*j),seat-.341,.27),(.015,.175,.005),.001)
+if race:
+    for j in [-1,1]:
+        tube(alloy,[(j*.56,dash+.135,z+.02),(j*.59,dash+.14,z-.215),(j*.59,seat-.09,.29)],.019,12)
+        for i in range(3):
+            box(satin,(j*.56,dash+.15,z-.115-i*.029),(.022,.009,.009),.001)
+elif classic:
+    for k in [-1,1]:
+        tube(steel,[(k*.143,dash+.185,.545),(k*.141,dash+.204,.429),(k*.112,seat-.338,.401)],.003,8)
+else:
+    for j in [-1,1]:
+        for i in range(3):
+            box(black,(j*(.493+i*.038),dash+.134,z-.045),(.032,.013,.016),.002)

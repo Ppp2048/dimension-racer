@@ -1,9 +1,9 @@
-DIMENSION SP
+DRIFT DELIRIUM
 Vehicle, environment and software credits
 
 Porsche 911 Turbo S Coupé 2026
 Blender study by Morax Hub, from https://amirchyk.gumroad.com/l/porsche-911-turbo-s
-The supplied Blender file was adapted for Dimension SP. The runtime version
+The supplied Blender file was adapted for Drift Delirium. The runtime version
 has a simplified mesh, a new coordinate frame, regrouped wheel hierarchies,
 real-time materials, and brake and running lights. Original credit follows.
 
@@ -18,7 +18,7 @@ rear lighting, tailpipes and diffuser, new wheels, brakes, interior, details and
 Retain this credit with copies of the adapted asset. No endorsement is implied.
 
 Lost Ages
-Original pharaohs, sphinxes and gate made for Dimension SP in Blender.
+Original pharaohs, sphinxes and gate made for Drift Delirium in Blender.
 Sand, stone and sky by Poly Haven, CC0
 https://polyhaven.com/license
 https://polyhaven.com/a/sand_03
@@ -28,7 +28,7 @@ https://polyhaven.com/a/qwantani_sunset_puresky
 https://polyhaven.com/a/old_sandstone_02
 https://polyhaven.com/a/asphalt_02
 
-The Velocity and Obsidian meshes were made for Dimension SP. Obsidian
+The Velocity and Obsidian meshes were made for Drift Delirium. Obsidian
 takes design cues from the four-view car image provided with the brief.
 
 Software and typography

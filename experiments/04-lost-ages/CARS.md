@@ -1,4 +1,4 @@
-# Dimension SP vehicle preview
+# Drift Delirium vehicle preview
 
 See [current cockpit, pause and sound checks](REVIEW.md). Older test records below describe prior revisions.
 
@@ -14,6 +14,22 @@ From each respective experiment use the following commands. Serve the builds on 
 - 5260 Paper  `../../node_modules/.bin/tsc -p tsconfig.json --noEmit && VITE_LOST_AGES_URL=http://localhost:5196/ ../../node_modules/.bin/vite build`
 - 5196 Lost Ages  `VITE_WILDS_URL=http://127.0.0.1:5250/ npm run build`
 - 5250 Wilds  `../../node_modules/.bin/tsc -p tsconfig.json --noEmit && ../../node_modules/.bin/vite build`
+
+For dev servers instead of builds, put the same variable in an ignored `.env.development.local` file inside each experiment. Without it a world ends its route on the finish menu and never opens the next one.
+
+- Celestial  `VITE_GLITCH_URL=http://127.0.0.1:5195/`
+- Glitch  `VITE_LOST_AGES_URL=http://127.0.0.1:5260/`
+- Paper  `VITE_LOST_AGES_URL=http://localhost:5196/`
+- Lost Ages  `VITE_WILDS_URL=http://127.0.0.1:5250/`
+- Alpine  `VITE_CELESTIAL_URL=http://localhost:5197/`
+
+The garage's world picker and each world's Change world button use the local ports above during development. For a published build, set every address: `VITE_ALPINE_URL`, `VITE_CELESTIAL_URL`, `VITE_GLITCH_URL`, `VITE_PAPER_URL`, `VITE_LOST_AGES_URL` and `VITE_WILDS_URL` when building the garage, and `VITE_GARAGE_URL` when building each world.
+
+
+Each world loads the next one while you drive. Two things keep that smooth:
+
+- Every Vite config sends `Origin-Agent-Cluster: ?1` (series/own-process.mjs), which asks the browser to run each world in its own process. A web host for a published build must send the same header over HTTPS, and each world needs an origin of its own (a subdomain, not a folder). Restart a dev server that was started before its vite.config.mjs existed.
+- For browsers that ignore the header, series/patient.js loads the waiting world in small steps. A world opened directly still loads at full speed.
 
 Start the garage and relay per its README. Run node series/drive-matrix.mjs here against the previews, and node garage/join.test.mjs to check shared Alpine entry. Run node --test series/*.test.js for isolated dynamics and tuning. These do not measure full-route collision fidelity. The return to Alpine reloads the host to free nested renderers.
 
@@ -45,3 +61,14 @@ The builds use the new [running gear](art/fleet/rolling.py), [braking adapters](
 - node garage/rig.test.mjs exercised the eight GLBs in Chrome. Checks include all steering pivots, rotating rotor attachment, fixed caliper orientation, lamp response, subthreshold impacts, repeated hits, side and rear strikes, cabin isolation and repair. Deformation is local visual mesh displacement. There is no soft-body simulation, detached panel system, cross-portal dent persistence, synced rival damage or crash-test validation. Paper and Wilds infer contact direction from impulse.
 - [Recording credit](public/ENGINE-CREDITS.txt) covers the filtered Aventador sample. node series/recording.test.mjs verified a looping 1.17 second buffer and changing playback rate in Glitch, Celestial and Lost Ages. Other cars use procedural voices or native world audio. No exact trim or listening match is claimed.
 - The [garage guide](garage/README.md) describes TLS deployment. Two local browser peers passed join, drive and disconnect checks. Encrypted socket tests ran separately. No public host was launched.
+
+## Driving, sound and full screen (26 December 2026)
+
+- `series/cars.js` holds the figures for each real car and `series/physics.js` the tyre and weight model. Celestial Divide, Glitched Reality and Lost Ages run on it. `series/road-cars.js` and `series/tyres.mjs` give the same figures to Alpine Pass, the Unfinished World and Living Wilds, which keep their own solvers.
+- Weight splits for the Zonda, Daytona, Porsche and AMG, and every hybrid value, are estimates.
+- Driving help is in the shared pause menu under Settings. Each world only lists the helps its solver supports.
+- `series/road-voice.js` makes tyre, gearbox and turbo sounds from noise and tones. No recordings were added.
+- `series/fullscreen.js` fills the screen on the player's first key or click. Browsers leave it on every page change, so the next key brings it back.
+- `series/steady.js` draws a smaller picture while frames arrive late. It cannot make up for another program that fills the graphics chip: during a Blender render the worlds measured roughly 15 to 30 frames a second, with it on or off, and 60 in the gaps.
+- `src/passage.js` is the tunnel from the pharaoh's mouth to Living Wilds. It grows for as long as the next world is loading, up to 22 seconds.
+- `series/loading/film.mp4` is the loading film: 15 seconds, 1280 by 720 at 60 frames a second, silent, 5.7 MB, all of it captured from the game. `series/loading.js` starts it in the world being loaded. Players who ask for reduced motion or less data keep the still picture.

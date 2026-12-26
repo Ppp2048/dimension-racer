@@ -1,6 +1,7 @@
+import {keyFull} from '../series/fullscreen.js'
+import {withPad} from '../series/phone.js'
 import {waiting,arrive,unavailable,carryThrottle,silenceTrail} from './arrival.js'
 import {crossingFrame} from './crossing-frame.js'
-import {warning} from './encounters.js'
 import { DefaultLoadingManager } from 'three'
 import { createWorld } from './world.js'
 import { createDrive, step, recover } from './drive.js'
@@ -22,12 +23,13 @@ function read(key,fallback){
 function write(key,value){
   try{localStorage.setItem('dimension-sp.glitch.v1.'+key,JSON.stringify(value))}catch{/* Session only. */}
 }
-const prefs={model:0,view:0,muted:false,metric:false,limited:matchMedia('(prefers-reduced-motion: reduce)').matches,...read('preferences',{})}
+const prefs={model:0,view:0,muted:false,metric:true,limited:matchMedia('(prefers-reduced-motion: reduce)').matches,...read('preferences',{})}
 import {vehicles} from './garage.js'
 const arriving=new URLSearchParams(location.search)
 const requested=vehicles.indexOf(arriving.get('vehicle'))
 if(!vehicles[prefs.model])prefs.model=0
 if(requested>=0)prefs.model=requested
+if(arriving.has('metric'))prefs.metric=arriving.get('metric')==='1'
 if(arriving.get('arrival')==='crossing'){
   for(const option of ['metric','limited','muted'])prefs[option]=arriving.get(option)==='1'
   if(requested<0&&/^[0-2]$/.test(arriving.get('car')))prefs.model=Number(arriving.get('car'))
@@ -47,12 +49,6 @@ function audio(){
   sound.setMuted(prefs.muted||mode!=='play')
   if(drive?.thunder&&(prefs.muted||mode!=='play'))silenceTrail()
 }
-function fullscreen(){
-  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
-  else document.documentElement.requestFullscreen?.().then(()=>{
-    if(matchMedia('(pointer:coarse)').matches)screen.orientation?.lock?.('landscape').catch(()=>{})
-  }).catch(()=>{})
-}
 let request=0
 async function change(key,value){
   if(key==='model'||key==='preview'){
@@ -65,7 +61,7 @@ async function change(key,value){
     if(mode!=='cars'||token!==request)return false
     $('heading').textContent='Garage'
   }
-  if(key==='full')return fullscreen()
+  if(key==='full')return keyFull()
   if(key==='preview')preview=value
   else if(key==='photo')photo=value
   else {
@@ -120,7 +116,7 @@ function savePhoto(){
   game.toBlob(blob=>{
     if(!blob)return
     const a=document.createElement('a')
-    a.download='Dimension SP '+Math.round(drive.s)+'m.png'
+    a.download='Drift Delirium '+Math.round(drive.s)+'m.png'
     a.href=URL.createObjectURL(blob)
     a.click()
     setTimeout(()=>URL.revokeObjectURL(a.href),1000)
@@ -141,7 +137,7 @@ document.addEventListener('keydown',e=>{
   if(e.repeat)return
   if(key==='Escape'){e.preventDefault();show();return}
   if(key==='KeyM')change('muted',!prefs.muted)
-  if(key==='KeyF')fullscreen()
+  if(key==='KeyF')keyFull()
   if(key==='KeyC')change('view',(prefs.view+1)%3)
   if(key==='KeyR'&&drive.started&&!drive.thunder){recover(drive);flash(type==='Trial'?'Recovered +3 s':'Recovered')}
   if(key==='KeyH'&&!matchMedia('(pointer:coarse)').matches)document.body.classList.toggle('clean')
@@ -175,15 +171,15 @@ window.addEventListener('resize',()=>dirty=true)
 
 function readInput(){
   const down=(a,b)=>keys.has(a)||keys.has(b)||[...fingers.values()].includes(b)
-  return {throttle:+down('KeyW','ArrowUp'),brake:+down('KeyS','ArrowDown'),
-    steer:Number(down('KeyD','ArrowRight'))-Number(down('KeyA','ArrowLeft')),handbrake:down('Space','Space')}
+  return withPad({throttle:+down('KeyW','ArrowUp'),brake:+down('KeyS','ArrowDown'),
+    steer:Number(down('KeyD','ArrowRight'))-Number(down('KeyA','ArrowLeft')),handbrake:down('Space','Space')})
 }
 function tick(now){
   const dt=Math.min(.25,Math.max(0,(now-previous)/1000))
   previous=now
   if(mode==='play'){
     time+=dt
-    const input=readInput(),hits=drive.hits,impacts=drive.impacts,before=drive.s
+    const input=readInput(),hits=drive.hits,before=drive.s
     // Hold the exit vector through the iris, keeping real key and pointer
     // releases in the input sets for the first fully controllable frame.
     if(drive.thunder)sound.landing(time)
@@ -199,8 +195,7 @@ function tick(now){
     step(drive,input,dt)
     if(drive.started)raceStep(rivals,dt)
     sound.update(drive,input)
-    if(impacts!==drive.impacts)flash(type==='Trial'?'Impact  +2 s':'Impact')
-    else if(type==='Trial'&&hits!==drive.hits)flash('Edge strike  +1.5 s')
+    if(type==='Trial'&&hits!==drive.hits)flash('Edge strike  +1.5 s')
     if(type==='Trial'&&drive.s>=splits[times.length]){
       times.push(drive.elapsed)
       flash('Split 0'+times.length+'   '+format(drive.elapsed))
@@ -208,8 +203,6 @@ function tick(now){
     if(before<CAPTURE&&drive.s>=CAPTURE)flash('Gravitational capture')
     if(drive.s-lastSave>=60)saveDrive()
     notice-=dt
-    const danger=warning(drive.s)
-    $('avoid').textContent=danger?(danger.side===1?'Pass right  ›':'‹  Pass left'):''
     if(notice<=0&&$('reveal').textContent)$('reveal').textContent=''
     hud(drive,prefs.metric,type,times,rank(),format(drive.elapsed))
     render(dt,input)
@@ -258,7 +251,9 @@ async function boot(){
   if(waiting){
     drive={...createDrive(),origin:0}
     type='Tour'
-    draw(drive,{},0,0,prefs.view,prefs.model,{mode:'play',limited:prefs.limited,rivals:[]})
+    const first=()=>draw(drive,{},0,0,prefs.view,prefs.model,{mode:'play',limited:prefs.limited,rivals:[]})
+    await draw.calmly(first)
+    first()
     const {held,throttle,thunder,speed,gear,model,view,metric,limited,muted}=await arrive()
     await draw.prepare(model)
     Object.assign(prefs,{model,view,metric,limited,muted})

@@ -1,4 +1,5 @@
 import {tourPanel} from '../series/pause.js'
+import {withPad} from '../series/phone.js'
 import {fleet as activeCars} from '../series/roster.js'
 import {waiting,arrive,unavailable,carryTouches,presented} from './arrival.js'
 import {DefaultLoadingManager} from 'three'
@@ -77,30 +78,34 @@ function menu(){
   $('identity').textContent='05   /   Egypt'
   const area=$('content')
   area.replaceChildren()
-  const option=(id,label,action)=>{
-    const b=document.createElement('button')
-    b.className='row';b.textContent=label;b.id=id;b.onclick=action
-    area.appendChild(b)
-  }
   const p=document.createElement('p')
-  p.textContent=end?'Crossing complete in '+drive.time.toFixed(2)+' s':'Follow the gold arrow between the pennants. Steer with A/D, use Space to drift and S to brake or reverse. R resets you near the last landmark.'
+  p.textContent=end?'Crossing complete in '+drive.time.toFixed(2)+' s':''
   area.appendChild(p)
-  if(!end)option('resume','Resume',()=>resume())
   garage(area,p)
   const swap=async id=>{
     const select=$('garage')
     select.value=id
     await select.onchange()
     if(model!==id)return false
-    tourPanel(panel,5,true,swap)
+    tourPanel(panel,5,true,swap,own)
     return true
   }
-  tourPanel(panel,5,!end,swap)
-  option('restart','Restart crossing',()=>resume(0))
-  option('gate','Approach pharaoh’s mouth',()=>resume(stages.at(-1)[0]))
-  option('camel','Camel crossing',()=>resume(690))
-  option('storm','Enter sandstorm',()=>resume(544))
-  option('unitsToggle',metric?'Use miles':'Use kilometres',()=>{metric=!metric;resume(end?0:undefined)})
+  const own={
+    resume:()=>resume(),restart:()=>resume(0),
+    jumps:[['Camel crossing',()=>resume(690)],['Enter the sandstorm',()=>resume(544)],['Pharaoh’s mouth',()=>resume(stages.at(-1)[0])]],
+    map:{places:stages.map(([s,name])=>[name,()=>resume(s),metric?(s/1000).toFixed(2)+' km':(s/1609.344).toFixed(2)+' mi'])},
+    photo:{frame:()=>draw(drive,0,false,wide),view(){if(drive.bonnet){drive.bonnet=false;delete drive.paperLens}else wide=!wide}},
+    settings:()=>[['Sound',muted?'Off':'On',()=>{muted=!muted;$('sound').classList.toggle('muted',muted)}],['Units',metric?'km/h':'mph',()=>{metric=!metric;hud(drive,metric)}],
+      ['Camera',wide?'Wide':'Chase',()=>{wide=!wide}]],
+    controls:[['Accelerate','W / ↑'],['Brake and reverse','S / ↓'],['Steer','A D / ← →'],['Drift','Space'],['Back to last landmark','R'],['Camera','C'],['Hide display','H'],['Sound','M'],['Pause','Esc']],
+    credits:'./ZONDA-CREDITS.txt'
+  }
+  tourPanel(panel,5,!end,swap,own)
+  if(end){
+    const again=document.createElement('button')
+    again.className='row';again.id='restart';again.textContent='Drive again';again.onclick=()=>resume(0)
+    area.append(again)
+  }
   panel.showModal()
 }
 panel.oncancel=e=>{e.preventDefault();if(!$("content").inert)resume(drive.finished?0:undefined)}
@@ -126,20 +131,25 @@ for(const b of document.querySelectorAll('[data-key]')){
   b.onlostpointercapture=b.onpointercancel=b.onpointerup=e=>touches.delete(e.pointerId)
   b.oncontextmenu=e=>e.preventDefault()
 }
+let leaving=false,waited=0
 function tick(now){
   const dt=Math.min(.09,(now-previous)*.001)
   previous=now
-  if(playing()){
+  if(playing()||leaving&&draw){
     const held=k=>keys.has(k)||Array.from(touches.values()).includes(k)
-    const input={throttle:held('ArrowUp')||held('KeyW'),brake:held('ArrowDown')||held('KeyS'),handbrake:held('Space'),
-      steer:Number(held('ArrowRight')||held('KeyD'))-Number(held('ArrowLeft')||held('KeyA'))}
+    const input=withPad({throttle:held('ArrowUp')||held('KeyW'),brake:held('ArrowDown')||held('KeyS'),handbrake:held('Space'),
+      steer:Number(held('ArrowRight')||held('KeyD'))-Number(held('ArrowLeft')||held('KeyA'))})
+    // Drive on through the tunnel until the forest is ready, then into it.
+    const early=gate&&!leaving&&!gate.loaded&&drive.s>END+20
+    if(early){waited+=dt;if(waited>.25)gate.hurry()}else waited=0
+    drive.hold=leaving||early&&waited<22
     step(drive,input,dt)
     draw(drive,dt,input.brake||input.handbrake,wide)
     hud(drive,metric);sound.update(drive,input)
-    if(gate&&drive.s>END-1050)gate.prepare()
+    if(gate&&drive.s>END-1900)gate.prepare()
     if(drive.finished){
-      if(gate){void transfer();return}
-      menu()
+      if(gate){leaving=true;void transfer();drive.finished=false;drive.hold=true}
+      else menu()
     }
   }
   requestAnimationFrame(tick)
@@ -148,11 +158,12 @@ async function transfer(){
   document.body.dataset.mode='transfer'
   sound.setMuted(true)
   const entered=await gate.enter(drive,keys,touches,{muted,metric,limited,view:Number(wide),lens:drive.lens,gear:drive.gear,rpm:drive.rpm})
+  leaving=false
   if(!entered){
+    drive.finished=true
     document.body.dataset.mode='play'
     menu()
     $('heading').textContent='Living Wilds unavailable'
-    requestAnimationFrame(tick)
     return
   }
   sound.motor?.postMessage({close:true})
@@ -168,6 +179,7 @@ async function boot(){
   let entrySpeed=23
   if(waiting){
     // Compile and draw behind the outgoing world before signalling readiness.
+    await draw.calmly(()=>draw(drive,0,false,wide))
     draw(drive,0,false,wide)
     hud(drive,metric)
     const state=await arrive()

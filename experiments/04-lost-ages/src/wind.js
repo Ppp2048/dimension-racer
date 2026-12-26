@@ -44,7 +44,7 @@ export function wind(scene,noise,mobile){
         // slightly cooler where the swirling column obscures the sun.
         lit*=.59+.41*smoothstep(.26,.76,grain.y);
         float haze=1.-exp(-.0021*length(view.xyz));
-        colour=mix(mix(vec3(.092,.053,.034),vec3(1.18,.69,.34),lit),vec3(1.,.58,.28),haze);
+        colour=mix(mix(vec3(.13,.072,.04),vec3(1.02,.52,.22),lit),vec3(.60,.29,.12),haze);
         tex=uv;
         alpha=smoothstep(0.,.07,q)*(1.-smoothstep(.61,1.,q))*.34*(1.-haze*.91)*smoothstep(3.,13.,-view.z)*(1.-smoothstep(520.,860.,length(view.xyz)));
       }`,
@@ -85,8 +85,8 @@ export function wind(scene,noise,mobile){
       }`,
     fragmentShader:`uniform sampler2D dust;varying float a;
       void main(){
-        float alpha=(1.-a)*.143*(1.-smoothstep(.08,.5,length(gl_PointCoord-.5)));
-        gl_FragColor=vec4(vec3(1.3,.73,.32),alpha*texture2D(dust,gl_PointCoord*.64).g);
+        float alpha=(1.-a)*.2*(1.-smoothstep(.08,.5,length(gl_PointCoord-.5)));
+        gl_FragColor=vec4(vec3(.82,.42,.18),alpha*texture2D(dust,gl_PointCoord*.64).g);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`
@@ -156,7 +156,7 @@ function tracks(scene){
       void main(){
         float u=abs(mark.x-.5);
         float shade=(1.-smoothstep(.23,.5,u))*(1.-smoothstep(.55,1.,mark.y));
-        gl_FragColor=vec4(.057,.024,.006,shade*(.33+.095*cos(43.*u)));
+        gl_FragColor=vec4(.10,.045,.018,shade*(.33+.095*cos(43.*u)));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`
@@ -219,7 +219,7 @@ function saltation(scene,noise,phase,mobile,rnd){
         vec2 size=mix(vec2(52.+id*65.,8.+id*20.),vec2(17.+t*32.,3.+t*6.),plume);
         p.xy+=position.xy*size+vec2(0.,1.);
         p.xyz+=mat3(viewMatrix)*vec3(t*33.,4.*t,t*6.)*plume;
-        fade=smoothstep(9.,48.,-p.z)*(1.-smoothstep(175.,470.,-p.z))*(.074+gust*.11)*mix(1.,sin(t*3.14159)*3.31,plume);
+        fade=smoothstep(9.,48.,-p.z)*(1.-smoothstep(175.,470.,-p.z))*(.105+gust*.12)*mix(1.,sin(t*3.14159)*3.31,plume);
         gl_Position=projectionMatrix*p;
       }`,
     fragmentShader:`
@@ -232,7 +232,7 @@ function saltation(scene,noise,phase,mobile,rnd){
         float veil=texture2D(dust,uv).g;
         float grit=texture2D(dust,uv*2.7+veil*.29-phase*.027).r;
         float a=fade*(1.-smoothstep(.09,.5,length(tex-.5)))*smoothstep(.24,.8,.56*veil+.44*grit);
-        gl_FragColor=vec4(vec3(1.59,.84,.44),a);
+        gl_FragColor=vec4(vec3(.92,.46,.19),a);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`

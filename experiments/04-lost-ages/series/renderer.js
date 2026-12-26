@@ -1,5 +1,11 @@
+import {Euler,Quaternion,Vector3} from 'three'
+import {instruments} from './instruments.js'
+import {telemetry} from './tour.js'
+import {follower} from './strips.js'
 import {crushRig} from './damage.js'
 import {attach} from './session.js'
+import {coat} from './surroundings.js'
+import {stance} from './physics.js'
 
 // Shared physical material and axle rig. Each world supplies its actual light
 // probes, exposure and placement, including Alpine's dynamic reflection map.
@@ -9,6 +15,10 @@ export function vehicleRig(root,model,world,loadCar){
     if(!wheel)throw Error('Missing wheel '+id)
     return {wheel,radius:wheel.position.y,caliper:root.getObjectByName('Caliper'+id)}
   })
+  const wheel=root.getObjectByName('Cockpit_Steering')
+  const axis=new Vector3(0,.2,1).normalize()
+  const initial=wheel?.quaternion.clone()||new Quaternion()
+  const ratio=model==='fastback'?5.1:model==='amg'||model==='zonda'?2.1:3.4
   const tail=new Set()
   root.traverse(obj=>{
     if(!obj.isMesh)return
@@ -23,9 +33,24 @@ export function vehicleRig(root,model,world,loadCar){
     if(m.name==='Glass'&&m.transparent)m.depthWrite=false
     if(m.name==='Lens'){m.transparent=true;m.opacity=.21;m.depthWrite=false}
   })
-  let net,travel=0
+  coat(root)
+  let cluster,net,follow,travel=0,pitch=0,roll=0
+  // Everything the springs carry. Wheels and brakes stay on the road.
+  const sprung=['celestial','glitch','sand','desert'].includes(world)?root.children.filter(o=>!/^(Wheel|Caliper)/.test(o.name)).map(o=>[o,o.position.clone(),o.quaternion.clone()]):[]
+  const tilt=new Quaternion(),lean=new Euler(),pivot=new Vector3(0,.32,0)
+  function settle(dt){
+    const live=performance.now()-stance.when<250,k=1-Math.exp(-dt*22)
+    pitch+=((live?stance.pitch:0)-pitch)*k
+    roll+=((live?-stance.roll:0)-roll)*k
+    tilt.setFromEuler(lean.set(pitch,0,roll))
+    for(const [o,p,q] of sprung){
+      o.quaternion.copy(tilt).multiply(q)
+      o.position.copy(p).sub(pivot).applyQuaternion(tilt).add(pivot)
+    }
+  }
   function update(speed,steer,braking,dt,driver){
     travel+=speed*dt
+    if(wheel)wheel.quaternion.setFromAxisAngle(axis,-steer*ratio).multiply(initial)
     axles.forEach(({wheel,caliper,radius},i)=>{
       const source=driver?.[i<2?i+2:i-2]
       const r=model==='porsche'?(i<2?.339:.355):model==='gt'||model==='car'?.351:radius
@@ -39,9 +64,14 @@ export function vehicleRig(root,model,world,loadCar){
     })
     for(const m of tail)m.emissiveIntensity=braking?7:model==='porsche'?2.7:1.32
     if(dt>0&&!root.userData.remoteVehicle&&!root.userData.rival){
+      settle(dt)
+      cluster??=instruments(root,model)
+      cluster?.(speed,telemetry.rpm,telemetry.gear,dt)
+      follow??=follower(root,model,world)
+      follow(speed,dt)
       net??=attach(root,model,world,loadCar)
       net(speed,steer,!!braking,dt)
     }
   }
-  return {damage:crushRig(root),update,setTravel(v){travel=v},get travel(){return travel}}
+  return {damage:crushRig(root,model),update,setTravel(v){travel=v},get travel(){return travel}}
 }

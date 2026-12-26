@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {Raycaster,Vector3} from 'three'
 import {route} from '../src/navigation.js'
-import {enterClock,objects,CROSSING,mouthOpen,height,walkerX,END,stages,start,step,vortex,whirlwinds} from '../src/desert.js'
+import {HANDOVER,enterClock,objects,CROSSING,mouthOpen,height,walkerX,END,stages,start,step,vortex,whirlwinds} from '../src/desert.js'
 
 test('a 3 km open crossing and all resets can reach the mouth at different time steps',()=>{
   assert.equal(END,3000)
@@ -13,7 +13,7 @@ test('a 3 km open crossing and all resets can reach the mouth at different time 
     for(let i=0;i<80*hz&&!d.finished;i++)step(d,{throttle:1},1/hz)
     assert.equal(d.finished,true,s+' at '+hz)
     assert.equal(d.hits,0)
-    assert.equal(d.s,END)
+    assert.ok(d.s>=HANDOVER&&d.s<HANDOVER+1)
   }
 })
 test('sliding increases rear slip and does not snap the vehicle to a line',()=>{
@@ -33,6 +33,12 @@ test('moving funnel exerts a force',()=>{
   step(d,{},.09)
   assert.ok(d.storm>.5&&d.vx>0)
 })
+test('the tunnel goes on for as long as the next world is loading',()=>{
+  const d=start(END-40);d.vs=d.speed=40;d.hold=true
+  for(let i=0;i<1200;i++)step(d,{throttle:1,steer:Math.sin(i*.02)},1/60)
+  assert.ok(!d.finished&&d.s>HANDOVER+200&&Math.abs(d.x)<=5.46&&!d.hits)
+  d.hold=false;step(d,{throttle:1},1/60);assert.ok(d.finished)
+})
 test('missing the entrance blocks forward travel and allows reversing',()=>{
   const d=start(END-22)
   d.x=11;d.vs=d.speed=35
@@ -41,8 +47,8 @@ test('missing the entrance blocks forward travel and allows reversing',()=>{
   step(d,{brake:true},.45)
   assert.ok(d.vs<0)
 })
-test('exported gate clears the driving envelope and includes an inner chamber',async()=>{
-  const b=readFileSync('public/colossi.glb')
+for(const file of ['colossi','colossi-worn'])test(`exported ${file} gate clears the driving envelope and includes an inner chamber`,async()=>{
+  const b=readFileSync(`public/${file}.glb`)
   const {scene}=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')
   scene.updateMatrixWorld()
   const gate=scene.getObjectByName('Gate')
@@ -67,6 +73,8 @@ test('climbing the last 83 metres opens the seal before the ramp summit',()=>{
   assert.equal(height(0,END-83),0)
   assert.equal(height(0,END-20),8.5)
   for(let s=END-83;s<END;s++)assert.ok(height(0,s+1)>=height(0,s))
+  // The tunnel behind it is level and stays open.
+  for(let s=END;s<HANDOVER+80;s++)for(const x of [-6,0,6]){assert.equal(height(x,s),8.5);assert.equal(mouthOpen(x,s),1)}
 })
 
 test('walker crosses independently and leaves both flanks drivable',()=>{
@@ -166,4 +174,19 @@ test('a sliding clock exit keeps its lateral velocity, wheel angle and revs',()=
   for(let i=0;i<60;i++)step(d,{brake:true},1/60)
   assert.equal(d.clock,undefined)
   assert.ok(d.speed<40)
+})
+
+test('worn statues stay inside the footprints that the car collides with',async()=>{
+  const b=readFileSync('public/colossi-worn.glb')
+  const {scene}=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')
+  for(const [name,x,z] of [['Pharaoh',5.25,4.47],['PharaohB',5.25,4.47],['Sphinx',5.1,15.5],['SphinxB',5.1,15.5]])for(const suffix of ['','_far']){
+    const g=scene.getObjectByName(name+suffix).geometry
+    g.computeBoundingBox()
+    const {min,max}=g.boundingBox
+    assert.ok(Math.max(-min.x,max.x)<=x&&Math.max(-min.z,max.z)<=z,name+suffix)
+    // Eroded, but not so far that the car would stop against empty air.
+    assert.ok(max.x-min.x>1.88*x&&max.z-min.z>1.88*z,name+suffix)
+  }
+  const gate=scene.getObjectByName('Gate_far'),ray=new Raycaster(new Vector3(0,1.4,24),new Vector3(0,0,-1),0,32)
+  for(let x=-6.5;x<=6.5;x+=.5){ray.ray.origin.x=x;assert.equal(ray.intersectObject(gate).length,0)}
 })

@@ -15,7 +15,7 @@ svg{width:1.32em;height:1.32em;stroke:currentColor;fill:none;stroke-width:1.63;s
 .plate{z-index:-2;object-fit:cover}
 #loading:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#040b1266,#07101950 50%,#050b12d9);z-index:-1}
 .word{display:flex;gap:.21em;align-items:center;color:white;font:italic 800 1.42rem/.9 Barlow,sans-serif;letter-spacing:.025em;text-transform:uppercase}
-.word img{width:1.62em;margin-right:.19em}
+.word svg{height:1.05em;width:auto;--brand:var(--gold)}
 .word b{color:var(--gold)}
 #loading .word{font-size:clamp(28px,5.5vw,94px);text-shadow:0 4px 14px #03091866}
 .intro{font-size:clamp(11px,1.1vw,19px);text-transform:uppercase;letter-spacing:.24em;margin-top:1.6em}

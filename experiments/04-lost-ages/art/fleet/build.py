@@ -499,7 +499,9 @@ for spec in design:
         disc=mat('Drilled rotor','#767579' if ceramic else '#a2a1a1',.49 if ceramic else .77,.44 if ceramic else .35)
         def run_part(part):
             path=src/(part+'.py')
-            exec(compile(path.read_text(),str(path),'exec'),dict(globals()))
+            scope=dict(globals())
+            exec(compile(path.read_text(),str(path),'exec'),scope)
+            return scope
         classic=name=='fastback'
         gp=glass.node_tree.nodes.get('Principled BSDF')
         gp.inputs['Alpha'].default_value=.60 if name=='carbon' else .51
@@ -512,12 +514,16 @@ for spec in design:
         run_part(name)
         finish_body()
         parent=empty('Cockpit',(0,0,.29 if name=='hybrid' else 0))
-        run_part('cabin')
+        cabin=run_part('cabin')
+        steering,pivot=cabin['steering'],cabin['pivot']
         parent=hull
         mount()
     else:
         coach();canopy();ends();mount()
     finalize()
+    if collection:
+        steering.location=pivot
+        for obj in steering.children:obj.location=-pivot
     bpy.context.scene.unit_settings.system='METRIC'
     bpy.ops.wm.save_as_mainfile(filepath=str(out/(name+'.blend')),compress=True)
     bpy.ops.export_scene.gltf(filepath=str(out/(name+'.glb')),export_format='GLB',export_yup=True,export_animations=False,export_cameras=False,export_lights=False)

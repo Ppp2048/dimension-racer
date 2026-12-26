@@ -4,8 +4,11 @@ export type Entry={
   motor?:MessagePort,touches?:string[],lateral?:number,along?:number,steer?:number,slip?:number,offset?:number,heading?:number,
   rpm?:number,gear?:number,travel?:number,lens?:Lens,held:string[],throttle:boolean,speed:number,metric:boolean,muted:boolean,view:number}
 export function receiver(query:URLSearchParams) {
-  if(parent===window||!document.referrer||query.get('arrival')!=='rift')return
-  const origin=new URL(document.referrer).origin
+  // Ask the browser for the page around this one. A dev server reload changes the
+  // referrer to this page's own address, which used to break the handoff.
+  const around=globalThis.location?.ancestorOrigins?.[0]||document.referrer
+  if(parent===window||!around||query.get('arrival')!=='rift')return
+  const origin=new URL(around).origin
   if(query.get('journey')!==origin)return
   const send=(type:string)=>parent.postMessage({type:'dimension:'+type,title:document.title,continuous:true},origin)
   const match=(e:MessageEvent)=>e.source===parent&&e.origin===origin
@@ -76,7 +79,11 @@ export function clockGate(destination:string|undefined,limited:boolean,index:num
     },
     async cross(snapshot:()=>Entry){
       const deadline=setTimeout(cancel,8000)
+      // At the gate already: ask the next world to stop loading politely.
+      const nag=setInterval(()=>send({type:'dimension:hurry'}),150)
+      send({type:'dimension:hurry'})
       const available=await ready
+      clearInterval(nag)
       clearTimeout(deadline)
       if(!available){frame.remove();return false}
       const {motor,...data}=snapshot()

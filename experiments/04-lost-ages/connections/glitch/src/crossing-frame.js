@@ -19,7 +19,7 @@ export function crossingFrame(destination,arrival){
     if(pending?.url===url.href)return
     pending?.cancel()
     const frame=document.createElement('iframe')
-    frame.title='Dimension SP'
+    frame.title='Drift Delirium'
     frame.tabIndex=-1
     frame.allow='autoplay; fullscreen'
     frame.referrerPolicy='origin'
@@ -55,7 +55,12 @@ export function crossingFrame(destination,arrival){
   async function enter(prefs,drive,keys,fingers,sound){
     prepare(prefs)
     const {frame,ready,url}=pending
-    if(!await ready){
+    // At the gate already: ask the next world to stop loading politely.
+    const nag=setInterval(()=>frame.contentWindow?.postMessage({type:'dimension:hurry'},new URL(url).origin),150)
+    frame.contentWindow?.postMessage({type:'dimension:hurry'},new URL(url).origin)
+    const available=await ready
+    clearInterval(nag)
+    if(!available){
       pending.cancel()
       pending=null
       return false

@@ -6,14 +6,14 @@ try{
   const p=await browser.newPage({viewport:{width:960,height:540}})
   const errors=[],received=new Set()
   p.on('response',r=>{
-    const m=r.url().match(/\/([a-z]+)-([01])-[^/]+\.wav$/)
+    const m=r.url().match(/\/([a-z]+)-([01])(?:-[^/]+)?\.wav$/)
     if(m&&r.ok())received.add(m[1]+m[2])
   })
   p.on('pageerror',e=>errors.push(e.message))
   p.setDefaultTimeout(12000)
   try{
     await p.goto('http://127.0.0.1:'+port+'/?diagnostics&'+(port==='5260'?'':'test&')+'wilds&vehicle=carbon')
-    if(port==='5198')await p.waitForSelector('#load',{state:'hidden',timeout:50000})
+    if(port==='5198')await p.waitForSelector('#load.done,#load[hidden]',{state:'attached',timeout:50000})
     else if(['5250','5260'].includes(port)){
       await p.click('#start')
       if(port==='5250')await p.waitForFunction(()=>probe().state==='running')
@@ -35,7 +35,7 @@ try{
       assert.equal(await p.evaluate(speed),before)
       assert.equal(await p.locator('.sp-feature').isVisible(),true)
       if(port==='5198')await p.keyboard.press('Escape')
-      else await p.click('#resume,#continue')
+      else await p.click('[data-row=resume]')
       await p.keyboard.down('w')
       await p.waitForTimeout(450)
       await p.keyboard.up('w')

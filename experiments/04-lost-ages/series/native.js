@@ -1,5 +1,6 @@
 import {ids,profile,tune} from './dynamics.js'
 import {engine} from './sound.js'
+import {roadVoice} from './road-voice.js'
 
 const initial=new URLSearchParams(globalThis.location?.search).get('vehicle')
 export const vehicle=()=>globalThis.document?.body?.dataset?.vehicle??initial
@@ -24,6 +25,7 @@ export function engineBus(ctx,master){
   bed.connect(mix)
   mix.connect(master)
   let last=null,voice
+  const road=roadVoice(ctx,mix)
   return {mix,bed,wrap:send=>packet=>{
     const id=packet.vehicle??vehicle()
     if(last!==id){
@@ -34,5 +36,6 @@ export function engineBus(ctx,master){
     }
     send(packet)
     voice?.update({...packet,speed:packet.speed*83})
+    road.update(id,packet.rpm,packet.power)
   }}
 }

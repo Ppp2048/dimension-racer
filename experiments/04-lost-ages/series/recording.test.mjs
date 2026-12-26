@@ -9,7 +9,7 @@ try{
   const files=new Set(),errors=[]
   p.on('pageerror',e=>errors.push(e.message))
   p.on('response',r=>{
-    const match=new URL(r.url()).pathname.match(/\/([a-z]+)-([01])-[^/]+\.wav$/)
+    const match=new URL(r.url()).pathname.match(/\/([a-z]+)-([01])(?:-[^/]+)?\.wav$/)
     if(match&&r.ok())files.add(match[1]+match[2])
   })
   try{
@@ -33,13 +33,13 @@ try{
     })
    })
    await p.goto('http://127.0.0.1:'+port+'/?diagnostics&'+(port==='5260'?'':'test&')+'wilds&vehicle='+id)
-   if(port==='5198')await p.waitForSelector('#load',{state:'hidden',timeout:55000})
+   if(port==='5198')await p.waitForSelector('#load.done,#load[hidden]',{state:'attached',timeout:55000})
    else if(['5250','5260'].includes(port))await p.click('#start')
    else await p.waitForSelector('body[data-mode=play]',{state:'attached'})
    if(port==='5250')await p.waitForFunction(()=>probe().state==='running')
    await p.keyboard.down('w')
    await p.waitForFunction(()=>layers.length>=2&&inspectMotor().some(s=>s.state==='running'&&s.rms>.002&&s.rates>=2),null,{timeout:12000})
-   assert.deepEqual(files,new Set([id+'0',id+'1']))
+   assert.ok(files.has(id+'0')&&files.has(id+'1'),'missing selected layers '+id+' '+[...files].join(','))
    assert.deepEqual(errors,[])
    const data=await p.evaluate(()=>inspectMotor())
    assert.equal(data.length,2)

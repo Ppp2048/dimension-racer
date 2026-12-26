@@ -50,9 +50,13 @@ export function crossingFrame(destination,getVehicle){
     prepare(car)
     const {frame,ready,origin}=pending
     // Bound the wait at the exit even when starting from a nearby bookmark.
+    // At the gate already: ask the next world to stop loading politely.
+    const nag=setInterval(()=>frame.contentWindow?.postMessage({type:'dimension:hurry'},origin),150)
+    frame.contentWindow?.postMessage({type:'dimension:hurry'},origin)
     let timeout
     const available=await Promise.race([ready,new Promise(done=>{timeout=setTimeout(()=>done(false),4500)})])
     clearTimeout(timeout)
+    clearInterval(nag)
     if(!available){
       cancel()
       return false

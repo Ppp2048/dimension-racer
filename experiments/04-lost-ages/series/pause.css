@@ -1,31 +1,95 @@
-.sp-paused {--tour:#ffc24b}
-#overlay.sp-paused,dialog.sp-paused[open]{background:linear-gradient(112deg,#070c14f2,#1015209c 65%,#090c14ad);backdrop-filter:blur(5px)}
-.sp-paused :is(.row,button:not(.sp-feature)){border-radius:2px}
-.sp-paused button.row:is(.active,:hover,:focus-visible),.sp-paused #resume:hover{background:var(--tour);color:#111822}
-.sp-paused button.sp-feature{
- position:absolute;display:flex;box-sizing:border-box;flex-direction:column;align-items:flex-start;justify-content:flex-end;
- right:6%;top:17%;width:43%;height:63%;max-height:40vw;border:0;border-bottom:4px solid var(--tour);
- padding:2.3vw;gap:1vh;z-index:4;text-align:left;cursor:pointer;pointer-events:auto;
- color:white;background:linear-gradient(0deg,#070d17 1%,#081322d9 17%,transparent 60%),var(--preview,linear-gradient(#263345,#11151e)) center 40%/100% auto no-repeat #8c9397;
- font:600 clamp(11px,1.1vw,18px)/1.1 system-ui;box-shadow:0 12px 45px #0005
+@font-face{font-family:'SP Condensed';font-style:italic;font-weight:800;font-display:swap;src:url('./fonts/barlow-condensed-latin-800-italic.woff2') format('woff2')}
+/* One menu for every world. Only these colours change from world to world. */
+:root{--tour:#ffc24b;--on:#14181f;--ink:#fff;--deep:#0a1016;--card:#121a22;--line:#ffffff2e}
+[data-world=alpine],[data-sp-world=alpine]{--tour:#ffc24b;--on:#17150e;--deep:#0a1310;--card:#13201b}
+[data-world=celestial],[data-sp-world=celestial]{--tour:#b7c6ff;--on:#10142a;--deep:#0c0f24;--card:#171c3a}
+[data-world=glitch],[data-sp-world=glitch]{--tour:#ff8552;--on:#1d0d08;--deep:#150b12;--card:#26141d}
+[data-world=paper],[data-sp-world=paper]{--tour:#2c2c2c;--on:#f7f5f0;--ink:#1c1c1c;--deep:#efece5;--card:#dfdbd1;--line:#00000038}
+[data-world=desert],[data-sp-world=desert]{--tour:#eda449;--on:#201205;--deep:#170d06;--card:#2a190c}
+[data-world=wilds],[data-sp-world=wilds]{--tour:#a4e07c;--on:#0d1a0a;--deep:#07130d;--card:#11231a}
+
+.sp-paused>:not(.sp-sheet){display:none!important}
+dialog.sp-paused[open]{display:block;position:fixed;inset:0;margin:0;padding:0;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;border:0;border-radius:0;box-shadow:none;transform:none;overflow:hidden;background:none;backdrop-filter:blur(7px)}
+dialog.sp-paused::backdrop{background:none;backdrop-filter:none}
+#overlay.sp-paused{background:none;backdrop-filter:blur(7px)}
+#overlay.sp-paused:before{display:none!important}
+.sp-sheet{
+ --pad:clamp(16px,3.1vw,72px);--row:clamp(34px,6.1vh,64px);
+ position:fixed;inset:0;z-index:9;box-sizing:border-box;padding:var(--pad);display:grid;gap:clamp(10px,2.6vh,34px) 5vw;
+ grid:auto minmax(0,1fr) auto/minmax(260px,29vw) minmax(0,1fr);pointer-events:auto;text-align:left;color:var(--ink);
+ background:linear-gradient(100deg,var(--deep) 12%,color-mix(in srgb,var(--deep) 84%,transparent) 46%,color-mix(in srgb,var(--deep) 58%,transparent));
+ font:600 clamp(12px,1.12vw,19px)/1.2 Barlow,"Barlow Condensed",system-ui;letter-spacing:0;text-transform:none
 }
-.sp-paused .sp-feature small{position:absolute;top:0;left:0;background:#101522ee;padding:.85em 1.1em;letter-spacing:.12em;color:#fff;text-transform:uppercase}
-.sp-paused .sp-feature strong{font:italic 800 clamp(17px,2.65vw,54px)/1 system-ui;letter-spacing:-.04em;color:white}
-.sp-paused .sp-feature span{color:var(--tour);letter-spacing:.1em;text-transform:uppercase}
-.sp-paused .sp-feature:is(:focus-visible,:hover){outline:3px solid var(--tour);outline-offset:3px}
-.sp-paused .garage{display:none}
-dialog.sp-compact.sp-paused[open]{box-sizing:border-box;width:94vw;max-width:none;height:88dvh;max-height:none;inset:0;margin:auto;overflow:auto;padding:4vh 52vw 4vh 3vw;background:#0c141ff2;color:white}
-.sp-compact.sp-paused #table,.sp-compact.sp-paused #match{display:none}
-.sp-compact.sp-paused h2{font:italic 800 clamp(22px,4vw,65px)/1 system-ui;margin:.2em 0 .5em}
+.sp-sheet *{box-sizing:border-box}
+.sp-paused .sp-sheet :is(small,i,b,strong,span,dt,dd){all:unset;box-sizing:border-box}
+.sp-paused .sp-sheet :is(b,strong){font-weight:800}
+.sp-paused .sp-sheet button{all:unset;box-sizing:border-box;cursor:pointer;color:inherit;font:inherit}
+.sp-paused .sp-sheet :is(.sp-top-bar,.sp-keys){grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+.sp-paused .sp-sheet .sp-brand{--brand:var(--tour)}
+.sp-paused .sp-sheet .sp-brand svg{display:block;height:clamp(20px,2.05vw,38px);width:auto}
+.sp-paused .sp-sheet .sp-where b{margin-right:.9em;color:var(--tour)}
+.sp-paused .sp-sheet .sp-side{display:flex;flex-direction:column;min-height:0}
+.sp-paused .sp-sheet h1{all:unset;font:italic 800 clamp(26px,3.5vw,70px)/.95 "SP Condensed","Barlow Condensed",Barlow,system-ui;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:.38em}
+.sp-paused .sp-sheet nav{all:unset;display:block;overflow:auto;min-height:0;padding:3px;margin:-3px;scrollbar-width:thin}
+.sp-paused .sp-sheet .sp-row{display:flex;align-items:center;gap:1em;width:100%;height:var(--row);padding:0 1.05em;border-bottom:1px solid var(--line)}
+.sp-paused .sp-sheet .sp-row svg{flex:none;width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.sp-paused .sp-sheet .sp-row small{margin-left:auto;font-size:.86em;opacity:.78;white-space:nowrap}
+.sp-paused .sp-sheet .sp-row:hover{background:none;color:var(--ink)}
+.sp-paused .sp-sheet .sp-row:focus{background:var(--tour);color:var(--on);border-color:transparent}
+.sp-paused .sp-sheet .sp-main{display:flex;flex-direction:column;gap:clamp(6px,1.4vh,16px);min-height:0;width:min(100%,60vw);justify-self:end}
+.sp-paused .sp-sheet .sp-feature{position:relative;flex:1;min-height:0;width:100%;padding:1.5em 1.7em;display:flex;flex-direction:column;justify-content:flex-end;gap:.35em;overflow:hidden;isolation:isolate;color:#fff;border-bottom:4px solid var(--tour)}
+.sp-paused .sp-sheet .sp-feature::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#070b10 1%,#070b10c9 16%,transparent 52%),var(--preview,linear-gradient(#46515c,#15191f)) 50% 42%/cover no-repeat #8c9397}
+.sp-paused .sp-sheet[data-world=paper] .sp-feature::before{filter:grayscale(1) contrast(1.08)}
+.sp-paused .sp-sheet .sp-feature strong{font:italic 800 clamp(20px,2.9vw,58px)/1 "SP Condensed","Barlow Condensed",Barlow,system-ui;text-transform:uppercase}
+.sp-paused .sp-sheet .sp-feature span{color:color-mix(in srgb,var(--tour),#fff 18%);letter-spacing:.06em}
+.sp-paused .sp-sheet[data-world=paper] .sp-feature span{color:#e9e6df}
+.sp-paused .sp-sheet .sp-score{all:unset;display:flex;gap:2.4em;padding:.75em 1.1em;background:var(--card)}
+.sp-paused .sp-sheet .sp-score b{color:var(--tour);margin-right:.25em}
+.sp-paused .sp-sheet .sp-jumps{display:flex;flex-wrap:wrap;gap:8px}
+.sp-paused .sp-sheet .sp-jumps button{padding:.68em 1.15em;background:var(--card);border-left:3px solid var(--tour)}
+.sp-paused .sp-sheet .sp-main button:is(:hover,:focus-visible),.sp-paused .sp-sheet summary:focus-visible,.sp-paused .sp-sheet .sp-keys button:focus-visible{outline:3px solid var(--tour);outline-offset:2px}
+.sp-paused .sp-sheet .sp-medals{all:unset;position:relative;display:block;background:var(--card)}
+.sp-paused .sp-sheet .sp-medals ul{position:absolute;bottom:100%;left:0;right:0;z-index:3;background:var(--deep);border:1px solid var(--line);max-height:52vh}
+.sp-paused .sp-sheet .sp-medals li.won b{color:var(--tour)}
+.sp-paused .sp-sheet .sp-medals li{border-color:var(--line)}
+.sp-paused .sp-sheet .sp-keys{justify-content:flex-end;gap:2em;font-size:.92em}
+.sp-paused .sp-sheet .sp-keys>*{display:flex;align-items:center;gap:.6em}
+.sp-paused .sp-sheet kbd{all:unset;display:inline-block;min-width:1.2em;text-align:center;padding:.22em .55em;border:1px solid var(--ink);border-radius:4px;font:600 .88em/1.2 Barlow,system-ui}
+.sp-paused .sp-sheet dl{all:unset;display:grid;grid-template-columns:minmax(9em,1fr) 2fr;background:var(--card);padding:.5em 1.4em;overflow:auto}
+.sp-paused .sp-sheet :is(dt,dd){margin:0;padding:.62em 0;border-bottom:1px solid var(--line);display:flex;gap:.5em;align-items:center}
+.sp-paused .sp-sheet dd i{font-style:normal;opacity:.6}
+.sp-paused .sp-sheet .sp-main canvas{all:unset;position:static;display:block;width:100%;height:auto;max-height:64vh;object-fit:contain;background:#0d151cee}
+.sp-paused .sp-sheet .sp-main p{margin:0}
+.sp-paused .sp-sheet .sp-main a{color:var(--tour)}
+.sp-paused .sp-sheet[data-page=photo]{background:none;grid-template-columns:minmax(210px,20vw) 1fr}
+.sp-paused .sp-sheet[data-page=photo] .sp-side{align-self:end;padding:1.2em;background:color-mix(in srgb,var(--deep) 88%,transparent)}
+.sp-paused:has([data-page=photo]){backdrop-filter:none!important}
+.sp-shot :is(#hud,#race,body>header){visibility:hidden!important}
+@media(max-aspect-ratio:1/1){
+ .sp-paused .sp-sheet{grid:auto auto minmax(0,1fr) auto/1fr}.sp-paused .sp-sheet .sp-main{width:100%;grid-row:2;max-height:36vh}
+ .sp-paused .sp-sheet[data-page=menu] .sp-feature{min-height:15vh}.sp-paused .sp-sheet .sp-where{display:none}
+}
+@media(max-height:520px){.sp-paused .sp-sheet{--row:max(30px,8.4vh);--pad:max(12px,2.2vw);gap:8px 4vw}.sp-paused .sp-sheet h1{font-size:22px}.sp-paused .sp-sheet .sp-feature{padding:.7em 1em}.sp-paused .sp-sheet .sp-score{padding:.45em 1em}.sp-paused .sp-sheet .sp-jumps button{padding:.42em .9em}.sp-paused .sp-sheet .sp-medals summary{padding:.35em 1em}}
 #sp-picker[open]{position:fixed;inset:0;margin:auto;padding:3vh 4vw;box-sizing:border-box;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:2vh;width:100vw;height:100dvh;max-width:none;max-height:none;transform:none;border:0;background:linear-gradient(123deg,#07121dee,#110f17ed);color:white;font:600 clamp(11px,1.1vw,20px)/1.25 system-ui;letter-spacing:0;text-transform:none}
 #sp-picker::backdrop{background:#08101ad6;backdrop-filter:blur(8px)}
 #sp-picker .sp-top,#sp-picker .sp-note{position:static;display:flex;align-items:center;gap:2em;width:100%;height:auto;padding:0;background:none;font:inherit;color:#ddd}
-#sp-picker .sp-top b{font:italic 900 min(4vw,6vh)/1 system-ui;color:white;letter-spacing:-.04em}
+#sp-picker .sp-top b{font:italic 800 min(4vw,6vh)/1 "SP Condensed",system-ui;text-transform:uppercase;color:white;letter-spacing:-.04em}
 #sp-picker .sp-top button{margin-left:auto;padding:.65em 1.2em;background:#fff2;color:white}
 #sp-picker section{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:max(88px,23vh);overflow:auto;gap:1.2vh;padding:5px}
 #sp-picker button{display:block;position:relative;border:0;height:auto;width:auto;border-radius:0;font:inherit;cursor:pointer;padding:0;overflow:hidden;background:#222;pointer-events:auto}
 #sp-picker button img{position:static;width:100%;height:100%;object-fit:contain;background:linear-gradient(#939da2,#ebebeb)}
 #sp-picker section button span{position:absolute;inset:auto 0 0;padding:1.8em .7em .5em;background:linear-gradient(transparent,#050a10ed);color:white;text-align:left}
-#sp-picker button[aria-current]::after{content:'DRIVING';position:absolute;top:0;left:0;padding:.45em .75em;background:#ffc24b;color:#13171e;font-size:.78em;letter-spacing:.1em}
-#sp-picker button:is(:hover,:focus-visible){outline:3px solid #ffc24b;outline-offset:1px}
-@media(max-aspect-ratio:1/1){.sp-paused button.sp-feature{top:3%;right:3%;height:21vh;width:44%}.sp-paused .sp-feature small{display:none}}
+#sp-picker button[aria-current]::after{content:'DRIVING';position:absolute;top:0;left:0;padding:.45em .75em;background:var(--tour);color:var(--on);font-size:.78em;letter-spacing:.1em}
+#sp-picker button:is(:hover,:focus-visible){outline:3px solid var(--tour);outline-offset:1px}
+.sp-medals summary{padding:.55em .9em;cursor:pointer;color:var(--tour)}
+.sp-medals ul{padding:0 1em 1em;margin:0;list-style:none;font-weight:400;max-height:46vh;overflow:auto}
+.sp-medals li{padding:.55em 0;border-top:1px solid #ffffff30}
+.sp-medals li.won b{color:var(--tour)}
+#sp-picker[data-world=paper]{--tour:#dedad0;--on:#1c1c1c}#sp-picker[data-world=paper] img{filter:grayscale(1)}
+/* Pages that a world still draws itself take the same colour. */
+[data-sp-world] #panel .row.active{background:var(--tour);color:var(--on)}
+[data-sp-world] #panel .row.active :is(svg,strong,span){color:inherit}
+[data-sp-world] #panel :is(.meta,.row strong,.word b,#identity span){color:var(--tour)}
+.sp-paused .sp-sheet[data-world=paper] .sp-main canvas{filter:grayscale(1) invert(.94)}
+.sp-paused .sp-sheet .sp-notes dt{font-weight:600}
+.sp-paused .sp-sheet .sp-notes dd{margin:0;opacity:.82}

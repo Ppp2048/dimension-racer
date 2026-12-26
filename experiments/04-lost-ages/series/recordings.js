@@ -1,3 +1,4 @@
+import {roadVoice} from './road-voice.js'
 // Two source takes per car. Pitch anchors are tuning estimates, not
 // tachometer readings. Files and authors are listed in ENGINE-CREDITS.txt.
 export const donors={
@@ -22,6 +23,47 @@ export function recording(ctx,destination,id){
  exhaust.Q.value=-3
  exhaust.frequency.value=4200
  exhaust.connect(destination)
+ // Boost strips and world events share one burst of filtered air.
+ const whoosh=event=>{
+   if(closed||ctx.state!=='running')return
+   const t=ctx.currentTime,length=1.7,strength=limitPitchValue(event.detail||1,0,1)
+   const air=ctx.createBufferSource(),band=ctx.createBiquadFilter(),level=ctx.createGain()
+   air.buffer=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*length),ctx.sampleRate)
+   const data=air.buffer.getChannelData(0)
+   for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1
+   band.type='bandpass'
+   band.Q.value=.8
+   band.frequency.setValueAtTime(260,t)
+   band.frequency.exponentialRampToValueAtTime(2300,t+.22)
+   band.frequency.exponentialRampToValueAtTime(480,t+length)
+   level.gain.setValueAtTime(.0001,t)
+   level.gain.exponentialRampToValueAtTime(.5*strength,t+.09)
+   level.gain.exponentialRampToValueAtTime(.0001,t+length)
+   air.connect(band).connect(level).connect(destination)
+   air.onended=()=>{air.disconnect();band.disconnect();level.disconnect()}
+   air.start()
+ }
+ globalThis.addEventListener?.('sp-whoosh',whoosh)
+ // A hidden board: one hard crack, then splinters.
+ const smash=()=>{
+   if(closed||ctx.state!=='running')return
+   const length=.7,rate=ctx.sampleRate,hit=ctx.createBufferSource(),level=ctx.createGain()
+   hit.buffer=ctx.createBuffer(1,Math.ceil(rate*length),rate)
+   const data=hit.buffer.getChannelData(0)
+   for(let n=0;n<14;n++){
+     const at=n?Math.random()**1.6*.42:0,gain=n?.1+.3*Math.random():1,decay=n?160+400*Math.random():38,tone=n?900+2600*Math.random():170
+     for(let i=Math.floor(at*rate),k=0;i<data.length;i++,k++){
+       const t=k/rate,e=Math.exp(-t*decay)
+       if(e<.002)break
+       data[i]+=gain*e*(.55*(Math.random()*2-1)+.45*Math.sin(t*tone*6.283))
+     }
+   }
+   level.gain.value=.5
+   hit.connect(level).connect(destination)
+   hit.onended=()=>{hit.disconnect();level.disconnect()}
+   hit.start()
+ }
+ globalThis.addEventListener?.('sp-smash',smash)
  const pending=Promise.all([0,1].map(async index=>{
    const filename=id+'-'+index
    const response=await fetch(new URL(`./audio/${filename}.wav`,import.meta.url),{signal:abort.signal})
@@ -58,6 +100,8 @@ export function recording(ctx,destination,id){
    stop(){
      if(closed)return
      closed=true
+     globalThis.removeEventListener?.('sp-whoosh',whoosh)
+     globalThis.removeEventListener?.('sp-smash',smash)
      abort.abort()
      if(!nodes.length)exhaust.disconnect()
      for(const {gain,source} of nodes){
@@ -71,7 +115,7 @@ export function recording(ctx,destination,id){
 
 // The solver and its audio graph outlive every showroom selection.
 export function selectedRecording(ctx,bus){
-  let previous,take
+  let previous,take,road
   const initial=new URLSearchParams(location.search).get('vehicle')
   return {
     get ready(){return take?.ready},
@@ -83,7 +127,9 @@ export function selectedRecording(ctx,bus){
         take=recording(ctx,bus,id)
       }
       take?.update(...args)
+      road??=roadVoice(ctx,bus)
+      road.update(id,...args)
     },
-    stop(){take?.stop()}
+    stop(){take?.stop();road?.stop()}
   }
 }

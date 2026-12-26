@@ -1,4 +1,6 @@
+import {rehearse as calmly} from '../series/patient.js'
 import * as T from 'three'
+import {air,airGLSL} from '../series/air.js'
 import {FullScreenQuad} from 'three/addons/postprocessing/Pass.js'
 
 // The black-hole capture ends in darkness. The opening in this pass samples
@@ -8,10 +10,11 @@ export function exposure(renderer,scene,camera,dust,mobile,limited){
   const hdr=renderer.extensions.has('EXT_color_buffer_float')
   const plate=new T.WebGLRenderTarget(1,1,{
     type:hdr?T.HalfFloatType:T.UnsignedByteType,
-    samples:mobile?2:4,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter
+    samples:mobile?2:4,depthTexture:new T.DepthTexture(1,1),generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter
   })
   const resolution=new T.Vector2()
-  const uniforms={
+  const sky=air(renderer,scene,camera,plate,{contact:1,beams:.4,lamps:.4,crisp:.5,haze:.0016,shade:[.2,.11,.07],bounce:1.5})
+  const uniforms={...sky.uniforms,
     frame:{value:plate.texture},dust:{value:dust},aspect:{value:1},
     clock:{value:0},wind:{value:0},exitTime:{value:1},velocity:{value:0}
   }
@@ -23,6 +26,7 @@ export function exposure(renderer,scene,camera,dust,mobile,limited){
       varying vec2 coord;
       uniform sampler2D frame,dust;
       uniform float clock,wind,aspect,exitTime,velocity;
+      ${airGLSL}
       vec3 sampleAt(vec2 p,float lod){return textureLod(frame,p,lod).rgb;}
       void main(){
         vec2 axis=coord-vec2(.5,.54);
@@ -57,26 +61,50 @@ export function exposure(renderer,scene,camera,dust,mobile,limited){
           c+=sampleAt(uv-axis*streak,.25)+sampleAt(uv-axis*streak*.44,.12);
           c/=3.;
         }
+        c=breathe(c,uv);
         // Broad scattered skylight and local flare around bright sand.
         vec3 veil=sampleAt(uv,5.5);
         vec3 halo=sampleAt(uv,3.15);
         c+=max(veil-.34,vec3(0.))*.073+max(halo-.67,vec3(0.))*.09;
-        c*=1.-.37*edge;
+        c*=1.-.38*edge;
         float lum=dot(c,vec3(.2126,.7152,.0722));
-        c=mix(c,vec3(lum),.19);
-        c*=mix(vec3(.79,.88,1.02),vec3(1.05,.96,.81),smoothstep(.025,.54,lum));
-        c=pow(max(c,vec3(.0001)),vec3(1.09));
-        c=mix(c,vec3(.83,.41,.18)*.35,wind*.17);
+        // Bounce from open sand reaches into shade. Bright areas stay put.
+        c*=1.+.34*exp(-lum*9.);
+        lum=dot(c,vec3(.2126,.7152,.0722));
+        c=mix(vec3(lum),c,1.05);
+        c*=mix(vec3(1.0,.93,.88),vec3(1.06,.975,.86),smoothstep(.025,.54,lum));
+        c=pow(max(c,vec3(.0001)),vec3(1.13));
+        c=mix(c,vec3(.62,.31,.13)*.5,wind*.2);
         c=mix(c*vec3(.94,.84,.91),c,smoothstep(.08,.89,exitTime));
         gl_FragColor=vec4(c*opening+shell,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
         float grain=fract(52.982*fract(dot(gl_FragCoord.xy+fract(clock)*61.,vec2(.06711056,.00583715))));
-        gl_FragColor.rgb+=vec3((grain-.5)*.022);
+        gl_FragColor.rgb+=vec3((grain-.5)*.036);
       }`
   }))
-  return d=>{
+  // Draw the whole world once behind the loading screen. Otherwise the first
+  // sight of a distant material builds its shader in the middle of the drive.
+  let warm=false
+  function rehearse(){
+    const back=[]
+    scene.traverse(o=>{
+      back.push([o,o.visible,o.frustumCulled,o.autoUpdate])
+      o.visible=true;o.frustumCulled=false
+      if(o.isLOD)o.autoUpdate=false
+    })
+    plate.setSize(64,36)
+    renderer.setRenderTarget(plate)
+    renderer.render(scene,camera)
+    for(const [o,visible,culled,auto] of back){
+      o.visible=visible;o.frustumCulled=culled
+      if(o.isLOD)o.autoUpdate=auto
+    }
+    renderer.shadowMap.needsUpdate=true
+  }
+  const film=d=>{
     renderer.getDrawingBufferSize(resolution)
+    if(!warm){warm=true;rehearse()}
     if(plate.width!==resolution.x||plate.height!==resolution.y)plate.setSize(resolution.x,resolution.y)
     uniforms.clock.value=limited?0:d.time
     uniforms.wind.value=d.storm
@@ -85,7 +113,10 @@ export function exposure(renderer,scene,camera,dust,mobile,limited){
     uniforms.exitTime.value=limited||!d.fromRift?1:Math.min(1,d.time/1.82)
     renderer.setRenderTarget(plate)
     renderer.render(scene,camera)
-    renderer.setRenderTarget(null)
+    sky.render()
     final.render(renderer)
   }
+  // Behind another world, take the whole valley a few objects at a time.
+  film.calmly=async()=>{await calmly(renderer,rehearse);warm=true}
+  return film
 }

@@ -1,3 +1,5 @@
+import {steady} from '../series/steady.js'
+import {distance,trim} from './reflection.js'
 import {LEAD,ramp,FILM_ASPECT,START} from './finale.js'
 import {stageFinale} from './storm.js'
 import * as T from 'three'
@@ -7,13 +9,19 @@ import { loadCar, bodyReflections } from './car.js'
 import { escarpments } from './escarpments.js'
 import { geology,surface } from './geology.js'
 import { loadCitadel } from './citadel.js'
-import { skyVolumes } from './firmament.js'
+import { cloudSteps,skyVolumes } from './firmament.js'
 import { probeSky,atmosphere } from './sky.js'
 import { layRoad } from './road.js'
 import { buildLandmarks, loadFigure } from './landmarks.js'
 import {asset} from './assets.js'
 import { optics } from './optics.js'
-import { frame } from './course.js'
+import { frame,curvature } from './course.js'
+import {lay,straights} from '../series/strips.js'
+import {bends,driftZones,hide,hideaways} from '../series/trials.js'
+import {flock} from '../series/flocks.js'
+import {cinema} from '../series/cinema.js'
+import {shots} from '../series/shots.js'
+import {calmly,patient,prepareCalmly,rehearse,rest,settleScene} from '../series/patient.js'
 
 async function loadTextures() {
   const loader=new T.TextureLoader()
@@ -47,7 +55,12 @@ function driftingAsh(scene) {
 }
 
 export async function createWorld(canvas,video,vehicle=null) {
-  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})
+  // The scene is smoothed in its own buffer. The page only receives the
+  // finished picture, so smoothing that again would change nothing.
+  const trial=document.createElement('canvas').getContext('webgl2')
+  const smooth=!trial?.getExtension('EXT_color_buffer_float')
+  trial?.getExtension('WEBGL_lose_context')?.loseContext()
+  const renderer=new T.WebGLRenderer({canvas,antialias:smooth,powerPreference:'high-performance'})
   renderer.toneMapping=T.ACESFilmicToneMapping
   renderer.toneMappingExposure=1.05
   renderer.shadowMap.enabled=true
@@ -55,16 +68,18 @@ export async function createWorld(canvas,video,vehicle=null) {
   const scene=new T.Scene()
   scene.fog=new T.FogExp2(0xa193aa,.00355)
   const camera=new T.PerspectiveCamera(50,1,.09,1750)
+  let scale=()=>1
   function resize() {
     const width=canvas.clientWidth, height=canvas.clientHeight
     if(!width||!height)return
     camera.aspect=width/height
-    renderer.setPixelRatio(Math.min(devicePixelRatio,Math.sqrt((matchMedia('(pointer:coarse)').matches?1150000:2900000)/(height*width))))
+    renderer.setPixelRatio(scale()*Math.min(devicePixelRatio,Math.sqrt((matchMedia('(pointer:coarse)').matches?1150000:2900000)/(height*width))))
     renderer.setSize(width,height,false)
   }
   new ResizeObserver(resize).observe(canvas)
   window.addEventListener("resize",resize)
   resize()
+  scale=steady(resize)
   const [fleet,textures]=await Promise.all([
     Promise.all([vehicle?vehicle.then(stradaCar):loadCar('porsche'),loadCar('gt'),loadCar('car')]),loadTextures()
   ])
@@ -94,29 +109,55 @@ export async function createWorld(canvas,video,vehicle=null) {
     buildLandmarks(divide,textures,figure),loadCitadel(divide,textures,figure),
     escarpments(divide,scans),surface('marble_01')
   ])
-  const weather=skyVolumes(divide)
+  await rest(renderer)
+  const weather=skyVolumes(divide,await calmly(cloudSteps()))
   const ash=driftingAsh(divide)
+  await rest(renderer)
   landmarks(0,0)
   cities(0,0)
   cliffs(0)
+  if(patient){
+    // The sky probe looks all around at once. Ready what it sees beforehand.
+    renderer.debug.checkShaderErrors=false
+    await settleScene(renderer,scene)
+    const at=frame(0),scout=new T.CubeCamera(.15,1750,new T.WebGLCubeRenderTarget(16,{type:T.HalfFloatType}))
+    scout.position.set(at.x,at.y+1.15,at.z)
+    await rehearse(renderer,()=>scout.update(renderer,scene))
+    scout.renderTarget.dispose()
+  }
+  await rest(renderer)
   scene.environment=probeSky(scene,renderer,frame(0))
-  scene.environmentIntensity=.75
+  scene.environmentIntensity=.6
   scene.fog.color.set(0x847e98)
   scene.fog.density=.0023
-  sun.intensity=3.85
-  fill.intensity=.56
+  sun.intensity=4.3
+  fill.intensity=.34
+  await rest(renderer)
   const reflect=layRoad(divide,textures,scene,marble)
+  await rest(renderer)
+  // Leave the storm and the scripted finale clear.
+  lay(divide,frame,straights(170,START-330,curvature),{width:3.6,tint:0x1f6dff,plate:.95})
+  driftZones(divide,frame,bends(260,START-420,curvature),{half:4.9})
+  hide(divide,frame,hideaways(200,START-330,curvature,()=>4.3),'celestial')
+  // White doves with gilded wings rest on the wind beside the causeway.
+  flock(divide,frame,[[215,-15,4],[640,16,5],[1090,-16,4],[1530,17,6],[2010,-17,5],[2440,15,4]],{count:26,size:1.7,body:0xf6f1ff,tip:0xe0a83c})
   rivals.forEach(c=>c.root.userData.rival=true)
   scene.add(...fleet.map(c=>c.root))
   const brakeGlow=new T.PointLight(0xff1a05,1.1,3)
   brakeGlow.position.set(0,.19,2.67)
 
   fleet[0].bindSun?.(sun.shadow)
+  await rest(renderer)
   const polish=bodyReflections(renderer,scene,fleet)
   atmosphere(scene)
   const storm=stageFinale(scene,weather.field)
+  await rest(renderer)
+  // Light only adds up, so both faces of a glow can be drawn at once. Two
+  // turns would set the material up again for each, in every pass.
+  scene.traverse(o=>{if(o.material?.blending===T.AdditiveBlending)o.material.forceSinglePass=true})
   const finish=optics(renderer,scene,camera,video)
   const target=new T.Vector3()
+  const director=cinema(shots.celestial)
   const place=(s,x,y=0)=>{
     const p=frame(s,x)
     return new T.Vector3(p.x,p.y+y,p.z)
@@ -208,13 +249,23 @@ export async function createWorld(canvas,video,vehicle=null) {
     camera.lookAt(target)
     camera.rotateZ(options.limited||options.mode!=='play'?0:-drive.steer*speed*.00032)
     if(entry&&entry.view===view&&options.mode==='play')entry.match(camera,car.root)
+    const road=place(s+6,0,0).sub(place(s-2,0,0))
+    director.apply(camera,{s,car:car.root.position,forward:road,dt,ready:(!options.mode||options.mode==='play')&&view!==2&&!framing})
     camera.updateProjectionMatrix()
     car.illuminate?.(camera,sun,fill,scene.fog,time,s,tempest,flash)
-    reflect(renderer,camera,{...p,s},true,options.tour)
+    const driving=!options.mode||options.mode==='play'
+    distance(scene,camera.position)
+    trim(car.root,driving)
+    reflect(renderer,camera,{...p,s},true,options.tour,driving)
     polish(car,s,offset)
     finish(options.limited||options.mode&&options.mode!=='play'?0:speed,crossing,flash,tempest,car.root,model===0?framing:0,veil)
   }
   draw.prepare=garage(fleet,car=>{scene.add(car.root);polish.decorate(car)})
+  // Ready the first view behind the previous world. See series/patient.js.
+  draw.calmly=async step=>{
+    await prepareCalmly(renderer,scene,()=>{polish.again();step()})
+    polish.again()
+  }
   draw.vehicleName=fleet[0].root.name
   return draw
 }

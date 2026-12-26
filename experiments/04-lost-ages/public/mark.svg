@@ -1,3 +1,1 @@
-<svg viewBox="0 0 55 30" fill="#ffcb65" xmlns="http://www.w3.org/2000/svg">
-<path d="M0 29 16 1h9L9 29zm14 0L30 1h9L23 29zm14 0L44 1h10L38 29z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Drift Delirium"><rect width="64" height="64" rx="14" fill="#12161c"/><g transform="translate(18.5 9.5) scale(0.45) skewX(-12)"><clipPath id="dd9a"><path d="M-60 -9H122V41L-60 55Z"/></clipPath><clipPath id="dd9b"><path d="M-60 64L122 50V109H-60Z"/></clipPath><g transform="translate(11 0)"><g clip-path="url(#dd9a)"><g transform="translate(0 0)"><path d="M9.5 9.5H27A25.5 25.5 0 0 1 52.5 35V65A25.5 25.5 0 0 1 27 90.5H9.5Z" fill="none" stroke="#ffbd40" stroke-width="19"/></g></g></g><g clip-path="url(#dd9b)"><g transform="translate(0 0)"><path d="M9.5 9.5H27A25.5 25.5 0 0 1 52.5 35V65A25.5 25.5 0 0 1 27 90.5H9.5Z" fill="none" stroke="#ffbd40" stroke-width="19"/></g></g></g></svg>

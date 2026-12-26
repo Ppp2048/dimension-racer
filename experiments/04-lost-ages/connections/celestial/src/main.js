@@ -1,3 +1,6 @@
+import {keyFull} from '../series/fullscreen.js'
+import {withPad} from '../series/phone.js'
+import {patience} from '../series/patient.js'
 import {cinematic} from './cinematic.js'
 import {START,approach,fallback} from './finale.js'
 import {entryPose} from './entry.js'
@@ -25,12 +28,13 @@ function read(key,fallback){
 function write(key,value){
   try{localStorage.setItem('dimension-sp.celestial.3km.'+key,JSON.stringify(value))}catch{/* Session only. */}
 }
-const prefs={model:0,view:0,muted:false,metric:false,limited:matchMedia('(prefers-reduced-motion: reduce)').matches,...read('preferences',{})}
+const prefs={model:0,view:0,muted:false,metric:true,limited:matchMedia('(prefers-reduced-motion: reduce)').matches,...read('preferences',{})}
 import {vehicles} from './garage.js'
 const arriving=new URLSearchParams(location.search)
 const requested=vehicles.indexOf(arriving.get('vehicle'))
 if(!vehicles[prefs.model])prefs.model=0
 if(requested>=0)prefs.model=requested
+if(arriving.has('metric'))prefs.metric=arriving.get('metric')==='1'
 if(arriving.get('arrival')==='crossing'){
   for(const option of ['metric','limited','muted'])prefs[option]=arriving.get(option)==='1'
   if(requested<0&&/^[0-2]$/.test(arriving.get('car')))prefs.model=Number(arriving.get('car'))
@@ -50,12 +54,6 @@ function audio(){
   sound.setMuted(prefs.muted||mode!=='play')
   movie.mode(mode==='play',prefs.muted)
 }
-function fullscreen(){
-  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
-  else document.documentElement.requestFullscreen?.().then(()=>{
-    if(matchMedia('(pointer:coarse)').matches)screen.orientation?.lock?.('landscape').catch(()=>{})
-  }).catch(()=>{})
-}
 let request=0
 async function change(key,value){
   if(key==='model'||key==='preview'){
@@ -68,7 +66,7 @@ async function change(key,value){
     if(mode!=='cars'||token!==request)return false
     $('heading').textContent='Garage'
   }
-  if(key==='full')return fullscreen()
+  if(key==='full')return keyFull()
   if(key==='preview')preview=value
   else if(key==='photo')photo=value
   else {
@@ -125,7 +123,7 @@ function savePhoto(){
   game.toBlob(blob=>{
     if(!blob)return
     const a=document.createElement('a')
-    a.download='Dimension SP '+Math.round(drive.s)+'m.png'
+    a.download='Drift Delirium '+Math.round(drive.s)+'m.png'
     a.href=URL.createObjectURL(blob)
     a.click()
     setTimeout(()=>URL.revokeObjectURL(a.href),1000)
@@ -146,7 +144,7 @@ document.addEventListener('keydown',e=>{
   if(e.repeat)return
   if(key==='Escape'){e.preventDefault();show();return}
   if(key==='KeyM')change('muted',!prefs.muted)
-  if(key==='KeyF')fullscreen()
+  if(key==='KeyF')keyFull()
   if(drive.finale){
     if(key==='KeyW'||key==='ArrowUp')keys.add(key)
     activateAudio()
@@ -182,8 +180,8 @@ window.addEventListener('resize',()=>dirty=true)
 
 function readInput(){
   const down=(a,b)=>keys.has(a)||keys.has(b)||[...fingers.values()].includes(b)
-  return {throttle:+down('KeyW','ArrowUp'),brake:+down('KeyS','ArrowDown'),
-    steer:Number(down('KeyD','ArrowRight'))-Number(down('KeyA','ArrowLeft')),handbrake:keys.has('Space')}
+  return withPad({throttle:+down('KeyW','ArrowUp'),brake:+down('KeyS','ArrowDown'),
+    steer:Number(down('KeyD','ArrowRight'))-Number(down('KeyA','ArrowLeft')),handbrake:keys.has('Space')})
 }
 function tick(now){
   const dt=Math.min(.25,Math.max(0,(now-previous)/1000))
@@ -254,6 +252,8 @@ async function transfer(){
   game.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext()
 }
 async function boot(){
+  // Alpine allows about 1.4 km for this. Finish in good time.
+  patience(15000)
   const bar=document.querySelector('progress')
   DefaultLoadingManager.onProgress=(_,done)=>{bar.value=Math.min(93,4+done*1.32)}
   await document.fonts.ready
@@ -271,6 +271,7 @@ async function boot(){
   if(waiting){
     drive={...createDrive(),origin:0}
     type='Tour'
+    await draw.calmly(render)
     render()
     const {held,throttle,speed,gear,model,view,metric,limited,muted,lens,offset,yaw,steer,wheels,surface}=await arrive()
     await draw.prepare(model)

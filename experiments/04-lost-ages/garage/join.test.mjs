@@ -14,7 +14,7 @@ try{
   await p.waitForURL(/5198/)
   await p.waitForFunction(key=>document.body.dataset.vehicle===key,id,{timeout:60000})
   assert.equal(await p.evaluate(()=>document.body.dataset.vehicle),id)
-  await p.waitForSelector('#load',{state:'hidden',timeout:60000})
+  await p.waitForSelector('#load.done,#load[hidden]',{state:'attached',timeout:60000})
   await p.keyboard.down('w')
   await p.waitForTimeout(2300)
   console.log(id,p.url(),await p.evaluate(()=>[JSON.stringify(document.body.dataset),document.body.innerText.slice(0,130)]))

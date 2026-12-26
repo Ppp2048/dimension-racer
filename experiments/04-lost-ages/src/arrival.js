@@ -1,7 +1,9 @@
 // A linked world is rendered once with its clock stopped. A direct visit runs
 // normally, including when a standalone build is embedded by a different host.
 const link=new URLSearchParams(location.search).get('journey')
-const host=window.parent!==window&&document.referrer&&new URL(document.referrer).origin
+// Ask the browser for the page around this one. A dev server reload changes the
+// referrer to this page's own address, which used to break the handoff.
+const host=window.parent!==window&&(location.ancestorOrigins?.[0]||document.referrer&&new URL(document.referrer).origin)
 export const waiting=Boolean(link&&host&&link===host)
 if(waiting)document.body.dataset.mode='standby'
 

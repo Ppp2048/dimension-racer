@@ -1,3 +1,4 @@
+import {online} from './online.js'
 import {Euler,Quaternion,Vector3} from 'three'
 
 // Endpoints belong to the deployment, never to an invitation URL.
@@ -11,6 +12,52 @@ export function relayURL(config,page){
   }catch{return null}
 }
 
+// Hosted rooms refresh a few times a second. Carry each car along its last
+// heading between samples and fold every correction in over a few frames.
+export function follow(first,now){
+  const at=new Vector3(first.x,first.y,first.z),flow=new Vector3(),off=new Vector3(),out=new Vector3(),step=new Vector3()
+  const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a))
+  let p=first,moved=now,gap=33,turn=0,yaw=0,fresh=true
+  function predict(now){
+    // Fade out after a missed sample, so that a paused car does not run on.
+    const age=Math.max(0,now-moved),reach=Math.min(700,gap*1.8)
+    const t=(age<reach?age:Math.max(0,reach-(age-reach)*2))/1000
+    const a=turn*t/2,c=Math.cos(a),n=Math.sin(a)
+    yaw=p.yaw+turn*t
+    return out.set(flow.x*c+flow.z*n,flow.y,flow.z*c-flow.x*n).multiplyScalar(t).add(at)
+  }
+  return {
+    push(next,now){
+      if(next.x===p.x&&next.y===p.y&&next.z===p.z&&next.yaw===p.yaw){p=next;return}
+      const span=Math.max(1,now-moved)
+      step.set(next.x,next.y,next.z).sub(at)
+      const far=step.length(),speed=Math.abs(next.speed)
+      const jump=far>Math.max(20,speed*2.4*span/1000)
+      off.add(predict(now))
+      // A slow connection bunches samples up. Average the time between them.
+      gap+=(Math.min(1000,span)-gap)*(gap===33&&span>100?1:.2)
+      turn=jump?0:Math.max(-1.5,Math.min(1.5,wrap(next.yaw-p.yaw)/(span/1000)))
+      if(jump||far<.02||speed<.2)flow.set(0,0,0)
+      // The heading now is half a turn past the average of the last step.
+      else flow.copy(step).multiplyScalar(speed/far).applyAxisAngle(up,turn*span/2000)
+      p=next
+      moved=now
+      at.set(p.x,p.y,p.z)
+      off.sub(at)
+      fresh=jump||off.length()>Math.max(20,speed)
+      if(fresh)off.set(0,0,0)
+    },
+    pose(now,dt){
+      off.multiplyScalar(Math.exp(-dt*Math.max(4,Math.min(23,1500/gap))))
+      const snap=fresh
+      fresh=false
+      predict(now).add(off)
+      return {position:out,yaw,snap,rolling:now-moved<Math.max(450,gap*2.2)}
+    }
+  }
+}
+const up=new Vector3(0,1,0)
+
 let active
 const idle=Object.assign(()=>{},{dispose(){}})
 
@@ -19,6 +66,7 @@ const idle=Object.assign(()=>{},{dispose(){}})
 export function attach(root,vehicle,world,loader){
   const room=new URLSearchParams(location.search).get('room')
   if(!room||!/^[A-Za-z0-9_-]{1,40}$/.test(room))return idle
+  const hosted=/^NET-/i.test(room)
   const endpoint=relayURL(import.meta.env?.VITE_RELAY_URL,location)
   const peers=new Map()
   const params=new URLSearchParams({room,vehicle,world})
@@ -30,6 +78,7 @@ export function attach(root,vehicle,world,loader){
   function status(name){
     if(active!==update)return
     document.body.dataset.session=name
+    document.body.dataset.peerVehicles=[...peers.values()].filter(p=>p.car).map(p=>p.packet.vehicle).sort().join(",")
     document.body.dataset.peers=String([...peers.values()].filter(p=>p.car).length)
     const total=1+Number(document.body.dataset.peers)
     const text=name==='connected'?total+' / 8':name.toUpperCase()
@@ -61,7 +110,7 @@ export function attach(root,vehicle,world,loader){
     for(const id of peers.keys())drop(id)
   }
   async function add(id,packet){
-    const peer={packet,target:new Vector3(),rotation:new Quaternion(),at:performance.now(),snap:true}
+    const peer={packet,rotation:new Quaternion(),at:performance.now(),motion:follow(packet,performance.now())}
     peers.set(id,peer)
     try{
       const car=await loader(packet.vehicle)
@@ -82,11 +131,11 @@ export function attach(root,vehicle,world,loader){
   }
   function connect(){
     if(active!==update)return
-    if(!endpoint)return status('relay-unconfigured')
+    if(!hosted&&!endpoint)return status('relay-unconfigured')
     status('connecting')
-    endpoint.search=params.toString()
+    if(!hosted)endpoint.search=params.toString()
     let ws
-    try{ws=socket=new WebSocket(endpoint.href)}
+    try{ws=socket=hosted?online(params):new WebSocket(endpoint.href)}
     catch{return status('unavailable')}
     ws.onopen=()=>{if(socket===ws){wait=1000;status('connected')}}
     ws.onmessage=event=>{
@@ -101,6 +150,7 @@ export function attach(root,vehicle,world,loader){
       if(!peer){if(peers.size<7)void add(p.id,p);return}
       peer.packet=p
       peer.at=performance.now()
+      peer.motion.push(p,peer.at)
     }
     ws.onclose=event=>{
       if(socket!==ws)return
@@ -143,7 +193,7 @@ export function attach(root,vehicle,world,loader){
     }
     const now=performance.now()
     root.getWorldPosition(eye)
-    if(socket?.readyState===1&&now-last>=33&&socket.bufferedAmount<4096){
+    if((socket?.readyState===1||socket?.pending)&&now-last>=33&&socket.bufferedAmount<4096){
       last=now
       root.getWorldQuaternion(q)
       angles.setFromQuaternion(q,'YXZ')
@@ -153,16 +203,14 @@ export function attach(root,vehicle,world,loader){
     const alpha=1-Math.exp(-23*dt)
     for(const peer of peers.values()){
       if(!peer.car)continue
-      const {packet:p,car,target,rotation}=peer
-      target.set(p.x,p.y,p.z)
-      rotation.setFromEuler(angles.set(p.pitch,p.yaw,p.roll,'YXZ'))
-      const delta=peer.snap||car.root.position.distanceToSquared(target)>400?1:alpha
-      car.root.position.lerp(target,delta)
-      car.root.quaternion.slerp(rotation,delta)
-      peer.snap=false
+      const {packet:p,car,rotation}=peer
+      const {position,yaw,snap,rolling}=peer.motion.pose(now,dt)
+      car.root.position.copy(position)
+      rotation.setFromEuler(angles.set(p.pitch,yaw,p.roll,'YXZ'))
+      car.root.quaternion.slerp(rotation,snap?1:alpha)
       // Hide coincident spawns and stale poses instead of clipping the local car.
       car.root.visible=now-peer.at<6000&&car.root.position.distanceToSquared(eye)>25
-      if(car.root.visible)car.update(now-peer.at<450?p.speed:0,p.steer,p.brake,dt)
+      if(car.root.visible)car.update(rolling?p.speed:0,p.steer,p.brake,dt)
     }
   }
   update.dispose=dispose

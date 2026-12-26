@@ -1,16 +1,43 @@
 import * as T from 'three'
+import {common} from './light.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 
 import {retire} from '../series/swap.js'
 import {vehicleRig} from '../series/renderer.js'
+import {lay,straights} from '../series/strips.js'
+import {bends,driftZones,hide,hideaways} from '../series/trials.js'
+import {LENGTH,curve,roadPoint} from './route.js'
+let painted=false
 const keys=['nocturne', 'fastback', 'carbon', 'zonda', 'aventador', 'amg', 'hybrid', 'daytona']
+// Light the hidden boards with this world's own sun, shade, damp and haze.
+function coat(u,map,color){
+  if(map)map.colorSpace=T.NoColorSpace
+  return new T.ShaderMaterial({
+    uniforms:{...u,paint:{value:map},tone:{value:new T.Color(color).convertLinearToSRGB()}},side:T.DoubleSide,
+    vertexShader:'varying vec3 at,facing;varying vec2 st;void main(){st=uv;vec4 p=modelMatrix*vec4(position,1.);at=p.xyz;facing=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*p;}',
+    fragmentShader:common+`
+      uniform sampler2D paint;uniform vec3 tone;varying vec3 at,facing;varying vec2 st;
+      void main(){
+        vec3 n=normalize(facing)*(gl_FrontFacing?1.:-1.),v=normalize(cameraPosition-at);
+        vec3 c=tone${map?'*texture2D(paint,st).rgb':''};
+        float direct=max(0.,dot(n,sun))*surfaceLight(at,n);
+        vec3 lit=c*(ambientLight(n,at)*1.12+keyLight*direct);
+        float rim=1.-max(0.,dot(n,v));
+        lit+=fogTint(reflect(-v,n))*(.035+.22*rim*rim*rim);
+        gl_FragColor=vec4(aerial(lit,at),1.);
+      }`
+  })
+}
+
 export async function equip(game,key){
-  const index=keys.indexOf(key)
-  if(index<0)return
+  // This world was built around its own 911. The Porsche keeps that body and cabin,
+  // and its model from the other worlds rides along unseen for boost and other players.
+  const index=keys.indexOf(key),own=key==='porsche'
+  if(index<0&&!own)return
   const {scene:root}=await new GLTFLoader().loadAsync(import.meta.env.BASE_URL+key+'.glb')
   const peer=async id=>{
-    if(!keys.includes(id))throw Error('Unknown car')
+    if(!keys.includes(id)&&id!=='porsche')throw Error('Unknown car')
     const {scene}=await new GLTFLoader().loadAsync(import.meta.env.BASE_URL+id+'.glb')
     scene.traverse(o=>{o.layers.set(2);if(o.isMesh)o.material.envMap=env})
     return {root:scene,...vehicleRig(scene,id,'alpine',peer)}
@@ -48,18 +75,34 @@ export async function equip(game,key){
   // A stock setup change exits the special edition. Never alter the traffic pool.
   const car=game.car
   car.series?.dispose()
-  car.series={key,index:index+3,dispose(){retire(root);env.dispose()}}
+  car.series={key,index:own?0:index+3,dispose(){retire(root);env.dispose()}}
   document.body.dataset.vehicle=key
-  car.traverse(o=>{if(o.isMesh)o.layers.disableAll()})
+  car.traverse(o=>{
+    if(!o.isMesh)return
+    o.userData.shown??=o.layers.mask
+    o.layers.mask=own?o.userData.shown:0
+  })
+  car.shell.visible=own
+  if(own)root.traverse(o=>{if(o.isMesh)o.visible=false})
   car.add(root)
+  if(!painted){
+    painted=true
+    // Traffic shares this road. Keep the strips in the driver's own lane.
+    const spots=straights(320,LENGTH-300,curve,{every:900}).map(s=>({s,offset:1.95}))
+    const onRoad=(s,l)=>roadPoint(s,l)
+    lay(game.scene,onRoad,spots,{width:2.7,layer:2,tint:0x35c8ff})
+    driftZones(game.scene,onRoad,bends(600,9000,curve,{run:200}),{half:3.9,layer:2})
+    // Keep the boards on the driver's own side, clear of oncoming traffic.
+    hide(game.scene,onRoad,hideaways(500,13000,curve,()=>3.5).map(b=>({...b,offset:3.5})),'alpine',{width:1.35,layer:2,coat:(map,color)=>coat(game.u,map,color)})
+  }
   let wear=0
   game.seriesPose=s=>{
     if(wear&&!s.bodyWear)rig.damage.repair()
     wear=s.bodyWear
     if(wear)rig.damage.contact(s.contact)
     if(game.car!==car)return
-    car.shell.visible=false
-    for(const part of [chassis,cabin]){
+    if(!own)car.shell.visible=false
+    for(const part of [chassis,cabin])if(part){
       part.rotation.copy(car.shell.rotation)
       part.position.y=car.shell.position.y
     }
@@ -78,8 +121,9 @@ export async function equip(game,key){
 // Replacing it releases the old renderers and prevents unbounded nesting.
 addEventListener('message',event=>{
   const id=event.data?.vehicle
-  if(event.origin!==new URL(import.meta.env.VITE_WILDS_URL||'http://127.0.0.1:5250',location.href).origin||event.data?.type!=='dimension:circuit'||!keys.includes(id))return
+  if(event.origin!==new URL(import.meta.env.VITE_WILDS_URL||'http://127.0.0.1:5250',location.href).origin||event.data?.type!=='dimension:circuit'||!keys.includes(id)&&id!=='porsche')return
   const url=new URL(location.href)
   url.searchParams.set('vehicle',id)
+  if(typeof event.data.metric==='boolean')url.searchParams.set('metric',event.data.metric?'1':'0')
   location.replace(url)
 })

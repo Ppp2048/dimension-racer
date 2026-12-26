@@ -21,6 +21,14 @@ const server=await createServer({
   const off=brake.emissiveIntensity
   rig.update(11,.5,true,.05)
   const checks=[brake.emissiveIntensity>off,materials.some(m=>m.name==='Head'&&m.emissiveIntensity>0)]
+  const pivot=scene.getObjectByName('Cockpit_Steering')
+  const turn=pivot.quaternion.clone()
+  rig.update(20,-.5,false,.1)
+  const pod=scene.getObjectByName('Cockpit')
+  checks.push(pivot.quaternion.angleTo(turn)>.1,pod.userData.instruments[0]===72)
+  rig.update(30,0,false,.1)
+  checks.push(pod.userData.instruments[0]===108)
+  rig.update(11,.5,true,.05)
   for(const corner of ['FL','FR','RL','RR']){
    const w=scene.getObjectByName('Wheel'+corner)
    const c=scene.getObjectByName('Caliper'+corner)

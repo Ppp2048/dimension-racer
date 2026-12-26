@@ -1,5 +1,5 @@
 import {route} from './navigation.js'
-import {CROSSING,walkerX,END,objects,stages,whirlwinds,vortex,river,mouthOpen} from './desert.js'
+import {HANDOVER,CROSSING,walkerX,camel,caravans,END,objects,stages,whirlwinds,vortex,river,mouthOpen} from './desert.js'
 export const distance=(s,metric)=>(s/(metric?1000:1609.344)).toFixed(2)+(metric?' km':' mi')
 const $=id=>document.getElementById(id)
 const tau=Math.PI*2
@@ -58,16 +58,18 @@ export function instruments(){
     $('units').textContent=metric?'km/h':'mph'
     $('driveType').textContent=d.slip>.45?'Drifting':'Sand'
     $('location').textContent=stages.findLast(([s])=>d.s>=s)?.[1]||'The crossing'
-    $('waypoint').textContent='Pharaoh’s gate'
-    const target=Math.hypot(d.x,END-d.s)
+    const inside=d.s>END-3
+    if(inside)$('location').textContent='The passage'
+    $('waypoint').textContent=inside?'Living Wilds':'Pharaoh’s gate'
+    const target=inside?Math.max(77,HANDOVER+77-d.s):Math.hypot(d.x,END-d.s)
     $('remaining').textContent=target<110?Math.round(target*(metric?1:3.281))+(metric?' m':' ft'):distance(target,metric)
-    const path=route(d)
+    const path=d.s>END-8?[d,{x:0,s:d.s+40}]:route(d)
     const turn=Math.atan2(path[1].x-d.x,path[1].s-d.s)-d.h
     const angle=Math.atan2(Math.sin(turn),Math.cos(turn))
     $('courseArrow').style.transform='rotate('+angle+'rad)'
     $('sector').textContent=Math.abs(angle)>2.32?'Turn around':Math.abs(angle)>.48?(angle>0?'Bear right':'Bear left'):''
     $('timing').hidden=target<4
-    $('reveal').textContent=d.s>CROSSING-87&&d.s<CROSSING&&Math.abs(walkerX(d)-d.x)<12?'Camel crossing':d.storm>.37?'Crosswind':mouthOpen(d.x,d.s)>.98?'Enter the mouth':mouthOpen(d.x,d.s)>0?'Climb the ramp':''
+    $('reveal').textContent=d.s>CROSSING-130&&d.s<CROSSING&&Math.abs(walkerX(d)+5-d.x)<18?'Camel caravan':d.storm>.37?'Crosswind':inside?'':mouthOpen(d.x,d.s)>.98?'Enter the mouth':mouthOpen(d.x,d.s)>0?'Climb the ramp':''
     rev(d.rpm)
     c.clearRect(0,0,480,480);c.save()
     c.translate(240,240)
@@ -94,7 +96,7 @@ export function instruments(){
         c.beginPath();c.moveTo(x,y-13);c.lineTo(x+13,y+10);c.lineTo(x-13,y+10);c.closePath();c.fillStyle='#edcd9d';c.fill()
       }else circle(c,x,y,4,'#e9dfccba')
     }
-    if(Math.abs(CROSSING-d.s)<225)circle(c,walkerX(d)-d.x,d.s-CROSSING,8,gold)
+    caravans.forEach((q,i)=>{if(Math.abs(q.s-d.s)<225)q.places.forEach((_,j)=>{const a=camel(d,i,j);circle(c,a.x-d.x,d.s-a.s,3.4,gold)})})
     whirlwinds.forEach((_,i)=>{
       const q=vortex(i,d.time)
       circle(c,q.x-d.x,d.s-q.s,q.scale*24,'#fc842c51');stroke(c,'#ff9955',2)

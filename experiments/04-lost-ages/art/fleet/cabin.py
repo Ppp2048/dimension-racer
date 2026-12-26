@@ -131,7 +131,7 @@ for side in [-1,1]:
         tube(bright,[(x+j*.128,seat+.063+.0109*i,.42+i*.04) for i in range(10)],.002)
 
 # Forward bulkhead, tunnel and model specific cockpit switchgear.
-x=-dx;y=dash+.318;h=z+(.033 if name in ('amg','carbon','daytona') else .006)
+x=-dx;y=dash+.318;h=z+(.010 if name in ('amg','carbon','daytona') else -.014)
 box(cap,(0,dash+.018,.402),(1.38,.047,.376),.021)
 box(cap,(0,seat+.398,.468),(1.391,.102,.42),.017)
 box(cap,(0,seat-.165,.334),(.206,.785,.185),.03)
@@ -264,6 +264,11 @@ for j in ([-1,0,1] if race or classic else [0,1]):
     for i in [-1,0,1]:box(black,(x+j*.097,dash+.116,.317+.019*i),(.05,.01,.006),.002)
 # Steering spline with continuous elliptical sections, flat-bottom and racing profiles.
 rod(alloy,(x,dash+.083,z-.082),(x,y,h),.035)
+# The wheel and all its switchgear share one articulated steering pivot.
+pod=parent
+steering=parent=mesh.__globals__['parent']=empty('Cockpit Steering')
+parent.parent=pod
+pivot=V(xyz((x,y,h)))
 Rim=.18 if classic else .151 if race else .16
 squash=.73 if name=='amg' else .911 if name=='carbon' else 1
 degree=3.8 if name=='amg' else 2.8 if name=='carbon' else 2
@@ -307,13 +312,26 @@ if classic or name in ('nocturne','hybrid','daytona','aventador'):
         for j in range(3):
             q=p+u*(.076+j*.026)
             rod(black,q+Y*.008,q+Y*.011,.007,14)
-r=.044 if race or classic else .063
-rod(cap,(x,y-.036,h),(x,y+.039,h),r,40,r*.896)
+r=.039 if race or classic else .051
+rod(cap,(x,y-.024,h),(x,y+.039,h),r,40,r*.86)
+for j in range(3):
+    rod(steel if classic else alloy,(x,y+.035+j*.001,h),(x,y+.036+j*.001,h),r*(.97-.05*j),40)
+if race:
+    for k in [-1,1]:
+        box(black,(x+k*.055,y+.001,h),(.064,.026,.045),.006)
+        if not italian:
+            box(black,(x+k*.082,y+.002,h),(.048,.025,.127),.009)
+if name=='carbon':
+    for k in [-1,1]:
+        tube(steel,[(x+k*u,y+.019,h+v) for u,v in [(.03,-.029),(.079,-.065),(.105,-.073),(.12,-.065)]],.005,10)
+
 if not classic and not race:
+    parent=mesh.__globals__['parent']=pod
     for j in [-1,1]:
         # Stalks behind the rim and fluted selector ends
         rod(black,(x,y-.082,h),(x+j*.17,y-.073,h+.033),.007)
         rod(cap,(x+j*.142,y-.075,h+.026),(x+j*.181,y-.073,h+.035),.012)
+parent=mesh.__globals__['parent']=steering
 if name=='daytona':
     for j in range(-4,5):
         box(red if abs(j)>2 else ink,(x+j*.012,y-.016,h+.15-.0005*j*j),(.007,.008,.003),.0006)
@@ -321,4 +339,5 @@ rod(copper,(x,y+.04,h),(x,y+.043,h),.025,32)
 rod(gold if name=='daytona' else black,(x,y+.043,h),(x,y+.045,h),.022,32)
 if name=='amg':
     for j in range(3):rod(steel,(x,y+.045,h),(x+.021*sin(j*2*pi/3),y+.046,h+.021*cos(j*2*pi/3)),.0021,6)
+parent=mesh.__globals__['parent']=pod
 exec((src/'trim.py').read_text())

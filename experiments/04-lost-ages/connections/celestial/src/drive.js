@@ -1,4 +1,6 @@
+import {boost} from '../series/tour.js'
 import {handling} from '../series/native.js'
+import {roadStep} from '../series/road-car.js'
 import { LENGTH, halfWidth, curvature } from './course.js'
 
 // Track coordinates in metres. Positive offset, steering and yaw point right.
@@ -6,7 +8,6 @@ import { LENGTH, halfWidth, curvature } from './course.js'
 function edge(yaw,s) {
   return halfWidth(s) - .20 - 1.1 * Math.cos(yaw) - 2.3 * Math.abs(Math.sin(yaw))
 }
-const REDLINE_SPEED = [0, 23, 34, 46, 58, 70, 84]
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n))
 const damp = (a, b, rate, dt) => a + (b - a) * (1 - Math.exp(-rate * dt))
 
@@ -26,47 +27,21 @@ function penalize(d, seconds) {
 export function recover(d) {
   if (!d.started || d.finished) return
   const { s, hits, elapsed, penalty } = d
+  d.body = undefined; d.stick = 0
   Object.assign(d, createDrive(), { s, hits, elapsed, penalty, started: true })
   penalize(d, 3)
 }
 
 function advance(d, throttle, brake, steering, skid, dt, car) {
-  d.steer = damp(d.steer, steering, steering ? 8 * car.steer : 12, dt)
   d.impact *= Math.exp(-6 * dt)
-
-  // Automatic gearbox. During a shift the clutch briefly unloads the engine.
-  d.shift = Math.max(0, d.shift - dt)
-  if (!d.shift) {
-    if (d.gear < 6 && d.speed > REDLINE_SPEED[d.gear] * 0.97) {
-      d.gear++
-      d.shift = 0.12
-    } else if (d.gear > 1 && d.speed < REDLINE_SPEED[d.gear - 1] * 0.76) {
-      d.gear--
-      d.shift = 0.09
-    }
-  }
-  const power = d.shift || skid || brake ? 0 : throttle
-  const v = d.speed
-  const thrust = Math.min(9.35 * Math.min(car.thrust,car.grip), 500 * car.thrust / Math.max(1, v))
-  const drag = 0.28 + 0.009 * v + 0.000865 * car.drag * v * v
-  const decel = Math.max(brake * 14.5 * Math.min(car.brake,car.grip), skid ? 8.5 : 0)
-  d.speed = clamp(v + (power * thrust - drag - decel) * dt, 0, 83)
-  const rpm = Math.max(900 + 1900 * power, d.speed / REDLINE_SPEED[d.gear] * (car.redline-100))
-  d.rpm = damp(d.rpm, Math.min(car.redline, rpm), 17, dt)
-
-  // Arcade steering assist handles half of the cornering load. Tight, fast
-  // corners still push the car outwards. A released stick damps lateral drift.
-  const bend = curvature(d.s)
-  const push = bend * d.speed ** 2 * (skid ? 0.62 : 0.5)
-  const turn = d.steer * car.steer * Math.min(18 * car.grip, d.speed * 1.6)
-  const acceleration = turn - push - d.lateral * (skid ? 1.2 : 2.8) * Math.sqrt(car.grip)
-  const limit = Math.min(9, d.speed * 0.4)
-  d.lateral = clamp(d.lateral + acceleration * dt, -limit, limit)
+  // Move the stick at the speed of a hand, a little slower for heavy steering.
+  d.stick = damp(d.stick || 0, steering, steering ? 7.5 * car.steer : 11, dt)
+  const v = d.speed, bend = curvature(d.s)
+  roadStep(d, { throttle, brake, steer: d.stick, hand: skid ? 1 : 0 }, dt, {
+    surface: 'celestial', bend, curve: curvature, carry: .3, tight: .0036,
+    push: boost('celestial', v, throttle, brake, dt, d.rpm, d.gear)
+  })
   d.offset += d.lateral * dt
-  const slip = Math.abs(d.lateral) / 13 + (skid ? 0.85 : 0) + Math.abs(push) / 21
-  d.slip = damp(d.slip, Math.min(1, slip, d.speed / 12), 8, dt)
-  const yaw = Math.atan2(d.lateral, Math.max(12, d.speed)) + d.steer * (skid ? 0.32 : 0.045) * d.slip
-  d.yaw = damp(d.yaw, yaw, 11, dt)
 
   // Project the rotated footprint onto the cross-section so that even in a
   // handbrake slide the nose and tail stay inside the rails.
@@ -74,16 +49,19 @@ function advance(d, throttle, brake, steering, skid, dt, car) {
   if (Math.abs(d.offset) >= rail) {
     const side = Math.sign(d.offset)
     d.offset = side * rail
-    if (!d.contactOffset && d.speed > 2) {
+    if (!d.contactOffset && d.speed > 2 && d.lateral * side > 0.8) { // a brush is not a hit
       d.contactOffset = d.offset
       d.hits++
       d.strikePoint={deltaV:Math.hypot(d.lateral,.2*d.speed),point:[side,.46,-1.22]}
       penalize(d, 1.5)
       d.impact = Math.min(1, 0.2 + Math.abs(d.lateral) * 0.14)
       d.speed *= 0.8 - 0.18 * d.impact
-      d.lateral *= -0.38
+      d.yaw *= 0.35
+      d.lateral *= -0.2
+      if (d.body) d.body.r = 0
     } else {
-      d.lateral = 0
+      if (d.yaw * side > 0) d.yaw *= Math.exp(-9 * dt)
+      d.lateral = Math.min(0, d.lateral * side) * side
       d.speed *= Math.exp(-0.64 * dt)
     }
   } else if (d.contactOffset && Math.abs(d.offset - d.contactOffset) > 0.45 && Math.abs(d.offset) < rail - 0.2) {

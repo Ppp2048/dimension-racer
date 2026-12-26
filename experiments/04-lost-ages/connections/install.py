@@ -23,17 +23,22 @@ root = target / 'experiments' / folder
 if not root.is_dir():
     sys.exit('Missing target experiment')
 files = {p.relative_to(here/world):p for p in (here/world).rglob('*') if p.is_file()}
-for folder,ext,header in [('audio','wav',b'RIFF'),('previews','jpg',b'\xff\xd8')]:
+for folder,ext,header in [('audio','wav',b'RIFF'),('previews','jpg',b'\xff\xd8'),('loading','jpg',b'\xff\xd8'),('fonts','woff2',b'wOF2')]:
     items = list((project/'series'/folder).glob('*.'+ext))
-    if len(items) != (16 if folder == 'audio' else 9):
+    if len(items) != {'audio':16,'previews':9,'loading':6,'fonts':1}[folder]:
         sys.exit('Missing '+folder+' files in series')
     for src in items:
         with src.open('rb') as f:
             if f.read(len(header)) != header:
                 sys.exit('Run git lfs pull on cars first')
         files[Path('series')/folder/src.name] = src
+film = project/'series/loading/film.mp4'
+if not film.is_file() or film.stat().st_size < 1000000:
+    sys.exit('Missing loading film in series')
+files[Path('series/loading/film.mp4')] = film
 files[Path(assets)/'ENGINE-CREDITS.txt'] = project/'public/ENGINE-CREDITS.txt'
-shared = ['swap.js','pause.js','pause.css','roster.js','recordings.js','renderer.js','session.js','damage.js','dynamics.js']
+files[Path('series/fonts/LICENSE.txt')] = project/'series/fonts/LICENSE.txt'
+shared = ['brand.js','phone.js','qr.js','swap.js','pause.js','pause.css','roster.js','recordings.js','renderer.js','surroundings.js','cinema.js','prefs.js','shots.js','cars.js','physics.js','steady.js','fullscreen.js','road-voice.js','road-car.js','road-cars.js','session.js','damage.js','dynamics.js','instruments.js','online.js','tour.js','strips.js','flocks.js','journal.js','skills.js','trials.js','air.js','worlds.js','specs.js','loading.js','loading.css','patient.js','own-process.mjs']
 if world in ('paper','wilds','alpine'):
     shared.extend(['tyres.mjs','route-audio.mjs'])
 if world in ('glitch','celestial'):
@@ -50,6 +55,8 @@ for config in ('collection','extra'):
             if f.read(4) != b'glTF':
                 sys.exit('Run git lfs pull on cars first')
         files[Path(assets) / name] = src
+if world == 'alpine':
+    files[Path(assets)/'porsche.glb'] = project/'public/porsche.glb'
 files[Path(assets)/'ZONDA-CREDITS.txt'] = project/'public/ZONDA-CREDITS.txt'
 for path,src in files.items():
     dst = root/path

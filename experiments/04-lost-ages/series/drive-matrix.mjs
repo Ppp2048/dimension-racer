@@ -23,12 +23,14 @@ for(const id of process.argv.slice(2).length?process.argv.slice(2):['carbon','fa
  else await p.waitForSelector('body[data-mode=play]',{state:'attached'})
  if(port==='5250')await p.waitForFunction(()=>window.probe?.().state==='running',null,{timeout:60000})
  const cdp=touch?await p.context().newCDPSession(p):null
+ let pedalPoint
  const pedal=async gas=>{
   const selector=gas?'[data-hold=throttle],[data-key=ArrowUp],[data-key=KeyW]':'[data-hold=brake],[data-key=ArrowDown],[data-key=KeyS]'
   const control=p.locator(selector).first()
   await control.waitFor({state:'visible',timeout:8000})
   const {x,y,width,height}=await control.boundingBox()
-  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:x+width/2,y:y+height/2}]})
+  pedalPoint={x:x+width/2,y:y+height/2,id:0}
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[pedalPoint]})
  }
  if(touch)await pedal(true)
  else await p.keyboard.down('w')

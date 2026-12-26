@@ -1,6 +1,9 @@
 import {retire} from './series/swap.js'
 import * as T from 'three'
 import {loadCar} from './desert-car.js'
+import {survey} from './instruments.js'
+import {cinema} from './series/cinema.js'
+import {shots} from './series/shots.js'
 import type {Vehicle} from '../jolt-vehicle-integration/vehicle.ts'
 
 export const names={porsche:'Porsche 911 Turbo S',gt:'Velocity',car:'Obsidian',rift:'Rift 88',kestrel:'Kestrel 27',vesper:'Vesper 09',nocturne:'Toyota GR Supra Widebody',fastback:'1969 Ford Mustang Mach 1',carbon:'Koenigsegg Carbon',zonda:'Pagani Zonda R',aventador:'Lamborghini Aventador Roadster',amg:'Mercedes-AMG GT3',hybrid:'All-Terrain Hybrid Concept',daytona:'Ferrari Daytona SP3'}
@@ -16,7 +19,17 @@ export function inherit(lens:Lens|undefined,view:number){
 // Jolt's local forward is +Z, while the imported car looks down -Z.
 // Reconstruct the actual outgoing framing from the shell before easing out.
 const eye=new T.Vector3(),rotation=new T.Quaternion(),local=new T.Quaternion()
-export function frameCar(camera:T.PerspectiveCamera,car:T.Group,seconds:number,index:number,looking:boolean){
+const director=cinema(shots.wilds),toward=new T.Vector3()
+const roads=new WeakMap<object,any>()
+function direct(camera:T.PerspectiveCamera,car:T.Group,dt:number,busy:boolean,d:any){
+  if(!roads.has(d.course))roads.set(d.course,survey(d.course))
+  const {points,starts}=roads.get(d.course),s=starts.get(d.lane)+d.s
+  const a=points[Math.max(0,Math.floor(s)-3)],b=points[Math.min(points.length-1,Math.floor(s)+9)]
+  if(director.apply(camera,{s,car:car.position,forward:toward.set(b.x-a.x,0,b.z-a.z),dt,ready:!busy})){
+    camera.updateProjectionMatrix();camera.updateMatrixWorld()
+  }
+}
+export function frameCar(camera:T.PerspectiveCamera,car:T.Group,seconds:number,index:number,looking:boolean,d?:any){
   const lift=model==='rift'?2.12:model==='kestrel'?.58:0
   if(lift){
     // Move along the active view's axis so a rear glance still frames the shell.
@@ -27,6 +40,7 @@ export function frameCar(camera:T.PerspectiveCamera,car:T.Group,seconds:number,i
     }else camera.position.y+=lift
     camera.updateMatrixWorld()
   }
+  if(d&&index<=1)direct(camera,car,seconds,looking||!!match,d)
   if(!match)return
   if(index!==match.view||looking||match.age>2.5){match=undefined;return}
   const {lens,age}=match

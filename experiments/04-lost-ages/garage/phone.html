@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0f14">
+<title>Drift Delirium — Controller</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-label%3D%22Drift%20Delirium%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2312161c%22%2F%3E%3Cg%20transform%3D%22translate(18.5%209.5)%20scale(0.45)%20skewX(-12)%22%3E%3CclipPath%20id%3D%22dd13a%22%3E%3Cpath%20d%3D%22M-60%20-9H122V41L-60%2055Z%22%2F%3E%3C%2FclipPath%3E%3CclipPath%20id%3D%22dd13b%22%3E%3Cpath%20d%3D%22M-60%2064L122%2050V109H-60Z%22%2F%3E%3C%2FclipPath%3E%3Cg%20transform%3D%22translate(11%200)%22%3E%3Cg%20clip-path%3D%22url(%23dd13a)%22%3E%3Cg%20transform%3D%22translate(0%200)%22%3E%3Cpath%20d%3D%22M9.5%209.5H27A25.5%2025.5%200%200%201%2052.5%2035V65A25.5%2025.5%200%200%201%2027%2090.5H9.5Z%22%20fill%3D%22none%22%20stroke%3D%22%23ffbd40%22%20stroke-width%3D%2219%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20clip-path%3D%22url(%23dd13b)%22%3E%3Cg%20transform%3D%22translate(0%200)%22%3E%3Cpath%20d%3D%22M9.5%209.5H27A25.5%2025.5%200%200%201%2052.5%2035V65A25.5%2025.5%200%200%201%2027%2090.5H9.5Z%22%20fill%3D%22none%22%20stroke%3D%22%23ffbd40%22%20stroke-width%3D%2219%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<style>
+@font-face{font-family:SP;src:url(/font.woff2);font-weight:800;font-style:italic}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:#0b0f14;color:#f3f6f8;font:600 16px/1.35 system-ui}
+button{font:inherit;color:inherit;border:0;background:#1d2731;border-radius:12px;min-height:48px;touch-action:none}
+button:active,.on{background:#ffc24b!important;color:#14181c}
+[hidden]{display:none!important}
+h1{font:italic 800 44px/1 SP,system-ui;margin:0;text-transform:uppercase}
+#hello,#turn{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;text-align:center;background:#0b0f14;z-index:5}
+h1 svg{display:block;height:96px;width:auto;max-width:86vw}
+#hello p,#turn p{margin:0;max-width:34ch;color:#b8c4cf}
+#hello button{padding:0 46px;min-height:60px;background:#ffc24b;color:#14181c;font-size:21px}
+#turn{z-index:4}
+#pad{position:fixed;inset:0;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:grid;grid-template:auto minmax(0,1fr)/minmax(120px,27%) minmax(0,1fr) minmax(120px,27%);gap:10px}
+#top{grid-column:1/-1;display:flex;gap:8px}
+#top button{flex:1;font-size:15px;padding:0 6px}
+.pedal{position:relative;overflow:hidden;border-radius:18px;background:#18212a;display:grid;place-items:center;font:italic 800 34px/1 SP,system-ui;text-transform:uppercase;height:100%;width:100%}
+.pedal i{position:absolute;inset:auto 0 0;height:0;background:#e5484d}
+#gas i{background:#2fae66}
+.pedal span{position:relative}
+.pedal:active{background:#18212a!important;color:inherit}
+#mid{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;min-width:0;min-height:0}
+#wheel{position:relative;border-radius:18px;background:#121920;display:grid;place-items:center;overflow:hidden;min-height:0}
+#dial{position:absolute;inset:3%;width:94%;height:94%;will-change:transform}
+#speed{position:absolute;text-align:center;font:italic 800 clamp(34px,13vh,62px)/.95 SP,system-ui}
+#speed small{display:block;font:600 13px/1.3 system-ui;color:#b8c4cf}
+#drift{min-height:58px;font:italic 800 26px/1 SP,system-ui;text-transform:uppercase}
+#bar{position:absolute;left:8%;right:8%;bottom:9px;height:5px;border-radius:3px;background:#2a3540}
+#bar i{position:absolute;left:50%;width:0;height:100%;border-radius:3px;background:#ffc24b}
+#menu{position:fixed;inset:0;z-index:2;background:#0b0f14;display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;gap:20px;padding:20px max(24px,env(safe-area-inset-right)) 20px max(24px,env(safe-area-inset-left))}
+#cross{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:8px;width:min(74vh,38vw);aspect-ratio:1}
+#cross button{min-height:0;font-size:26px}
+#cross [data-k=up]{grid-area:1/2}#cross [data-k=left]{grid-area:2/1}#cross [data-k=right]{grid-area:2/3}#cross [data-k=down]{grid-area:3/2}
+#side{display:grid;gap:12px;width:min(100%,280px)}
+#side [data-k=ok]{min-height:84px;background:#ffc24b;color:#14181c;font:italic 800 34px/1 SP,system-ui;text-transform:uppercase}
+#note{position:fixed;left:50%;top:max(66px,18%);transform:translateX(-50%);z-index:6;background:#e5484d;color:#fff;padding:9px 18px;border-radius:9px;text-align:center}
+#set{position:fixed;inset:0;z-index:3;background:#0b0f14;display:grid;place-content:center;gap:12px;padding:20px;width:100%}
+#set div{display:grid;grid-template-columns:150px repeat(3,minmax(76px,120px));gap:8px;align-items:center}
+@media(orientation:portrait){#cross{width:min(80vw,44vh)}#menu{grid-template-columns:1fr;align-content:center}#set div{grid-template-columns:repeat(3,1fr)}#set div span{grid-column:1/-1}}
+</style></head><body>
+<div id="pad">
+  <div id="top"><button data-k="pause">Pause</button><button data-k="camera">Camera</button><button data-k="reset">Reset car</button><button id="centre">Centre</button><button id="options">Steering</button></div>
+  <button class="pedal" id="brake" aria-label="Brake"><i></i><span>Brake</span></button>
+  <div id="mid"><div id="wheel"><svg id="dial" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M-42 0A42 42 0 1 1 42 0A42 42 0 1 1-42 0M-40-4Q-22-9-17 0Q-14 13-3 16L-3 41M40-4Q22-9 17 0Q14 13 3 16L3 41" fill="none" stroke="#46535f" stroke-width="7" stroke-linecap="round"/><path d="M0-46v9" stroke="#ffc24b" stroke-width="7"/></svg>
+    <div id="speed"><span>0</span><small>km/h</small></div><div id="bar"><i></i></div></div>
+    <button id="drift">Drift</button></div>
+  <button class="pedal" id="gas" aria-label="Accelerate"><i></i><span>Gas</span></button>
+</div>
+<div id="menu" hidden><div id="cross"><button data-k="up" aria-label="Up">▲</button><button data-k="left" aria-label="Left">◀</button><button data-k="right" aria-label="Right">▶</button><button data-k="down" aria-label="Down">▼</button></div>
+  <div id="side"><button data-k="ok">OK</button><button data-k="back">Back</button></div></div>
+<div id="set" hidden>
+  <div data-set="mode"><span>Steer by</span><button data-v="tilt">Tilt</button><button data-v="touch">Sliding</button></div>
+  <div data-set="reach"><span>Full lock at</span><button data-v="22">Small turn</button><button data-v="32">Medium</button><button data-v="45">Big turn</button></div>
+  <div data-set="buzz"><span>Vibration</span><button data-v="1">On</button><button data-v="0">Off</button></div>
+  <button id="done">Done</button>
+</div>
+<div id="turn" hidden><h1>Turn your phone</h1><p>Hold it sideways, like a steering wheel.</p></div>
+<div id="hello"><h1><!--title--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 513 178" role="img" aria-label="Drift Delirium"><g transform="translate(40 0) scale(0.72) skewX(-12)"><g transform="translate(0 0)"><path d="M9.5 9.5H27A25.5 25.5 0 0 1 52.5 35V65A25.5 25.5 0 0 1 27 90.5H9.5Z" fill="none" stroke="currentColor" stroke-width="19"/></g><g transform="translate(71 0)"><path d="M9.5 100V9.5H35A13.5 13.5 0 0 1 48.5 23V43A13.5 13.5 0 0 1 35 56.5H9.5" fill="none" stroke="currentColor" stroke-width="19"/><path d="M23 60H43.5L60 100H39Z" fill="currentColor"/></g><g transform="translate(140 0)"><path d="M0 0H19V100H0Z" fill="currentColor"/></g><g transform="translate(168 0)"><path d="M53 9.5H9.5V100" fill="none" stroke="currentColor" stroke-width="19"/><path d="M18 43H47V61H18Z" fill="currentColor"/></g><g transform="translate(224 0)"><path d="M0 0H58V19H38.5V100H19.5V19H0Z" fill="currentColor"/></g></g><g transform="translate(22 78) scale(1) skewX(-12)"><clipPath id="dd16a"><path d="M-60 -9H531V37L-60 59Z"/></clipPath><clipPath id="dd16b"><path d="M-60 64L531 42V109H-60Z"/></clipPath><g transform="translate(15 0)"><g clip-path="url(#dd16a)"><g transform="translate(0 0)"><path d="M9.5 9.5H27A25.5 25.5 0 0 1 52.5 35V65A25.5 25.5 0 0 1 27 90.5H9.5Z" fill="none" stroke="var(--brand,#ffbd40)" stroke-width="19"/></g><g transform="translate(71 0)"><path d="M55 9.5H9.5V90.5H55" fill="none" stroke="var(--brand,#ffbd40)" stroke-width="19"/><path d="M18 41H49V59H18Z" fill="var(--brand,#ffbd40)"/></g><g transform="translate(135 0)"><path d="M9.5 0V90.5H51" fill="none" stroke="var(--brand,#ffbd40)" stroke-width="19"/></g><g transform="translate(195 0)"><path d="M0 0H19V100H0Z" fill="var(--brand,#ffbd40)"/></g><g transform="translate(223 0)"><path d="M9.5 100V9.5H35A13.5 13.5 0 0 1 48.5 23V43A13.5 13.5 0 0 1 35 56.5H9.5" fill="none" stroke="var(--brand,#ffbd40)" stroke-width="19"/><path d="M23 60H43.5L60 100H39Z" fill="var(--brand,#ffbd40)"/></g><g transform="translate(292 0)"><path d="M0 0H19V100H0Z" fill="var(--brand,#ffbd40)"/></g><g transform="translate(320 0)"><path d="M9.5 0V77A13.5 13.5 0 0 0 23 90.5H39A13.5 13.5 0 0 0 52.5 77V0" fill="none" stroke="var(--brand,#ffbd40)" stroke-width="19"/></g><g transform="translate(391 0)"><path d="M0 100V0H22L40 46 58 0H80V100H61.5V46L46 84H34L18.5 46V100Z" fill="var(--brand,#ffbd40)"/></g></g></g><g clip-path="url(#dd16b)"><g transform="translate(0 0)"><path d="M9.5 9.5H27A25.5 25.5 0 0 1 52.5 35V65A25.5 25.5 0 0 1 27 90.5H9.5Z" fill="none" stroke="var(--brand,#ffbd40)" stroke-width="19"/></g><g transform="translate(71 0)"><path d="M55 9.5H9.5V90.5H55" fill="none" stroke="var(--brand,#ffbd40)" stroke-width="19"/><path d="M18 41H49V59H18Z" fill="var(--brand,#ffbd40)"/></g><g transform="translate(135 0)"><path d="M9.5 0V90.5H51" fill="none" stroke="var(--brand,#ffbd40)" stroke-width="19"/></g><g transform="translate(195 0)"><path d="M0 0H19V100H0Z" fill="var(--brand,#ffbd40)"/></g><g transform="translate(223 0)"><path d="M9.5 100V9.5H35A13.5 13.5 0 0 1 48.5 23V43A13.5 13.5 0 0 1 35 56.5H9.5" fill="none" stroke="var(--brand,#ffbd40)" stroke-width="19"/><path d="M23 60H43.5L60 100H39Z" fill="var(--brand,#ffbd40)"/></g><g transform="translate(292 0)"><path d="M0 0H19V100H0Z" fill="var(--brand,#ffbd40)"/></g><g transform="translate(320 0)"><path d="M9.5 0V77A13.5 13.5 0 0 0 23 90.5H39A13.5 13.5 0 0 0 52.5 77V0" fill="none" stroke="var(--brand,#ffbd40)" stroke-width="19"/></g><g transform="translate(391 0)"><path d="M0 100V0H22L40 46 58 0H80V100H61.5V46L46 84H34L18.5 46V100Z" fill="var(--brand,#ffbd40)"/></g></g></g></svg><!--/title--></h1><p id="about">Hold your phone sideways and tilt it to steer. The game stays on your big screen.</p><button id="start">Start</button></div>
+<div id="note" role="status" hidden></div>
+<script type="module">
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const code=location.hash.slice(1).toUpperCase(),base=location.origin
+const saved=(()=>{try{return JSON.parse(localStorage.getItem('sp-pad'))||{}}catch{return {}}})()
+const set={mode:'tilt',reach:32,buzz:1,...saved}
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
+let started=false,gas=0,brake=0,hand=0,tilt=0,zero=0,raw=0,slide=0,sensor=0,menu=false,game=true,lost=''
+
+// ---- steering
+addEventListener('deviceorientation',e=>{
+  if(e.beta===null||e.gamma===null)return
+  sensor=performance.now()
+  // Which way is up, seen from the phone's own screen. How far it is laid back does not matter.
+  const b=e.beta*Math.PI/180,g=e.gamma*Math.PI/180,a=(screen.orientation?.angle??window.orientation??0)*Math.PI/180
+  const x=-Math.cos(b)*Math.sin(g),y=Math.sin(b)
+  const side=x*Math.cos(a)-y*Math.sin(a)
+  raw=-Math.asin(clamp(side,-1,1))*180/Math.PI
+  tilt+=(raw-tilt)*.55
+})
+const steer=()=>{
+  if(menu)return 0
+  if(set.mode==='touch')return slide
+  if(performance.now()-sensor>1500)return 0
+  const d=tilt-zero,x=clamp((Math.abs(d)-1.2)/(set.reach-1.2),0,1)
+  return Math.sign(d)*x**1.25
+}
+const wheel=$('#wheel');let finger=null
+wheel.onpointerdown=e=>{if(set.mode!=='touch')return;finger={id:e.pointerId,x:e.clientX};wheel.setPointerCapture(e.pointerId)}
+wheel.onpointermove=e=>{if(finger?.id===e.pointerId)slide=clamp((e.clientX-finger.x)/(wheel.clientWidth*.36),-1,1)}
+wheel.onpointerup=wheel.onpointercancel=wheel.onlostpointercapture=e=>{if(finger?.id===e.pointerId){finger=null;slide=0}}
+
+// ---- pedals: a press is full power, sliding the finger down eases it
+function pedal(el,give){
+  let id=null,y=0
+  const show=v=>{give(v);el.querySelector('i').style.height=v*100+'%'}
+  el.onpointerdown=e=>{e.preventDefault();id=e.pointerId;y=e.clientY;el.setPointerCapture(id);show(1)}
+  el.onpointermove=e=>{if(e.pointerId!==id)return;if(e.clientY<y)y=e.clientY;show(clamp(1-Math.max(0,e.clientY-y-14)/(el.clientHeight*.45),.08,1))}
+  el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>{if(e.pointerId===id){id=null;show(0)}}
+  return ()=>{id=null;show(0)}
+}
+const release=[pedal($('#gas'),v=>gas=v),pedal($('#brake'),v=>brake=v)]
+const drift=$('#drift')
+drift.onpointerdown=e=>{e.preventDefault();drift.setPointerCapture(e.pointerId);hand=1;drift.classList.add('on')}
+drift.onpointerup=drift.onpointercancel=drift.onlostpointercapture=()=>{hand=0;drift.classList.remove('on')}
+const letGo=()=>{release.forEach(f=>f());hand=0;slide=0;finger=null;drift.classList.remove('on')}
+
+// ---- the link: a socket, or plain requests where a browser refuses one
+let ws,post=false,fails=0,queue=[],busy=false,ended=false
+const id=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('')
+const live=()=>post||ws?.readyState===1
+function hear(m){
+  if('buzz' in m&&+set.buzz)navigator.vibrate?.(clamp(m.buzz,0,400))
+  if('game' in m)game=!!m.game
+  if('v' in m){
+    $('#speed span').textContent=Math.abs(Math.round(m.v*(m.u?2.23694:3.6)))
+    $('#speed small').textContent=(m.u?'mph':'km/h')+(m.g>0?'  ·  gear '+m.g:'')
+    const next=m.m!=='drive'
+    if(next!==menu){menu=next;$('#menu').hidden=!menu;if(menu)letGo()}
+  }
+}
+function open(){
+  if(ended||post)return
+  ws=new WebSocket(base.replace(/^http/,'ws')+'/?pad='+code)
+  const mine=ws;let up=false
+  ws.onopen=()=>{up=true;fails=0;say('')}
+  ws.onmessage=e=>{try{hear(JSON.parse(e.data))}catch{}}
+  ws.onclose=e=>{
+    if(mine!==ws||ended)return
+    letGo()
+    if(e.code===4004)return stop('This code is no longer open. Scan the code on your big screen again.')
+    if(e.code===4001)return stop('Another phone is driving now.','Take over')
+    if(!up&&++fails>1){post=true;take=1;return}
+    say('Reconnecting');setTimeout(open,500+300*fails)
+  }
+}
+let take=1
+async function push(){
+  if(busy||ended)return
+  busy=true
+  try{
+    const body=JSON.stringify([...queue.splice(0),state()])
+    const r=await fetch(base+'/pad?pad='+code+'&id='+id+(take?'&take=1':''),{method:'POST',body,signal:AbortSignal.timeout(3000)})
+    if(r.status===404)stop('This code is no longer open. Scan the code on your big screen again.')
+    else if(r.status===409)stop('Another phone is driving now.','Take over')
+    else{take=0;hear(await r.json());say('')}
+  }catch{say('Reconnecting')}
+  busy=false
+}
+function stop(text,again){
+  ended=true;ws?.close();letGo()
+  $('#about').textContent=text;$('#start').hidden=!again;$('#start').textContent=again||'Start';$('#hello').hidden=false
+}
+const state=()=>({s:Math.round(steer()*1000)/1000,g:gas,b:brake,h:hand})
+const send=m=>{if(post)queue.push(m);else if(ws?.readyState===1)ws.send(JSON.stringify(m))}
+let last='',sent=0,beat=0
+function tick(t){
+  requestAnimationFrame(tick)
+  if(!started||ended)return
+  const s=state()
+  $('#dial').style.transform='rotate('+(s.s*100).toFixed(1)+'deg)'
+  const bar=$('#bar i');bar.style.width=Math.abs(s.s)*50+'%';bar.style.left=(s.s<0?50+s.s*50:50)+'%'
+  if(t-beat<15)return
+  beat=t
+  if(post)return void(t-sent>28&&(sent=t,push()))
+  // Send every change at once, and a heartbeat so the car lets go if the phone vanishes.
+  const now=JSON.stringify(s)
+  if(ws?.readyState===1&&ws.bufferedAmount<600&&(now!==last||t-sent>120)){ws.send(now);last=now;sent=t}
+}
+requestAnimationFrame(tick)
+
+function say(text){lost=text}
+setInterval(()=>{
+  const wrong=!started||ended?'':lost||(!game?'Waiting for the game':set.mode==='tilt'&&!menu&&performance.now()-sensor>3000?'No tilt sensor here. Steer by sliding: tap Steering.':'')
+  $('#note').hidden=!wrong;$('#note').textContent=wrong
+  $('#turn').hidden=!started||ended||menu||innerWidth>innerHeight||!$('#set').hidden
+},300)
+for(const b of all('[data-k]')){
+  let rep
+  b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('on');send({k:b.dataset.k});if(+set.buzz)navigator.vibrate?.(12)
+    if(['up','down','left','right'].includes(b.dataset.k))rep=setTimeout(()=>{rep=setInterval(()=>send({k:b.dataset.k}),170)},420)}
+  b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{b.classList.remove('on');clearTimeout(rep);clearInterval(rep)}
+}
+$('#centre').onclick=()=>{zero=tilt}
+function paint(){for(const g of all('[data-set]'))for(const b of g.querySelectorAll('button')){const on=String(set[g.dataset.set])===b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}}
+for(const g of all('[data-set]'))for(const b of g.querySelectorAll('button'))b.onclick=()=>{set[g.dataset.set]=b.dataset.v;try{localStorage.setItem('sp-pad',JSON.stringify(set))}catch{};paint()}
+$('#options').onclick=()=>{letGo();$('#set').hidden=false};$('#done').onclick=()=>{$('#set').hidden=true}
+paint()
+
+let awake
+const stay=async()=>{try{awake=await navigator.wakeLock.request('screen')}catch{}}
+$('#start').onclick=async()=>{
+  // iPhones ask for permission, and only in answer to a tap.
+  try{if(await window.DeviceOrientationEvent?.requestPermission?.()==='denied')set.mode='touch'}catch{}
+  document.documentElement.requestFullscreen?.({navigationUI:'hide'}).then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})
+  stay()
+  ended=false;take=1;fails=0;started=true;$('#hello').hidden=true
+  // Whatever way it is held a moment from now is straight ahead, unless it is held far off level.
+  setTimeout(()=>{zero=Math.abs(tilt)<14?tilt:0},900)
+  if(!live()||ws?.readyState!==1)open()
+}
+document.addEventListener('visibilitychange',()=>{letGo();if(!document.hidden&&started)stay()})
+addEventListener('blur',letGo)
+addEventListener('contextmenu',e=>e.preventDefault())
+addEventListener('gesturestart',e=>e.preventDefault())
+if(!/^[A-HJ-NP-Z2-9]{10}$/.test(code)){$('#about').textContent='Open Drift Delirium on your computer, choose Phone, and scan the code it shows.';$('#start').hidden=true}
+</script></body></html>

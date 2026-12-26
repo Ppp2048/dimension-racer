@@ -1,3 +1,4 @@
+import {instruments} from '../series/instruments.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -6,12 +7,17 @@ import {recording,donors} from '../series/recordings.js'
 import collection from '../art/fleet/collection.json'
 import extras from '../art/fleet/extra.json'
 import {fleet} from './fleet.js'
+import {specs} from '../series/specs.js'
+import {address,art,worlds} from '../series/worlds.js'
+import {openPhone,phoneCode,phoneLink} from '../series/phone.js'
+import {BOARDS,boardCount,floorOf,journal,levelOf,stars,STARS} from '../series/journal.js'
 
 const $=q=>document.querySelector(q)
 const dimensions=Object.fromEntries([...collection,...extras].map(s=>[s.id,s]))
-let audio,take,timer
+let audio,take,timer,cluster
 function silence(){
   clearInterval(timer)
+  cluster?.(0,0,0);dirty=true
   take?.stop()
   take=null
   $('#hear').setAttribute('aria-pressed','false')
@@ -32,12 +38,18 @@ $('#hear').onclick=async()=>{
     const elapsed=audio.currentTime-start
     if(elapsed>=5.5)return silence()
     const rise=Math.max(0,Math.min(1,(elapsed-.6)/2.5,(5-elapsed)/1.9))
+    cluster?.(0,1000+rise*4600,0,.032);dirty=true
     playing.update(1000+rise*4600,elapsed<3.1?rise:0)
   },32)
 }
 addEventListener('pagehide',silence)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)silence()})
 const params=new URLSearchParams(location.search)
+let metric=params.get('metric')!=='0'
+try{
+  if(params.has('metric'))localStorage.setItem('sp-metric',metric?'1':'0')
+  else metric=localStorage.getItem('sp-metric')!=='0'
+}catch{/* This visit only. */}
 const renderer=new T.WebGLRenderer({canvas:$('canvas'),antialias:true})
 renderer.toneMapping=T.ACESFilmicToneMapping
 renderer.toneMappingExposure=1.08
@@ -61,6 +73,47 @@ function reveal(){
   dismiss=setTimeout(()=>boot.classList.add('done'),Math.max(0,min-performance.now()))
 }
 const keys=Object.keys(fleet)
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
+const hero=id=>new URL(`../series/previews/${id}-hero.jpg`,import.meta.url).href
+const tiles=keys.map(id=>{
+  const b=document.createElement('button')
+  b.type='button';b.dataset.car=id
+  b.innerHTML='<img alt="" loading="lazy"><span></span>'
+  b.querySelector('img').src=hero(id)
+  b.querySelector('span').textContent=fleet[id]
+  b.onclick=()=>choose(id)
+  $('#strip').append(b)
+  return b
+})
+function progressCard(){
+  const book=journal(),level=levelOf(book.xp),from=floorOf(level),to=floorOf(level+1)
+  $('#level').textContent='Level '+level
+  $('#driverCard i').style.transform='scaleX('+((book.xp-from)/(to-from)).toFixed(3)+')'
+  $('#starCount').textContent='★ '+worlds.reduce((n,w)=>n+stars(w.id,book),0)+' / '+worlds.length*STARS+'   ◆ '+worlds.reduce((n,w)=>n+boardCount(w.id,book),0)+' / '+worlds.length*BOARDS
+  $('#starCount').title='Stars from speed traps and drift zones, and hidden boards found'
+}
+progressCard()
+function sheet(id){
+  const s=specs(id),list=$('#spec dl')
+  list.replaceChildren()
+  $('#spec .rating b').textContent=s?s.rating:'—'
+  $('#facts').textContent=s?s.power+' hp  ·  '+s.mass.toLocaleString('en')+' kg  ·  '+(s.awd?'All-wheel drive':'Rear-wheel drive'):'Drives in Lost Ages only'
+  if(s)for(const [name,v] of Object.entries(s.bars)){
+    const dt=document.createElement('dt'),dd=document.createElement('dd'),bar=document.createElement('i')
+    dt.textContent=name
+    dd.setAttribute('aria-label',Math.round(v*100)+' out of 100')
+    bar.style.setProperty('--v',v.toFixed(3))
+    dd.append(bar);list.append(dt,dd)
+  }
+  for(const b of tiles){
+    const on=b.dataset.car===id
+    b.setAttribute('aria-current',String(on))
+    if(on){
+      const row=$('#strip')
+      row.scrollTo({left:b.offsetLeft-(row.clientWidth-b.offsetWidth)/2,behavior:calm?'auto':'smooth'})
+    }
+  }
+}
 const select=$('select'),room=$('input'),output=$('output')
 for(const [id,label] of Object.entries(fleet))select.add(new Option(label,id))
 room.value=(params.get('room')||'').slice(0,16)
@@ -74,7 +127,8 @@ function frame(view){
   orbit.minAzimuthAngle=-Infinity;orbit.maxAzimuthAngle=Infinity
   orbit.minPolarAngle=0
   for(const id of ['orbit','wheel','cabin','driver'])$('#'+id).setAttribute('aria-pressed',String(id===view))
-  orbit.maxDistance=9+length
+  // The walls stand nine metres out. Never look at the car through them.
+  orbit.maxDistance=8.5
   orbit.minDistance=.28
   orbit.maxPolarAngle=Math.PI*.495
   for(const child of car.children)child.visible=view!=='cabin'||child.name==='Cockpit'
@@ -82,8 +136,8 @@ function frame(view){
     const pod=car.getObjectByName('Cockpit')
     const {seat,dash}=dimensions[current]
     const classic=current==='fastback'
-    camera.position.copy(pod.localToWorld(new T.Vector3(-.304,classic?.993:.942,seat+.048)))
-    orbit.target.copy(pod.localToWorld(new T.Vector3(-.218,classic?.653:.575,dash)))
+    camera.position.copy(pod.localToWorld(new T.Vector3(-.326,classic?.992:current==='zonda'?.892:current==='amg'?.925:.947,seat+.076)))
+    orbit.target.copy(pod.localToWorld(new T.Vector3(-.221,classic?.66:.605,dash)))
     orbit.minAzimuthAngle=-.4;orbit.maxAzimuthAngle=.36
     orbit.minPolarAngle=.88;orbit.maxPolarAngle=1.5
     const dist=camera.position.distanceTo(orbit.target)
@@ -97,12 +151,46 @@ function frame(view){
     camera.position.copy(w).add(new T.Vector3(-1.67,.22,-.46).multiplyScalar(w.y/.35))
   }else{
     const distance=Math.max(length*.84/camera.aspect,1.93)*1.98
-    camera.position.set(-.684,.264,-.73).normalize().multiplyScalar(Math.max(distance,length*1.34))
+    // A tall window needs a wider lens once the room allows no more distance.
+    const reach=Math.min(7.6,Math.max(distance,length*1.34))
+    if(distance>reach){
+      camera.fov=2*Math.atan(Math.tan(37*Math.PI/360)*distance/reach)*180/Math.PI
+      camera.updateProjectionMatrix()
+    }
+    camera.position.set(-.684,.264,-.73).normalize().multiplyScalar(reach)
     camera.position.y+=height*.43
     orbit.target.set(0,height*.25,0)
   }
   orbit.update()
+  place()
   dirty=true
+}
+// Leave room for the figures beside the car on wide screens.
+function place(){
+  if(mode==='orbit'&&camera.aspect>1.25)camera.setViewOffset(innerWidth,innerHeight,-innerWidth*.105,innerHeight*.055,innerWidth,innerHeight)
+  else camera.clearViewOffset()
+}
+let sweep=0,touched=0
+const goal=new T.Vector3(),turn=new T.Spherical()
+function enter(){
+  if(calm)return
+  goal.copy(camera.position).sub(orbit.target)
+  sweep=1
+}
+orbit.addEventListener('start',()=>{sweep=0;touched=performance.now()})
+function glide(dt){
+  if(sweep>0){
+    sweep=Math.max(0,sweep-dt/1.15)
+    const e=sweep**3
+    turn.setFromVector3(goal)
+    turn.theta+=.85*e;turn.radius=Math.min(8.5,turn.radius*(1+.32*e));turn.phi-=.16*e
+    camera.position.setFromSpherical(turn).add(orbit.target)
+    dirty=true
+    if(!sweep)touched=performance.now()
+  }
+  // A slow turntable once nobody is touching the car.
+  orbit.autoRotate=!calm&&!sweep&&mode==='orbit'&&performance.now()-touched>4500&&!document.querySelector('dialog[open]')
+  orbit.autoRotateSpeed=.55
 }
 function illuminate(){
   if(!car)return
@@ -133,6 +221,7 @@ async function choose(id){
   const ticket=++version
   select.value=id
   $('h1').textContent=fleet[id]
+  sheet(id)
   $('#index').textContent=[keys.indexOf(id)+1,keys.length].map(x=>String(x).padStart(2,'0')).join('  /  ')
   output.value=''
   $('#loading').hidden=false
@@ -150,6 +239,8 @@ async function choose(id){
     if(ticket!==version){dispose(next);return}
     if(car)dispose(car)
     car=next
+    cluster=instruments(car,id)
+    cluster?.(0,0,0)
     scene.add(car)
     current=id
     $('#driver').disabled=!dimensions[id]
@@ -164,6 +255,7 @@ async function choose(id){
     $('#wheel').disabled=!car.getObjectByName('WheelFL')
     car.traverse(o=>{if(o.material?.map)o.material.map.anisotropy=4})
     frame('orbit')
+    enter()
     illuminate()
     renderer.render(scene,camera)
     bar.value=1
@@ -188,24 +280,67 @@ select.onchange=()=>choose(select.value)
 for(const id of ['orbit','wheel','cabin','driver'])$('#'+id).onclick=()=>frame(id)
 $('#light').onclick=()=>{lights=!lights;illuminate()}
 addEventListener('keydown',e=>{
-  if(e.target.matches('select,input'))return
+  if(e.target.matches('select,input')||map.open||document.getElementById('sp-phone'))return
+  if(e.key==='Enter'&&!e.target.matches('button,a'))return travel()
   if(e.key==='ArrowRight')step(1)
   if(e.key==='ArrowLeft')step(-1)
 })
-function drive(code){
+function drive(code,world){
   if(!car||current!==select.value)return
-  const port=keys.indexOf(current)<8?'5198':'5196'
-  const target=port==='5198'?import.meta.env.VITE_ALPINE_URL:import.meta.env.VITE_LOST_AGES_URL
-  const url=new URL(target||'http://127.0.0.1:'+port,location.href)
-  url.searchParams.set('vehicle',current)
-  if(code)url.searchParams.set('room',code)
+  world??='alpine'
   clearTimeout(dismiss)
   silence()
-  progress(1,'ENTERING '+(port==='5198'?'ALPINE PASS':'LOST AGES'))
+  boot.querySelector('img').src=art(world)
+  boot.querySelector('.route b').textContent=worlds.find(w=>w.id===world).name
+  progress(1,'Leaving the garage')
   boot.classList.remove('done')
+  const url=address(world,current,code,import.meta.env,metric,phoneCode())
   requestAnimationFrame(()=>requestAnimationFrame(()=>location.assign(url)))
 }
-$('#solo').onclick=()=>drive()
+const map=$('#worlds'),deck=$('#cards')
+const cards=worlds.map((world,i)=>{
+  const b=document.createElement('button')
+  b.type='button';b.dataset.world=world.id
+  b.innerHTML='<img alt=""><small></small><strong></strong><span></span><em></em>'
+  b.querySelector('img').src=art(world.id)
+  b.querySelector('small').textContent=i+1
+  b.querySelector('strong').textContent=world.name
+  b.querySelector('span').textContent=world.line
+  b.onclick=()=>drive(room.value.trim().toUpperCase(),world.id)
+  deck.append(b)
+  return b
+})
+function travel(){
+  if(!car||current!==select.value||map.open)return
+  const book=journal()
+  map.querySelector('.top p').textContent='Driving the '+fleet[current]+(room.value.trim()?' in room '+room.value.trim().toUpperCase():'')
+  cards.forEach((b,i)=>{
+    const id=worlds[i].id,n=stars(id,book)
+    b.querySelector('em').textContent=('★ '+n+' / '+STARS+' stars').replaceAll(' ','\u00a0')+'  '+('◆ '+boardCount(id,book)+' / '+BOARDS+' boards').replaceAll(' ','\u00a0')
+  })
+  map.showModal()
+  ;cards[0].focus()
+}
+$('#solo').onclick=travel
+$('#phone').onclick=openPhone
+addEventListener('sp-phone',()=>{
+  $('#phone').setAttribute('aria-pressed',String(phoneLink().phone))
+  $('#phone span').textContent=phoneLink().phone?'Phone connected':'Phone'
+})
+$('#tour').onclick=()=>drive(room.value.trim().toUpperCase(),'alpine')
+$('#closeWorlds').onclick=()=>map.close()
+map.addEventListener('keydown',e=>{
+  const live=cards.filter(b=>!b.disabled),i=live.indexOf(document.activeElement)
+  const by={ArrowRight:1,ArrowLeft:-1,ArrowDown:1,ArrowUp:-1}[e.key]
+  if(!by||!live.length)return
+  e.preventDefault()
+  live[(Math.max(0,i)+by+live.length)%live.length].focus()
+})
+// Only NET- rooms leave this computer, so say which kind is being typed.
+room.oninput=()=>{
+  const code=room.value.trim()
+  output.value=!code?'':/^NET-/i.test(code)?'Online room: friends join with the same code.':'This computer only. Start the code with NET- to play online.'
+}
 $('form').onsubmit=e=>{
   e.preventDefault()
   const code=room.value.trim().toUpperCase()
@@ -218,19 +353,23 @@ function resize(){
   renderer.setPixelRatio(Math.min(2,devicePixelRatio,Math.sqrt(2400000/innerWidth/innerHeight)))
   renderer.setSize(innerWidth,innerHeight,false)
   frame(mode)
+  if(current)sheet(current)
   dirty=true
 }
 addEventListener('resize',resize)
 resize()
 orbit.addEventListener('change',()=>dirty=true)
-renderer.setAnimationLoop(()=>{
-  orbit.update()
+let before=0
+renderer.setAnimationLoop(now=>{
+  const dt=Math.min(.05,(now-before)/1000);before=now
+  glide(dt)
+  orbit.update(dt)
   if(!dirty)return
   dirty=false
   renderer.render(scene,camera)
 })
 let preferred=params.get('vehicle')
 try{preferred||=localStorage.getItem('sp-selection')}catch{}
-choose(Object.hasOwn(fleet,preferred)?preferred:'carbon')
+choose(Object.hasOwn(fleet,preferred)?preferred:'carbon').then(()=>{if(params.has('worlds')&&current)travel()})
 
-addEventListener('pageshow',event=>{if(event.persisted)$('#boot').classList.add('done')})
+addEventListener('pageshow',event=>{if(event.persisted){$('#boot').classList.add('done');progressCard()}})

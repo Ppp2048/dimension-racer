@@ -9,7 +9,7 @@ export function wildsGate(destination,model){
   const room=new URLSearchParams(location.search).get('room')
   if(room)url.searchParams.set('room',room)
   url.searchParams.set('arrival','mouth')
-  let frame,ready,cancelWait,entering=false
+  let frame,ready,cancelWait,entering=false,loaded=false
   const matches=e=>e.source===frame.contentWindow&&e.origin===url.origin
   const send=data=>frame.contentWindow.postMessage(data,url.origin)
   function waitFor(type,timeout){
@@ -40,6 +40,8 @@ export function wildsGate(destination,model){
     frame.allow='autoplay; fullscreen'
     frame.referrerPolicy='origin'
     ready=waitFor('dimension:ready',45000)
+    loaded=false
+    ready.then(ok=>{if(ok)loaded=true})
     frame.src=url.href
     document.documentElement.append(frame)
   }
@@ -47,6 +49,7 @@ export function wildsGate(destination,model){
     if(entering||!drive.finished)return false
     entering=true
     prepare()
+    send({type:'dimension:hurry'})
     let release
     function fail(){
       cancelWait?.()
@@ -57,7 +60,7 @@ export function wildsGate(destination,model){
       return false
     }
     // Even a cold or unreachable preview must return to the restart menu.
-    const deadline=setTimeout(()=>cancelWait?.(),8000)
+    const deadline=setTimeout(()=>cancelWait?.(),20000)
     const available=await ready
     clearTimeout(deadline)
     if(!available)return fail()
@@ -81,7 +84,7 @@ export function wildsGate(destination,model){
     frame.style.opacity='1'
     await frame.animate([
       {opacity:0},{opacity:1}
-    ],{duration:options.limited?90:230,easing:'ease-out'}).finished.catch(()=>{})
+    ],{duration:options.limited?90:620,easing:'ease-in-out'}).finished.catch(()=>{})
     return true
   }
   function cancel(){
@@ -89,5 +92,7 @@ export function wildsGate(destination,model){
     frame?.remove()
     frame=null
   }
-  return {prepare,enter,cancel}
+  // The driver is in the tunnel already: finish loading at full speed.
+  const hurry=()=>frame&&!loaded&&send({type:'dimension:hurry'})
+  return {prepare,enter,cancel,hurry,get loaded(){return loaded}}
 }

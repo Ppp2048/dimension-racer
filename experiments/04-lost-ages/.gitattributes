@@ -1,3 +1,4 @@
+series/loading/*.mp4 filter=lfs diff=lfs merge=lfs -text
 public/*.webp filter=lfs diff=lfs merge=lfs -text
 
 public/aventador-engine.wav filter=lfs diff=lfs merge=lfs -text

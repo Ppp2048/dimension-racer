@@ -1,5 +1,13 @@
+import {steady} from './series/steady.js'
 import {retire} from './series/swap.js'
 import {tourPanel} from './series/pause.js'
+import {lay,straights} from './series/strips.js'
+import {bends,driftZones,hide,hideaways} from './series/trials.js'
+import {flock} from './series/flocks.js'
+import {cinema} from './series/cinema.js'
+import {dragon} from './dragon'
+import {shots} from './series/shots.js'
+import {patient,rehearse,rest,settleScene} from './series/patient.js'
 import {receiver,clockGate} from './passage'
 import * as T from 'three'
 import { Session,type Sample } from '../strada-adoption/playable/session'
@@ -14,6 +22,8 @@ import {instruments} from './instruments.js'
 import {enterRift,arrival as settle,clockMotion} from './continuity'
 import './cockpit.css'
 import { city } from './city'
+import { lens } from './lens'
+import { pencils } from './pencil'
 import {assembly} from './assembly'
 import { bindBook, gate, plates } from './journey'
 
@@ -24,6 +34,7 @@ const scene=new T.Scene(),camera=new T.PerspectiveCamera(49,1,.15,520)
 const canvas=document.querySelector('canvas')!
 const renderer=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'})
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
+const shoot=lens(renderer)
 const gl=renderer.getContext(),debug=gl.getExtension('WEBGL_debug_renderer_info')
 const gpu=debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):'unknown'
 let limited=query.get('limited')==='1',muted=query.get('muted')==='1'
@@ -50,8 +61,9 @@ function preferences(){
   el('audio').textContent=muted?'Sound off':'Sound on'
   sound.muted=muted;sound.apply();motor?.postMessage({muted})
 }
+let scale=()=>1
 function resize(){
-  renderer.setPixelRatio(limited?Math.min(1,Math.sqrt(1280*720/(innerWidth*innerHeight))):1)
+  renderer.setPixelRatio(scale()*(limited?Math.min(1,Math.sqrt(1280*720/(innerWidth*innerHeight))):Math.min(devicePixelRatio,Math.max(1,Math.sqrt(3200000/(innerWidth*innerHeight))))))
   renderer.setSize(innerWidth,innerHeight,false)
   camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
 }
@@ -63,6 +75,18 @@ const pass=session.alpine!,journey=bindBook(pass,tour)
 let [stage,car]=await Promise.all([city(scene,pass,renderer.extensions.has('WEBGL_multi_draw')&&!(test&&query.has('instanced'))),paperCar(),session.init()]).catch(error=>{link?.fail();throw error})
 const drive=session.d,glass:T.Mesh[]=[]
 scene.add(car.root)
+// Follow the folded road, including its camber. Skip the arrival and the clock.
+const onRoad=(s:number,x:number)=>{
+  const i=Math.max(0,Math.min(pass.rows.length-2,Math.floor(s))),r=pass.rows[i],n=pass.rows[i+1],t=s-i
+  return {x:r.p.x+(n.p.x-r.p.x)*t+Math.cos(r.a)*x,y:r.p.y+(n.p.y-r.p.y)*t+x*r.b,z:r.p.z+(n.p.z-r.p.z)*t+Math.sin(r.a)*x}
+}
+lay(scene,onRoad,straights(170,3560,(s:number)=>pass.rows[Math.round(s)].k,{height:(s:number)=>onRoad(s,0).y}),{tint:0xff5a36})
+const bend=(s:number)=>pass.rows[Math.round(s)].k
+driftZones(scene,onRoad,bends(420,2620,bend),{half:3.9,tint:0x1f54d6})
+hide(scene,onRoad,hideaways(300,3560,bend,()=>3.35),'paper')
+// Folded cranes. The first flocks bring some life to the blank opening pages.
+flock(scene,onRoad,[[260,-13,3],[430,14,4],[790,-14,5],[1290,15,5],[1830,-15,6],[2460,12,9],[3080,-12,9]],{count:20,size:1.9,body:0xd23a22,tip:0x2b1a16,flap:7})
+const hand=pencils(scene,onRoad)
 document.body.dataset.vehicle=model
 canvas.setAttribute('aria-label',names[model]+' through Unfinished World')
 await document.fonts.load('600 28px Barlow')
@@ -104,12 +128,17 @@ silhouette.castShadow=true
 car.root.add(silhouette)
 const read=()=>journey.cursor(drive)
 let state:'cover'|'driving'|'paused'|'finished'|'crossing'='cover',assist=true,recover=false
+scale=steady(resize,()=>state==='driving')
 let clock=0,last=0,acc=0,snap=true,auto=arrival,disposed=false,encounter:ReturnType<typeof stage.update>=null
 let locks=0,maxLateral=0
 function engineRPM(){
   const rpm=session.run.motor.rpm
   return entryBlend?.rpm(drive.tick,rpm)??rpm
 }
+let small:T.Object3D|undefined
+let beast:ReturnType<typeof dragon>|undefined
+shots.paper.forEach((q:any)=>{if(q.subject==='dragon')q.subject=(out:T.Vector3)=>out.copy(beast!.focus)})
+const director=cinema(shots.paper),toward=new T.Vector3()
 function render(seconds:number){
   const d=read(),s=d.station,time=drive.tick*dt,a=drive.car
   const view=cams.position(camera,drive,seconds,snap)
@@ -126,7 +155,10 @@ function render(seconds:number){
   shade.material.uniforms.weight.value=(.65+.35*build.shell)*(1-smooth(.76,1.78,a.pose.p.y-shade.position.y))
   shade.rotation.set(-Math.PI/2+r.g,-r.a,r.b,'YXZ')
   encounter=stage.update(s,time,a.pose.p,arrival,cams.look.enabled)
-  if(encounter&&cams.index<=1&&!cams.look.enabled){
+  // The big cardboard dragon takes over from the small folded one.
+  small??=scene.children.find(o=>o.children.some(c=>c instanceof T.InstancedMesh&&c.instanceMatrix.count===15))
+  if(small)small.visible=false
+  if(!beast&&encounter&&cams.index<=1&&!cams.look.enabled){
     const k=encounter.blend
     const sweep=smooth(1930,1961,s)*(1-smooth(1965,2012,s))
     const arm=1.41+5.79*sweep
@@ -136,10 +168,15 @@ function render(seconds:number){
     camera.rotateY((.181-.075*sweep)*k);camera.rotateX((.198+.149*sweep)*k)
     camera.fov+=12*k;camera.updateProjectionMatrix()
   }
+  beast??=dragon(scene,pass)
+  beast.update(s,time)
+  if(cams.index<=1&&director.apply(camera,{s,car:a.pose.p,forward:toward.set(Math.sin(r.a),0,-Math.cos(r.a)),dt:seconds,ready:!cams.look.enabled}))camera.updateProjectionMatrix()
   const flash=arrival?1-smooth(90,received?150:117,s):smooth(81,90,s)*(1-smooth(90,112,s))
   el('flash').style.opacity=String(Math.max(flash,smooth(gate-22,gate+1,s)))
   el('hud').style.opacity=String(1-smooth(gate-18,gate+1,s))
-  renderer.render(scene,camera)
+  // The car is drawn as it travels: its outline first, then the shading.
+  hand.update(s,time,car.root,view.interior)
+  shoot(scene,camera,s,car.root,smooth(100,980,s),limited,hand.marks)
   dashboard.update(a,s,metric,engineRPM(),session.run.motor.gear,assist,muted)
   el('cycle').title=views[cams.index]+' · C'
   document.querySelector('progress')!.value=s
@@ -153,7 +190,7 @@ function cover(){
   camera.position.copy(at(-3.55,1.4,5.9+.16*Math.sin(clock*.42)))
   camera.lookAt(at(-.98,1.46,-.7))
   camera.fov=46;camera.updateProjectionMatrix()
-  renderer.render(scene,camera)
+  shoot(scene,camera,s,car.root,.8,limited)
 }
 function reset(){
   controls.clear();cams.clear();pacer.reset();last=acc=0;snap=true;recover=false
@@ -212,7 +249,17 @@ async function replaceCar(id:keyof typeof names){
  next=undefined
  document.body.dataset.vehicle=id
  canvas.setAttribute('aria-label',names[id]+' through Unfinished World')
- tourPanel(dialog,4,true,replaceCar)
+ tourPanel(dialog,4,true,replaceCar,own)
+}
+// What this world adds to the shared pause menu.
+const own={
+ resume:()=>el('resume').click(),
+ restart:()=>location.reload(),
+ map:{canvas:el('survey'),draw:()=>dashboard.overview(read().station)},
+ photo:{frame:()=>render(0),view(){command('KeyC')}},
+ settings:()=>[['Sound',muted?'Off':'On',()=>command('KeyV')],['Units',metric?'km/h':'mph',()=>{metric=!metric;render(0)}],
+  ['Camera',views[cams.index],()=>command('KeyC')],['Steering assist',assist?'On':'Off',()=>command('KeyF')],['Lights','On / Off',()=>command('KeyL')]],
+ controls:[['Accelerate','W / ↑'],['Brake and reverse','S / ↓'],['Steer','A D / ← →'],['Handbrake','Space'],['Recover','R'],['Camera','C'],['Look around','Q E B'],['Steering assist','F'],['Lights','L'],['Sound','V'],['Route map','M'],['Pause','Esc']]
 }
 function pause(kind='Paused'){
  if(dialog.open)return
@@ -226,7 +273,7 @@ function pause(kind='Paused'){
  if(kind==='Route')dashboard.overview(read().station)
  else el('map').textContent=state==='finished'? (drive.tick*dt).toFixed(2)+' s   /   3.88 km':''
  dialog.classList.add('sp-compact')
- tourPanel(dialog,4,state==='paused'&&kind==='Paused',replaceCar)
+ tourPanel(dialog,4,state==='paused'&&kind==='Paused',replaceCar,own)
  dialog.showModal()
 }
 function resumePause(){
@@ -393,7 +440,7 @@ if(test)Object.assign(window,{book:{
    const r=pass.rows[Math.round(read().station)],p=drive.car.pose.p
    camera.position.set(4.27,.69,2.4).applyAxisAngle(new T.Vector3(0,1,0),-r.a).add(p)
    camera.lookAt(p);camera.fov=40;camera.updateProjectionMatrix()
-   renderer.render(scene,camera)
+   shoot(scene,camera,read().station,car.root,1,limited)
  },
  replayScenery(){
    const p=drive.car.pose.p,counts=[]
@@ -403,7 +450,7 @@ if(test)Object.assign(window,{book:{
        camera.position.copy(r.p);camera.position.y+=2
        camera.lookAt(pass.rows[s+18].p)
        stage.update(s,drive.tick*dt,p)
-       renderer.render(scene,camera)
+       shoot(scene,camera,s)
      }
      counts.push({...renderer.info.memory})
    }
@@ -436,6 +483,11 @@ if(test)Object.assign(window,{book:{
    })
  }
 }})
+if(patient){
+  renderer.debug.checkShaderErrors=false
+  await rest(renderer)
+  await settleScene(renderer,scene)
+}
 // Warm the first frame before starting the simulation on a cross-page transfer.
 // Compile distinct shader families off the visible page without a second target.
 renderer.setScissorTest(true)
@@ -448,7 +500,8 @@ for(const s of [37,138,240,350,470,670,1240,1420,1640,1930,2140,3020,3780]){
   car.root.position.copy(p)
   construct(s)
   stage.update(s,0,p)
-  renderer.render(scene,camera)
+  if(patient)await rehearse(renderer,()=>shoot(scene,camera,s))
+  else shoot(scene,camera,s)
 }
 construct(1000)
 renderer.setScissorTest(false)

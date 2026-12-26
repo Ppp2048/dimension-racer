@@ -1,5 +1,7 @@
 import * as T from 'three'
 import {watchfires} from './watchfires.js'
+import {weatheredBox,erodedShadow} from './erosion.js'
+import {torches,torchAt} from './passage.js'
 import {height,river,temples,bridges,objects,END} from './desert.js'
 
 // Draw repeated masonry in local batches so the shadow and colour passes
@@ -34,7 +36,14 @@ export function valley(scene,stone,bronze,noise){
   const frond=new T.BufferGeometry()
   frond.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
   frond.computeVertexNormals()
+  const worn={x:weatheredBox('x'),y:weatheredBox('y'),z:weatheredBox('z'),taper:weatheredBox('y',true)}
+  const eroded=new Set(Object.values(worn)),shade=erodedShadow()
   function instance(g,m,x,y,s,w,h,d,tint=1,ax=0,ay=0,az=0){
+    // Only pieces big enough to see from the road earn the extra points.
+    if(m===stone){
+      if(g===taper&&h>4)g=worn.taper
+      else if(g===box&&Math.max(w,h,d)>6&&Math.min(w,h,d)>.9)g=worn[w>=h&&w>=d?'x':h>=d?'y':'z']
+    }
     const id=[g.id,m.id,Math.floor(s/550)].join('/')
     if(!batches.has(id))batches.set(id,{g,m,rows:[]})
     tmp.position.set(x,y,-s)
@@ -248,6 +257,14 @@ export function valley(scene,stone,bronze,noise){
       instance(trunk,light,x,y-.21,s,.96,.16,.96)
     }
   }
+  // Smaller torches light the first part of the tunnel behind the mouth.
+  for(const [i,s] of torches.entries())for(const side of [-1,1]){
+    const x=torchAt(side),y=11.62
+    instance(bowl,bronze,x,y,s,.42,.5,.42)
+    instance(taper,bronze,x+side*.2,y-.55,s,.2,.8,.2)
+    instance(trunk,light,x,y-.08,s,.33,.07,.33)
+    sites.push({x,y,s,size:.42,power:.17-.02*i})
+  }
   const burn=watchfires(scene,sites,noise)
   // Raised bronze ribs of the floodgate, with a patinated solar relief.
   for(let j=0;j<5;j++){
@@ -329,13 +346,18 @@ export function valley(scene,stone,bronze,noise){
   }
   // Wind indicators double as route gates. Copper cap and a dark woven
   // edge keep each flag visible from both the bright and shaded sides.
-  const cloth=new T.PlaneGeometry(3.55,1.34,14,6).translate(1.78,0,0)
-  const dye=new T.MeshStandardMaterial({color:0xffb043,emissive:0x4c2407,side:T.DoubleSide,roughness:1})
+  const cloth=new T.PlaneGeometry(3.55,1.34,26,8).translate(1.78,0,0)
+  const dye=new T.MeshStandardMaterial({color:0xc06a2c,emissive:0x2c1003,side:T.DoubleSide,roughness:1})
   const breeze={value:0}
   dye.onBeforeCompile=shader=>{
     shader.uniforms.fabric={value:noise}
     shader.uniforms.breeze=breeze
-    shader.vertexShader='uniform float breeze;varying vec2 weave;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+    shader.vertexShader='uniform float breeze;varying vec2 weave;\n'+shader.vertexShader.replace('#include <beginnormal_vertex>',`
+      // The cloth is shaded by its folds, not by the flat sheet it came from.
+      float r=position.x*3.1-breeze*4.6+instanceMatrix[3].z;
+      float tilt=uv.x*(.53*3.1*cos(r)+.12*6.5*cos(2.1*r+uv.y))+(.53*sin(r)+.12*sin(2.1*r+uv.y))/3.55;
+      vec3 objectNormal=normalize(vec3(-tilt*.8,.25*sin(r*.5),1.));
+    `).replace('#include <begin_vertex>',`
       #include <begin_vertex>
       weave=uv;
       float t=position.x*3.1-breeze*4.6+instanceMatrix[3].z;
@@ -345,10 +367,16 @@ export function valley(scene,stone,bronze,noise){
     `)
     shader.fragmentShader='uniform sampler2D fabric;varying vec2 weave;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
       float lint=texture2D(fabric,weave*vec2(1.4,.58)).g;
-      diffuseColor.rgb*=.55+.81*lint+.18*sin(weave.x*15.);
-      if(weave.x>.91+lint*.12)discard;
+      float frayed=texture2D(fabric,vec2(weave.y*2.3,weave.x*.4)).g;
+      float bleached=texture2D(fabric,weave*vec2(.31,.22)+.4).g;
+      vec2 thread=weave*vec2(420.,160.);
+      float close=1.-smoothstep(.2,.9,max(fwidth(thread.x),fwidth(thread.y)));
+      diffuseColor.rgb*=.50+.74*lint+.16*close*sin(thread.x)*sin(thread.y);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.50,.36,.23),.55*smoothstep(.3,.7,bleached)*weave.x);
+      if(weave.x>.76+frayed*.42)discard;
+      if(weave.x>.45&&lint>.70+.3*(1.-weave.x))discard;
       if(weave.y<.063||weave.y>.948||abs(weave.x-.27)<.013){
-        diffuseColor.rgb*=.32;
+        diffuseColor.rgb*=.42;
         totalEmissiveRadiance*=.5;
       }
     `)
@@ -370,6 +398,7 @@ export function valley(scene,stone,bronze,noise){
     const mesh=new T.InstancedMesh(g,m,rows.length)
     rows.forEach(([matrix,tint],i)=>{mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,tint)})
     mesh.castShadow=m!==dye
+    if(eroded.has(g))mesh.customDepthMaterial=shade
     mesh.receiveShadow=true
     scene.add(mesh)
   }

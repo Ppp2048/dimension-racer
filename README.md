@@ -1,3 +1,15 @@
+# Drift Delirium
+
+Six worlds, nine cars, one continuous drive in a computer or TV browser, with an optional phone controller. This branch holds the
+Drift Delirium version of the game, built on the `cars` branch. It is separate from the Dimension Racer V1 release on `main`.
+
+- **Main folder:** [experiments/04-lost-ages](experiments/04-lost-ages/README.md) holds Lost Ages, the [garage](experiments/04-lost-ages/garage/README.md) and everything the worlds share.
+- **The other five worlds:** [connections](experiments/04-lost-ages/connections) holds our changes. Check out each branch at the commit in `pins.json`, run `git lfs pull` there and in this branch, then run `python3 connections/install.py WORLD CHECKOUT` from the main folder.
+- **Ports:** the Lost Ages README lists the build commands and preview ports.
+- **Credits:** engine recordings, car models and the MIT-licensed road project are credited in `public/ENGINE-CREDITS.txt`, `public/NOTICES.txt` and `public/ZONDA-CREDITS.txt`.
+
+The original project notes follow.
+
 # Dimension Racer
 
 Browser-based 3D dimensional racing game built with Three.js. The current workspace displays a minimal WebGL 2 scene as a foundation for future prototypes.

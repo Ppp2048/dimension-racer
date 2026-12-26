@@ -1,4 +1,4 @@
-# Dimension SP | Vehicle and pause review
+# Drift Delirium | Vehicle and pause review
 
 The pasted checklist is partially complete. These results concern the experimental cars branch and the five companion worktrees. They do not certify the production game. See [installation](CARS.md), [vehicle intake](VEHICLE-SOURCES.md) and [recordings and attribution](public/ENGINE-CREDITS.txt).
 
