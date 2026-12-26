@@ -9,7 +9,7 @@ export function assembly(root:T.Group){
  const styled=new Map<T.Material,number>()
  for(const original of parts){
    const m=original.material as T.MeshStandardMaterial
-   const wheel=m.name.startsWith('58Z')
+   const wheel=original.userData.wheel||m.name.startsWith('58Z')
    const early=/^Cabin|heat shield|Heat patina|Basalt valance|Titanium|Technical black|Metal aero/.test(m.name)
    const start=wheel?'222.':early?'316.':'441.'
    const span=wheel?'103.':early?'130.':'269.'
@@ -34,8 +34,8 @@ export function assembly(root:T.Group){
      }
    }
    // Restricted contour set keeps stitching and cabin bolts out of the illustration.
-   if(!/Paint_Vanadium|Thermal glazing|sidewall|carcass|EPDM|aerofoil|Ruby lens|Showroom plaque|Headlamp polycarbonate|Basalt valance|Basalt nappa|Sky display|Roof suede/.test(m.name))continue
-   const windowPane=m.name==='Thermal glazing'
+   if(!wheel&&!/^Glass$|^Carbon$|^Clear carbon$|^Satin graphite$|Pearl|Obsidian glass|Forged carbon|Paint_Vanadium|Thermal glazing|sidewall|carcass|EPDM|aerofoil|Ruby lens|Showroom plaque|Headlamp polycarbonate|Basalt valance|Basalt nappa|Sky display|Roof suede/.test(m.name))continue
+   const windowPane=m.name==='Thermal glazing'||m.name==='Obsidian glass'||m.name==='Glass'
    const surface=new T.ShaderMaterial({uniforms:{station:metre},transparent:true,depthWrite:false,
      vertexShader:`varying vec3 part,n,v; void main(){
        part=position;n=normalMatrix*normal;

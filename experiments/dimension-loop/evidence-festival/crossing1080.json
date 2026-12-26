@@ -1,0 +1,339 @@
+[
+  {
+    "id": "valdora",
+    "alpha": 0.00103775,
+    "dt": 16.69999999999709,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.00103775,
+    "dt": 49.89999999999418,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.00774126,
+    "dt": 283.40000000000873,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.0256541,
+    "dt": 66.89999999999418,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.191438,
+    "dt": 33,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.252444,
+    "dt": 66.60000000000582,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.273767,
+    "dt": 50.09999999999127,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.332397,
+    "dt": 50,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.37753,
+    "dt": 50.40000000000873,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.423126,
+    "dt": 32.89999999999418,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.476269,
+    "dt": 50.39999999999418,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.498849,
+    "dt": 49.60000000000582,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.550636,
+    "dt": 16.89999999999418,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.58652,
+    "dt": 16.5,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.58652,
+    "dt": 16.70000000001164,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.58652,
+    "dt": 33.29999999998836,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.61435,
+    "dt": 66.70000000001164,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.654294,
+    "dt": 33.39999999999418,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.654294,
+    "dt": 49.80000000000291,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.654294,
+    "dt": 50.09999999999127,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.756632,
+    "dt": 33.30000000000291,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.783288,
+    "dt": 50,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.798565,
+    "dt": 50,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.817377,
+    "dt": 50,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.830829,
+    "dt": 50,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.838427,
+    "dt": 66.90000000000873,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.841116,
+    "dt": 33.09999999999127,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.867302,
+    "dt": 49.90000000000873,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.940091,
+    "dt": 16.79999999998836,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.964,
+    "dt": 16.80000000000291,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.983558,
+    "dt": 16.69999999999709,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 0.996269,
+    "dt": 16.60000000000582,
+    "loading": false
+  },
+  {
+    "id": "valdora",
+    "alpha": 1,
+    "dt": 16.5,
+    "loading": false
+  },
+  {
+    "previous": "valdora",
+    "id": "celestial",
+    "alpha": 1,
+    "phase": "hold",
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 1,
+    "dt": 16.69999999999709,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 1,
+    "dt": 266.6000000000058,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 1,
+    "dt": 50.30000000000291,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 1,
+    "dt": 83.19999999999709,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 1,
+    "dt": 66.59999999999127,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.990267,
+    "dt": 66.70000000001164,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.959224,
+    "dt": 16.89999999999418,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.948328,
+    "dt": 49.80000000000291,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.909859,
+    "dt": 50.19999999999709,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.862483,
+    "dt": 33,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.827267,
+    "dt": 66.69999999999709,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.747949,
+    "dt": 33.80000000000291,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.70438,
+    "dt": 49.69999999999709,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.637271,
+    "dt": 16.60000000000582,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.614238,
+    "dt": 66.5,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.520138,
+    "dt": 83.5,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.401435,
+    "dt": 100.5,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.265759,
+    "dt": 99.5,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.148922,
+    "dt": 83.30000000000291,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.0719445,
+    "dt": 66.59999999999127,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.0283611,
+    "dt": 83.60000000000582,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.00131036,
+    "dt": 66.59999999999127,
+    "loading": false
+  }
+]

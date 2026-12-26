@@ -1,0 +1,154 @@
+[
+  {
+    "previous": "celestial",
+    "id": "glitched",
+    "alpha": 0.001,
+    "phase": "celestial",
+    "opaque": true,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.001,
+    "dt": 16.70000000001164,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.001,
+    "dt": 16.59999999999127,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.001,
+    "dt": 16.80000000000291,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.001,
+    "dt": 16.69999999999709,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.001,
+    "dt": 16.80000000000291,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.001,
+    "dt": 16.5,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.001,
+    "dt": 16.80000000000291,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.00260197,
+    "dt": 16.5,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.0106621,
+    "dt": 16.69999999999709,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.0243169,
+    "dt": 16.60000000000582,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.0442018,
+    "dt": 16.89999999999418,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.0695826,
+    "dt": 16.5,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.101545,
+    "dt": 16.80000000000291,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.138655,
+    "dt": 16.39999999999418,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.182253,
+    "dt": 16.69999999999709,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.231967,
+    "dt": 16.90000000000873,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.286041,
+    "dt": 16.69999999999709,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.344242,
+    "dt": 16.69999999999709,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.531628,
+    "dt": 49.80000000000291,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.655844,
+    "dt": 33.30000000000291,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.767798,
+    "dt": 33.30000000000291,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.860427,
+    "dt": 33.29999999998836,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.930459,
+    "dt": 33.60000000000582,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.975707,
+    "dt": 33.39999999999418,
+    "loading": false
+  }
+]

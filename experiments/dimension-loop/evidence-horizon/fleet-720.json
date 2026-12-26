@@ -1,0 +1,115 @@
+{
+  "browser": "159.0.8154.108",
+  "results": [
+    {
+      "name": "Porsche 911 Turbo S",
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 315,
+      "meanFps": 51.08,
+      "p95": 16.9,
+      "errors": []
+    },
+    {
+      "name": "Obsidian GT",
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 334,
+      "meanFps": 58.08,
+      "p95": 16.9,
+      "errors": []
+    },
+    {
+      "name": "Koenigsegg Carbon",
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 338,
+      "meanFps": 59.64,
+      "p95": 17,
+      "errors": []
+    },
+    {
+      "name": "1969 Ford Mustang Mach 1",
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 337,
+      "meanFps": 59.47,
+      "p95": 16.9,
+      "errors": []
+    },
+    {
+      "name": "Pagani Zonda R",
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 337,
+      "meanFps": 59.29,
+      "p95": 16.9,
+      "errors": []
+    },
+    {
+      "name": "Toyota GR Supra Widebody",
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 338,
+      "meanFps": 59.65,
+      "p95": 17,
+      "errors": []
+    },
+    {
+      "name": "Lamborghini Aventador Roadster",
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 337,
+      "meanFps": 59.47,
+      "p95": 17,
+      "errors": []
+    },
+    {
+      "name": "Mercedes-AMG GT3",
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 338,
+      "meanFps": 59.64,
+      "p95": 16.9,
+      "errors": []
+    },
+    {
+      "name": "All-Terrain Hybrid Concept",
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 337,
+      "meanFps": 59.47,
+      "p95": 16.9,
+      "errors": []
+    },
+    {
+      "name": "Ferrari Daytona SP3",
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 339,
+      "meanFps": 59.65,
+      "p95": 16.9,
+      "errors": []
+    }
+  ]
+}

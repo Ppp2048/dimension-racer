@@ -1,0 +1,248 @@
+{
+  "stepMs": 950,
+  "viewport": {
+    "width": 800,
+    "height": 450
+  },
+  "version": "158.0.8127.108",
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "log": [
+    [
+      "request",
+      "valdora",
+      43
+    ],
+    [
+      "dimension:ready",
+      "valdora",
+      7207
+    ],
+    [
+      "driving",
+      "valdora",
+      7326
+    ],
+    [
+      "loop:key",
+      "valdora",
+      7484
+    ],
+    [
+      "loop:warm",
+      "valdora",
+      7936
+    ],
+    [
+      "request",
+      "celestial",
+      7941
+    ],
+    [
+      "longest frame ms",
+      "valdora",
+      100
+    ],
+    [
+      "loop:exit",
+      "valdora",
+      10680
+    ],
+    [
+      "dimension:ready",
+      "celestial",
+      21421
+    ],
+    [
+      "driving",
+      "celestial",
+      21772
+    ],
+    [
+      "loop:warm",
+      "celestial",
+      22268
+    ],
+    [
+      "request",
+      "glitched",
+      22271
+    ],
+    [
+      "longest frame ms",
+      "celestial",
+      83
+    ],
+    [
+      "loop:exit",
+      "celestial",
+      24168
+    ],
+    [
+      "dimension:ready",
+      "glitched",
+      27955
+    ],
+    [
+      "driving",
+      "glitched",
+      28680
+    ],
+    [
+      "loop:warm",
+      "glitched",
+      29120
+    ],
+    [
+      "request",
+      "paper",
+      29125
+    ],
+    [
+      "longest frame ms",
+      "glitched",
+      150
+    ],
+    [
+      "loop:exit",
+      "glitched",
+      30972
+    ],
+    [
+      "dimension:ready",
+      "paper",
+      37155
+    ],
+    [
+      "driving",
+      "paper",
+      37269
+    ],
+    [
+      "loop:warm",
+      "paper",
+      37532
+    ],
+    [
+      "request",
+      "ages",
+      37534
+    ],
+    [
+      "longest frame ms",
+      "paper",
+      50
+    ],
+    [
+      "loop:exit",
+      "paper",
+      38500
+    ],
+    [
+      "dimension:ready",
+      "ages",
+      60272
+    ],
+    [
+      "driving",
+      "ages",
+      60365
+    ],
+    [
+      "driving",
+      "wilds",
+      63765
+    ],
+    [
+      "loop:forest",
+      "ages",
+      63765
+    ],
+    [
+      "loop:warm",
+      "wilds",
+      64404
+    ],
+    [
+      "request",
+      "valdora",
+      64407
+    ],
+    [
+      "longest frame ms",
+      "wilds",
+      366
+    ],
+    [
+      "loop:exit",
+      "wilds",
+      68510
+    ],
+    [
+      "dimension:ready",
+      "valdora",
+      79672
+    ],
+    [
+      "driving",
+      "valdora",
+      80268
+    ]
+  ],
+  "errors": [],
+  "tasks": [
+    "LONG /valdora/ 1797839922068 221 self",
+    "LONG /valdora/ 1797839923151 181 self",
+    "LONG /valdora/ 1797839923960 355 self",
+    "LONG /valdora/ 1797839924488 452 self",
+    "LONG /valdora/ 1797839927618 590 self",
+    "LONG /celestial/ 1797839930028 317 self",
+    "LONG /celestial/ 1797839930512 220 self",
+    "LONG /celestial/ 1797839931306 280 self",
+    "LONG /celestial/ 1797839931587 379 self",
+    "LONG /celestial/ 1797839931969 348 self",
+    "LONG /celestial/ 1797839932496 333 self",
+    "LONG /celestial/ 1797839936063 395 self",
+    "LONG /celestial/ 1797839939015 3281 self",
+    "LONG /glitched/ 1797839944470 455 self",
+    "LONG /glitched/ 1797839945160 245 self",
+    "LONG /glitched/ 1797839945832 201 self",
+    "LONG /glitched/ 1797839946095 226 self",
+    "LONG /glitched/ 1797839947034 445 self",
+    "LONG /glitched/ 1797839948232 590 self",
+    "LONG /paper/ 1797839951127 667 self",
+    "LONG /paper/ 1797839952676 840 self",
+    "LONG /paper/ 1797839953663 313 self",
+    "LONG /paper/ 1797839955277 240 self",
+    "LONG /paper/ 1797839955567 205 self",
+    "LONG /paper/ 1797839955800 205 self",
+    "LONG /paper/ 1797839956018 282 self",
+    "LONG /paper/ 1797839957839 408 self",
+    "LONG /ages/ 1797839959509 187 self",
+    "LONG /ages/ 1797839959907 301 self",
+    "LONG /ages/ 1797839961323 440 self",
+    "LONG /ages/ 1797839962813 213 self",
+    "LONG /ages/ 1797839963031 183 self",
+    "LONG /ages/ 1797839963220 218 self",
+    "LONG /ages/ 1797839963444 257 self",
+    "LONG /ages/ 1797839963706 221 self",
+    "LONG /ages/ 1797839964115 214 self",
+    "LONG /ages/ 1797839967165 2197 self",
+    "LONG /ages/ 1797839970864 211 self",
+    "LONG /ages/ 1797839973624 7886 self",
+    "LONG /ages/ 1797839982706 370 self",
+    "LONG /ages/ 1797839983312 316 self",
+    "LONG /ages/ 1797839983703 192 self",
+    "LONG /ages/ 1797839985666 252 self",
+    "LONG /valdora/ 1797839986547 444 self",
+    "LONG /valdora/ 1797839987238 282 self",
+    "LONG /valdora/ 1797839989288 356 self",
+    "LONG /valdora/ 1797839989671 466 self",
+    "LONG /valdora/ 1797839990138 304 self",
+    "LONG /valdora/ 1797839990442 310 self",
+    "LONG /valdora/ 1797839991237 186 self",
+    "LONG /valdora/ 1797839991424 650 self",
+    "LONG /valdora/ 1797839992424 876 self",
+    "LONG /valdora/ 1797839994032 306 self",
+    "LONG /valdora/ 1797839997338 3852 self"
+  ]
+}

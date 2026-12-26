@@ -1,0 +1,111 @@
+{
+  "stepMs": 0,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "version": "158.0.8127.108",
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "log": [
+    [
+      "request",
+      "valdora",
+      129
+    ],
+    [
+      "dimension:ready",
+      "valdora",
+      12533
+    ],
+    [
+      "driving",
+      "valdora",
+      12679
+    ],
+    [
+      "loop:paint",
+      "valdora",
+      12679
+    ],
+    [
+      "loop:key",
+      "valdora",
+      12921
+    ],
+    [
+      "loop:warm",
+      "valdora",
+      26970
+    ],
+    [
+      "request",
+      "celestial",
+      26981
+    ],
+    [
+      "dimension:ready",
+      "celestial",
+      68277
+    ],
+    [
+      "longest frame ms",
+      "valdora",
+      1300
+    ],
+    [
+      "loop:exit",
+      "valdora",
+      101583
+    ],
+    [
+      "driving",
+      "celestial",
+      102041
+    ],
+    [
+      "loop:paint",
+      "celestial",
+      102041
+    ]
+  ],
+  "errors": [],
+  "tasks": [
+    "LONG /valdora/ 1797848654369 572 self",
+    "LONG /valdora/ 1797848655200 366 self",
+    "LONG /valdora/ 1797848656432 221 self",
+    "LONG /valdora/ 1797848656684 347 self",
+    "LONG /valdora/ 1797848657046 264 self",
+    "LONG /valdora/ 1797848657310 317 self",
+    "LONG /valdora/ 1797848657878 241 self",
+    "LONG /valdora/ 1797848658120 219 self",
+    "LONG /valdora/ 1797848658340 773 self",
+    "LONG /valdora/ 1797848659457 977 self",
+    "LONG /valdora/ 1797848660962 196 self",
+    "LONG /valdora/ 1797848664439 1133 self",
+    "LONG /celestial/ 1797848681541 1443 self",
+    "LONG /celestial/ 1797848683244 296 self",
+    "LONG /celestial/ 1797848683631 698 self",
+    "LONG /celestial/ 1797848685646 749 self",
+    "LONG /celestial/ 1797848686437 1213 self",
+    "LONG /celestial/ 1797848687651 1100 self",
+    "LONG /celestial/ 1797848689346 394 self",
+    "LONG /celestial/ 1797848689741 1893 self",
+    "LONG /celestial/ 1797848691983 496 self",
+    "LONG /celestial/ 1797848692491 569 self",
+    "LONG /celestial/ 1797848694293 197 self",
+    "LONG /celestial/ 1797848698377 557 self",
+    "LONG /celestial/ 1797848699680 191 self",
+    "LONG /celestial/ 1797848699987 193 self",
+    "LONG /celestial/ 1797848701119 211 self",
+    "LONG /celestial/ 1797848702074 338 self",
+    "LONG /celestial/ 1797848705551 1110 self",
+    "LONG /valdora/ 1797848705435 1292 self",
+    "LONG /valdora/ 1797848706904 430 self",
+    "LONG /valdora/ 1797848707335 253 self",
+    "LONG /celestial/ 1797848708060 195 self",
+    "LONG /valdora/ 1797848708037 1048 self",
+    "LONG /valdora/ 1797848709333 198 self",
+    "LONG /valdora/ 1797848711709 276 self",
+    "LONG /celestial/ 1797848710478 10860 self"
+  ]
+}

@@ -1,0 +1,222 @@
+{
+ "log": [
+  {
+   "ms": 11183,
+   "id": "valdora",
+   "type": "dimension:ready"
+  },
+  {
+   "ms": 11333,
+   "id": "valdora",
+   "type": "loop:paint"
+  },
+  {
+   "ms": 15292,
+   "id": "valdora",
+   "type": "loop:warm"
+  },
+  {
+   "ms": 21638,
+   "id": "valdora",
+   "type": "gaps",
+   "s": 1258,
+   "gap": 300,
+   "goal": 3880
+  },
+  {
+   "ms": 31375,
+   "id": "valdora",
+   "type": "gaps",
+   "s": 2148,
+   "gap": 266,
+   "goal": 3880
+  },
+  {
+   "ms": 32297,
+   "id": "valdora",
+   "type": "gaps",
+   "s": 2173,
+   "gap": 500,
+   "goal": 3880
+  },
+  {
+   "ms": 33183,
+   "id": "valdora",
+   "type": "gaps",
+   "s": 2193,
+   "gap": 683,
+   "goal": 3880
+  },
+  {
+   "ms": 33629,
+   "id": "valdora",
+   "type": "gaps",
+   "s": 2224,
+   "gap": 200,
+   "goal": 3880
+  },
+  {
+   "ms": 34985,
+   "id": "valdora",
+   "type": "gaps",
+   "s": 2327,
+   "gap": 83,
+   "goal": 3880
+  },
+  {
+   "ms": 37177,
+   "id": "valdora",
+   "type": "gaps",
+   "s": 2541,
+   "gap": 83,
+   "goal": 3880
+  },
+  {
+   "ms": 37419,
+   "id": "valdora",
+   "type": "gaps",
+   "s": 2560,
+   "gap": 100,
+   "goal": 3880
+  },
+  {
+   "ms": 40430,
+   "id": "celestial",
+   "type": "dimension:ready"
+  },
+  {
+   "ms": 41619,
+   "id": "valdora",
+   "type": "gaps",
+   "s": 3370,
+   "gap": 83,
+   "goal": 3880
+  },
+  {
+   "ms": 44021,
+   "id": "valdora",
+   "type": "loop:approach"
+  },
+  {
+   "ms": 47334,
+   "id": "valdora",
+   "type": "loop:exit"
+  },
+  {
+   "ms": 47377,
+   "id": "celestial",
+   "type": "loop:paint"
+  },
+  {
+   "ms": 48195,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 46,
+   "gap": 83,
+   "goal": 3000
+  },
+  {
+   "ms": 48285,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 50,
+   "gap": 100,
+   "goal": 3000
+  },
+  {
+   "ms": 48957,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 78,
+   "gap": 83,
+   "goal": 3000
+  },
+  {
+   "ms": 49344,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 100,
+   "gap": 100,
+   "goal": 3000
+  },
+  {
+   "ms": 49389,
+   "id": "celestial",
+   "type": "loop:warm"
+  },
+  {
+   "ms": 55080,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 679,
+   "gap": 133,
+   "goal": 3000
+  },
+  {
+   "ms": 56323,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 793,
+   "gap": 167,
+   "goal": 3000
+  },
+  {
+   "ms": 58003,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 954,
+   "gap": 83,
+   "goal": 3000
+  },
+  {
+   "ms": 59614,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1123,
+   "gap": 150,
+   "goal": 3000
+  },
+  {
+   "ms": 60400,
+   "id": "glitched",
+   "type": "dimension:ready"
+  },
+  {
+   "ms": 74538,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2481,
+   "gap": 117,
+   "goal": 3000
+  },
+  {
+   "ms": 75902,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2583,
+   "gap": 117,
+   "goal": 3000
+  },
+  {
+   "ms": 81343,
+   "id": "celestial",
+   "type": "loop:approach"
+  },
+  {
+   "ms": 84926,
+   "id": "celestial",
+   "type": "loop:exit"
+  },
+  {
+   "ms": 84949,
+   "id": "glitched",
+   "type": "loop:paint"
+  },
+  {
+   "ms": 87575,
+   "id": "glitched",
+   "type": "loop:warm"
+  }
+ ],
+ "errors": []
+}

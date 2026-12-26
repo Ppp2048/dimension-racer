@@ -1,0 +1,106 @@
+[
+  {
+    "name": "festival",
+    "samples": 2476,
+    "median": 33.39999999999418,
+    "p95": 83.5,
+    "worst": 716.6999999999825,
+    "loadingCards": 0,
+    "swaps": [
+      {
+        "previous": "valdora",
+        "id": "celestial",
+        "alpha": 1,
+        "phase": "hold",
+        "loading": false
+      },
+      {
+        "previous": "celestial",
+        "id": "glitched",
+        "alpha": 1,
+        "phase": "hold",
+        "loading": false
+      },
+      {
+        "previous": "glitched",
+        "id": "paper",
+        "alpha": 1,
+        "phase": "hold",
+        "loading": false
+      },
+      {
+        "previous": "paper",
+        "id": "ages",
+        "alpha": 1,
+        "phase": "hold",
+        "loading": false
+      },
+      {
+        "previous": "ages",
+        "id": "wilds",
+        "alpha": 0,
+        "phase": "idle",
+        "loading": false
+      },
+      {
+        "previous": "wilds",
+        "id": "valdora",
+        "alpha": 1,
+        "phase": "hold",
+        "loading": false
+      }
+    ]
+  },
+  {
+    "name": "ribbons",
+    "samples": 3685,
+    "median": 16.69999999999709,
+    "p95": 50,
+    "worst": 2999.899999999994,
+    "loadingCards": 0,
+    "swaps": [
+      {
+        "previous": "valdora",
+        "id": "celestial",
+        "alpha": 1,
+        "phase": "hold",
+        "loading": false
+      },
+      {
+        "previous": "celestial",
+        "id": "glitched",
+        "alpha": 1,
+        "phase": "hold",
+        "loading": false
+      },
+      {
+        "previous": "glitched",
+        "id": "paper",
+        "alpha": 1,
+        "phase": "hold",
+        "loading": false
+      },
+      {
+        "previous": "paper",
+        "id": "ages",
+        "alpha": 1,
+        "phase": "hold",
+        "loading": false
+      },
+      {
+        "previous": "ages",
+        "id": "wilds",
+        "alpha": 0,
+        "phase": "idle",
+        "loading": false
+      },
+      {
+        "previous": "wilds",
+        "id": "valdora",
+        "alpha": 1,
+        "phase": "hold",
+        "loading": false
+      }
+    ]
+  }
+]

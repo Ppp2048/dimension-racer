@@ -1,0 +1,44 @@
+{
+  "audio": [
+    {
+      "id": "celestial",
+      "stats": {
+        "blocks": 4096,
+        "gaps": 0,
+        "peak": 0.11796369403600693,
+        "rpm": 4102.51904296875
+      },
+      "state": "running",
+      "gain": 0.6240000128746033,
+      "duck": 1
+    },
+    {
+      "id": "glitched",
+      "stats": {
+        "blocks": 5056,
+        "gaps": 0,
+        "peak": 0.3793873190879822,
+        "rpm": 4724.79833984375
+      },
+      "state": "running",
+      "gain": 0.6240000128746033,
+      "duck": 1
+    },
+    {
+      "id": "paper",
+      "stats": {
+        "blocks": 16512,
+        "gaps": 0,
+        "peak": 0.4885845482349396,
+        "rpm": 6594.04345703125
+      },
+      "state": "running",
+      "gain": 0.6214690208435059,
+      "duck": 1
+    }
+  ],
+  "strikes": [
+    "STRIKE /celestial/",
+    "STRIKE /glitched/"
+  ]
+}

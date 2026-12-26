@@ -6,9 +6,20 @@ import { Controls } from '../strada-adoption/input'
 import { FramePacer } from '../strada-adoption/pacing'
 import { Sound } from '../strada-adoption/playable/audio/audio'
 import { dt } from '../jolt-vehicle-integration/vehicle'
-import { porsche } from '../presentation-prototype/porsche/visual'
+import {seatCamera,tourCar,changeRig} from '../dimension-loop/vehicle'
+import {moving,forwardMotor,motorMuted,motorState,linked,enter,leave,model,warm,protectFlyby,observe,painted} from '../dimension-loop/link'
+import {pauseMenu,crossingMenu} from '../dimension-loop/pause'
+import {inherit} from '../dimension-loop/jolt'
 import { city } from './city'
+import {prime,breathe,drain} from '../dimension-loop/prepare-view.mjs'
+import {vista} from '../dimension-loop/monuments'
+import {condition} from '../dimension-loop/damage'
+import {instruments} from '../dimension-loop/instruments'
+import {archiveLens,boreLight} from '../dimension-loop/vault.mjs'
 import {assembly} from './assembly'
+import {rubber} from '../dimension-loop/rubber'
+import {roadFinish,roadShade} from '../dimension-loop/road-shade'
+import {analogueFace,speedometer} from '../dimension-loop/speedometer'
 import { bindBook, gate } from './journey'
 
 const query=new URLSearchParams(location.search),test=query.has('test'),arrival=query.get('arrival')==='rift'
@@ -21,40 +32,46 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
 const gl=renderer.getContext(),debug=gl.getExtension('WEBGL_debug_renderer_info')
 const gpu=debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):'unknown'
 let limited=query.get('limited')==='1',muted=query.get('muted')==='1'
-const metric=query.get('metric')!=='0'
-const sound=new Sound(),cams=new Cameras(),controls=new Controls(),pacer=new FramePacer()
+let metric=query.get('metric')!=='0'
+const speedDial=linked?speedometer():undefined
+const gauges=instruments(),sound=new Sound(forwardMotor),cams=new Cameras(),controls=new Controls(),pacer=new FramePacer()
 function preferences(){
-  el('quality').textContent=limited?'720p cap':'Native'
+  el('quality').textContent=limited||linked&&!query.has('native')?'720p cap':'Native'
   el('audio').textContent=muted?'Sound off':'Sound on'
-  sound.muted=muted;sound.apply()
+  sound.muted=muted;sound.apply();motorMuted(muted)
 }
 function resize(){
-  renderer.setPixelRatio(limited?Math.min(1,Math.sqrt(1280*720/(innerWidth*innerHeight))):1)
+  renderer.setPixelRatio((limited||linked&&!query.has('native'))?Math.min(1,Math.sqrt(1280*720/(innerWidth*innerHeight))):1)
   renderer.setSize(innerWidth,innerHeight,false)
   camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()
 }
-el('quality').onclick=()=>{limited=!limited;preferences();resize()}
+el('quality').onclick=()=>{limited=!limited;if(!limited)query.set('native','1');preferences();resize()}
 el('audio').onclick=()=>{muted=!muted;preferences()}
 preferences();window.addEventListener('resize',resize);resize()
 const session=new Session('B','pass')
-const pass=session.alpine!,journey=bindBook(pass)
-const [stage,car]=await Promise.all([city(scene,pass,renderer.extensions.has('WEBGL_multi_draw')&&!(test&&query.has('instanced'))),porsche(),session.init()])
-const drive=session.d,glass:T.Mesh[]=[]
+const pass=session.alpine!,journey=bindBook(pass,linked)
+const [stage,car]=await Promise.all([city(scene,pass,renderer.extensions.has('WEBGL_multi_draw')&&!(test&&query.has('instanced'))),tourCar(),session.init()])
+const drive=session.d,glass:T.Mesh[]=[],colour={value:.28}
 scene.add(car.root)
-car.root.traverse(o=>{
- if(o instanceof T.Mesh){
-   if(o.material.name==='Thermal glazing')glass.push(o)
-   o.castShadow=false
-   // Keep the original paint and textures. Grade the reflected light and LEDs for this chapter.
-   o.material.onBeforeCompile=(shader:T.WebGLProgramParametersWithUniforms)=>{
-     shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
-       float l=dot(outgoingLight,vec3(.26,.62,.12));
-       outgoingLight=mix(vec3(1.04,1.,.95)*l,outgoingLight,.28);
-       #include <opaque_fragment>`)
+function bindPaint(){
+  glass.length=0
+  car.root.traverse(o=>{
+   if(o instanceof T.Mesh){
+     if(['Thermal glazing','Obsidian glass','Glass'].includes(o.material.name))glass.push(o)
+     o.castShadow=false
+     // Keep the original paint and textures. Grade the reflected light and LEDs for this chapter.
+     o.material.onBeforeCompile=(shader:T.WebGLProgramParametersWithUniforms)=>{
+       shader.uniforms.chromatic=colour
+       shader.fragmentShader='uniform float chromatic;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+         float l=dot(outgoingLight,vec3(.26,.62,.12));
+         outgoingLight=mix(vec3(1.04,1.,.95)*l,outgoingLight,chromatic);
+         #include <opaque_fragment>`)
+     }
    }
- }
- if(o instanceof T.SpotLight)o.color.setHex(0xfff4e2)
-})
+   if(o instanceof T.SpotLight)o.color.setHex(0xfff4e2)
+  })
+  if(linked)roadFinish(car.root)
+}
 const env=document.createElement('canvas')
 env.width=512;env.height=256
 const ctx=env.getContext('2d')!,gradient=ctx.createLinearGradient(0,0,0,256)
@@ -65,58 +82,89 @@ for(const x of [29,170,374])ctx.fillRect(x,87,34,30)
 const reflection=new T.CanvasTexture(env)
 reflection.mapping=T.EquirectangularReflectionMapping
 reflection.colorSpace=T.SRGBColorSpace
-car.root.traverse(o=>{
-  if(o instanceof T.Mesh&&o.material instanceof T.MeshStandardMaterial){
-    o.material.envMap=reflection;o.material.envMapIntensity=.42
-  }
-})
-const construct=assembly(car.root)
+function fitPaper(){
+  bindPaint()
+  car.root.traverse(o=>{
+    if(o instanceof T.Mesh&&o.material instanceof T.MeshStandardMaterial){
+      o.material.envMap=reflection;o.material.envMapIntensity=.42
+    }
+  })
+  return assembly(car.root)
+}
+let construct=fitPaper()
 let build=construct(1000)
 const shade=new T.Mesh(new T.PlaneGeometry(3.8,6.5),new T.ShaderMaterial({
  uniforms:{weight:{value:1}},transparent:true,depthWrite:false,
  vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
  fragmentShader:'uniform float weight; varying vec2 u;void main(){vec2 p=abs(u-.5)*vec2(3.27,2.8);gl_FragColor=vec4(.09,.072,.06,weight*.79*(1.-smoothstep(.54,1.24,length(p*p))));}'
 }))
+if(linked)roadShade(shade)
 scene.add(shade)
 // Submit one lower shell instead of the interior and detailed tyres to the shadow map.
 const silhouette=new T.Mesh(new T.BoxGeometry(1.87,.91,4.44),new T.MeshBasicMaterial({colorWrite:false,depthWrite:false}))
 silhouette.position.set(0,-.12,0)
-silhouette.castShadow=true
-car.root.add(silhouette)
+silhouette.castShadow=!linked
+if(!linked)car.root.add(silhouette)
+let lightCar=linked?boreLight(car.root):undefined
 const read=()=>journey.cursor(drive)
+const scuffs=linked?rubber(scene):undefined
 let state:'cover'|'driving'|'paused'|'finished'='cover',assist=true,recover=false
 let clock=0,last=0,acc=0,snap=true,auto=arrival,disposed=false,encounter:ReturnType<typeof stage.update>=null
 let locks=0,maxLateral=0
+let flight:Awaited<ReturnType<typeof import('../dimension-loop/space-flight').spaceFlight>>|undefined
+const preview=query.get('flight')==='preview'
 function render(seconds:number){
   const d=read(),s=d.station,time=drive.tick*dt,a=drive.car
+  lightCar?.(s-gate)
   const view=cams.position(camera,drive,seconds,snap)
-  snap=false;car.update(a,seconds);car.root.visible=view.visible
+  if(linked){
+    if(view.interior)seatCamera(camera,a.pose.q)
+    vista(camera,cams,a.pose.p,'paper',s,limited)
+    archiveLens(camera,cams,a.speed,s-gate)
+    gauges(drive,car.root,sound)
+    el('speed').textContent=speedDial!(car.root,a.speed,metric,session.run.motor.gear)
+  }
+  snap=false;car.update(a,seconds)
+  if(linked)car.root.children[0].visible=view.visible
+  else car.root.visible=view.visible
   for(const o of glass)o.visible=!view.interior
   const r=pass.rows[Math.round(s)]
-  build=construct(s)
-  silhouette.castShadow=build.shell>.67
+  // A linked arrival is already inside the drawing. Keep the silhouette
+  // sketched from the first revealed frame through the original build stages.
+  colour.value=flight?.active?1-.72*smooth(.43,.69,flight.progress):.28
+  build=construct(flight?.active?flight.assembly:linked&&arrival?Math.max(90,s):s)
+  if(linked){
+    const dial=analogueFace(car.root)
+    if(dial)dial.visible=build.shell>.67
+  }else silhouette.castShadow=build.shell>.67
   const offset=(a.pose.p.x-r.p.x)*Math.cos(r.a)+(a.pose.p.z-r.p.z)*Math.sin(r.a)
   shade.position.copy(a.pose.p)
   shade.position.y=r.p.y+r.g*(s-Math.round(s))+offset*r.b+.039
   shade.material.uniforms.weight.value=(.16+.41*build.wheels+.43*build.shell)*(1-smooth(.76,1.78,a.pose.p.y-shade.position.y))
-  shade.rotation.set(-Math.PI/2+r.g,-r.a,r.b,'YXZ')
-  encounter=stage.update(s,time,a.pose.p,arrival,cams.look.enabled)
+  shade.rotation.set(-Math.PI/2+r.g,-r.a,linked?0:r.b,'YXZ')
+  if(linked)shade.rotateY(-r.b)
+  encounter=stage.update(s,time,a.pose.p,arrival,cams.look.enabled,limited)
   if(encounter&&cams.index<=1&&!cams.look.enabled){
     const k=encounter.blend
     const sweep=smooth(1930,1961,s)*(1-smooth(1965,2012,s))
-    const arm=1.41+5.79*sweep
+    const arm=linked?4.28+11.1*sweep:1.41+5.79*sweep
     camera.position.x+=k*(2.34*Math.cos(r.a)-arm*Math.sin(r.a))
     camera.position.z+=k*(2.34*Math.sin(r.a)+arm*Math.cos(r.a))
     camera.position.y-=.66*k
-    camera.rotateY((.181-.075*sweep)*k);camera.rotateX((.198+.149*sweep)*k)
+    camera.rotateY((.181-.075*sweep)*k);camera.rotateX((linked?.243+.17*sweep:.198+.149*sweep)*k)
     camera.fov+=12*k;camera.updateProjectionMatrix()
   }
   const flash=arrival?1-smooth(90,117,s):smooth(81,90,s)*(1-smooth(90,112,s))
-  el('flash').style.opacity=String(Math.max(flash,smooth(gate-9,gate+13,s)))
-  renderer.render(scene,camera)
-  el('hud').classList.toggle('night',s<90)
+  el('flash').style.opacity=String(linked?0:Math.max(flash,smooth(gate-9,gate+13,s)))
+  if(flight?.active){
+    flight.draw(renderer,scene,camera,car.root)
+    el('hud').style.opacity=String(smooth(.86,1,flight.progress))
+    canvas.style.filter='saturate('+(1-smooth(.43,.70,flight.progress)*(1-smooth(.83,1,flight.progress)))+')'
+  }else renderer.render(scene,camera)
+  if(linked&&s>gate-80)el('hud').style.opacity=String(1-smooth(gate-80,gate-24,s))
+  el('hud').classList.toggle('night',s<90||linked&&s>gate-290)
  el('title').textContent=d.dimension==='lost-ages'?'05 / Lost Ages boundary':d.dimension==='unfinished-world'?'04 / Unfinished World':'03 / Event horizon'
-  el('speed').textContent=String(Math.round(Math.abs(a.speed)*(metric?3.6:2.23694)))
+  if(!linked)el('speed').textContent=String(Math.round(Math.abs(a.speed)*(metric?3.6:2.23694)))
   el('unit').textContent=metric?'km/h':'mph'
   el('gear').textContent=String(session.run.motor.gear<0?'R':session.run.motor.gear||'N')
   el('data').textContent=(assist?'Assist':'Manual')+'  /  '+time.toFixed(1)+' s'+(muted?'  /  Mute':'')
@@ -144,7 +192,7 @@ function enableSound(){
 function start(){
   if(state!=='cover')return
   if(!arrival)enableSound()
-  else {
+  else if(!linked){
     // The Tour URL carries preferences but no transferable Jolt pose.
     // Run the short capture under the whiteout before exposing the exit.
     while(read().station<93&&drive.tick<1200)step(session.preset())
@@ -153,9 +201,28 @@ function start(){
   el('cover').hidden=true;el('hud').hidden=false
   state='driving';reset()
 }
+async function swap(index:number){
+  await changeRig(car,index)
+  construct=fitPaper()
+  lightCar=boreLight(car.root)
+  if(flight?.active)flight.refit()
+  render(0)
+  await drain(renderer)
+}
 function pause(kind='Paused'){
  if(dialog.open)return
  if(state==='driving'){state=session.finished?'finished':'paused';sound.pause();reset()}
+ if(linked&&kind!=='Route'){
+   pauseMenu({world:'paper',done:state==='finished',muted,metric,assist,
+     swap:flight?.active||journey.locked?undefined:swap,
+     resume(){if(state==='paused'){reset();state='driving';enableSound();sound.resume()}},
+     change(key){
+       if(key==='assist')assist=!assist
+       if(key==='sound'){muted=!muted;preferences()}
+       if(key==='units')metric=!metric
+     }})
+   return
+ }
  dialog.querySelector('h2')!.textContent=kind
  el('resume').textContent=state==='cover'?'Back':'Resume'
  el('resume').hidden=state==='finished'
@@ -166,7 +233,7 @@ function pause(kind='Paused'){
 }
 dialog.onclose=()=>{
  if(state==='paused'){reset();state='driving';sound.resume()}
- if(state==='finished')location.reload()
+ if(state==='finished')el('again').click()
 }
 function command(code:string){
  if(code==='KeyC'){cams.index=(cams.index+1)%views.length;snap=true;pacer.reset()}
@@ -174,7 +241,7 @@ function command(code:string){
  if(code==='KeyL')car.toggle()
  if(code==='KeyV'){muted=!muted;preferences();enableSound()}
  if(code==='KeyF')assist=!assist
- if(code==='KeyR')recover=true
+ if(code==='KeyR'){if(linked)condition(drive).repair();if(!flight?.active)recover=true}
 }
 controls.bind(el('touch'))
 begin.onclick=start
@@ -212,6 +279,7 @@ function step(input:Sample){
  const r=pass.rows[Math.round(station)],p=drive.car.pose.p
  maxLateral=Math.max(maxLateral,Math.abs((p.x-r.p.x)*Math.cos(r.a)+(p.z-r.p.z)*Math.sin(r.a)))
  stage.step(station,drive.tick)
+ scuffs?.step(drive,!flight?.active&&!journey.locked&&drive.course.dimension==='unfinished-world')
  if(input.recover)snap=true
  recover=false
 }
@@ -234,16 +302,43 @@ function frame(now:number){
  const elapsed=last?(now-last)/1000:0;last=now
  if(elapsed>2&&drive.tick>0)return pause()
  if(elapsed>2){last=now;return}
+ // The flight begins outside the simulation. Release the same incoming
+ // velocity into the existing fixed-step arrival for the last part of descent.
+ if(flight?.active){
+   flight.advance(elapsed,sound)
+   if(flight.progress<.63){render(0);return}
+   if(!flight.active){canvas.style.filter='';el('hud').style.opacity=''}
+ }
  acc+=elapsed
  const live=controls.read(command)
  if(auto&&(read().station>102||live.gas||live.turn))auto=false
  while(acc>=dt&&!session.finished){
    step(auto?session.preset():{...live,assist,recover,choice:-1});acc-=dt
+   if(linked&&read().station>=gate)break
  }
- if(pacer.present(now,0))render(elapsed)
+ if(pacer.present(now,0)||linked&&read().station>=gate){
+   moving(drive.car.speed)
+   render(elapsed)
+ }
  if(sound.mode!=='off')sound.update(drive,session.run.motor,camera,cams.index===4&&!cams.look.rear)
  session.run.motor.clearEvents()
- handoff()
+ if(linked){
+   const point=read()
+   if(point.station>24&&!flight?.active)warm(model,limited)
+   protectFlyby(point.station)
+   if(point.station>=gate){
+     state='finished';sound.pause()
+     crossingMenu('paper',muted,metric,assist)
+     const a=drive.car,road=pass.rows[gate],{p,velocity,q,spin}=a.pose
+     const side=new T.Vector3(Math.cos(road.a),0,Math.sin(road.a))
+     const heading=Math.PI-road.a-a.yaw
+     leave({model,motor:motorState(session.run.motor),damage:condition(drive).save(),view:cams.index,limited,muted,metric,assist},a.speed,session.run.motor.gear,{
+       lateral:side.dot(p.clone().sub(road.p)),yaw:Math.atan2(Math.sin(heading),Math.cos(heading)),
+       side:side.dot(velocity),steer:a.steer,roll:new T.Euler().setFromQuaternion(q,'YXZ').z,turn:spin.y
+     })
+     return
+   }
+ }else handoff()
  if(session.finished&&!sent)pause('Passage complete')
 }
 function report(){
@@ -315,9 +410,19 @@ for(const s of [37,138,240,350,470,670,1240,1420,1640,1930,2140,3020,3780]){
   car.root.position.copy(p)
   construct(s)
   stage.update(s,0,p)
+  // Keep the next chapter's material setup out of one long synchronous draw.
+  // Compile once per lighting regime, yielding between the remaining probes.
+  if(linked&&(s===37||s===1420||s===3780))await prime(renderer,scene,camera,null,7)
   renderer.render(scene,camera)
+  if(linked){await drain(renderer);await breathe()}
 }
 construct(1000)
+if(linked&&arrival&&query.has('flight')&&!limited){
+  const {spaceFlight}=await import('../dimension-loop/space-flight')
+  flight=await spaceFlight(shade.geometry,car.root)
+  flight.draw(renderer,scene,camera,car.root)
+  await drain(renderer)
+}
 renderer.setScissorTest(false)
 if(arrival){
   el('cover').hidden=true
@@ -325,5 +430,24 @@ if(arrival){
   await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())))
 }else cover()
 begin.disabled=false;begin.textContent='Begin drive    →'
-if(arrival)start()
+observe(()=>({scuffs:scuffs?.inspect(),position:drive.car.pose.p.toArray(),rotation:drive.car.pose.q.toArray(),assist,rpm:session.run.motor.rpm,gear:session.run.motor.gear,flight:flight&&{progress:flight.progress,played:flight.played},damage:condition(drive).save(),s:read().station,speed:drive.car.speed,model,mode:state,rig:car.telemetry(),locked:journey.locked,ticks:drive.tick,contacts:drive.car.contact,steer:drive.car.steer,recoveries:drive.recoveries,camera:{index:cams.index},render:{size:[canvas.width,canvas.height]}}))
+if(linked){
+  canvas.setAttribute('aria-label','Drive through Unfinished World')
+  const incoming=await enter(undefined,swap)
+  assist=incoming.assist??!query.has('manual')
+  // Only the assisted route and the stand-alone film preview feed a preset.
+  // In manual mode the inherited momentum carries the car through touchdown.
+  auto=auto&&(assist||preview)
+  muted=incoming.muted;metric=incoming.metric;limited=incoming.limited;cams.index=incoming.view
+  if(limited||(!preview&&!incoming.speed))flight=undefined
+  preferences();resize();start();inherit(drive,controls,incoming,session.run.motor)
+  if(flight&&preview){
+    const play=document.createElement('button')
+    play.textContent='Play space flight'
+    play.style.cssText='position:fixed;z-index:50;left:50%;bottom:21%;transform:translateX(-50%);border-radius:24px;padding:14px 26px;background:#edf6ff;color:#17223b;font:600 16px system-ui;cursor:pointer'
+    document.body.append(play)
+    render(0);painted()
+    await new Promise<void>(done=>{play.onclick=()=>{enableSound();play.remove();done()}})
+  }else{enableSound();render(0);painted()}
+}else if(arrival)start()
 requestAnimationFrame(frame)

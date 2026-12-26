@@ -1,0 +1,35 @@
+{
+ "log": [
+  {
+   "ms": 8848,
+   "id": "paper",
+   "type": "dimension:ready"
+  },
+  {
+   "ms": 17648,
+   "id": "ages",
+   "type": "dimension:ready"
+  },
+  {
+   "ms": 17672,
+   "id": "paper",
+   "type": "loop:paint"
+  },
+  {
+   "ms": 19019,
+   "id": "paper",
+   "type": "loop:warm"
+  },
+  {
+   "ms": 84307,
+   "id": "paper",
+   "type": "loop:exit"
+  },
+  {
+   "ms": 84324,
+   "id": "ages",
+   "type": "loop:paint"
+  }
+ ],
+ "errors": []
+}

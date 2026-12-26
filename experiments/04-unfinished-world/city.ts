@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {random,smooth,type Pass} from '../strada-adoption/playable/pass/route.ts'
 import {stock,desk,eclipse,sunlight} from './stock'
@@ -7,17 +8,20 @@ import {ink} from './drawing'
 import {theatre,type Kit} from './theatre'
 import {elevation,launches} from './ramps'
 import {gate} from './journey'
+import {linked} from '../dimension-loop/link'
+import {vault,paperSurvey} from '../dimension-loop/vault.mjs'
 
 type Site={s:number,near:number,matrix:T.Matrix4,color:T.Color,tile:number}
 type Batch={mesh:T.InstancedMesh,sites:Site[],lod:number}
 export async function city(scene:T.Scene,pass:Pass,multiDraw:boolean){
- const loader=new GLTFLoader()
- const [file,street,{paper,kraft}]=await Promise.all([
+ const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+ const [file,street,{paper,kraft},festival]=await Promise.all([
    loader.loadAsync(new URL('./folio.glb',import.meta.url).href),
-   loader.loadAsync(new URL('./crescent.glb',import.meta.url).href),stock()
+   loader.loadAsync(new URL('./crescent.glb',import.meta.url).href),stock(),
+   linked?loader.loadAsync(new URL('../dimension-loop/Festival-v1.glb',import.meta.url).href):null
  ])
  const kit:Kit={}
- for(const library of [file,street])library.scene.traverse(o=>{
+ for(const library of festival?[file,street,festival]:[file,street])library.scene.traverse(o=>{
    if(o instanceof T.Mesh){
      if(!o.geometry.attributes.color||!o.geometry.attributes.uv)throw Error('Missing stock data on '+o.name)
      kit[o.name]=o.geometry;o.material.dispose()
@@ -50,7 +54,9 @@ export async function city(scene:T.Scene,pass:Pass,multiDraw:boolean){
  const farPaper=distanceStock(paper,.92),farKraft=distanceStock(kraft,2.01)
  const sheet=new T.PlaneGeometry()
  const bursts=inkSky(scene,pass)
- const pen=ink(),floor=desk(scene,pass,paper),light=sunlight(scene),hole=eclipse(scene)
+ const pen=ink(),floor=desk(scene,pass,paper),light=sunlight(scene,linked),hole=eclipse(scene)
+ const limitedMotion=new URLSearchParams(location.search).get('limited')==='1'
+ const tunnel=linked?await vault(scene,gate,paperSurvey(pass.rows)):null
  const actors=await theatre(scene,pass,kit,paper)
  const random01=random(2048),dummy=new T.Object3D()
  const sites=new Map<string,Site[]>(),moving:{s:number,obj:T.Mesh,rotor:boolean}[]=[]
@@ -73,6 +79,18 @@ export async function city(scene:T.Scene,pass:Pass,multiDraw:boolean){
      color.lerp(new T.Color('#d3a373'),smooth(1150,2250,s)*(.21+random01()*.78))
      if(s>2150&&random01()<.22)color.lerp(new T.Color('#ad6042'),.64)
      color.multiplyScalar(.72+random01()*.36)
+   }
+   // Consume the original colour draws so distant blocks keep the same seed.
+   if(festival&&s>=1710&&s<=2145&&(id==='Peak'||id==='Layers'))return
+   // Widen the skyline around the linked exit without changing the seeded lots
+   // or the road. Retain the folded paper silhouettes beyond the outer court.
+   if(tunnel&&s>3640&&Math.abs(x)>6&&/^(Belfry|Abbey|Gable|Press|Stylus|Manor|Layers|Peak)$/.test(id)){
+     const t=smooth(3640,3688,s)
+     const slide=Math.sign(x)*t*(7+23*smooth(3690,3730,s))
+     dummy.position.x+=Math.cos(pass.rows[s].a)*slide
+     dummy.position.z+=Math.sin(pass.rows[s].a)*slide
+     dummy.scale.y*=1-.35*t
+     dummy.updateMatrix()
    }
    // Measure detail radially. The second and third rows sit well behind
    // the street frontage and leave the close tier sooner.
@@ -162,7 +180,7 @@ export async function city(scene:T.Scene,pass:Pass,multiDraw:boolean){
    }
    for(let s=1040;s<3880;s+=4){
      const h=smooth(1050,1320,s)*.23
-     put('Flute',s,side*5.79,-.16,1,.51+h*2.5,1,-side*Math.PI/2,-1,s%8?'#e8cda3':'#fffbee')
+     if(!tunnel||s<3720)put('Flute',s,side*5.79,-.16,1,.51+h*2.5,1,-side*Math.PI/2,-1,s%8?'#e8cda3':'#fffbee')
    }
    for(let s=1120;s<3810;s+=83){
      if(s<1280||s>2110)
@@ -170,6 +188,19 @@ export async function city(scene:T.Scene,pass:Pass,multiDraw:boolean){
    }
    for(let s=2920;s<3780;s+=38){
      put('Manor',s,side*17,-.23,1.38,1.45+random01(),1.38,-side*1.4)
+   }
+ }
+ if(festival){
+   // Independent placings for both banks. No trunks on the road or on the ramp.
+   const grove=random(1965)
+   for(const sign of [-1,1]){
+     for(let s=1710;s<=2136;s+=9+Math.floor(grove()*9)){
+       const h=.73+.62*grove(),x=sign*(14+grove()*6)
+       put(grove()<.35?'Maple':'Ginkgo',s,x,-.14,h,h*(.8+grove()*.64),h,6*grove(),-1,'#fff9ed')
+       if(grove()>.55)put('Macaque',s+4,sign*(9.5+grove()*1.7),-.035,.77,.77,.77,-sign*.42,-1,'#fff8df')
+       const scale=1.2+grove()*1.77
+       put(grove()<.76?'Ginkgo':'Maple',s+7,sign*(32+grove()*18),-1,scale,scale,scale,6*grove(),-1,'#dfdbcf')
+     }
    }
  }
  // Open squares at the printing works.
@@ -184,9 +215,17 @@ export async function city(scene:T.Scene,pass:Pass,multiDraw:boolean){
      motor(s-5,side*13,7.4,true)
    }
    if(i%2)put('Truss',s,0,-.18,1.87,1.75,1.4)
+   // The open printing squares gain paired campaniles, taller toward the
+   // archive. Use the original instancing and warm paper stock.
+   if(tunnel)for(const side of [-1,1]){
+     const h=1.7+i*.21
+     put('Abbey',s+6,side*30,-.33,1.77,h,1.52,-side*1.36,-1,'#edc596')
+     put('Belfry',s+17,side*39,-.75,1.85,h+.48,1.82,-side*.38,-1,'#d6a775')
+     for(const j of [-1,1])put('Lancet',s+j*24,side*21,-.2,1.21,h*.67,1.33,-side*1.45,-1,'#f8d6a9')
+   }
  }
  for(const s of [1301,1389,1516,1599,2070,2205,2260,2311,2404,2496,2857,3174,3620,3731]){
-   put('Foldline',s,0,0,1,1,1)
+   if(!tunnel||s<3700)put('Foldline',s,0,0,1,1,1)
    for(const side of [-1,1])put('Stylus',s,side*9.12,-.1,.52,1.22,.52,side>0?0:Math.PI)
  }
  for(const s of [1209,2166,2474,3172,3311,3664])put('Truss',s,0,-.27,1.18,1,1)
@@ -196,7 +235,7 @@ export async function city(scene:T.Scene,pass:Pass,multiDraw:boolean){
    put('Block',s,x,5,.57,11,.67)
    motor(s-1,x,11.4,true)
  }
- put('Clockgate',gate,0,-.22,1,1,1,0,-1,'#ecb675')
+ if(!tunnel)put('Clockgate',gate,0,-.22,1,1,1,0,-1,'#ecb675')
  // Keep the full silhouette in the far tier. Cull only small cut details.
  const batches:Batch[]=[]
  const distant:{geo:T.BufferGeometry,items:Site[],material:T.Material}[]=[]
@@ -237,8 +276,8 @@ export async function city(scene:T.Scene,pass:Pass,multiDraw:boolean){
      // Let the close detailed facades fill depth before the far blocks.
      if(!drawing)mesh.renderOrder=lod===2?1:id==='Flute'?-3:id==='Block'?-2:-1
      mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
-     mesh.castShadow=!drawing&&lod!==2
-     mesh.receiveShadow=!drawing&&lod!==2
+     mesh.castShadow=!drawing&&(linked||lod!==2)
+     mesh.receiveShadow=!drawing&&(linked||lod!==2)
      if(lod===1&&casterCount){
        mesh.onBeforeShadow=()=>geo.setDrawRange(0,casterCount)
        mesh.onAfterShadow=()=>geo.setDrawRange(0,Infinity)
@@ -267,17 +306,18 @@ export async function city(scene:T.Scene,pass:Pass,multiDraw:boolean){
    }
    mesh.name='Distant '+material.customProgramCacheKey()
    mesh.sortObjects=false;mesh.renderOrder=1
+   mesh.castShadow=mesh.receiveShadow=linked
    mesh.frustumCulled=false // BatchedMesh culls individual instances internally.
    distanceGroups.push({mesh,stations});scene.add(mesh)
  }
  let cell=-1,reverse=false
  const neutral=new T.Color('#faf9f5'),dust=new T.Color('#e2bc8a'),night=new T.Color('#201e23')
- function update(d:number,time:number,p:T.Vector3,arrival=false,glance=false){
+ function update(d:number,time:number,p:T.Vector3,arrival=false,glance=false,_reduced=limitedMotion){
    const now=Math.floor(d/6)
    if(now!==cell||reverse!==glance){
      reverse=glance
      cell=now
-     const stop=208+smooth(1350,3200,d)*90
+     const stop=(linked?240:208)+smooth(1350,3200,d)*90
      for(const {mesh,stations} of distanceGroups){
        let any=false
        for(let j=0;j<stations.length;j++){
@@ -322,12 +362,13 @@ export async function city(scene:T.Scene,pass:Pass,multiDraw:boolean){
    const tint=smooth(1350,3200,d)
    fog.color.copy(neutral).lerp(dust,tint).lerp(night,1-smooth(arrival?0:82,arrival?65:99,d))
    fog.near=15+tint*38;fog.far=(arrival?168:60)+smooth(75,126,d)*(arrival?30:138)+tint*88
-   floor.window(d,glance)
+   floor.window(d,glance,linked?gate:undefined)
    floor.mesh.visible=d>74||arrival
    bursts(d,time)
    strokesMesh.visible=d>287&&d<1370
-   light(pass.rows[Math.min(3900,Math.round(d+20))].p,d)
+   light(pass.rows[Math.min(3900,Math.round(d+(linked?96:20)))].p,d)
    hole(arrival?100:d,time)
+   tunnel?.(d)
    return actors.update(d,time,p)
  }
  return {update,step:actors.step,observations:actors.observations,parts:Object.keys(kit),dispose(){

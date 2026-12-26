@@ -1,0 +1,101 @@
+{
+  "stepMs": 0,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "version": "159.0.8154.108",
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "log": [
+    [
+      "request",
+      "celestial",
+      310
+    ],
+    [
+      "dimension:ready",
+      "celestial",
+      18860
+    ],
+    [
+      "sound requested",
+      "celestial",
+      18964
+    ],
+    [
+      "driving",
+      "celestial",
+      19017
+    ],
+    [
+      "loop:paint",
+      "celestial",
+      19017
+    ],
+    [
+      "loop:key",
+      "celestial",
+      19228
+    ],
+    [
+      "loop:warm",
+      "celestial",
+      23644
+    ],
+    [
+      "request",
+      "glitched",
+      23650
+    ],
+    [
+      "dimension:ready",
+      "glitched",
+      35293
+    ],
+    [
+      "loop:approach",
+      "celestial",
+      101220
+    ],
+    [
+      "longest frame ms",
+      "celestial",
+      200
+    ],
+    [
+      "loop:exit",
+      "celestial",
+      104800
+    ],
+    [
+      "loop:paint",
+      "glitched",
+      104845
+    ],
+    [
+      "driving",
+      "glitched",
+      104984
+    ]
+  ],
+  "errors": [],
+  "tasks": [
+    "LONG /celestial/ 1798132623082 310 self",
+    "LONG /celestial/ 1798132624107 438 self",
+    "LONG /celestial/ 1798132624545 644 self",
+    "LONG /celestial/ 1798132625191 722 self",
+    "LONG /celestial/ 1798132626131 229 self",
+    "LONG /celestial/ 1798132626360 1117 self",
+    "LONG /celestial/ 1798132627685 823 self",
+    "LONG /celestial/ 1798132628524 276 self",
+    "LONG /celestial/ 1798132630757 283 self",
+    "LONG /celestial/ 1798132633249 665 self",
+    "LONG /celestial/ 1798132638360 1510 self",
+    "LONG /glitched/ 1798132645301 849 self",
+    "LONG /glitched/ 1798132646467 384 self",
+    "LONG /glitched/ 1798132647567 446 self",
+    "LONG /glitched/ 1798132648134 562 self",
+    "LONG /glitched/ 1798132650538 398 self",
+    "LONG /glitched/ 1798132653607 2363 self"
+  ]
+}

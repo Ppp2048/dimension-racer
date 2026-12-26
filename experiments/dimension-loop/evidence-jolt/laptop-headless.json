@@ -1,0 +1,75 @@
+{
+  "browser": "158.0.8127.108",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-1255U",
+  "results": [
+    {
+      "id": "valdora",
+      "width": 1280,
+      "height": 720,
+      "native": true,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "spawn": 13.016489452690307,
+      "seconds": 10.034,
+      "frames": 69,
+      "fps": 6.88,
+      "median": 149,
+      "p95": 266.7,
+      "p99": 1001.3,
+      "over50ms": 52,
+      "start": 53.31843006639646,
+      "end": 555.7462299588892,
+      "ticks": 1204,
+      "recoveries": 0,
+      "sizes": [
+        "1280x720"
+      ],
+      "errors": []
+    },
+    {
+      "id": "valdora",
+      "width": 1920,
+      "height": 1080,
+      "native": true,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "spawn": 13.016489036684932,
+      "seconds": 10.084,
+      "frames": 48,
+      "fps": 4.76,
+      "median": 199.9,
+      "p95": 483.5,
+      "p99": 499.9,
+      "over50ms": 43,
+      "start": 59.60173799324028,
+      "end": 573.6552563521726,
+      "ticks": 1211,
+      "recoveries": 0,
+      "sizes": [
+        "1920x1080"
+      ],
+      "errors": []
+    },
+    {
+      "id": "valdora",
+      "width": 1920,
+      "height": 1080,
+      "native": false,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "spawn": 13.016488002429915,
+      "seconds": 10.016,
+      "frames": 68,
+      "fps": 6.79,
+      "median": 130.9,
+      "p95": 299.7,
+      "p99": 333.9,
+      "over50ms": 61,
+      "start": 52.383894545998366,
+      "end": 551.9685882322323,
+      "ticks": 1201,
+      "recoveries": 0,
+      "sizes": [
+        "854x480"
+      ],
+      "errors": []
+    }
+  ]
+}

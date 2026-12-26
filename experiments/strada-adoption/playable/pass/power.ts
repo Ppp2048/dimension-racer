@@ -43,6 +43,9 @@ export class Gearbox{
 }
 
 export class Sport extends Vehicle {
+  // Opt in only on entry to the linked Tour. Preserve the comparison rigs.
+  tourGrip=false
+  stabilize?:()=>void
   variant=false
   guided=false
   wet=0
@@ -83,8 +86,14 @@ export class Sport extends Vehicle {
       const drive=demand*load/(mass/4*9.81);
       // Gearbox.advance already includes aerodynamic and rolling resistance.
       // Strada chassis.js tire(), in newtons with Jolt loads and a velocity slip proxy.
-      const grip=load*(rearSlide?.58:1.28)*(1-c.wetLoss*this.wet);
-      const raw=Math.tanh(-lateral*(rearSlide?2.1:16)*(mass/4)/grip);
+      // Increase cornering stiffness before saturation. Keep the same friction
+      // circle, load transfer, wet penalty and intentional handbrake breakaway.
+      const planted=this.tourGrip&&!this.braking&&speed>0
+      const rear=mount.z<0
+      const mu=planted?(rear?1.42:1.37):1.28
+      const stiffness=planted?(rear?24:21):16
+      const grip=load*(rearSlide?.58:mu)*(1-c.wetLoss*this.wet);
+      const raw=Math.tanh(-lateral*(rearSlide?2.1:stiffness)*(mass/4)/grip);
       const priority=this.braking?(mount.z>0?c.frontBrake:c.rearBrake):c.drive;
       const limit=grip*Math.sqrt(1-(priority*raw)**2);
       const x=clamp(drive*mass/4,-limit,limit);
@@ -98,6 +107,7 @@ export class Sport extends Vehicle {
     }
     this.engine.step();
     this.pose=this.engine.read();
+    this.stabilize?.()
     const dir=v(0,0,1).applyQuaternion(this.pose.q);
     this.yaw=Math.atan2(dir.x,dir.z);
     const vel=this.pose.velocity;
@@ -114,7 +124,12 @@ export function pedals(d:Drive,input:Input,assist:boolean){
   const speed=Math.max(0,a.speed)
   const scale=.57/(1+.004*speed**2)
   const manual=clamp(.54/(1+.0025*speed**2),.004,.54)
-  const turn=input.turn*manual/scale
+  // Manual digital steering used to request much more curvature than the
+  // tyres could hold. Scale by wheelbase and speed, keeping low-speed lock
+  // and allowing for the difference between front and rear tyre slip.
+  const bounded=a instanceof Sport&&a.tourGrip&&!input.slide&&input.gas>=0&&a.speed>0
+  const lock=bounded?Math.min(manual,Math.atan2(2.66*13.4,speed*speed)+.012):manual
+  const turn=input.turn*lock/scale
   if(!assist||input.gas<0||input.slide||a.speed<-.5)return {...input,turn}
   const look=clamp(4+speed*.32,4,32)
   const delta=flat(d.ahead(look).sub(a.pose.p))

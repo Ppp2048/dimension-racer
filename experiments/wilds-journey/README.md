@@ -1,5 +1,9 @@
 # Living Wilds · The Flooded Kingdom
 
+**El Dorado** · [Drive the mountain route](http://127.0.0.1:5250/?wilds&native) · [Compare the two roads and see the drive](comparison.html) · [Review the ridge, validation and current timings](EL_DORADO.md)
+
+Choose **Free drive**, **Afternoon** and **After rain**. Hold **W** with steering assist enabled. Beyond the switchback, look for the waterfall and the bend beside the river. Hold **E** briefly to see the temple on the right. Release it before the sun gate. The road goes under the mountain, then through the upper settlement. The older results below describe earlier revisions.
+
 **Trail update** · [Compare the foliage](comparison.html) · [Watch the wheels on dry and wet soil](evidence/tyre-spray.mp4) · [Review the surface tests and six timed drives](SURFACES.md)
 
 On the Iris Xe, try [native rendering](http://127.0.0.1:5250/?wilds&native) with a 1280 × 720 viewport. This averaged 32.12–35.31 FPS across two runs. At 1080p, Auto averaged 24.47–38.84 FPS and native averaged 15.94–17.62 FPS. All settings still had hitches.

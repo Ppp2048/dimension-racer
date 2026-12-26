@@ -1,0 +1,124 @@
+[
+  {
+    "previous": "celestial",
+    "id": "glitched",
+    "alpha": 0.004,
+    "phase": "celestial",
+    "opaque": true,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.004,
+    "dt": 16.89999999999418,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.004,
+    "dt": 16.80000000000291,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.004,
+    "dt": 16.40000000000873,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0,
+    "dt": 16.89999999999418,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.0052866,
+    "dt": 16.39999999999418,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.0217801,
+    "dt": 16.60000000000582,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.0502993,
+    "dt": 16.69999999999709,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.0928805,
+    "dt": 17.30000000000291,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.144447,
+    "dt": 16.10000000000582,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.20999,
+    "dt": 16.79999999998836,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.285736,
+    "dt": 16.70000000001164,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.369876,
+    "dt": 16.69999999999709,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.457755,
+    "dt": 16.39999999999418,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.550627,
+    "dt": 17,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.63816,
+    "dt": 16.40000000000873,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.721163,
+    "dt": 16.59999999999127,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.796071,
+    "dt": 16.69999999999709,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.859926,
+    "dt": 16.60000000000582,
+    "loading": false
+  },
+  {
+    "id": "glitched",
+    "alpha": 0.979983,
+    "dt": 50.19999999999709,
+    "loading": false
+  }
+]

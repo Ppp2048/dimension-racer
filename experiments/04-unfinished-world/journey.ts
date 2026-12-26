@@ -27,7 +27,8 @@ export const sweeps=[
 
 // A fresh survey on the pass builder's one-metre grid. No authored track is edited.
 // Keep profile, Drive nearest-line queries, walls and the Jolt soup on the same datum.
-export function bindBook(pass:Pass) {
+export function bindBook(pass:Pass,tunnel=false) {
+  const chapterAt=(s:number)=>tunnel&&s>=gate?'unfinished-world' as const:world(s)
   const {road:c,rows}=pass
   if(rows.length!==length+1)throw Error('Unexpected pass grid')
   for(const [i,r] of rows.entries()){
@@ -65,11 +66,14 @@ export function bindBook(pass:Pass) {
   }
   for(const j of ribbon.indices)c.surface.push(...ribbon.positions.subarray(j*3,j*3+3))
   const limit=rows.map(r=>Math.sqrt(5.2/Math.max(.0001,Math.abs(r.k))))
+  // Match the 38.5 m/s entry limit of the first dune over the approach.
+  if(tunnel)for(let i=gate-290;i<=length;i++)
+    limit[i]=Math.min(limit[i],Math.sqrt(37.6**2+12*Math.max(0,gate-18-i)))
   for(let i=length-1;i>=0;i--)limit[i]=Math.min(limit[i],Math.sqrt(limit[i+1]**2+13))
   const nodes=new Map<string,Junction>(),portals:Portal[]=[],path:string[]=[]
   const lanes:PassLane[]=[]
   for(const [i,[start,name]] of plates.entries()){
-    const end:number=plates[i+1]?.[0]??length,dimension=world(start)
+    const end:number=plates[i+1]?.[0]??length,dimension=chapterAt(start)
     const profile=rows.slice(start,end+1),centerline=profile.map(r=>r.p)
     const lines=centerline.slice(1).map((b,s)=>{
       const a=centerline[s],dx=b.x-a.x,dz=b.z-a.z
@@ -82,7 +86,7 @@ export function bindBook(pass:Pass) {
       const portal:Portal={kind:'portal',id:prev.road.to+'→'+from,from:prev.road.to,to:from}
       portals.push(portal);path.push(portal.id)
     }
-    lanes.push({road:{kind:'road',id,from,to,centerline,width:half*2},profile,lines,name,
+    lanes.push({road:{kind:'road',id,from,to,centerline,width:half*2},profile,lines,name:tunnel&&start>=3640?'Archive tunnel':name,
       limit:limit.slice(start,end+1),length:end-start,last:end===length,zone:'road',at(s){return sample(this,s).p}})
     path.push(id)
   }
@@ -106,7 +110,7 @@ export function bindBook(pass:Pass) {
     const row=rows[end],delta=d.car.pose.p
     const ahead=d.remaining<.01?Math.max(0,Math.min(3,
       (delta.x-row.p.x)*Math.sin(row.a)-(delta.z-row.p.z)*Math.cos(row.a))):0
-    return {station:start+d.s+ahead,edge:d.lane.road.id,dimension:world(start)}
+    return {station:start+d.s+ahead,edge:d.lane.road.id,dimension:chapterAt(start)}
   }
   // Same fixed-tick handoff as Wilds Entry, armed separately for both directed edges.
   let remaining=0,gas=0

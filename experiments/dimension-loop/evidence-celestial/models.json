@@ -1,0 +1,321 @@
+[
+  {
+    "name": "a3fa9db64554c174c3176de47c035b338b8165a918edc096547d7d7f311d7ff0.glb",
+    "codec": "existing meshopt",
+    "source": 7498236,
+    "bytes": 7498236,
+    "files": [
+      "wilds-journey/dist/assets/911-DRn8s_w7.glb",
+      "04-unfinished-world/dist/assets/911-DRn8s_w7.glb"
+    ]
+  },
+  {
+    "name": "b2095bdf903d523bb6dddaed121021dac9abe75e7e9a283ac452d2af3a7ff503.glb",
+    "codec": "meshopt",
+    "source": 1537316,
+    "bytes": 957944,
+    "files": [
+      "wilds-journey/dist/assets/car-DX8fCoiW.glb",
+      "04-unfinished-world/dist/assets/car-DX8fCoiW.glb",
+      "02-celestial-divide/public/car.glb",
+      "03-glitched-reality/public/car.glb",
+      "04-lost-ages/public/car.glb"
+    ]
+  },
+  {
+    "name": "b2a9eb03e594c29285328eb8b6b7e28d10024048acd0d286872d7c3a2aaff86a.glb",
+    "codec": "meshopt",
+    "source": 1547692,
+    "bytes": 951244,
+    "files": [
+      "wilds-journey/dist/assets/gt-DP1QJBKB.glb",
+      "04-unfinished-world/dist/assets/gt-DP1QJBKB.glb",
+      "02-celestial-divide/public/gt.glb",
+      "03-glitched-reality/public/gt.glb",
+      "04-lost-ages/public/gt.glb"
+    ]
+  },
+  {
+    "name": "a5159c45ccd1664bb82f4100c5158d0ef95c8a710583f580b3fe2b07c31d0450.glb",
+    "codec": "meshopt",
+    "source": 2514172,
+    "bytes": 993656,
+    "files": [
+      "wilds-journey/dist/grove/andes.glb"
+    ]
+  },
+  {
+    "name": "481e9a8c9d9525bde1f314ca425b5c73dadc6173ac74d82c5f097ba6e8e8ab4a.glb",
+    "codec": "meshopt",
+    "source": 5263412,
+    "bytes": 3434312,
+    "files": [
+      "wilds-journey/dist/grove/delta.glb"
+    ]
+  },
+  {
+    "name": "8084889432739f4f25d20b39dc0153d82e539fe23829ef38384551b33bbb894d.glb",
+    "codec": "meshopt",
+    "source": 4016396,
+    "bytes": 2638268,
+    "files": [
+      "wilds-journey/dist/grove/sanctuary.glb"
+    ]
+  },
+  {
+    "name": "0ea3276323f153b5a4e0311dee412a4c52d78473e437f546550ad1fd6dca6075.glb",
+    "codec": "meshopt",
+    "source": 2318696,
+    "bytes": 1488448,
+    "files": [
+      "wilds-journey/dist/grove/wilds.glb"
+    ]
+  },
+  {
+    "name": "dad016f626f81d0301e7ab5523d352d123eeff774ee244b1d7d50cdec61129fe.bin",
+    "codec": "gzip",
+    "source": 31648,
+    "bytes": 18165,
+    "files": [
+      "wilds-journey/dist/models/argine.bin"
+    ]
+  },
+  {
+    "name": "a74d99c504acda39aa3af65e6d1233498d5c719120b589b26bde7cb10d918ad9.bin",
+    "codec": "gzip",
+    "source": 99816,
+    "bytes": 97988,
+    "files": [
+      "wilds-journey/dist/models/bridges.bin"
+    ]
+  },
+  {
+    "name": "f8df64e147ce83cfaf246d50b09b89a4c6b7cf3656f55506276bf8f2a909dd39.bin",
+    "codec": "gzip",
+    "source": 703680,
+    "bytes": 474774,
+    "files": [
+      "wilds-journey/dist/models/cascata.bin"
+    ]
+  },
+  {
+    "name": "105089554e910179ec3b217fd8e565ba937b01eda7f57253d61fac930a6b4049.bin",
+    "codec": "gzip",
+    "source": 420928,
+    "bytes": 367245,
+    "files": [
+      "wilds-journey/dist/models/falesia.bin"
+    ]
+  },
+  {
+    "name": "41156d555a752ca1b7d12d6eb3acebd646370f8f663894779cd0d6c7425ed8e5.bin",
+    "codec": "gzip",
+    "source": 185363,
+    "bytes": 184835,
+    "files": [
+      "wilds-journey/dist/models/ivy.bin"
+    ]
+  },
+  {
+    "name": "2454c3a4b78bf663441db0c639dfeb214daaae7f44a7bcf80dd02eb56f26a8de.bin",
+    "codec": "gzip",
+    "source": 2410308,
+    "bytes": 2396485,
+    "files": [
+      "wilds-journey/dist/models/lago.bin"
+    ]
+  },
+  {
+    "name": "1cd88c7ba6d65220ac69a02b301e55b3f970bcd6e6a18a5371f85cf81918a31a.bin",
+    "codec": "gzip",
+    "source": 423648,
+    "bytes": 163244,
+    "files": [
+      "wilds-journey/dist/models/osservatorio.bin"
+    ]
+  },
+  {
+    "name": "cac286ab3bdf9613c0f7f4aa61d458e516dc484680d082e8688b508a5557e16a.bin",
+    "codec": "gzip",
+    "source": 1466536,
+    "bytes": 740412,
+    "files": [
+      "wilds-journey/dist/models/pass.bin"
+    ]
+  },
+  {
+    "name": "edbe1b23a7960589952afcbba867422b7d8d921152a552c6a406dc15d9447fd8.bin",
+    "codec": "gzip",
+    "source": 91560,
+    "bytes": 39808,
+    "files": [
+      "wilds-journey/dist/models/pietra.bin"
+    ]
+  },
+  {
+    "name": "4ee10c649eac25e0fe04190b10d84614444f9c08cfd565653093d06cd097c0f5.bin",
+    "codec": "gzip",
+    "source": 711917,
+    "bytes": 706542,
+    "files": [
+      "wilds-journey/dist/models/promontorio.bin"
+    ]
+  },
+  {
+    "name": "adced998825ce84b350b30d5b52754fb5e31aa5ba8548632ce3ed9d2fdf408e5.bin",
+    "codec": "gzip",
+    "source": 11676,
+    "bytes": 8739,
+    "files": [
+      "wilds-journey/dist/models/rami.bin"
+    ]
+  },
+  {
+    "name": "0fd72e606f948350eebbcf9b811c109aa12bf8e275170d2b64ad27f8318fffa7.bin",
+    "codec": "meshopt bytes",
+    "stride": 16,
+    "source": 33048,
+    "bytes": 22853,
+    "files": [
+      "wilds-journey/dist/models/sottobosco.bin"
+    ]
+  },
+  {
+    "name": "eec2b65721ec1d25982b71d50764013b92264b641433db61089c97303283a04c.bin",
+    "codec": "gzip",
+    "source": 168761,
+    "bytes": 164696,
+    "files": [
+      "wilds-journey/dist/models/tunnels.bin"
+    ]
+  },
+  {
+    "name": "86dc2ccfa0b216705fe92e80569687c511ba4ef615a0532c895531a806a85b4e.bin",
+    "codec": "gzip",
+    "source": 3539752,
+    "bytes": 1861452,
+    "files": [
+      "wilds-journey/dist/models/villages.bin"
+    ]
+  },
+  {
+    "name": "c7dea1a7c3c64c84e9754bb48c90569aa69bf49e7ec52d50c076e0c649df72af.glb",
+    "codec": "meshopt",
+    "source": 9930348,
+    "bytes": 5732908,
+    "files": [
+      "wilds-journey/dist/observatory.glb"
+    ]
+  },
+  {
+    "name": "09b63594ec36524109abb3ae87355c9ae4fb7827b0d0e3e6b10347b0948b730d.glb",
+    "codec": "meshopt",
+    "source": 648316,
+    "bytes": 270532,
+    "files": [
+      "04-unfinished-world/dist/assets/crescent-Dd129HOj.glb"
+    ]
+  },
+  {
+    "name": "7ac704678694668e5291442bf76be71307feff69ab4c9d289fd19a5235ad3ac4.glb",
+    "codec": "meshopt",
+    "source": 1829512,
+    "bytes": 795700,
+    "files": [
+      "04-unfinished-world/dist/assets/folio-DDs9Oy11.glb"
+    ]
+  },
+  {
+    "name": "5b018a52801b0951e39fc826e5a291f6185b31e5efbfa21efe5e0367d0f620a7.glb",
+    "codec": "existing meshopt",
+    "source": 2873236,
+    "bytes": 2873236,
+    "files": [
+      "02-celestial-divide/public/citadel.glb"
+    ]
+  },
+  {
+    "name": "dd9b4bed53976d1dfa9e857615eba386064ce67df494de5a328f1eb61b73280f.glb",
+    "codec": "meshopt",
+    "source": 1873304,
+    "bytes": 1578152,
+    "files": [
+      "02-celestial-divide/public/figure.glb"
+    ]
+  },
+  {
+    "name": "0a567f83c5518a6db7f322462919e16e3415968fb2591a0b0575528f00cad4cd.glb",
+    "codec": "meshopt",
+    "source": 492056,
+    "bytes": 418040,
+    "files": [
+      "02-celestial-divide/public/landforms.glb",
+      "03-glitched-reality/public/landforms.glb"
+    ]
+  },
+  {
+    "name": "b8a79be65e02592634fa0953d199239adc40f70d3fb5adf795275b0e2c2f5a2e.glb",
+    "codec": "meshopt",
+    "source": 3917504,
+    "bytes": 2708820,
+    "files": [
+      "02-celestial-divide/public/porsche.glb",
+      "03-glitched-reality/public/porsche.glb",
+      "04-lost-ages/public/porsche.glb"
+    ]
+  },
+  {
+    "name": "8278ddb52adbc1e17704750fe8be36084f76f71f8e679d79a495c5aaaf418865.glb",
+    "codec": "existing meshopt",
+    "source": 2054348,
+    "bytes": 2054348,
+    "files": [
+      "02-celestial-divide/public/wards.glb"
+    ]
+  },
+  {
+    "name": "546f6c38a5dd924c26e35bcb0d28cc68bab4db99b33a7d80141885f20ff18822.glb",
+    "codec": "existing meshopt",
+    "source": 373912,
+    "bytes": 373912,
+    "files": [
+      "03-glitched-reality/public/rift.glb"
+    ]
+  },
+  {
+    "name": "b71eda8a1cfedc3719b5ebf2e240feb860572a59690535205e44ddf71679e0c8.glb",
+    "codec": "meshopt",
+    "source": 4113200,
+    "bytes": 2759200,
+    "files": [
+      "04-lost-ages/public/colossi.glb"
+    ]
+  },
+  {
+    "name": "944bf38f61e5549090c6fc7a73aa13d9b0b423f5221c35b1940895c94c6711e7.glb",
+    "codec": "existing meshopt",
+    "source": 3147608,
+    "bytes": 3147608,
+    "files": [
+      "04-lost-ages/public/dromedary.glb"
+    ]
+  },
+  {
+    "name": "38c6ebe26c312acfb7c8d0acfb957b70ea58545d24e5d3a6bf8d4ccccf75f279.glb",
+    "codec": "meshopt",
+    "source": 1401828,
+    "bytes": 1007876,
+    "files": [
+      "04-lost-ages/public/monuments.glb"
+    ]
+  },
+  {
+    "name": "59b461dfbffa54f572f84e9cf94d651fc450dafab43d4aa376cb2ae1ce18c6a3.glb",
+    "codec": "meshopt",
+    "source": 1132732,
+    "bytes": 734508,
+    "files": [
+      "04-lost-ages/public/walker.glb"
+    ]
+  }
+]

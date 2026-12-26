@@ -1,0 +1,1166 @@
+{
+ "log": [
+  {
+   "ms": 17898,
+   "id": "valdora",
+   "type": "dimension:ready"
+  },
+  {
+   "ms": 18019,
+   "id": "valdora",
+   "type": "loop:paint"
+  },
+  {
+   "ms": 21936,
+   "id": "valdora",
+   "type": "loop:warm"
+  },
+  {
+   "ms": 27683,
+   "id": "valdora",
+   "type": "gaps",
+   "s": 1272,
+   "gap": 200,
+   "goal": 3880
+  },
+  {
+   "ms": 36726,
+   "id": "valdora",
+   "type": "gaps",
+   "s": 2263,
+   "gap": 83,
+   "goal": 3880
+  },
+  {
+   "ms": 43226,
+   "id": "celestial",
+   "type": "dimension:ready"
+  },
+  {
+   "ms": 45161,
+   "id": "valdora",
+   "type": "loop:approach"
+  },
+  {
+   "ms": 48511,
+   "id": "valdora",
+   "type": "loop:exit"
+  },
+  {
+   "ms": 48537,
+   "id": "celestial",
+   "type": "loop:paint"
+  },
+  {
+   "ms": 48965,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 24,
+   "gap": 167,
+   "goal": 3000
+  },
+  {
+   "ms": 50210,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 77,
+   "gap": 133,
+   "goal": 3000
+  },
+  {
+   "ms": 50694,
+   "id": "celestial",
+   "type": "loop:warm"
+  },
+  {
+   "ms": 55252,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 612,
+   "gap": 133,
+   "goal": 3000
+  },
+  {
+   "ms": 55903,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 657,
+   "gap": 117,
+   "goal": 3000
+  },
+  {
+   "ms": 57518,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 703,
+   "gap": 150,
+   "goal": 3000
+  },
+  {
+   "ms": 57539,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 706,
+   "gap": 750,
+   "goal": 3000
+  },
+  {
+   "ms": 57920,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 730,
+   "gap": 100,
+   "goal": 3000
+  },
+  {
+   "ms": 59342,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 856,
+   "gap": 100,
+   "goal": 3000
+  },
+  {
+   "ms": 60854,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 978,
+   "gap": 217,
+   "goal": 3000
+  },
+  {
+   "ms": 61481,
+   "id": "glitched",
+   "type": "dimension:ready"
+  },
+  {
+   "ms": 62455,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1175,
+   "gap": 101,
+   "goal": 3000
+  },
+  {
+   "ms": 63125,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1230,
+   "gap": 118,
+   "goal": 3000
+  },
+  {
+   "ms": 64219,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1317,
+   "gap": 149,
+   "goal": 3000
+  },
+  {
+   "ms": 64349,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1323,
+   "gap": 117,
+   "goal": 3000
+  },
+  {
+   "ms": 64522,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1333,
+   "gap": 134,
+   "goal": 3000
+  },
+  {
+   "ms": 65669,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1340,
+   "gap": 950,
+   "goal": 3000
+  },
+  {
+   "ms": 65802,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1347,
+   "gap": 167,
+   "goal": 3000
+  },
+  {
+   "ms": 65819,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1351,
+   "gap": 100,
+   "goal": 3000
+  },
+  {
+   "ms": 65998,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1369,
+   "gap": 100,
+   "goal": 3000
+  },
+  {
+   "ms": 67483,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1571,
+   "gap": 183,
+   "goal": 3000
+  },
+  {
+   "ms": 67538,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1574,
+   "gap": 284,
+   "goal": 3000
+  },
+  {
+   "ms": 67634,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1580,
+   "gap": 116,
+   "goal": 3000
+  },
+  {
+   "ms": 67799,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1586,
+   "gap": 151,
+   "goal": 3000
+  },
+  {
+   "ms": 67959,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1598,
+   "gap": 116,
+   "goal": 3000
+  },
+  {
+   "ms": 68247,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1622,
+   "gap": 100,
+   "goal": 3000
+  },
+  {
+   "ms": 68511,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1627,
+   "gap": 250,
+   "goal": 3000
+  },
+  {
+   "ms": 68648,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1632,
+   "gap": 102,
+   "goal": 3000
+  },
+  {
+   "ms": 68789,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1639,
+   "gap": 101,
+   "goal": 3000
+  },
+  {
+   "ms": 69021,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1644,
+   "gap": 132,
+   "goal": 3000
+  },
+  {
+   "ms": 69037,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1646,
+   "gap": 100,
+   "goal": 3000
+  },
+  {
+   "ms": 69190,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1655,
+   "gap": 117,
+   "goal": 3000
+  },
+  {
+   "ms": 69363,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1661,
+   "gap": 122,
+   "goal": 3000
+  },
+  {
+   "ms": 69554,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1668,
+   "gap": 133,
+   "goal": 3000
+  },
+  {
+   "ms": 69915,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1688,
+   "gap": 84,
+   "goal": 3000
+  },
+  {
+   "ms": 70182,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1701,
+   "gap": 184,
+   "goal": 3000
+  },
+  {
+   "ms": 70552,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1734,
+   "gap": 116,
+   "goal": 3000
+  },
+  {
+   "ms": 70771,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1740,
+   "gap": 217,
+   "goal": 3000
+  },
+  {
+   "ms": 70920,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1749,
+   "gap": 100,
+   "goal": 3000
+  },
+  {
+   "ms": 71052,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1756,
+   "gap": 101,
+   "goal": 3000
+  },
+  {
+   "ms": 71187,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1762,
+   "gap": 102,
+   "goal": 3000
+  },
+  {
+   "ms": 71355,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1776,
+   "gap": 118,
+   "goal": 3000
+  },
+  {
+   "ms": 71495,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1783,
+   "gap": 116,
+   "goal": 3000
+  },
+  {
+   "ms": 71782,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1801,
+   "gap": 117,
+   "goal": 3000
+  },
+  {
+   "ms": 71802,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1805,
+   "gap": 118,
+   "goal": 3000
+  },
+  {
+   "ms": 72124,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1839,
+   "gap": 134,
+   "goal": 3000
+  },
+  {
+   "ms": 72497,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1857,
+   "gap": 83,
+   "goal": 3000
+  },
+  {
+   "ms": 72607,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1861,
+   "gap": 217,
+   "goal": 3000
+  },
+  {
+   "ms": 72629,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1864,
+   "gap": 100,
+   "goal": 3000
+  },
+  {
+   "ms": 72906,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1875,
+   "gap": 116,
+   "goal": 3000
+  },
+  {
+   "ms": 73037,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1881,
+   "gap": 133,
+   "goal": 3000
+  },
+  {
+   "ms": 73139,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1885,
+   "gap": 117,
+   "goal": 3000
+  },
+  {
+   "ms": 73162,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1888,
+   "gap": 101,
+   "goal": 3000
+  },
+  {
+   "ms": 73294,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1894,
+   "gap": 101,
+   "goal": 3000
+  },
+  {
+   "ms": 73537,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1911,
+   "gap": 116,
+   "goal": 3000
+  },
+  {
+   "ms": 73746,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1928,
+   "gap": 117,
+   "goal": 3000
+  },
+  {
+   "ms": 73887,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1935,
+   "gap": 101,
+   "goal": 3000
+  },
+  {
+   "ms": 74106,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1940,
+   "gap": 117,
+   "goal": 3000
+  },
+  {
+   "ms": 74121,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1943,
+   "gap": 101,
+   "goal": 3000
+  },
+  {
+   "ms": 74321,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1953,
+   "gap": 135,
+   "goal": 3000
+  },
+  {
+   "ms": 74472,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1958,
+   "gap": 102,
+   "goal": 3000
+  },
+  {
+   "ms": 74712,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1963,
+   "gap": 233,
+   "goal": 3000
+  },
+  {
+   "ms": 74898,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1968,
+   "gap": 151,
+   "goal": 3000
+  },
+  {
+   "ms": 75078,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1978,
+   "gap": 117,
+   "goal": 3000
+  },
+  {
+   "ms": 75317,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1984,
+   "gap": 103,
+   "goal": 3000
+  },
+  {
+   "ms": 75349,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1986,
+   "gap": 131,
+   "goal": 3000
+  },
+  {
+   "ms": 75535,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 1997,
+   "gap": 133,
+   "goal": 3000
+  },
+  {
+   "ms": 75799,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2003,
+   "gap": 115,
+   "goal": 3000
+  },
+  {
+   "ms": 75831,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2006,
+   "gap": 118,
+   "goal": 3000
+  },
+  {
+   "ms": 76002,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2016,
+   "gap": 117,
+   "goal": 3000
+  },
+  {
+   "ms": 76131,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2022,
+   "gap": 117,
+   "goal": 3000
+  },
+  {
+   "ms": 76310,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2032,
+   "gap": 102,
+   "goal": 3000
+  },
+  {
+   "ms": 76520,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2046,
+   "gap": 151,
+   "goal": 3000
+  },
+  {
+   "ms": 76698,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2062,
+   "gap": 96,
+   "goal": 3000
+  },
+  {
+   "ms": 76861,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2068,
+   "gap": 151,
+   "goal": 3000
+  },
+  {
+   "ms": 77007,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2078,
+   "gap": 102,
+   "goal": 3000
+  },
+  {
+   "ms": 77240,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2084,
+   "gap": 117,
+   "goal": 3000
+  },
+  {
+   "ms": 77403,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2087,
+   "gap": 118,
+   "goal": 3000
+  },
+  {
+   "ms": 77420,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2089,
+   "gap": 167,
+   "goal": 3000
+  },
+  {
+   "ms": 77588,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2095,
+   "gap": 151,
+   "goal": 3000
+  },
+  {
+   "ms": 77772,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2108,
+   "gap": 99,
+   "goal": 3000
+  },
+  {
+   "ms": 77928,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2116,
+   "gap": 134,
+   "goal": 3000
+  },
+  {
+   "ms": 78081,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2124,
+   "gap": 117,
+   "goal": 3000
+  },
+  {
+   "ms": 78221,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2129,
+   "gap": 117,
+   "goal": 3000
+  },
+  {
+   "ms": 78887,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2172,
+   "gap": 116,
+   "goal": 3000
+  },
+  {
+   "ms": 78914,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2175,
+   "gap": 117,
+   "goal": 3000
+  },
+  {
+   "ms": 82118,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2481,
+   "gap": 83,
+   "goal": 3000
+  },
+  {
+   "ms": 83251,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2583,
+   "gap": 101,
+   "goal": 3000
+  },
+  {
+   "ms": 84413,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2695,
+   "gap": 133,
+   "goal": 3000
+  },
+  {
+   "ms": 84596,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2701,
+   "gap": 133,
+   "goal": 3000
+  },
+  {
+   "ms": 84721,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2706,
+   "gap": 99,
+   "goal": 3000
+  },
+  {
+   "ms": 84880,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2710,
+   "gap": 150,
+   "goal": 3000
+  },
+  {
+   "ms": 85013,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2716,
+   "gap": 84,
+   "goal": 3000
+  },
+  {
+   "ms": 85137,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2720,
+   "gap": 101,
+   "goal": 3000
+  },
+  {
+   "ms": 85303,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2726,
+   "gap": 101,
+   "goal": 3000
+  },
+  {
+   "ms": 86320,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2764,
+   "gap": 133,
+   "goal": 3000
+  },
+  {
+   "ms": 87034,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2791,
+   "gap": 198,
+   "goal": 3000
+  },
+  {
+   "ms": 87141,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2801,
+   "gap": 85,
+   "goal": 3000
+  },
+  {
+   "ms": 87402,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2810,
+   "gap": 149,
+   "goal": 3000
+  },
+  {
+   "ms": 88535,
+   "id": "celestial",
+   "type": "loop:approach"
+  },
+  {
+   "ms": 88803,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2878,
+   "gap": 100,
+   "goal": 3000
+  },
+  {
+   "ms": 89824,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2919,
+   "gap": 183,
+   "goal": 3000
+  },
+  {
+   "ms": 89972,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2928,
+   "gap": 101,
+   "goal": 3000
+  },
+  {
+   "ms": 90126,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2935,
+   "gap": 82,
+   "goal": 3000
+  },
+  {
+   "ms": 91060,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2967,
+   "gap": 101,
+   "goal": 3000
+  },
+  {
+   "ms": 91253,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2973,
+   "gap": 119,
+   "goal": 3000
+  },
+  {
+   "ms": 91425,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2979,
+   "gap": 99,
+   "goal": 3000
+  },
+  {
+   "ms": 91559,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2983,
+   "gap": 95,
+   "goal": 3000
+  },
+  {
+   "ms": 91705,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2987,
+   "gap": 85,
+   "goal": 3000
+  },
+  {
+   "ms": 91822,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2991,
+   "gap": 85,
+   "goal": 3000
+  },
+  {
+   "ms": 91942,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2994,
+   "gap": 84,
+   "goal": 3000
+  },
+  {
+   "ms": 92434,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2997,
+   "gap": 382,
+   "goal": 3000
+  },
+  {
+   "ms": 92436,
+   "id": "celestial",
+   "type": "loop:exit"
+  },
+  {
+   "ms": 92502,
+   "id": "glitched",
+   "type": "loop:paint"
+  },
+  {
+   "ms": 92895,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 13,
+   "gap": 166,
+   "goal": 2840
+  },
+  {
+   "ms": 92919,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 17,
+   "gap": 233,
+   "goal": 2840
+  },
+  {
+   "ms": 93250,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 24,
+   "gap": 152,
+   "goal": 2840
+  },
+  {
+   "ms": 93547,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 28,
+   "gap": 182,
+   "goal": 2840
+  },
+  {
+   "ms": 93943,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 34,
+   "gap": 300,
+   "goal": 2840
+  },
+  {
+   "ms": 94066,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 43,
+   "gap": 383,
+   "goal": 2840
+  },
+  {
+   "ms": 94175,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 55,
+   "gap": 100,
+   "goal": 2840
+  },
+  {
+   "ms": 94188,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 59,
+   "gap": 118,
+   "goal": 2840
+  },
+  {
+   "ms": 94436,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 67,
+   "gap": 149,
+   "goal": 2840
+  },
+  {
+   "ms": 94583,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 73,
+   "gap": 119,
+   "goal": 2840
+  },
+  {
+   "ms": 94700,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 79,
+   "gap": 101,
+   "goal": 2840
+  },
+  {
+   "ms": 95075,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 94,
+   "gap": 117,
+   "goal": 2840
+  },
+  {
+   "ms": 95172,
+   "id": "glitched",
+   "type": "loop:warm"
+  },
+  {
+   "ms": 95364,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 119,
+   "gap": 100,
+   "goal": 2840
+  },
+  {
+   "ms": 95595,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 124,
+   "gap": 117,
+   "goal": 2840
+  },
+  {
+   "ms": 95612,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 127,
+   "gap": 103,
+   "goal": 2840
+  },
+  {
+   "ms": 96048,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 152,
+   "gap": 101,
+   "goal": 2840
+  },
+  {
+   "ms": 96366,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 168,
+   "gap": 117,
+   "goal": 2840
+  },
+  {
+   "ms": 96522,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 172,
+   "gap": 153,
+   "goal": 2840
+  },
+  {
+   "ms": 96815,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 182,
+   "gap": 80,
+   "goal": 2840
+  },
+  {
+   "ms": 96932,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 185,
+   "gap": 133,
+   "goal": 2840
+  },
+  {
+   "ms": 96969,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 188,
+   "gap": 101,
+   "goal": 2840
+  },
+  {
+   "ms": 97104,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 191,
+   "gap": 133,
+   "goal": 2840
+  },
+  {
+   "ms": 97249,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 194,
+   "gap": 101,
+   "goal": 2840
+  },
+  {
+   "ms": 97417,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 202,
+   "gap": 83,
+   "goal": 2840
+  },
+  {
+   "ms": 97554,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 207,
+   "gap": 100,
+   "goal": 2840
+  },
+  {
+   "ms": 97704,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 214,
+   "gap": 116,
+   "goal": 2840
+  }
+ ],
+ "errors": []
+}

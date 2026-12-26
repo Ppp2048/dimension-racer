@@ -28,6 +28,23 @@ if(!baseline&&test==='drive'){
    })
    const around=draws.filter(f=>f[1]>=crossings[1].tick-120&&f[1]<=crossings[1].tick+240)
    const gaps=dt.map((ms,i)=>({ms,tick:draws[i][1],next:draws[i+1][1]}))
+   // Associate rendered intervals with the last physics sample presented.
+   // Keep capture, measurement and the simulated time base independent.
+   const {edges:chart}=await import('./env/chart.js')
+   const starts=new Map(chart.map(e=>[e.id,e.start]))
+   const station=i=>starts.get(run.edges[i])+run.rows[i][14]
+   const segment=(a,b)=>{
+     const ticks=run.rows.filter((_,i)=>station(i)>=a&&station(i)<b)
+     const ms=gaps.filter(g=>g.tick&&station(g.tick-1)>=a&&station(g.tick-1)<b).map(g=>g.ms)
+     assert.ok(ticks.length&&ms.length)
+     return {from:a,to:b,ticks:ticks.length,intervals:ms.length,
+       fps:1000*ms.length/ms.reduce((s,x)=>s+x,0),frameMs:quantiles(ms),
+       minContacts:Math.min(...ticks.map(t=>t[7])),maxOffset:Math.max(...ticks.map(t=>Math.abs(t[3]))),
+       minKmh:3.6*Math.min(...ticks.map(t=>t[0])),maxImpact:Math.max(...ticks.map(t=>t[13]))}
+   }
+   report.ridge=segment(2210,2970)
+   report.passage=segment(2698,2740)
+   assert.equal(report.ridge.maxImpact,0)
    Object.assign(report,{edges,crossings,portalTicks:around.map(f=>f[1]),
      worstGaps:gaps.sort((a,b)=>b.ms-a.ms).slice(0,8),
      portalFrameMs:quantiles(gaps.filter(x=>x.next>=crossings[1].tick-120&&x.tick<=crossings[1].tick+240).map(x=>x.ms))})

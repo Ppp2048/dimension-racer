@@ -1,0 +1,124 @@
+[
+  {
+    "previous": "valdora",
+    "id": "celestial",
+    "alpha": 0.004,
+    "phase": "valdora",
+    "opaque": true,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.004,
+    "dt": 16.69999999999709,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.004,
+    "dt": 16.60000000000582,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.004,
+    "dt": 33.30000000000291,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0,
+    "dt": 16.69999999999709,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.00585864,
+    "dt": 16.80000000000291,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.0237075,
+    "dt": 16.59999999999127,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.0544306,
+    "dt": 16.70000000001164,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.0980614,
+    "dt": 16.59999999999127,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.155464,
+    "dt": 16.80000000000291,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.224566,
+    "dt": 16.60000000000582,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.304405,
+    "dt": 16.59999999999127,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.392979,
+    "dt": 16.69999999999709,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.486876,
+    "dt": 16.80000000000291,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.579151,
+    "dt": 16.40000000000873,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.752682,
+    "dt": 33.39999999999418,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.886086,
+    "dt": 33.30000000000291,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.933948,
+    "dt": 16.69999999999709,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.990113,
+    "dt": 33.30000000000291,
+    "loading": false
+  },
+  {
+    "id": "celestial",
+    "alpha": 0.999484,
+    "dt": 16.69999999999709,
+    "loading": false
+  }
+]

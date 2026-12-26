@@ -1,0 +1,30 @@
+#grid .inputMode{display:flex;gap:3px;padding:4px;width:fit-content;margin:0 0 14px 1vw;border:1px solid #e6f2ff40;background:#090f19dc;border-radius:7px}
+#grid .inputMode button{min-height:37px;padding:0 16px;color:#c8d2df;font-size:14px;border-radius:4px;gap:8px}
+#grid .inputMode button svg{width:19px;height:19px}
+#grid .inputMode [aria-pressed=true]{background:#f6f8fb;color:#121926}
+#grid .inputMode #phone[aria-pressed=true]{background:#87f4ce}
+#grid .inputMode button[aria-pressed=false]:hover{background:#273648;color:white}
+#grid.busy .inputMode{display:none}
+#pair{font-family:system-ui,sans-serif;width:min(400px,94vw);padding:26px;border:1px solid #ffffff35;border-radius:14px;color:white;background:#0e1521;text-align:center}
+#pair::backdrop{background:#02060edb;backdrop-filter:blur(6px)}
+#pair small{color:#ff7459}
+#pair h2{font-size:27px;letter-spacing:-.04em;margin:7px 0 12px}
+#pair p{font-size:14px;color:#c6cfde;line-height:1.45;margin:0 auto 18px;max-width:300px}
+#pair img{border-radius:9px;width:min(260px,66vw,49vh);height:auto;image-rendering:pixelated}
+#pair #pairStatus{margin:12px auto 16px;color:#92efd0;font-size:14px}
+#pair button{font-weight:650;border-radius:6px;background:#202e41;font-size:14px;border:0;padding:12px 18px}
+#pair button:hover{background:#354962}
+#pair #retryPair{background:#cb3621}
+#padNotice{position:fixed;bottom:14vh;left:50%;transform:translateX(-50%);z-index:8;background:#101823;color:white;font:600 14px system-ui;padding:10px 18px;border-radius:6px;pointer-events:none;text-align:center}
+@media(max-height:600px),(max-width:650px){
+ #grid .inputMode{margin-bottom:9px}
+ #grid .inputMode button{padding:0 11px;min-height:32px;font-size:13px}
+ #grid h1{margin-bottom:14px}
+}
+@media(max-height:470px) and (orientation:landscape){
+ #grid h1{width:min(36vw,62vh);margin-bottom:7px}
+ #grid .inputMode{padding:2px;margin-bottom:6px}
+ #pair{width:min(620px,94vw);padding:17px}
+ #pair img:not([hidden]){float:left;margin:0 20px 0 0;width:min(36vw,73vh)}
+ #pair p{max-width:none}
+}

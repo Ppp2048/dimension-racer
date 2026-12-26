@@ -1,5 +1,11 @@
 # Unfinished World • Crescent refinement
 
+The linked Tour now reaches this scene through a [vehicle-specific space flight](../dimension-loop/HORIZON.md) with a live sky shader and a gradual return to pencil lines. The standalone start is unchanged.
+
+See [the continuous archive vault](../dimension-loop/LENS.md) for the current clock façade, matching camera captures, lateral pose transfer and verification. The chapter boundary is inside the tunnel.
+
+See the [linked Tour report](../dimension-loop/PADDOCK.md) for the clock approach, archive tunnel, rendering schedule and browser measurements. The standalone results below remain historical.
+
 [Play and reproduce the checks](README.md) · [Scenery kit](evidence3/library.jpg) · [Sources](SOURCES.md)
 
 ## What to look for

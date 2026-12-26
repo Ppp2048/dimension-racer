@@ -1,0 +1,38 @@
+{
+  "chrome": "159.0.8154.108",
+  "results": [
+    {
+      "width": 1280,
+      "height": 720,
+      "start": 0.7543,
+      "film": "/skyline.mp4",
+      "elapsed": 12.182900000035763,
+      "frames": 364,
+      "drops": 2,
+      "fps": 29.713779149376368,
+      "time": 0.9257
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "start": 0.4117,
+      "film": "/skyline.mp4",
+      "elapsed": 12.10930000001192,
+      "frames": 363,
+      "drops": 0,
+      "fps": 29.976959857270252,
+      "time": 0.5157
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "start": 0.3587,
+      "film": "/skyline-portrait.mp4",
+      "elapsed": 12.105100000023842,
+      "frames": 364,
+      "drops": 0,
+      "fps": 30.069970508238928,
+      "time": 0.454
+    }
+  ]
+}

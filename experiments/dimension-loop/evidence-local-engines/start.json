@@ -1,0 +1,17 @@
+{
+  "queued": "Preparing Valdora",
+  "wait": 10969,
+  "lift": {
+    "kmh": 118.47186434268951,
+    "rpm": 5289.251953125,
+    "pedal": 1,
+    "cut": 0,
+    "gear": 3
+  },
+  "gapMs": 105,
+  "puffs": [
+    0.76
+  ],
+  "workers": 2,
+  "errors": []
+}

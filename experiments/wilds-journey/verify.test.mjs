@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto'
 import {order,world,bindJourney,cursor} from './journey.ts'
 import {itinerary} from '../route-graph/graph.ts'
 import {buildPass} from '../strada-adoption/playable/pass/route.ts'
+import {installRidge,ridgeSurvey} from './ridge.ts'
 import {Drive} from '../jolt-vehicle-integration/drive.ts'
 import {create} from '../jolt-vehicle-integration/jolt.ts'
 import {v} from '../jolt-vehicle-integration/track.ts'
@@ -46,17 +47,46 @@ test('distant banks stay inside their own half of the valley',()=>{
     }
  }
 })
-const {road,ribbon}=buildPass()
+const original=buildPass(),survey=ridgeSurvey()
+const {road,ribbon,rows}=installRidge(buildPass(),survey)
+test('the ridge rejoins the existing chart at both ends and uses broad bends',()=>{
+ let excursion=0
+ for(const [i,r] of rows.entries()){
+   const displacement=r.p.distanceTo(original.rows[i].p)
+   if(i<=2210||i>=2970)assert.equal(displacement,0)
+   else {
+      excursion=Math.max(excursion,displacement)
+      assert.ok(Math.abs(r.k)<1/145)
+      assert.ok(Math.abs(r.p.distanceTo(rows[i-1].p)-1)<.000001)
+   }
+   assert.ok(roadPoint(i).distanceTo(r.p)<.00001)
+ }
+ assert.ok(excursion>20)
+})
 const {graph,path,portals}=bindJourney(road)
 const active=cursor(road,key)
-test('only two authorized graph seams, no shortcut, no change to shared pass',()=>{
+test('only two authorized graph seams, no shortcut, original collision outside the ridge',()=>{
  assert.deepEqual([...order,order[0]],['human','celestial-divide','glitched-reality','unfinished-world','lost-ages','living-wilds','human'])
  assert.deepEqual(itinerary(graph,graph.start,path).filter(x=>x.kind==='portal'),portals)
  assert.throws(()=>itinerary(graph,graph.start,path.filter(x=>!x.includes('→'))))
  assert.equal(road.lanes.length,11)
+ for(const [i,lane] of road.lanes.entries()){
+   const start=graph.nodes.find(n=>n.id===lane.road.from)
+   assert.ok(start)
+   assert.ok(lane.at(0).distanceTo(start.position)<1e-6)
+   assert.ok(lane.at(0).distanceTo(road.hubs[i].p)<1e-6)
+   for(const line of lane.lines){
+     assert.ok(Math.abs(line.dx-(line.b.x-line.a.x))<1e-8)
+     assert.ok(Math.abs(line.dz-(line.b.z-line.a.z))<1e-8)
+     assert.ok(Math.abs(line.len-Math.hypot(line.dx,line.dz))<1e-8)
+   }
+ }
  assert.deepEqual(road.lanes.map(world).filter((x,i,l)=>x!==l[i-1]),['lost-ages','living-wilds','human'])
- assert.deepEqual(road.surface,buildPass().road.surface)
- assert.deepEqual(road.walls,buildPass().road.walls)
+ for(const k of ['surface','walls']){
+   const stride=road[k].length/3900
+   assert.deepEqual(road[k].slice(0,2195*stride),original.road[k].slice(0,2195*stride))
+   assert.deepEqual(road[k].slice(2985*stride),original.road[k].slice(2985*stride))
+ }
  assert.throws(()=>cursor(road,'human'))
  assert.match(chunkId(1),/lost-ages\/mouth\+living-wilds\/pass-0/)
  assert.match(chunkId(38),/pass-8\+human\/pass-9/)

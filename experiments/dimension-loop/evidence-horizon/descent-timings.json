@@ -1,0 +1,165 @@
+{
+  "stepMs": 720,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "version": "159.0.8154.108",
+  "log": [
+    [
+      "request",
+      "celestial",
+      210
+    ],
+    [
+      "dimension:ready",
+      "celestial",
+      17489
+    ],
+    [
+      "sound requested",
+      "celestial",
+      17571
+    ],
+    [
+      "driving",
+      "celestial",
+      17646
+    ],
+    [
+      "loop:paint",
+      "celestial",
+      17646
+    ],
+    [
+      "loop:key",
+      "celestial",
+      17902
+    ],
+    [
+      "loop:warm",
+      "celestial",
+      21549
+    ],
+    [
+      "request",
+      "glitched",
+      21555
+    ],
+    [
+      "loop:approach",
+      "celestial",
+      26112
+    ],
+    [
+      "longest frame ms",
+      "celestial",
+      183
+    ],
+    [
+      "loop:exit",
+      "celestial",
+      29685
+    ],
+    [
+      "dimension:ready",
+      "glitched",
+      30212
+    ],
+    [
+      "loop:paint",
+      "glitched",
+      30256
+    ],
+    [
+      "driving",
+      "glitched",
+      30432
+    ],
+    [
+      "loop:warm",
+      "glitched",
+      33248
+    ],
+    [
+      "request",
+      "paper",
+      33255
+    ],
+    [
+      "loop:mute",
+      "paper",
+      34604
+    ],
+    [
+      "longest frame ms",
+      "glitched",
+      450
+    ],
+    [
+      "loop:exit",
+      "glitched",
+      46336
+    ],
+    [
+      "dimension:ready",
+      "paper",
+      56635
+    ],
+    [
+      "loop:mute",
+      "paper",
+      56675
+    ],
+    [
+      "loop:paint",
+      "paper",
+      56702
+    ],
+    [
+      "driving",
+      "paper",
+      60739
+    ]
+  ],
+  "errors": [],
+  "tasks": [
+    "LONG /celestial/ 1798135216071 670 self",
+    "LONG /celestial/ 1798135216938 251 self",
+    "LONG /celestial/ 1798135217821 445 self",
+    "LONG /celestial/ 1798135218267 710 self",
+    "LONG /celestial/ 1798135218979 730 self",
+    "LONG /celestial/ 1798135220068 819 self",
+    "LONG /celestial/ 1798135221112 682 self",
+    "LONG /celestial/ 1798135221808 249 self",
+    "LONG /celestial/ 1798135223892 291 self",
+    "LONG /celestial/ 1798135225867 196 self",
+    "LONG /celestial/ 1798135226480 608 self",
+    "LONG /celestial/ 1798135228128 193 self",
+    "LONG /celestial/ 1798135229182 320 self",
+    "LONG /celestial/ 1798135230902 1785 self",
+    "LONG /glitched/ 1798135237636 1006 self",
+    "LONG /glitched/ 1798135238919 366 self",
+    "LONG /glitched/ 1798135239834 359 self",
+    "LONG /glitched/ 1798135240300 494 self",
+    "LONG /glitched/ 1798135242058 330 self",
+    "LONG /celestial/ 1798135243532 181 self",
+    "LONG /glitched/ 1798135244309 1464 self",
+    "LONG /paper/ 1798135249127 1042 self",
+    "LONG /paper/ 1798135251161 418 self",
+    "LONG /paper/ 1798135251801 1819 self",
+    "LONG /paper/ 1798135254158 723 self",
+    "LONG /paper/ 1798135255573 360 self",
+    "LONG /glitched/ 1798135255610 329 self",
+    "LONG /glitched/ 1798135261439 453 self",
+    "LONG /paper/ 1798135261438 484 self",
+    "LONG /paper/ 1798135261948 309 self",
+    "LONG /paper/ 1798135262295 563 self",
+    "LONG /paper/ 1798135262958 466 self",
+    "LONG /paper/ 1798135263891 427 self",
+    "LONG /paper/ 1798135264381 923 self",
+    "LONG /paper/ 1798135266578 4609 self",
+    "LONG /paper/ 1798135275837 471 self",
+    "LONG /paper/ 1798135276443 296 self"
+  ]
+}

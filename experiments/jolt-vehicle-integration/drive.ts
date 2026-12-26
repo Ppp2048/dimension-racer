@@ -15,6 +15,7 @@ export class Drive {
   recoveries=0;
   distance=0;
   assist=true;
+  useLaneWidth=false;
   // Signed pedal after the optional assist. Telemetry only.
   appliedGas=0;
   lastCrash=0;
@@ -90,7 +91,7 @@ export class Drive {
     if(this.remaining<10){
       // Commit to the actual outgoing corridor. A driver can override the hint.
       const outgoing=this.options.map(o=>({lane:o.lane,...nearest(o.lane,p)}))
-        .filter(o=>o.s>3 && o.d<5 && o.d<here.d)
+        .filter(o=>o.s>3 && o.d<(this.useLaneWidth?o.lane.road.width*.5:5) && o.d<here.d)
         .sort((a,b)=>a.d-b.d);
       const best=outgoing[0];
       if(best&&car.speed>0){

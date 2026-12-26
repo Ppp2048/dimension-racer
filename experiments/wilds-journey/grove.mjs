@@ -1,7 +1,10 @@
 import {fronds} from './fronds.mjs'
+import {buildRidge,mountainStone,modules} from './sun-ridge.mjs'
+import {transplant} from './ridge-site.js'
 import {stoneLight} from './sunlight.mjs'
 import {precinct,copse} from './floodplain.mjs'
 import * as T from 'three'
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {common} from './work/env/light.js'
 import {roadPoint,groundPoint,heading,random,creekExtent,noise} from './work/env/route.js'
@@ -173,7 +176,7 @@ export async function grow(scene,u,renderer){
  const base='./grove/'
  const loader=new T.TextureLoader()
  const maps={}
- const [delta,file]=await Promise.all([new GLTFLoader().loadAsync(base+'delta.glb'),new GLTFLoader().loadAsync(base+'sanctuary.glb'),
+ const [delta,file,ridge]=await Promise.all([new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(base+'delta.glb'),new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(base+'sanctuary.glb'),new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(base+'andes.glb'),
  ...['fern','moss','root','snag','stump','loam','stone','bark'].flatMap(k=>[k,k+'N']).map(async k=>{
     const t=await loader.loadAsync(base+k+'.webp')
     t.flipY=false
@@ -185,7 +188,7 @@ export async function grow(scene,u,renderer){
  })])
  u.humus.value=maps.loam;u.slabMap.value=maps.stone
  const source=new Map([['vault',viaduct()]])
- for(const lib of [delta,file])lib.scene.traverse(o=>{if(o.isMesh)source.set(o.name,o.geometry)})
+ for(const lib of [delta,file,ridge])lib.scene.traverse(o=>{if(o.isMesh)source.set(o.name,o.geometry)})
  const rng=random(2048),between=(a,b)=>a+rng()*(b-a)
  const records=new Map(),pose=new T.Object3D()
  const [entrance,exit]=seams.map(s=>s.d)
@@ -225,14 +228,15 @@ export async function grow(scene,u,renderer){
      }
    }
  }
- for(const [d,l,t,yaw] of emergents()){
+ for(const [d,initial,t,yaw] of emergents()){
+     const l=transplant(d,initial)
      const sign=Math.sign(l)
      const y=groundPoint(d,l).y-roadPoint(d,l).y-1.6
      const v=Math.floor(rng()*3),kind=Math.floor(d*.019+v+(sign>0?2:0))%5
      const elder=kind<3
      add(elder?'elder'+kind:'fig'+v,d,l,y,t,yaw)
      if(elder){
-       if(kind===1)add('snag0',d+2,sign*6.7,null,1.37,yaw)
+       if(kind===1)add('snag0',d+2,sign*6.7+l-initial,null,1.37,yaw)
        add('tangle',d,l-sign*1.4*t,y+9*t,[.67,t*1.4,1],yaw)
        add('palm',d,l-sign*1.83*t,y+4.7*t,.62,yaw)
        add('ivy',d,l-sign*2*t,y+9*t,1.44,yaw)
@@ -240,7 +244,7 @@ export async function grow(scene,u,renderer){
      add('ivy',d,l-sign*t*1.66,y+7.4*t,[.87,t*1.53,1],-sign*Math.PI/2)
      if(rng()>.3)add('palm',d,l-sign*1.37*t,y+t*4.4,.51,rng()*6)
      for(let i=0;i<3;i++){
-        const z=d+between(-4,4),x=sign*between(3.4,9.3)
+        const z=d+between(-4,4),x=sign*between(3.4,9.3)+l-initial
         add('drape',z,x,y+t*between(14.3,17.6),t,between(-1.46,1.46),[.53,.79,.37])
      }
  }
@@ -357,7 +361,7 @@ export async function grow(scene,u,renderer){
      add('column',z,side*7.4,broken?.64:0,between(.85,1.24),Math.PI/2,[1.19,1.1,.89],broken?1.49:.03)
    }
  }
- for(const [d,x,h,s] of [[476,-43,-4,.9],[850,57,14,1.36],[1512,-49,-3,1.22],[1820,-72,-7,1.54],[2810,56,18,1.36]]){
+ for(const [d,x,h,s] of [[476,-43,-4,.9],[850,57,14,1.36],[1512,-49,-3,1.22],[1820,-72,-7,1.54],[2810,85,16,1.36]]){
    const facing=-Math.sign(x)*1.57
    if(d===1820||d===1512){
       const angle=facing-.57,top=h+41*s
@@ -399,12 +403,14 @@ export async function grow(scene,u,renderer){
  source.set('garden',source.get('blade1'))
  source.set('pier',source.get('pylon'))
  atlas.pier='stone';atlas.garden='loam'
+ buildRidge(add)
+ const ridgeMaterial=mountainStone(u,maps)
  const bins=[],materials={},counts={}
  for(const [name,list] of records){
     const key=family(name)
     if(!source.has(name))throw Error('Missing '+name)
     const reach=({crown:410,citadel:410,thicket:320,tangle:102,carving:238,voussoir:225,elder:141,pier:340,garden:159,guardian:124,shrine:143,braid:169,palm:57,arcade:293,vault:320,ivy:77,bloom:97,temple:435,pylon:276,lintel:276,frieze:255,wall:159,column:135,lion:118,drape:74,fig:146,blade:64,fern:42,moss:33})[key]||33
-    const mat=materials[key]??=surface(key,u,maps)
+    const mat=modules[key]?ridgeMaterial:materials[key]??=surface(key,u,maps)
     const obj=new T.InstancedMesh(source.get(name),mat,list.length)
     obj.name=name
     obj.setColorAt(0,list[0].c)
@@ -415,7 +421,7 @@ export async function grow(scene,u,renderer){
     counts[name]=list.length
     const hero=key==='palm'||key==='ivy'
     list.sort((a,b)=>a.d-b.d)
-    bins.push({obj,list,reach:hero?37:reach})
+    bins.push({obj,list,reach:modules[key]??(hero?37:reach)})
     if(hero){
        const {geo,mat}=fronds(key==='palm',u)
        const proxy=new T.InstancedMesh(geo,mat,list.length)

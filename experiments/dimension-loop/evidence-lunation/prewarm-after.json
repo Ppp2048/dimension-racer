@@ -1,0 +1,120 @@
+{
+  "stepMs": 850,
+  "viewport": {
+    "width": 800,
+    "height": 450
+  },
+  "version": "158.0.8127.108",
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "log": [
+    [
+      "request",
+      "glitched",
+      78
+    ],
+    [
+      "dimension:ready",
+      "glitched",
+      6889
+    ],
+    [
+      "driving",
+      "glitched",
+      7028
+    ],
+    [
+      "loop:key",
+      "glitched",
+      7199
+    ],
+    [
+      "loop:warm",
+      "glitched",
+      8091
+    ],
+    [
+      "request",
+      "paper",
+      8094
+    ],
+    [
+      "longest frame ms",
+      "glitched",
+      567
+    ],
+    [
+      "loop:exit",
+      "glitched",
+      12382
+    ],
+    [
+      "dimension:ready",
+      "paper",
+      21512
+    ],
+    [
+      "driving",
+      "paper",
+      21656
+    ],
+    [
+      "loop:warm",
+      "paper",
+      22174
+    ],
+    [
+      "request",
+      "ages",
+      22178
+    ],
+    [
+      "longest frame ms",
+      "paper",
+      133
+    ],
+    [
+      "loop:exit",
+      "paper",
+      23817
+    ],
+    [
+      "dimension:ready",
+      "ages",
+      41589
+    ],
+    [
+      "driving",
+      "ages",
+      41699
+    ]
+  ],
+  "errors": [],
+  "tasks": [
+    "LONG /glitched/ 1797834097590 419 self",
+    "LONG /glitched/ 1797834098203 319 self",
+    "LONG /glitched/ 1797834098988 311 self",
+    "LONG /glitched/ 1797834099367 433 self",
+    "LONG /glitched/ 1797834099811 323 self",
+    "LONG /glitched/ 1797834100930 675 self",
+    "LONG /glitched/ 1797834102695 933 self",
+    "LONG /paper/ 1797834105513 1207 self",
+    "LONG /glitched/ 1797834108367 321 self",
+    "LONG /paper/ 1797834107732 1592 self",
+    "LONG /glitched/ 1797834108746 556 self",
+    "LONG /paper/ 1797834109691 583 self",
+    "LONG /paper/ 1797834111737 239 self",
+    "LONG /paper/ 1797834111990 214 self",
+    "LONG /paper/ 1797834112217 265 self",
+    "LONG /paper/ 1797834112495 537 self",
+    "LONG /paper/ 1797834113084 449 self",
+    "LONG /paper/ 1797834113566 404 self",
+    "LONG /paper/ 1797834113982 720 self",
+    "LONG /paper/ 1797834117581 960 self",
+    "LONG /ages/ 1797834119800 360 self",
+    "LONG /ages/ 1797834120479 329 self",
+    "LONG /ages/ 1797834121452 336 self",
+    "LONG /ages/ 1797834125362 754 self",
+    "LONG /ages/ 1797834128073 314 self",
+    "LONG /ages/ 1797834129325 8483 self"
+  ]
+}

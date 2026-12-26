@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080c12">
+<link rel="icon" href="/pad.svg">
+<title>Dimension Racer · Controller</title>
+<link rel="stylesheet" href="/pad.css">
+<body data-view="offline">
+<header>
+  <b><svg viewBox="0 0 84 32" aria-label="Dimension Racer"><path fill="#ff543c" d="M12 2h28l6 8-6 13-11 7H1l8-18h12l-4 9h10l5-4 2-6H8z"/><path fill="currentColor" d="M47 2h29l6 7-4 9-9 5 6 7H60l-7-10-4 10H36l8-17h23l1-3H50z"/></svg>World Tour</b>
+  <button class="expand" aria-label="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path/></svg></button>
+  <span id="network" role="status">Connecting</span>
+</header>
+<section id="standby">
+  <div class="flashes"></div>
+  <h1>Controller</h1><p id="message">Connecting to your laptop…</p>
+  <div id="garage">
+  <div class="vehicles"><button data-action="previous" aria-label="Previous car">‹</button>
+  <output id="car" aria-live="polite"></output>
+  <button data-action="next" aria-label="Next car">›</button></div>
+  <div class="lens" role="group" aria-label="Garage zoom">
+    <button data-action="wider" aria-label="Zoom out">−</button>
+    <button data-action="fit" aria-label="Reset zoom">Fit car</button>
+    <button data-action="closer" aria-label="Zoom in">+</button></div>
+  <button id="engine" data-action="engine">Start engine <span>→</span></button>
+  <button data-action="listen" title="Play or stop the engine preview on your computer">Test sound</button>
+  <button data-action="lights">Lights</button></div>
+  <button id="resume" data-action="pause">Resume</button>
+</section>
+<main>
+  <nav>
+    <button data-action="camera"><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></svg>View</button>
+    <button data-action="lights"><svg viewBox="0 0 24 24"><path d="M11 5C-1 4-1 20 11 19ZM15 7h7m-7 5h7m-7 5h7"/></svg>Lights</button>
+    <button data-action="assist"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 11h20M12 11v11"/></svg>Assist</button>
+    <button data-action="recover"><svg viewBox="0 0 24 24"><path d="M3 11A9 9 0 1 1 6 19M3 4v7h7"/></svg>Reset</button>
+    <button data-action="mute"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM15 9q3 3 0 6m3-9q6 6 0 12"/></svg>Sound</button>
+    <button data-action="pause"><svg viewBox="0 0 24 24"><path stroke-width="5" d="M8 3v18m8-18v18"/></svg>Pause</button>
+  </nav>
+  <section id="wheel" aria-label="Steering">
+    <button data-bit="4" aria-label="Steer left"><svg viewBox="0 0 48 48"><path d="M32 8 15 24l17 16"/></svg></button>
+    <button data-bit="8" aria-label="Steer right"><svg viewBox="0 0 48 48"><path d="m16 8 17 16-17 16"/></svg></button>
+  </section>
+  <button id="drift" data-bit="16">Handbrake</button>
+  <section id="pedals" aria-label="Pedals">
+    <button data-bit="2"><i></i>Brake<span>Reverse</span></button>
+    <button data-bit="1"><i></i>Gas</button>
+  </section>
+</main>
+<script type="module" src="/pad.mjs"></script>
+</body></html>

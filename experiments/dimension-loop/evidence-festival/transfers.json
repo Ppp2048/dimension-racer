@@ -1,0 +1,44 @@
+[
+  {
+    "previous": "valdora",
+    "id": "celestial",
+    "alpha": 1,
+    "phase": "hold",
+    "loading": false
+  },
+  {
+    "previous": "celestial",
+    "id": "glitched",
+    "alpha": 1,
+    "phase": "hold",
+    "loading": false
+  },
+  {
+    "previous": "glitched",
+    "id": "paper",
+    "alpha": 1,
+    "phase": "hold",
+    "loading": false
+  },
+  {
+    "previous": "paper",
+    "id": "ages",
+    "alpha": 1,
+    "phase": "hold",
+    "loading": false
+  },
+  {
+    "previous": "ages",
+    "id": "wilds",
+    "alpha": 0,
+    "phase": "idle",
+    "loading": false
+  },
+  {
+    "previous": "wilds",
+    "id": "valdora",
+    "alpha": 1,
+    "phase": "hold",
+    "loading": false
+  }
+]

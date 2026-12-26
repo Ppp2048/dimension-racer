@@ -1,0 +1,95 @@
+{
+  "stepMs": 0,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "version": "158.0.8127.108",
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "log": [
+    [
+      "request",
+      "celestial",
+      47
+    ],
+    [
+      "dimension:ready",
+      "celestial",
+      16872
+    ],
+    [
+      "driving",
+      "celestial",
+      16979
+    ],
+    [
+      "loop:paint",
+      "celestial",
+      16979
+    ],
+    [
+      "loop:key",
+      "celestial",
+      17143
+    ],
+    [
+      "loop:warm",
+      "celestial",
+      33821
+    ],
+    [
+      "request",
+      "glitched",
+      33828
+    ],
+    [
+      "dimension:ready",
+      "glitched",
+      44273
+    ],
+    [
+      "longest frame ms",
+      "celestial",
+      183
+    ],
+    [
+      "loop:exit",
+      "celestial",
+      102739
+    ],
+    [
+      "loop:paint",
+      "glitched",
+      102838
+    ],
+    [
+      "driving",
+      "glitched",
+      102991
+    ]
+  ],
+  "errors": [],
+  "tasks": [
+    "LONG /celestial/ 1797875347181 455 self",
+    "LONG /celestial/ 1797875347826 317 self",
+    "LONG /celestial/ 1797875348731 350 self",
+    "LONG /celestial/ 1797875349082 596 self",
+    "LONG /celestial/ 1797875349680 689 self",
+    "LONG /celestial/ 1797875350558 230 self",
+    "LONG /celestial/ 1797875350789 1134 self",
+    "LONG /celestial/ 1797875352169 235 self",
+    "LONG /celestial/ 1797875352417 244 self",
+    "LONG /celestial/ 1797875354590 321 self",
+    "LONG /celestial/ 1797875357084 605 self",
+    "LONG /celestial/ 1797875359247 325 self",
+    "LONG /celestial/ 1797875359975 450 self",
+    "LONG /celestial/ 1797875361293 1516 self",
+    "LONG /glitched/ 1797875381073 960 self",
+    "LONG /glitched/ 1797875382292 268 self",
+    "LONG /glitched/ 1797875383003 289 self",
+    "LONG /glitched/ 1797875383411 445 self",
+    "LONG /glitched/ 1797875385675 455 self",
+    "LONG /celestial/ 1797875387379 189 self",
+    "LONG /glitched/ 1797875388137 2862 self"
+  ]
+}

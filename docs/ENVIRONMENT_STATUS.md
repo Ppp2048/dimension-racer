@@ -1,5 +1,55 @@
 # Environment status • 16 December 2026
 
+[Public phone pairing](../experiments/dimension-loop/phone/README.md) · Sites version 2 restores QR control for all players. Both direct and relay-only tests drove from Valdora to Celestial Divide with the same controller.
+
+[Public Tour](https://dimension-racer.leaflessmacaw256.chatgpt.site/) · All six chapter starts passed in the local release bundle. Signed-out Chrome reached Valdora on the public Site. [Automatic aggregate counts](../experiments/dimension-loop/INSIGHTS.md) replace the local opt-in preview described below.
+
+[Tour instruments and play statistics](../experiments/dimension-loop/INSIGHTS.md) · The transparent speed dial and unboxed gear are shared by both Tour drivers. A local opt-in dashboard measures road and handoff gaps. Hosted owner access still needs deployment verification.
+
+[Tour engine recordings](../experiments/dimension-loop/LOCAL_ENGINES.md) · The local Tour uses five supplied recordings in the garage and on the road. The shared build keeps the existing sample set. No scene or route changes.
+
+[Garage response, instruments and exhaust](../experiments/dimension-loop/PIT_RESPONSE.md) · The garage opens while Valdora prepares. Timings include the remaining first-drive wait. Meshoptimizer delivery checks covered 36 distinct GLBs.
+
+**[Tour car selection and tyre marks](../experiments/dimension-loop/SWAPS.md)** · The pause menu supports in-place changes in all six chapters. Rear-wheel drift marks are enabled in Valdora, Celestial Divide, Unfinished World and Living Wilds.
+
+**[Tour instruments and sunlight](../experiments/dimension-loop/INSTRUMENTS.md)** · All ten cars use a circular speed HUD. Nine have a visible cluster. Moving contact shadows use the active directional light and five scenery windows extend ahead. The native Valdora cockpit sample reached 39 FPS at 1080p on Iris Xe.
+
+**[Skyline opening film](../experiments/dimension-loop/SKYLINE.md)** · The home and garage loading screens share a full-viewport city film with desktop and portrait framing. The film set is isolated from the playable worlds.
+
+**[Tour opening and engine response](../experiments/dimension-loop/OPENING.md)** · Midnight Pass is preserved as the previous opening. All ten voices now respond to slides and throttle release. The new report includes a listening comparison, browser checks and native Valdora timings.
+
+**[Tour vehicle update](../experiments/dimension-loop/ENGINES.md)** · The garage and driving views use eight revised interiors from cars@3c683b8. All ten cars have individual engine profiles with a sound test on desktop and phone. The earlier yellow opening proposal remains separate.
+
+**[Tour garage and flight](../experiments/dimension-loop/HORIZON.md)** · The taller Valdora garage supports zoom on desktop and phone. Lost Ages disables damage through the Sphinx. The Bifrost blends into blue and gold. The black-hole exit uses the active vehicle and procedural sky. Last Gate was declined.
+
+**[Celestial Sun Vault](../experiments/dimension-loop/SUN_VAULT.md)** · The linked Tour uses instanced arches, marble inlays, shadow filtering and a gradual electric tunnel exit. Fresh runs use manual steering and include the black-hole flight. The separate Last Gate film remains outside the game.
+
+**[Ten-car Tour](../experiments/dimension-loop/FLEET.md)** · Ten cars share the Jolt driver. The open dunes have a 14 m driving corridor, the light rails cause no damage and the Bifrost opens more gradually. A 117 ms frame gap remained on the recorded Celestial arrival. The optional space flight now plays “Wake up to reality” from the supplied recording.
+
+**[Tour tunnel and space flight checks](../experiments/dimension-loop/TRANSIT.md)** · The isolated Jolt Tour has paired Bifrost and electric tunnels, R repair and an opt-in narrated black hole exit. Both tunnel approaches reached 60 FPS in short native 720p samples on Iris Xe. See the handoff traces for separate frame gaps.
+
+**[Tour garage, impact feedback and crossings](../experiments/dimension-loop/TOUR-REVIEW.md)** · Tested both rigs, the live Bifrost, matched archive vault and landmark cameras in Chrome. The six-world circuit returned to Valdora. Cold preloads can still stall and native 1080p remains below 60 FPS in the orrery and desert. All changes are experimental.
+
+**[Garage and linked crossings](../experiments/dimension-loop/LENS.md)** — Both cars completed the six-world drive. Start Game waits for the garage. The paper and desert chapters share a matching vault without a crossfade. Celestial Divide has filtered marble and a cached sky. Native 1080p still misses the performance target.
+
+**[Tour handling and crossings](../experiments/dimension-loop/HANDLING.md)** — The linked drive has chassis containment, a slower Bifrost approach, a short electric tunnel and a later road dissolve at the black hole. All six chapters passed the scripted driving stress cases. Native 1080p remains below target on Iris Xe.
+
+**[Phone controller](../experiments/dimension-loop/phone/README.md)** — The Tour offers QR pairing alongside keyboard controls. Chrome verified the Valdora to Celestial Divide handoff with a mobile browser session on the laptop. A physical phone check is still pending.
+
+**[Pit garage and clock road](../experiments/dimension-loop/PADDOCK.md)** — The Valdora garage now uses separate lacquer, glass and brushed-metal shaders, animated inspection lights and a reflected floor. The paper city leads through a layered clock tower and progressively darker vault to Lost Ages. Direct starts in Unfinished World load the connected desert and forest before driving. Mid-Tour arrivals schedule their preparation around the dragon.
+
+**[Tour crossings and garage](../experiments/dimension-loop/CROSSINGS.md)** — Two cars, Bifrost strands, an electric arch, wider Glitched road and a static tunnel from paper to desert. This replaces the screen effects described in the earlier festival report. The Sphinx road still connects directly to the forest.
+
+**[Tour presentation and festival grove](../experiments/dimension-loop/FESTIVAL.md)** — Valdora starts in a garage. The Tour provides themed pause menus, rotating Bifrost strands and animated chapter handoffs. Unfinished World uses a new folded forest and dragon kit along the existing flyby. The original environment libraries and roads remain in place.
+
+**[Sphinx passage and World Tour](../experiments/dimension-loop/PASSAGE.md)** — The integrated drive now crosses from Lost Ages to Living Wilds in one Jolt session. Two bends lead to a straight forest entrance. The new title screen selects vehicles and chapters. The linked chassis uses speed-sensitive steering and firmer tyre response. See the report for the full loop, 720p and 1080p samples, and remaining limitations.
+
+**Linked Tour update** — [Lunar exit and Glitched Reality](../experiments/dimension-loop/LUNATION.md) supersede the paper exit fade in this worktree. The road network and original standalone scenes stay separate. See the new report for measured tunnel and Celestial performance.
+
+**20 December 2026 · Celestial Divide** — The [Jolt Tour art pass](../experiments/dimension-loop/CELESTIAL.md) adds astronomical instruments, domed colonnades, filtered light and a continuous Bifrost approach and arrival. The existing Blender source and surveyed course are unchanged. See the linked browser evidence for remaining stutters.
+
+**Six-chapter Jolt Tour** — The [integration worktree](../experiments/dimension-loop/README.md) connects Valdora, Celestial Divide, Glitched Reality, Unfinished World, Lost Ages and Living Wilds, then returns to Valdora. The launch and chase camera come from the original Phase 6 pass. The temporary Celestial gate and paper boundary fade remain replaceable. [Browser checks](../experiments/dimension-loop/CHECKS.md) cover the playable sequence. Earlier measurements below refer to standalone builds.
+
 **19 December 2026 · [Unfinished World, Crescent](../experiments/04-unfinished-world/REPORT.md)** — The playable chapter now has ten sweeping turns, two additional Victorian cardstock models, animated ink bursts and three longer Jolt jumps. Native 1080p reached 58.23 FPS against 55.07 FPS in the same-session baseline. The last two ramp districts still drop below 60 FPS. Earlier Folio results below remain historical.
 
 **19 December 2026 · [Unfinished World, Folio revision](../experiments/04-unfinished-world/README.md)** — The 10.8 m chapter now features a staged Porsche reveal, drawing instruments, paper terraces and toys, an articulated dragon, three physical ramps and a cardboard clock. The outgoing boundary is configurable. It has no Lost Ages assets. [Replay and measurements](../experiments/04-unfinished-world/REPORT.md) cover both speed regimes and native 720p and 1080p. The preceding chapter entry below is historical.

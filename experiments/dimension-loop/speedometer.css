@@ -1,0 +1,30 @@
+body:has(.tour-dial){--dial-size:clamp(116px,min(16vw,24vh),216px);--dial-base:4vh}
+#race #speed.tour-dial,#hud #bottom .tour-dial{
+ position:relative;display:block;width:var(--dial-size);height:var(--dial-size);flex:none;
+ text-shadow:none;letter-spacing:0;pointer-events:none;border-radius:50%;
+ color:#fff;background:radial-gradient(circle,#060d1740 10%,#060d1761 47%,#060d1775 57%,#060d1730 66%,transparent 71%);
+ box-shadow:none;font-size:var(--dial-size);text-align:center
+}
+#race #speed.tour-dial{position:absolute;bottom:var(--dial-base);left:2.8vw}
+#hud:has(.tour-dial) #bottom{bottom:var(--dial-base);left:2.8vw}
+.tour-dial svg{width:100%;height:100%;display:block}
+.tour-dial .graduations{font:700 5.35px Arial,sans-serif;text-shadow:0 .45px 1.4px #000,0 0 2px #000}
+#race .tour-dial strong,#hud .tour-dial #speed,
+#race .tour-dial #unit,#hud .tour-dial #unit,
+#race .tour-dial em,#hud .tour-dial #gear{
+ position:absolute;display:block;left:50%;top:46%;transform:translate(-50%,-50%);margin:0;
+ font:italic 900 .286em/1 Arial,sans-serif;letter-spacing:-.055em;padding:0;color:white;
+ font-variant-numeric:tabular-nums;text-shadow:0 .032em .085em #000b,0 1px 4px #0007
+}
+#race .tour-dial strong,#hud .tour-dial #speed{left:48.5%;transform:translate(-50%,-50%) scaleX(.91)}
+#race .tour-dial #unit,#hud .tour-dial #unit{
+ top:65.5%;font:700 .067em/1 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 3px #000,0 0 6px #000a
+}
+#race .tour-dial em,#hud .tour-dial #gear{
+ top:82%;font:italic 700 .146em/1 Arial,sans-serif;letter-spacing:0;
+ color:#ffdb95;background:none;border:none;box-shadow:none;width:auto;height:auto
+}
+body:has(.tour-dial) #service:not([hidden]){bottom:calc(var(--dial-base) + var(--dial-size) + 7px)}
+@media(pointer:coarse){
+ body:has(.tour-dial){--dial-base:calc(5vh + 65px);--dial-size:clamp(94px,20vh,142px)}
+}

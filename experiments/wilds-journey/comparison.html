@@ -33,8 +33,8 @@ figcaption{padding-top:7px}
 footer{border-top:1px solid #526159;padding-top:1em}
 </style>
 <header><b>Dimension Racer &nbsp; / &nbsp; 18 Dec 2026</b><a href="http://127.0.0.1:5250/?wilds">Drive on localhost ↗</a></header>
-<h1>The Flooded Kingdom</h1>
-<p>Look at the canopy and trunks just above the road. Drag the divider or use the arrow keys to compare the foliage at the same distance. The earlier sunlight, architecture and chase studies are in the list.</p>
+<h1>El Dorado</h1>
+<p>Follow the river to the sun gate. Drag the divider or use the arrow keys to compare the old trail and the new mountain road at the same distance. Earlier foliage, sunlight and architecture studies remain in the list.</p>
 <div class="tools">
 <label>View <select id="pick"></select></label>
 <nav><button id="prev" aria-label="Previous camera">←</button><button id="next" aria-label="Next camera">→</button></nav>
@@ -43,6 +43,12 @@ footer{border-top:1px solid #526159;padding-top:1em}
 <input id="split" type="range" aria-label="Percentage of original view visible" value="50">
 <p id="caption"></p>
 <nav><a id="old">Open original</a><a id="fresh">Open refined</a></nav>
+<h2>From the Porsche</h2>
+<p>One assisted drive through the ridge. Hold E to look up the steps on the right. Each image opens at native size. The gallery uses the WebGL frames without the HUD.</p>
+<div id="ridge" class="gallery"></div>
+<h2>Stone, light and terraces</h2>
+<p>Fixed study cameras in the same renderer. <a href="EL_DORADO.md">Read the route and performance report</a></p>
+<div id="detail" class="gallery"></div>
 <h2>Dust and mud</h2>
 <video controls muted playsinline preload="metadata" aria-label="Dry and damp trail in the chase camera" src="evidence/tyre-spray.mp4"></video>
 <p>Two drives at half speed. Watch the wheels on dry earth first, then after rain. <a href="SURFACES.md">Surface tests and driving measurements</a></p>
@@ -60,6 +66,19 @@ footer{border-top:1px solid #526159;padding-top:1em}
 const $=s=>document.getElementById(s)
 const cameras={lake:'544 m · Flooded crossing',approach:'599 m · Archway',island:'654 m · Lake sanctuary',gateway:'1436 m · Processional gate',lion:'1773 m · Lion Avenue',stone:'395 m · Relief detail',green:'202 m · Understorey',tree:'242 m · Emergent trees',fig:'1188 m · Fig grove',river:'141 m · Falls',activation:'3066 m · Root arch',street:'3228 m · Valdora centre',outskirts:'3414 m · Town edge'}
 const chase={crossing:['Flooded crossing',571.95,571.39],grove:['Forest light',232.91,233.31],guardians:['Guardians',1418.62,1418.84],city:['Avenue',1781.15,1780.21],activation:['Activation',3065.53,3066.03],entry:['Entering',3083.32,3085.03],through:['Blue reveal',3095.24,3093.37],valdora:['Town',3200.11,3200.63]}
+const ridge=document.createElement('optgroup')
+ridge.label='El Dorado · matched distances'
+for(const [id,label] of [[2670,'Sun gate'],[2700,'Passage'],[2750,'Exit'],[2460,'River bend'],[2500,'Terraces'],[2570,'Second court'],[2800,'Crossing'],[2860,'Forest return'],[222,'Creek'],[1183,'Fig grove'],[1890,'Before the ridge'],[2320,'Falls'],[3030,'Portal approach']])
+ ridge.append(new Option(id+' m · '+label,'ridge/'+id))
+$('pick').append(ridge)
+for(const [group,folder,images] of [
+  ['ridge','ridge-drive',[[2425,'First glimpse'],[2440,'River sweep'],[2470,'Stairs of the sun'],[2567,'Upper court'],[2674,'Mountain entrance'],[2715,'Under the corbels'],[2737,'Daylight'],[2749,'Ceremonial crossing'],[2776,'High sanctuary'],[3065,'Root gate'],['through','Crossing worlds'],[3200,'Valdora']]],
+  ['detail','ridge-after',[['sun','Sun disc'],['joints','Fitted stone and niche'],['corbels','Stone vault'],['river','River temple'],['valley','The lower terraces'],['city','Across the city']]]]){
+ for(const [id,title] of images){
+    const url='evidence/'+folder+'/'+id+'.jpg'
+    $(group).insertAdjacentHTML('beforeend','<figure><a href="'+url+'"><img alt="'+title+'" src="'+url+'"></a><figcaption>'+title+'</figcaption></figure>')
+ }
+}
 const surface=document.createElement('optgroup')
 surface.label='Forest · foliage transitions'
 for(const d of [1982,1950,1995,222,1183])
@@ -90,6 +109,15 @@ function show(delta){
  const list=$('pick')
  list.selectedIndex=(list.selectedIndex+delta+list.length)%list.length
  const live=list.value.startsWith('drive/'),id=list.value.split('/').pop()
+ if(list.value.startsWith('ridge/')){
+   $('label').textContent='El Dorado'
+   $('prior').src=$('old').href='evidence/ridge-before/'+id+'.jpg'
+   $('current').src=$('fresh').href='evidence/ridge-after/'+id+'.jpg'
+   $('prior').alt=id+' m, previous driving route'
+   $('current').alt=id+' m, mountain route'
+   $('caption').textContent=id+' m · Same lens, height and distance along each road. The new bends change the camera position and direction.'
+   return
+ }
  if(list.value.startsWith('surface/')){
    $('label').textContent='Softer fades'
    $('prior').src=$('old').href='evidence/surface-before/'+id+'.png'

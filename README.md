@@ -1,10 +1,31 @@
-# Dimension Racer
+# Dimension Racer V1
 
-Browser-based 3D dimensional racing game built with Three.js. The current workspace displays a minimal WebGL 2 scene as a foundation for future prototypes.
+[Play the World Tour](https://dimension-racer.leaflessmacaw256.chatgpt.site/) · [Controls and chapters](experiments/dimension-loop/README.md) · [Pair a phone](experiments/dimension-loop/phone/README.md)
 
-## Clone and open the environments
+Drive ten cars through Valdora, Celestial Divide, Glitched Reality, Unfinished World, Lost Ages and Living Wilds in one looping Tour. Choose **Keyboard** or **Phone**, select **Start Tour** and press **E** in the garage. Use **WASD** or the arrow keys to drive, **Space** for the handbrake and **Esc** to pause.
 
-Use an authorized GitHub account for this private repository. Install Git LFS, Node.js 24 with npm and a desktop browser. Run these commands in a new directory.
+## Run V1 from source
+
+Install Node.js 24, Git LFS and a desktop browser with WebGL 2. Use the release tag to reproduce this version with hydrated assets. The automatic GitHub source archives can contain LFS pointers.
+
+```sh
+git lfs install
+git clone --branch v1.0.0 --single-branch https://github.com/Ppp2048/dimension-racer.git
+cd dimension-racer
+git lfs pull
+npm ci
+npm ci --prefix experiments/jolt-vehicle-integration
+npm ci --prefix experiments/physics-benchmark
+npm ci --prefix experiments/dimension-loop/phone
+node experiments/dimension-loop/run.mjs build
+node experiments/dimension-loop/run.mjs serve 5273
+```
+
+Open [the local game](http://127.0.0.1:5273/). Local QR pairing uses trusted Wi-Fi. The public game supports direct connections and an encrypted fallback. V1 uses the shared engine bank and leaves out local-only audio, pairing credentials and analytics data. The [release notes](docs/V1.md) describe validation, credits and packaging.
+
+## Environment tools and earlier experiments
+
+The root Vite page runs the original WebGL smoke scene. To explore the earlier environment projects separately, use the existing clone or start with a new folder.
 
 ```sh
 git lfs install

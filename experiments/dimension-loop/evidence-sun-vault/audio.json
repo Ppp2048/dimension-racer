@@ -1,0 +1,32 @@
+{
+  "audio": [
+    {
+      "id": "celestial",
+      "stats": {
+        "blocks": 31744,
+        "gaps": 0,
+        "peak": 0.12469097971916199,
+        "rpm": 4087.96923828125
+      },
+      "state": "running",
+      "gain": 0.6240000128746033,
+      "duck": 1
+    },
+    {
+      "id": "glitched",
+      "stats": {
+        "blocks": 32512,
+        "gaps": 0,
+        "peak": 0.39610400795936584,
+        "rpm": 4762.1865234375
+      },
+      "state": "running",
+      "gain": 0.6240000128746033,
+      "duck": 1
+    }
+  ],
+  "strikes": [
+    "STRIKE /celestial/",
+    "STRIKE /glitched/"
+  ]
+}

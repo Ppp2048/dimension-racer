@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dimension Racer · Valdora</title>
+<link rel="icon" href="data:,">
+<style>
+  *{box-sizing:border-box}
+  body{background:#0c1015;color:#f5f6ee;margin:0;font:500 16px system-ui;overflow:hidden}
+  iframe,aside{position:fixed;inset:0;width:100%;height:100%;border:none}
+  iframe{opacity:0;pointer-events:none}
+  iframe[data-active]{opacity:1;pointer-events:auto}
+  aside{z-index:4;background:#10161ce8;display:grid;place-content:center;justify-items:center;gap:1em}
+  aside[hidden]{display:none}
+  small{font:600 11px monospace;letter-spacing:.24em;color:#94d7d2;text-transform:uppercase}
+  strong{font-size:clamp(24px,5vw,62px);letter-spacing:-.045em}
+  progress{height:5px;accent-color:#94d7d2}
+  button{color:inherit;background:none;border:1px solid currentColor;padding:.8em 2em;cursor:pointer;font:inherit}
+  .orrery{display:none}
+  .observatory{
+    background:radial-gradient(ellipse at 51% 38%,#59427a45,transparent 37%),
+      radial-gradient(ellipse at 70% 135%,#734878,#222044 46%,#0c1022 83%);
+    color:#fff3d6;gap:clamp(10px,2.5vh,26px)
+  }
+  .observatory .orrery{display:block;height:min(32vh,220px);max-width:55vw;color:#ffda99}
+  .observatory strong{font:400 clamp(22px,5.5vw,74px) Georgia,serif;letter-spacing:.035em}
+  .observatory small{color:#c1caef;letter-spacing:.4em}
+  .observatory progress{accent-color:#f6c88a;width:min(50vw,190px)}
+  .orbit{transform-origin:center}
+  @keyframes precession{to{transform:rotate(360deg)}}
+  @media(prefers-reduced-motion:no-preference){.observatory .orbit{animation:precession 36s linear infinite}}
+.expand[hidden],body:not([data-chapter])>#expand{display:none!important}
+  body>#expand{position:fixed;top:max(10px,env(safe-area-inset-top));right:22%;z-index:3;border-radius:10px;padding:9px;background:#09132196;border:1px solid #ffffff35;display:flex}
+  #expand svg{width:19px;height:19px}
+  body[data-pit]>#expand{right:calc(50% - 19px);top:4.5vh}
+  @media(max-width:760px){body[data-pit]>#expand{right:auto;left:5vw;top:calc(5vh + 52px)}}
+  #expand:hover{background:#132234}
+  @media(max-width:660px){body>#expand{top:61px;right:10px}#grid .tools{gap:5px}}
+</style>
+<link rel="stylesheet" href="/wilds/grid.css">
+<link rel="stylesheet" href="/phone/desktop.css">
+<video id="opening" playsinline muted loop preload="none" disablepictureinpicture aria-hidden="true"></video>
+<main id="grid" hidden aria-label="Start menu">
+  <header>
+    <div class="tour"><svg class="emblem" viewBox="0 0 84 32" aria-hidden="true"><path fill="#ff543c" d="M12 2h28l6 8-6 13-11 7H1l8-18h12l-4 9h10l5-4 2-6H8z"/><path fill="currentColor" d="M47 2h29l6 7-4 9-9 5 6 7H60l-7-10-4 10H36l8-17h23l1-3H50z"/></svg>World Tour</div>
+    <div class="tools">
+      <button class="expand" aria-label="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path/></svg></button>
+      <button id="sound" aria-label="Sound" title="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M15 9q3 3 0 6m3-9q6 6 0 12"/><path class="mute" d="m16 10 5 5m-5 0 5-5"/></svg></button>
+      <button id="controls" title="Controls" aria-label="Controls"><svg viewBox="0 0 24 24"><path d="M7 6h10q3 0 4 6l1 5q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-5q1-6 4-6Z"/><path d="M6 11h4m-2-2v4m7-1h.1m2.5-2h.1"/></svg><span>Controls</span></button>
+    </div>
+  </header>
+  <section class="launch">
+    <h1><svg role="img" aria-label="Dimension Racer" viewBox="0 0 538 150">
+      <defs>
+        <path id="d" d="M0 0H45L55 10V39L44 50H0V21H16V37H35L39 33V17L35 13H0Z"/>
+        <path id="i" d="M0 0H16V50H0Z"/>
+        <path id="m" d="M0 50V0H19L33 26L47 0H66V50H51V21L37 50H28L14 21V50Z"/>
+        <path id="e" d="M0 0H50V12H0ZM0 19H46V30H16V38H50V50H0Z"/>
+        <path id="n" d="M0 50V0H16L39 27V0H55V50H39L16 24V50Z"/>
+        <path id="s" d="M51 0V12H18L15 15V19H43L52 27V41L43 50H0V38H34L37 35V31H9L0 23V9L10 0Z"/>
+        <path id="o" fill-rule="evenodd" d="M10 0H46L56 10V40L46 50H10L0 40V10ZM19 13L16 16V34L19 37H37L40 34V16L37 13Z"/>
+        <path id="r" d="M0 0H46L55 9V25L46 33L57 50H38L28 34H16V50H0V22H36L39 19V15L36 12H0Z"/>
+        <path id="a" fill-rule="evenodd" d="M0 50L20 0H43L62 50H44L41 42H20L17 50ZM24 31H37L31 13Z"/>
+        <path id="c" d="M55 0V13H20L16 17V33L20 37H55V50H10L0 40V10L10 0Z"/>
+        <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff6a43"/><stop offset="1" stop-color="#ff3827"/></linearGradient>
+      </defs>
+      <g transform="translate(44 3) skewX(-16)">
+        <g fill="#f8fbff" transform="scale(1.04 1.08)"><use href="#d"/><use href="#i" x="61"/><use href="#m" x="84"/><use href="#e" x="157"/><use href="#n" x="214"/><use href="#s" x="275"/><use href="#i" x="333"/><use href="#o" x="355"/><use href="#n" x="417"/></g>
+        <g fill="url(#red)" transform="translate(0 65) scale(1.555 1.55)"><use href="#r"/><use href="#a" x="59"/><use href="#c" x="124"/><use href="#e" x="185"/><use href="#r" x="242"/></g>
+      </g>
+    </svg></h1>
+    <div class="inputMode" role="group" aria-label="Driving controls">
+      <button id="keyboard" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M5 12h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15h8"/></svg>Keyboard</button>
+      <button id="phone" aria-pressed="false" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1" width="14" height="22" rx="3"/><path d="M10 19h4"/></svg><span id="phoneLabel">Phone</span></button>
+    </div>
+    <nav>
+      <button id="start"><span>Start tour</span><svg viewBox="0 0 32 18"><path d="M0 9h29m-8-8 8 8-8 8"/></svg></button>
+      <button id="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg></button>
+    </nav>
+    <div class="film-title">
+      <small>GRAND TOUR &nbsp; / &nbsp; 01 — 06</small>
+      <strong>DIMENSION <span>SP</span></strong>
+      <b>ALPINE PASS</b>
+    </div>
+    <p id="preparing" hidden role="status"></p>
+  </section>
+  <footer>
+    <div class="choice">
+      <small>Starting world <b id="number"></b></small>
+      <div><button data-move="-1" aria-label="Previous world"></button><output id="location"></output><button data-move="1" aria-label="Next world"></button></div>
+    </div>
+    <div class="choice">
+      <small>Vehicle</small>
+      <div><button data-car="-1" aria-label="Previous vehicle"></button><output id="model"></output><button data-car="1" aria-label="Next vehicle"></button></div>
+    </div>
+  </footer>
+  <dialog id="options" aria-labelledby="option-title">
+    <form method="dialog"><button aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
+    <h2 id="option-title">Settings</h2>
+    <div id="keys">
+      <div>Accelerate / brake <kbd>W / S</kbd></div>
+      <div>Steer <kbd>A / D</kbd></div>
+      <div>Start engine in garage <kbd>E</kbd></div>
+      <div>Handbrake <kbd>Space</kbd></div>
+      <div>Steering assist <kbd>F</kbd></div>
+      <div>Change view <kbd>C</kbd></div>
+      <div>Recover &amp; repair <kbd>R</kbd></div>
+      <div>Pause <kbd>Esc</kbd></div>
+    </div>
+    <div id="preferences">
+      <label>Resolution <select id="resolution"><option value="auto">Adaptive</option><option value="native">Native</option></select></label>
+      <label>Speed units <select id="units"><option>km/h</option><option>mph</option></select></label>
+      <label>Steering assist <input type="checkbox" id="assist"></label>
+      <label>Space flight after black hole <input type="checkbox" id="flight"></label>
+      <label>Reduce motion <input type="checkbox" id="motion"></label>
+    </div>
+  </dialog>
+</main>
+<dialog id="pair" aria-labelledby="pairTitle">
+  <img hidden id="qr" alt="Scan to pair your phone with this Tour">
+  <div><small>World Tour / Controller</small><h2 id="pairTitle">Pair your phone</h2>
+  <p>Join the same trusted Wi-Fi as your laptop. Scan the code with your phone camera and open the link.</p>
+  <p id="pairStatus" role="status"></p>
+  <button id="retryPair" hidden>New code</button>
+  <button id="cancelPair">Use keyboard</button></div>
+</dialog>
+<div id="padNotice" role="status" hidden></div>
+<aside role="status" hidden>
+  <svg class="orrery" viewBox="0 0 260 220" aria-hidden="true" fill="none" stroke="currentColor">
+    <defs><radialGradient id="halo"><stop stop-color="#ffefd9"/><stop offset=".23" stop-color="#fcb872" stop-opacity=".52"/><stop offset="1" stop-color="#fc9f96" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="130" cy="110" r="68" fill="url(#halo)" stroke="none"/>
+    <circle cx="130" cy="110" r="92" opacity=".4"/>
+    <circle cx="130" cy="110" r="87" stroke-dasharray="1 5" stroke-width="4" opacity=".7"/>
+    <g class="orbit">
+      <ellipse cx="130" cy="110" rx="108" ry="31" transform="rotate(-28 130 110)"/>
+      <ellipse cx="130" cy="110" rx="80" ry="37" transform="rotate(52 130 110)" opacity=".6"/>
+      <circle cx="225" cy="59" r="5" fill="currentColor"/>
+      <circle cx="81" cy="47" r="3" fill="currentColor"/>
+    </g>
+    <path fill="#fff7df" d="M130 62l4 42 25 6-25 5-4 43-4-43-25-5 25-6z"/>
+  </svg>
+  <small>Dimension Racer</small><strong>Valdora</strong><progress></progress><button hidden>Retry</button></aside>
+<button id="expand" class="expand" aria-label="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path/></svg></button>
+<script type="module" src="./host.mjs"></script>
+</html>

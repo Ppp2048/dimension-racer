@@ -1,0 +1,16 @@
+#service:not([hidden]) {
+ position:absolute;z-index:6;width:max-content;max-width:85vw;right:auto;text-align:left;left:2.8vw;bottom:clamp(95px,17vh,170px);display:grid;
+ grid-template-columns:26px 1fr;align-items:center;gap:4px 12px;padding:10px 14px;
+ font:12px/1.4 system-ui,sans-serif;color:#fff;background:#0a101ae8;
+ border-left:2px solid #ffb44c;border-radius:5px;pointer-events:auto;
+}
+#service div{position:relative;grid-row:span 2;height:40px;border:1px solid #82919e;border-radius:9px 9px 6px 6px}
+#service div:before{content:"";display:block;margin:7px 3px;height:9px;background:#44515b;border-radius:4px 4px 1px 1px}
+#service i{position:absolute;height:11px;width:5px;background:#bdd1d4;bottom:3px;right:-3px;border-radius:2px}
+#service i:nth-child(even){left:-3px}
+#service i:nth-child(n+3){top:4px}
+#service i.hit{background:#ffb44c}
+#service i.flat{background:#ff533c;box-shadow:0 0 8px #f7512c}
+#service button{cursor:pointer;color:#ffd690;background:transparent;font:inherit;text-align:left;border:0;padding:3px 0;min-height:28px;height:auto}
+#service button:hover{text-decoration:underline}
+@media (max-height:510px),(pointer:coarse){#service:not([hidden]){bottom:39%;transform:scale(.85);transform-origin:left}}

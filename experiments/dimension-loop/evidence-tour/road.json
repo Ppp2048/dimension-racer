@@ -1,0 +1,280 @@
+{
+ "log": [
+  {
+   "ms": 6312,
+   "id": "valdora",
+   "type": "dimension:ready"
+  },
+  {
+   "ms": 6393,
+   "id": "valdora",
+   "type": "loop:paint"
+  },
+  {
+   "ms": 10732,
+   "id": "valdora",
+   "type": "loop:warm"
+  },
+  {
+   "ms": 14174,
+   "id": "valdora",
+   "type": "gaps",
+   "s": 262,
+   "gap": 117,
+   "goal": 3880
+  },
+  {
+   "ms": 21928,
+   "id": "celestial",
+   "type": "dimension:ready"
+  },
+  {
+   "ms": 96350,
+   "id": "valdora",
+   "type": "loop:exit"
+  },
+  {
+   "ms": 96382,
+   "id": "celestial",
+   "type": "loop:paint"
+  },
+  {
+   "ms": 96703,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 22,
+   "gap": 100,
+   "goal": 3000
+  },
+  {
+   "ms": 98765,
+   "id": "celestial",
+   "type": "loop:warm"
+  },
+  {
+   "ms": 104662,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 308,
+   "gap": 100,
+   "goal": 3000
+  },
+  {
+   "ms": 105027,
+   "id": "glitched",
+   "type": "dimension:ready"
+  },
+  {
+   "ms": 155672,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2124,
+   "gap": 83,
+   "goal": 3000
+  },
+  {
+   "ms": 165793,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 2481,
+   "gap": 83,
+   "goal": 3000
+  },
+  {
+   "ms": 179983,
+   "id": "celestial",
+   "type": "loop:exit"
+  },
+  {
+   "ms": 180011,
+   "id": "glitched",
+   "type": "loop:paint"
+  },
+  {
+   "ms": 180464,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 18,
+   "gap": 216,
+   "goal": 2840
+  },
+  {
+   "ms": 182991,
+   "id": "glitched",
+   "type": "loop:warm"
+  },
+  {
+   "ms": 185908,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 187,
+   "gap": 83,
+   "goal": 2840
+  },
+  {
+   "ms": 186704,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 200,
+   "gap": 167,
+   "goal": 2840
+  },
+  {
+   "ms": 187654,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 221,
+   "gap": 83,
+   "goal": 2840
+  },
+  {
+   "ms": 189426,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 272,
+   "gap": 100,
+   "goal": 2840
+  },
+  {
+   "ms": 189739,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 283,
+   "gap": 83,
+   "goal": 2840
+  },
+  {
+   "ms": 189991,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 293,
+   "gap": 83,
+   "goal": 2840
+  },
+  {
+   "ms": 190431,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 309,
+   "gap": 116,
+   "goal": 2840
+  },
+  {
+   "ms": 191016,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 333,
+   "gap": 117,
+   "goal": 2840
+  },
+  {
+   "ms": 191457,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 351,
+   "gap": 100,
+   "goal": 2840
+  },
+  {
+   "ms": 191613,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 357,
+   "gap": 117,
+   "goal": 2840
+  },
+  {
+   "ms": 191763,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 364,
+   "gap": 100,
+   "goal": 2840
+  },
+  {
+   "ms": 193810,
+   "id": "paper",
+   "type": "dimension:ready"
+  },
+  {
+   "ms": 265030,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 2545,
+   "gap": 150,
+   "goal": 2840
+  },
+  {
+   "ms": 274970,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 2834,
+   "gap": 117,
+   "goal": 2840
+  },
+  {
+   "ms": 275048,
+   "id": "glitched",
+   "type": "loop:exit"
+  },
+  {
+   "ms": 275088,
+   "id": "paper",
+   "type": "loop:paint"
+  },
+  {
+   "ms": 275403,
+   "id": "paper",
+   "type": "loop:warm"
+  },
+  {
+   "ms": 280435,
+   "id": "paper",
+   "type": "gaps",
+   "s": 245,
+   "gap": 83,
+   "goal": 3840
+  },
+  {
+   "ms": 295295,
+   "id": "ages",
+   "type": "dimension:ready"
+  },
+  {
+   "ms": 339299,
+   "id": "paper",
+   "type": "loop:exit"
+  },
+  {
+   "ms": 339829,
+   "id": "ages",
+   "type": "loop:paint"
+  },
+  {
+   "ms": 450069,
+   "id": "ages",
+   "type": "loop:forest"
+  },
+  {
+   "ms": 451066,
+   "id": "ages",
+   "type": "loop:warm"
+  },
+  {
+   "ms": 458494,
+   "id": "valdora",
+   "type": "dimension:ready"
+  },
+  {
+   "ms": 529985,
+   "id": "ages",
+   "type": "loop:exit"
+  },
+  {
+   "ms": 530029,
+   "id": "valdora",
+   "type": "loop:paint"
+  }
+ ],
+ "errors": []
+}

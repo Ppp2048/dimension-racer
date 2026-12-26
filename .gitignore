@@ -203,3 +203,6 @@ desktop.ini
 /experiments/environments/glitched-reality/review/second-glb.json
 /experiments/environments/celestial-divide/review/initial.png
 /experiments/refinement/*/v2/review/*/*.png
+
+# Local controller test captures
+/output/playwright/phone/

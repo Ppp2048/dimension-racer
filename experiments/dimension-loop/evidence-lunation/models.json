@@ -1,0 +1,302 @@
+[
+  {
+    "codec": "existing meshopt",
+    "source": 7498236,
+    "bytes": 7498236,
+    "paths": [
+      "wilds-journey/dist/assets/911-DRn8s_w7.glb",
+      "04-unfinished-world/dist/assets/911-DRn8s_w7.glb"
+    ]
+  },
+  {
+    "codec": "meshopt",
+    "source": 1537316,
+    "bytes": 957944,
+    "paths": [
+      "wilds-journey/dist/assets/car-DX8fCoiW.glb",
+      "04-unfinished-world/dist/assets/car-DX8fCoiW.glb",
+      "02-celestial-divide/public/car.glb",
+      "03-glitched-reality/public/car.glb",
+      "04-lost-ages/public/car.glb"
+    ]
+  },
+  {
+    "codec": "meshopt",
+    "source": 1547692,
+    "bytes": 951244,
+    "paths": [
+      "wilds-journey/dist/assets/gt-DP1QJBKB.glb",
+      "04-unfinished-world/dist/assets/gt-DP1QJBKB.glb",
+      "02-celestial-divide/public/gt.glb",
+      "03-glitched-reality/public/gt.glb",
+      "04-lost-ages/public/gt.glb"
+    ]
+  },
+  {
+    "codec": "meshopt",
+    "source": 2514172,
+    "bytes": 993656,
+    "paths": [
+      "wilds-journey/dist/grove/andes.glb"
+    ]
+  },
+  {
+    "codec": "meshopt",
+    "source": 5263412,
+    "bytes": 3434312,
+    "paths": [
+      "wilds-journey/dist/grove/delta.glb"
+    ]
+  },
+  {
+    "codec": "meshopt",
+    "source": 4016396,
+    "bytes": 2638268,
+    "paths": [
+      "wilds-journey/dist/grove/sanctuary.glb"
+    ]
+  },
+  {
+    "codec": "meshopt",
+    "source": 2318696,
+    "bytes": 1488448,
+    "paths": [
+      "wilds-journey/dist/grove/wilds.glb"
+    ]
+  },
+  {
+    "codec": "gzip",
+    "source": 31648,
+    "bytes": 18165,
+    "paths": [
+      "wilds-journey/dist/models/argine.bin"
+    ]
+  },
+  {
+    "codec": "gzip",
+    "source": 99816,
+    "bytes": 97988,
+    "paths": [
+      "wilds-journey/dist/models/bridges.bin"
+    ]
+  },
+  {
+    "codec": "gzip",
+    "source": 703680,
+    "bytes": 474774,
+    "paths": [
+      "wilds-journey/dist/models/cascata.bin"
+    ]
+  },
+  {
+    "codec": "gzip",
+    "source": 420928,
+    "bytes": 367245,
+    "paths": [
+      "wilds-journey/dist/models/falesia.bin"
+    ]
+  },
+  {
+    "codec": "gzip",
+    "source": 185363,
+    "bytes": 184835,
+    "paths": [
+      "wilds-journey/dist/models/ivy.bin"
+    ]
+  },
+  {
+    "codec": "gzip",
+    "source": 2410308,
+    "bytes": 2396485,
+    "paths": [
+      "wilds-journey/dist/models/lago.bin"
+    ]
+  },
+  {
+    "codec": "gzip",
+    "source": 423648,
+    "bytes": 163244,
+    "paths": [
+      "wilds-journey/dist/models/osservatorio.bin"
+    ]
+  },
+  {
+    "codec": "gzip",
+    "source": 1466536,
+    "bytes": 740412,
+    "paths": [
+      "wilds-journey/dist/models/pass.bin"
+    ]
+  },
+  {
+    "codec": "gzip",
+    "source": 91560,
+    "bytes": 39808,
+    "paths": [
+      "wilds-journey/dist/models/pietra.bin"
+    ]
+  },
+  {
+    "codec": "gzip",
+    "source": 711917,
+    "bytes": 706542,
+    "paths": [
+      "wilds-journey/dist/models/promontorio.bin"
+    ]
+  },
+  {
+    "codec": "gzip",
+    "source": 11676,
+    "bytes": 8739,
+    "paths": [
+      "wilds-journey/dist/models/rami.bin"
+    ]
+  },
+  {
+    "codec": "meshopt bytes",
+    "source": 33048,
+    "bytes": 22853,
+    "paths": [
+      "wilds-journey/dist/models/sottobosco.bin"
+    ]
+  },
+  {
+    "codec": "gzip",
+    "source": 168761,
+    "bytes": 164696,
+    "paths": [
+      "wilds-journey/dist/models/tunnels.bin"
+    ]
+  },
+  {
+    "codec": "gzip",
+    "source": 3539752,
+    "bytes": 1861452,
+    "paths": [
+      "wilds-journey/dist/models/villages.bin"
+    ]
+  },
+  {
+    "codec": "meshopt",
+    "source": 9930348,
+    "bytes": 5732908,
+    "paths": [
+      "wilds-journey/dist/observatory.glb"
+    ]
+  },
+  {
+    "codec": "meshopt",
+    "source": 228024,
+    "bytes": 131096,
+    "paths": [
+      "wilds-journey/dist/reactor.glb"
+    ]
+  },
+  {
+    "codec": "meshopt",
+    "source": 2289824,
+    "bytes": 1420576,
+    "paths": [
+      "04-unfinished-world/dist/assets/Lunation-Dx2QgHmu.glb"
+    ]
+  },
+  {
+    "codec": "meshopt",
+    "source": 648316,
+    "bytes": 270532,
+    "paths": [
+      "04-unfinished-world/dist/assets/crescent-Dd129HOj.glb"
+    ]
+  },
+  {
+    "codec": "meshopt",
+    "source": 1829512,
+    "bytes": 795700,
+    "paths": [
+      "04-unfinished-world/dist/assets/folio-DDs9Oy11.glb"
+    ]
+  },
+  {
+    "codec": "existing meshopt",
+    "source": 2873236,
+    "bytes": 2873236,
+    "paths": [
+      "02-celestial-divide/public/citadel.glb"
+    ]
+  },
+  {
+    "codec": "meshopt",
+    "source": 1873304,
+    "bytes": 1578152,
+    "paths": [
+      "02-celestial-divide/public/figure.glb"
+    ]
+  },
+  {
+    "codec": "meshopt",
+    "source": 492056,
+    "bytes": 418040,
+    "paths": [
+      "02-celestial-divide/public/landforms.glb",
+      "03-glitched-reality/public/landforms.glb"
+    ]
+  },
+  {
+    "codec": "meshopt",
+    "source": 3917504,
+    "bytes": 2708820,
+    "paths": [
+      "02-celestial-divide/public/porsche.glb",
+      "03-glitched-reality/public/porsche.glb",
+      "04-lost-ages/public/porsche.glb"
+    ]
+  },
+  {
+    "codec": "existing meshopt",
+    "source": 2054348,
+    "bytes": 2054348,
+    "paths": [
+      "02-celestial-divide/public/wards.glb"
+    ]
+  },
+  {
+    "codec": "existing meshopt",
+    "source": 373912,
+    "bytes": 373912,
+    "paths": [
+      "03-glitched-reality/public/rift.glb"
+    ]
+  },
+  {
+    "codec": "meshopt",
+    "source": 4113200,
+    "bytes": 2759200,
+    "paths": [
+      "04-lost-ages/public/colossi.glb"
+    ]
+  },
+  {
+    "codec": "existing meshopt",
+    "source": 3147608,
+    "bytes": 3147608,
+    "paths": [
+      "04-lost-ages/public/dromedary.glb"
+    ]
+  },
+  {
+    "codec": "meshopt",
+    "source": 1401828,
+    "bytes": 1007876,
+    "paths": [
+      "04-lost-ages/public/monuments.glb"
+    ]
+  },
+  {
+    "codec": "meshopt",
+    "source": 1132732,
+    "bytes": 734508,
+    "paths": [
+      "04-lost-ages/public/walker.glb"
+    ]
+  }
+]

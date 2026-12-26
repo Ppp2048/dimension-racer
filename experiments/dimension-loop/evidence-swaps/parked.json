@@ -1,0 +1,30 @@
+[
+  {
+    "browser": "159.0.8154.108",
+    "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "width": 1280,
+    "height": 720,
+    "model": 5,
+    "s": 246.33129901687883,
+    "speed": 0.4372597814500035,
+    "elapsed": 2568,
+    "frames": 265,
+    "fps": 58.67375179895937,
+    "median": 16.700000000000728,
+    "p95": 17
+  },
+  {
+    "browser": "159.0.8154.108",
+    "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "width": 1920,
+    "height": 1080,
+    "model": 8,
+    "s": 247.33235402914985,
+    "speed": 0.3923347709492251,
+    "elapsed": 1155,
+    "frames": 198,
+    "fps": 43.520309477756285,
+    "median": 16.80000000000109,
+    "p95": 34.399999999999636
+  }
+]

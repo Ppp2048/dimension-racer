@@ -1,0 +1,57 @@
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:none}
+button[hidden]{display:none}
+header .expand{width:38px;height:32px;border-radius:8px;margin:0 15px 0 auto;box-shadow:none}
+body{margin:0;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none;display:flex;flex-direction:column;color:#f4f7fb;background:radial-gradient(ellipse at 50% 125%,#243245,transparent 64%),#080c12;font:600 14px system-ui,sans-serif;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+header,header b,#network,nav,button,#garage{display:flex;align-items:center}
+header{justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #ffffff24;text-transform:uppercase;letter-spacing:.15em;font-size:11px}
+header b{gap:14px}header svg{width:55px}
+#network{gap:8px;letter-spacing:.1em;color:#9df3ce}
+#network:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+[data-view=offline] #network{color:#ff9a68}
+#standby{margin:auto;text-align:center}
+.flashes{width:54px;height:12px;background:repeating-linear-gradient(90deg,#ff533d 0 12px,transparent 12px 18px);margin:auto;transform:skew(-28deg)}
+h1{font:italic 1000 clamp(28px,7vw,62px)/1 Arial,sans-serif;text-transform:uppercase;letter-spacing:-.04em;margin:15px 0}
+p{color:#bcc8db;max-width:340px;margin:0 auto;line-height:1.5}
+button{color:inherit;font:800 clamp(12px,2.5vw,21px) Arial,sans-serif;text-transform:uppercase;letter-spacing:.045em;background:linear-gradient(#263448,#192331);border:1px solid #ffffff30;box-shadow:inset 0 2px #ffffff12,0 5px #070a0f;border-radius:15px;justify-content:center;gap:8px;cursor:pointer;min-width:0}
+button:active,button.held{transform:translateY(3px);background:#e3efff;color:#121e30;box-shadow:0 0 25px #c1e0ff4a}
+#garage,#resume,main,[data-view=driving] #standby{display:none}
+[data-view=garage] #garage,[data-view=paused] #resume{display:flex;margin:22px auto 0;justify-content:center;gap:12px}
+#garage button,#resume{padding:17px 22px;font-size:15px}
+[data-view=garage] #garage{display:grid;width:min(492px,93vw);grid-template-columns:1.38fr 1fr .72fr;align-items:stretch}
+#garage .vehicles,#garage .lens{grid-column:1/-1}
+#garage [data-action=listen][aria-pressed=true]{background:#571f1b;border-color:#ff745c;color:#fff}
+@media(max-width:520px){[data-view=garage] #garage{grid-template-columns:1fr 1fr;width:min(340px,90vw)}#garage #engine{grid-column:1/-1}}
+#garage :is([data-action=listen],[data-action=lights],#engine){padding-inline:6px;font-size:clamp(12px,3.3vw,14px)}
+#garage [data-action=listen]{border-color:#87a0bc}
+.vehicles{width:100%;display:grid;grid-template-columns:50px minmax(0,1fr) 50px;align-items:center;gap:8px}
+#car{font:italic 900 clamp(15px,3.6vw,21px)/1.15 Arial,sans-serif}
+#garage .vehicles button{padding:0;height:47px;font-size:34px}
+#garage .lens{display:flex;gap:6px;justify-content:center;width:100%}
+#garage .lens button{width:58px;height:44px;padding:0;font-size:24px;border-radius:10px}
+#garage .lens button[data-action=fit]{font-size:12px;width:106px;letter-spacing:.12em}
+@media(max-height:360px){[data-view=garage] h1{display:none}#garage{gap:8px!important;margin-top:4px!important}}
+#engine,#resume{background:#f1432b}#engine span{font-size:22px}
+[data-view=driving] main{display:grid;min-height:0;flex:1;grid-template-columns:1fr .5fr 1fr;grid-template-rows:auto 1fr;gap:clamp(10px,2.6vw,26px);padding-top:12px}
+nav{grid-column:1/-1;gap:6px;justify-content:center}
+nav button{width:clamp(54px,14vw,112px);font:600 12px system-ui;letter-spacing:0;text-transform:none;min-height:46px;background:#ffffff08;box-shadow:none;border-radius:9px}
+button svg{fill:none;stroke:currentColor;stroke-linejoin:round;stroke-width:2;width:20px;pointer-events:none}
+#wheel,#pedals{display:flex;align-items:stretch;gap:10px;align-self:end;height:min(88%,230px)}
+#wheel button,#pedals button{flex:1}
+#wheel svg{width:55%;stroke-width:6}
+#drift{align-self:end;height:42%;font-size:clamp(10px,1.6vw,17px);color:#ffd48a;border-color:#ffc56555}
+#drift.held{background:#ffcb7a;color:#171312}
+#pedals button{flex-direction:column;font-style:italic;font-weight:1000}
+#pedals span{font:600 10px system-ui;text-transform:uppercase;opacity:.74}
+#pedals i{height:27%;width:55%;background:repeating-linear-gradient(#fff7 0 3px,transparent 3px 10px);transform:skew(-12deg)}
+[data-bit="1"]{background:linear-gradient(130deg,#ff6541,#d92712)}
+[data-bit="1"].held{background:#ffa084;color:#260a06;box-shadow:0 0 35px #fc442780}
+@media(max-height:440px){[data-view=garage] .flashes,[data-view=garage] #message{display:none}[data-view=garage] h1{margin:4px auto;font-size:26px}[data-view=garage] #garage{margin-top:10px}}
+@media(max-width:560px){nav button svg{width:17px}nav{gap:3px}nav button{padding:0;font-size:10px!important}#garage{gap:8px!important}}
+@media(orientation:portrait){
+ [data-view=driving] main{grid-template-columns:1fr;grid-template-rows:auto 1fr .42fr 1.28fr;gap:12px}
+ #wheel,#pedals,#drift{height:100%}
+ #drift{font-size:15px}
+ nav button{flex:1;flex-direction:column;gap:5px;min-height:64px}
+ #pedals button{font-size:22px}
+}
+@media(max-height:390px),(max-width:560px){header b{gap:7px}header svg{width:42px}header{font-size:10px;padding-bottom:8px}nav button{font-size:11px}#garage button{padding:14px 15px}}

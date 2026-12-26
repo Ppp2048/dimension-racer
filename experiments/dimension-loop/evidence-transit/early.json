@@ -1,0 +1,110 @@
+{
+ "log": [
+  {
+   "ms": 6340,
+   "id": "valdora",
+   "type": "dimension:ready"
+  },
+  {
+   "ms": 6441,
+   "id": "valdora",
+   "type": "loop:paint"
+  },
+  {
+   "ms": 10359,
+   "id": "valdora",
+   "type": "loop:warm"
+  },
+  {
+   "ms": 14021,
+   "id": "valdora",
+   "type": "gaps",
+   "s": 1047,
+   "gap": 150,
+   "goal": 3880
+  },
+  {
+   "ms": 19582,
+   "id": "valdora",
+   "type": "gaps",
+   "s": 1997,
+   "gap": 83,
+   "goal": 3880
+  },
+  {
+   "ms": 20083,
+   "id": "valdora",
+   "type": "gaps",
+   "s": 2042,
+   "gap": 100,
+   "goal": 3880
+  },
+  {
+   "ms": 23589,
+   "id": "celestial",
+   "type": "dimension:ready"
+  },
+  {
+   "ms": 28559,
+   "id": "valdora",
+   "type": "loop:approach"
+  },
+  {
+   "ms": 31910,
+   "id": "valdora",
+   "type": "loop:exit"
+  },
+  {
+   "ms": 31927,
+   "id": "celestial",
+   "type": "loop:paint"
+  },
+  {
+   "ms": 32215,
+   "id": "celestial",
+   "type": "gaps",
+   "s": 22,
+   "gap": 83,
+   "goal": 3000
+  },
+  {
+   "ms": 33911,
+   "id": "celestial",
+   "type": "loop:warm"
+  },
+  {
+   "ms": 39038,
+   "id": "glitched",
+   "type": "dimension:ready"
+  },
+  {
+   "ms": 52959,
+   "id": "celestial",
+   "type": "loop:approach"
+  },
+  {
+   "ms": 56527,
+   "id": "celestial",
+   "type": "loop:exit"
+  },
+  {
+   "ms": 56555,
+   "id": "glitched",
+   "type": "loop:paint"
+  },
+  {
+   "ms": 56901,
+   "id": "glitched",
+   "type": "gaps",
+   "s": 19,
+   "gap": 100,
+   "goal": 2840
+  },
+  {
+   "ms": 59129,
+   "id": "glitched",
+   "type": "loop:warm"
+  }
+ ],
+ "errors": []
+}

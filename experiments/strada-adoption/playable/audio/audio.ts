@@ -7,6 +7,7 @@ import {bank} from './dsp.js'
 
 export type Backend='off'|'original'|'worklet'
 export class Sound {
+  constructor(private readonly forward?:(packet:Float32Array,gain:number)=>void){}
   mode:Backend='off'
   context?:AudioContext
   private output?:GainNode
@@ -25,6 +26,11 @@ export class Sound {
     try{
       const ctx=this.context=new AudioContext({latencyHint:'interactive'})
       void ctx.resume().catch(()=>{})
+      if(mode==='worklet'&&this.forward){
+        // The linked Tour owns a continuous worklet across chapter changes.
+        this.mode=mode
+        return
+      }
       if(mode==='worklet'){
         try{
           if(!ctx.audioWorklet||!window.AudioWorkletNode)throw Error('AudioWorklet unavailable')
@@ -77,7 +83,7 @@ export class Sound {
       const snapshot={car:{pose:{p:p.clone(),q:q.clone()}},course:{dimension:d.course.dimension}} as Drive
       this.legacy.update(snapshot,Object.assign(this.copy,s),camera,cabin)
     }
-    if(!this.node)return
+    if(!this.node&&!this.forward)return
     const p=this.packet,v=this.volumes
     p[0]=s.rpm;p[1]=s.throttle;p[2]=s.load;p[3]=Math.min(s.speed/65,1.44)
     p[4]=s.rolling;p[6]=s.slip;p[8]=s.strike;p[9]=s.shiftCut;p[10]=1
@@ -86,7 +92,8 @@ export class Sound {
     p[82]=s.gear;p[83]=s.shiftCut
     if(s.gear!==this.lastGear)p[84]=Number(s.gear<this.lastGear)
     this.lastGear=s.gear;p[85]=s.brake
-    this.node.port.postMessage(p)
+    if(this.forward)this.forward(p,this.muted?0:v.master*.008)
+    else this.node?.port.postMessage(p)
   }
   pause(){this.paused=true;void this.context?.suspend().catch(()=>{})}
   resume(){this.paused=false;void this.context?.resume().catch(()=>{})}

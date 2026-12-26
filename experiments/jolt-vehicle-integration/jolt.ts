@@ -89,6 +89,17 @@ export async function create(course:Course): Promise<Physics> {
       pos.Set(point.x,point.y,point.z);
       car.AddImpulse(vec,pos);
     },
+    correct({p,q,velocity,spin},transform){
+      if(transform){
+        pos.Set(p.x,p.y,p.z);
+        const rotation=new J.Quat(q.x,q.y,q.z,q.w);
+        bodies.SetPositionAndRotation(id,pos,rotation,J.EActivation_Activate);
+        J.destroy(rotation);
+      }
+      a.Set(velocity.x,velocity.y,velocity.z);
+      b.Set(spin.x,spin.y,spin.z);
+      bodies.SetLinearAndAngularVelocity(id,a,b);
+    },
     step: ()=>world.Step(dt,1),
     reset(p,yaw) {
       pos.Set(p.x,p.y,p.z);

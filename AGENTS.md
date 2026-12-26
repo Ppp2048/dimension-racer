@@ -16,6 +16,8 @@
 
 ## Verification and delivery
 
+- Every new or changed model rendered by the six-chapter Tour must go through the Meshoptimizer build and delivery checks before preview or release. Use `node experiments/dimension-loop/run.mjs build`, serve with the same script, then run `node --test experiments/dimension-loop/delivery.test.mjs` with TOUR_PORT set to the server port. Register new model formats or folders in the packer, policy and tests. Require EXT_meshopt_compression for GLBs. For opaque binary models, compare exact round trips and keep the smaller representation. Preserve source assets. Reuse decoded buffers and instance animated geometry. Never re-encode geometry in the frame loop.
+
 - Use Node 24 and lockfiles. Run `npm run build` and `npm test` for app changes. For assets run `npm run assets:setup` then `npm run assets:check`. Also run the dimension checker on the actual candidate and inspect the Blender scene, export and browser with matched camera renders. Review console errors, resizing, motion, lighting, textures, height and junctions.
 - Compare performance at 1080p and 720p. Identify hardware, renderer, camera, timings and limitations. Keep historical measurements intact. No production or realism claims based on export alone.
 - Update the affected report, status and progress. Check staged names, sizes, secrets and LFS pointers. Make focused Conventional Commits and use a reviewed PR. Never invent validation results or publish changes without authorization.

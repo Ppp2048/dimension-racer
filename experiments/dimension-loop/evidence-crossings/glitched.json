@@ -1,0 +1,76 @@
+{
+  "browser": "158.0.8127.108",
+  "headless": true,
+  "cpu": "12th Gen Intel(R) Core(TM) i7-1255U",
+  "results": [
+    {
+      "id": "glitched",
+      "width": 1280,
+      "height": 720,
+      "native": true,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "spawn": 13.00518325801755,
+      "seconds": 6,
+      "frames": 217,
+      "fps": 36.16,
+      "median": 33.1,
+      "p95": 33.6,
+      "p99": 50,
+      "over50ms": 1,
+      "start": 51.35922946877549,
+      "end": 213.2701576878201,
+      "ticks": 721,
+      "recoveries": 0,
+      "sizes": [
+        "1280x720"
+      ],
+      "errors": []
+    },
+    {
+      "id": "glitched",
+      "width": 1920,
+      "height": 1080,
+      "native": true,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "spawn": 13.005798045185637,
+      "seconds": 6,
+      "frames": 101,
+      "fps": 16.83,
+      "median": 50.5,
+      "p95": 83,
+      "p99": 83.4,
+      "over50ms": 61,
+      "start": 54.917122551515654,
+      "end": 215.7472797821095,
+      "ticks": 720,
+      "recoveries": 0,
+      "sizes": [
+        "1920x1080"
+      ],
+      "errors": []
+    },
+    {
+      "id": "glitched",
+      "width": 1920,
+      "height": 1080,
+      "native": false,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "spawn": 13.00563625908877,
+      "seconds": 6.016,
+      "frames": 187,
+      "fps": 31.08,
+      "median": 33.3,
+      "p95": 49.9,
+      "p99": 50.3,
+      "over50ms": 6,
+      "start": 52.53207695896005,
+      "end": 214.32280458270418,
+      "ticks": 722,
+      "recoveries": 0,
+      "sizes": [
+        "960x540"
+      ],
+      "errors": []
+    }
+  ]
+}

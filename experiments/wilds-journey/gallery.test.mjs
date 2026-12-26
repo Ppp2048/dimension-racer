@@ -11,7 +11,9 @@ test('all fixed and chase comparisons open offline at desktop and phone widths',
    await page.goto(new URL('comparison.html',import.meta.url).href)
    const pick=page.locator('#pick')
    const count=await pick.locator('option').count()
-   assert.equal(count,47)
+   assert.equal(count,60)
+   assert.equal(await page.locator('option[value^="ridge/"]').count(),13)
+   assert.equal(await page.locator('#ridge img, #detail img').count(),18)
    assert.equal(await page.locator('option[value^="surface/"]').count(),5)
    assert.equal(await page.locator('option[value^="path/"]').count(),10)
    for(const [index,duration] of [8,7].entries()){
@@ -32,8 +34,9 @@ test('all fixed and chase comparisons open offline at desktop and phone widths',
        const live=selection.startsWith('drive/'),sun=selection.startsWith('sun/')
        const path=selection.startsWith('path/')
        const surface=selection.startsWith('surface/')
-       assert.ok(a.includes(surface?'/surface-before/':path?'/shadow-before/':sun?'/refined/':live?'/drive/':'/before/'))
-       assert.ok(b.includes(surface?'/surface-after/':path?'/shadow-after/':sun?'/sunlight/':live?'/drive-r3/':'/refined/'))
+       const ridge=selection.startsWith('ridge/')
+       assert.ok(a.includes(ridge?'/ridge-before/':surface?'/surface-before/':path?'/shadow-before/':sun?'/refined/':live?'/drive/':'/before/'))
+       assert.ok(b.includes(ridge?'/ridge-after/':surface?'/surface-after/':path?'/shadow-after/':sun?'/sunlight/':live?'/drive-r3/':'/refined/'))
        assert.equal(actual,width)
        await page.locator('#next').click()
      }

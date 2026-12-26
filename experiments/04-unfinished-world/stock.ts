@@ -44,7 +44,29 @@ export async function stock(){
  return {paper,kraft}
 }
 
-export function desk(scene:T.Scene,pass:Pass,paper:T.MeshStandardMaterial){
+export function desk(scene:T.Scene,pass:Pass,paper:T.MeshStandardMaterial,lunar=false){
+ // A printed, gilded tile pattern on the existing sheet and ribbon. Both use
+ // metres along the survey, so seams stay put under the car as it moves.
+ const gilding=lunar?`
+   if(st.y>3610.){
+     float reach=smoothstep(3610.,3690.,st.y);
+     vec2 slab=st*vec2(.57,.4);
+     slab.x+=.5*mod(floor(slab.y),2.);
+     vec2 seamDist=abs(fract(slab+.5)-.5);
+     float joint=min(seamDist.x,seamDist.y);
+     float cut=1.-smoothstep(.004,.009+min(.086,fwidth(joint)),joint);
+     float slabId=fract(dot(floor(slab),vec2(.257,.421)));
+     float off=abs(st.x);
+     float band=abs(mod(off+3.5,7.)-3.5);
+     vec3 jasper=vec3(.052,.094,.184)*(.72+.47*slabId);
+     float sand=smoothstep(16.,56.,off);
+     vec3 shade=mix(jasper,vec3(.46,.274,.135)*(.93+.18*sin(off*.53+st.y*.25)),sand);
+     shade*=1.-.61*cut*(1.-sand);
+     shade+=vec3(.65,.355,.067)*step(6.,off)*(1.-smoothstep(.045,.08+fwidth(off),band))*(1.-sand);
+     diffuseColor.rgb=mix(diffuseColor.rgb,shade,reach*.88);
+   }
+ `:''
+
  impasto(scene,pass)
  const surface=new T.MeshStandardMaterial({map:paper.map,bumpMap:abrasive(),bumpScale:.019,roughness:.86})
  surface.onBeforeCompile=s=>{
@@ -90,7 +112,8 @@ export function desk(scene:T.Scene,pass:Pass,paper:T.MeshStandardMaterial){
     float tape=step(3.14,x)*step(x,3.74)*step(.44,fract((ramp-x)*.42));
     abrasive=mix(abrasive,vec3(.98,.82,.53),.87*max(tape,cue)*(.76+.4*fleck));
     stock=mix(stock,abrasive,grit);
-    diffuseColor.rgb=mix(vec3(.066,.052,.052)+.8*pencil,stock,smoothstep(86.,104.,d));`)
+    diffuseColor.rgb=mix(vec3(.066,.052,.052)+.8*pencil,stock,smoothstep(86.,104.,d));
+${gilding}`)
     .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(.68+.25*grain,.98,grit);')
  }
  const geo=new T.BufferGeometry()
@@ -129,16 +152,17 @@ export function desk(scene:T.Scene,pass:Pass,paper:T.MeshStandardMaterial){
      float ruled=step(left,1.7)*(1.-smoothstep(.02,.05+fwidth(st.y),abs(mod(st.y,2.)-1.)));
      float margin=1.-smoothstep(.015,.05+fwidth(left),abs(left-1.12));
      float graphite=mark*.56+.19*ruled+.31*margin+.105*curl;
-     diffuseColor.rgb*=1.-graphite*(1.-smoothstep(390.,650.,st.y));`)
+     diffuseColor.rgb*=1.-graphite*(1.-smoothstep(390.,650.,st.y));
+     ${gilding}`)
  }
  const floor=new T.Mesh(g,page)
  // Opaque street, architecture and car can reject hidden page fragments.
  floor.renderOrder=2
  floor.receiveShadow=true;scene.add(floor)
  const perMetre=indices.length/length
- return {mesh:floor,window(s:number,reverse:boolean){
+ return {mesh:floor,window(s:number,reverse:boolean,end=length){
     const from=Math.max(0,Math.floor((s-(reverse?332:36))/4))
-    const to=Math.min(length/4,Math.ceil((s+332)/4))
+    const to=Math.min(end/4,Math.ceil((s+332)/4))
     geo.setDrawRange(from*4*perMetre,(to-from)*4*perMetre)
     g.setDrawRange(from*48,(to-from)*48)
  }}
@@ -168,18 +192,20 @@ export function eclipse(scene:T.Scene){
 }
 
 // Shadow anchor moves on the light's texel grid. The direction never follows the vehicle.
-export function sunlight(scene:T.Scene){
+export function sunlight(scene:T.Scene,tour=false){
  const sun=new T.DirectionalLight(0xfff2da,2.13),fill=new T.HemisphereLight(0xfffaf3,0xe7cdb4,1.55)
  scene.add(sun,sun.target,fill)
  sun.castShadow=true
- Object.assign(sun.shadow.camera,{left:-42,right:42,top:42,bottom:-42,near:1,far:181})
+ const half=tour?144:42,resolution=tour?1792:1280
+ Object.assign(sun.shadow.camera,{left:-half,right:half,top:half,bottom:-half,near:1,far:tour?530:181})
  sun.shadow.camera.updateProjectionMatrix()
- sun.shadow.mapSize.set(1280,1280)
- sun.shadow.bias=-.00022;sun.shadow.normalBias=.038;sun.shadow.radius=2
+ sun.shadow.mapSize.set(resolution,resolution)
+ sun.shadow.bias=-.00022;sun.shadow.normalBias=.038;sun.shadow.radius=tour?1.08:2
  const dir=new T.Vector3(49,74,-37),axis=dir.clone().normalize()
  const across=new T.Vector3(0,1,0).cross(axis).normalize(),up=axis.clone().cross(across)
  const warm=new T.Color(0xffebcc)
- const snap=84/sun.shadow.mapSize.x
+ if(tour)dir.setLength(265)
+ const snap=2*half/sun.shadow.mapSize.x
  return (p:T.Vector3,d:number)=>{
    const a=sun.target.position.copy(p)
    for(const u of [across,up])a.addScaledVector(u,Math.round(a.dot(u)/snap)*snap-a.dot(u))

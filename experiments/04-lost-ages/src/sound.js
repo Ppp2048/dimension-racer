@@ -1,0 +1,111 @@
+import {mouthOpen} from './desert.js'
+import {asset} from './assets.js'
+// The simulation never depends on audio availability. An unsupported worklet
+// falls back to an oscillator pair built from standard Web Audio nodes.
+function fallback(ctx, master) {
+  const gain = ctx.createGain()
+  gain.gain.value = 0
+  gain.connect(master)
+  const tones = ['sine', 'triangle'].map(type => {
+    const osc = ctx.createOscillator()
+    osc.type = type
+    osc.connect(gain)
+    osc.start()
+    return osc
+  })
+  return ({ rpm, power }) => {
+    const t = ctx.currentTime
+    tones[0].frequency.setTargetAtTime(rpm / 30, t, 0.03)
+    tones[1].frequency.setTargetAtTime(rpm / 15, t, 0.03)
+    gain.gain.setTargetAtTime(0.025 + power * 0.044, t, 0.03)
+  }
+}
+
+export class Sound {
+  muted = false
+  hits = 0
+
+  reset(s){
+    this.hits=0
+    this.previous=s
+    this.burst?.stop()
+  }
+
+  async start() {
+    if (!window.AudioContext) return
+    if (this.ctx) {
+      if (this.ctx.state === 'suspended') await this.ctx.resume().catch(() => {})
+      return
+    }
+    try {
+      this.ctx = new AudioContext()
+      this.master = this.ctx.createGain()
+      this.master.gain.value = this.muted ? 0 : 0.62
+      // The exhaust pulses are asymmetric. Remove DC and subsonic rumble
+      // before they reach speakers, especially during the shift transients.
+      const filter = this.ctx.createBiquadFilter()
+      filter.type = 'highpass'
+      filter.frequency.value = 24
+      // Filtered noise separates wind howl and low stone-on-stone motion.
+      const wind=this.ctx.createBuffer(1,this.ctx.sampleRate*3,this.ctx.sampleRate)
+      const samples=wind.getChannelData(0)
+      for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1
+      const source=this.ctx.createBufferSource()
+      source.buffer=wind
+      source.loop=true
+      this.sand=this.ctx.createBiquadFilter()
+      this.sand.type='bandpass'
+      this.sand.Q.value=.55
+      this.roar=this.ctx.createGain()
+      this.roar.gain.value=0
+      source.connect(this.sand).connect(this.roar).connect(this.master)
+      source.start()
+      this.master.connect(filter).connect(this.ctx.destination)
+      await this.ctx.resume()
+    } catch {
+      return
+    }
+
+    try {
+      await this.ctx.audioWorklet.addModule(asset('engine-worklet.js'))
+      const motor = new AudioWorkletNode(this.ctx, 'dimension-motor', {
+        numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2]
+      })
+      motor.connect(this.master)
+      const delay=this.ctx.createDelay()
+      delay.delayTime.value=.098
+      this.echo=this.ctx.createGain()
+      this.echo.gain.value=0
+      motor.connect(delay).connect(this.echo).connect(this.master)
+      const returnGain=this.ctx.createGain()
+      returnGain.gain.value=.47
+      delay.connect(returnGain).connect(delay)
+      this.send = params => motor.port.postMessage(params)
+    } catch {
+      this.send = fallback(this.ctx, this.master)
+    }
+  }
+
+  setMuted(muted) {
+    this.muted = muted
+    this.master?.gain.setTargetAtTime(muted ? 0 : 0.62, this.ctx.currentTime, 0.018)
+  }
+
+  update(d,input){
+    if(this.sand){
+      const gate=mouthOpen(d.x,d.s)
+      const stone=4*gate*(1-gate)*Math.min(1,d.speed/12)
+      this.sand.frequency.setTargetAtTime(270+790*d.storm-195*stone,this.ctx.currentTime,.12)
+      this.roar.gain.setTargetAtTime(.023+d.speed*.0014+d.storm*.45+stone*1.4,this.ctx.currentTime,.09)
+    }
+    this.echo?.gain.setTargetAtTime(.1+d.storm*.31,this.ctx.currentTime,.17)
+    this.send?.({
+      rpm: d.rpm,
+      speed: d.speed / 83,
+      power: d.shift || input.brake || input.handbrake ? 0 : Number(input.throttle) || 0,
+      slip: d.slip,
+      hit: d.hits > this.hits
+    })
+    this.hits = d.hits
+  }
+}

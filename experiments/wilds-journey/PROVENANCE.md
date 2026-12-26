@@ -1,5 +1,11 @@
 # Living Wilds sources and rights
 
+## El Dorado expansion
+
+[andes.py](andes.py) generates the twelve original meshes in [andes.glb](assets/andes.glb) locally with Blender, seed 2048. The editable local output is `RidgeOfTheSun.blend`. The GLB contains geometry, normals and per-face finish data. [sun-ridge.mjs](sun-ridge.mjs) supplies placement and shading with the existing Strada slate and schist maps, Poly Haven forest ground, the forest light rig and the project's vegetation library. No external city models, imagery or new texture packs were included. The existing Strada notices and vehicle restrictions below still apply.
+
+[ridge.ts](ridge.ts) reuses the existing pass profile, strip, banking, braking limits and side envelope conventions from [the adapted pass](../strada-adoption/playable/pass/route.ts). See its [MIT provenance](../strada-adoption/playable/PROVENANCE.md). The azimuth stations, closure solve and regional compositions are specific to this experiment. [Design references and capture details](EL_DORADO.md) explain the fictional setting.
+
 ## Rendering and car
 
 This experiment consumes the project's already reviewed [Strada snapshot](../visual-fidelity/PROVENANCE.md), from [Leonxlnx/Strada at 49c6e860c5370dbeac152e8b1a59f57cb88c219a](https://github.com/Leonxlnx/Strada/tree/49c6e860c5370dbeac152e8b1a59f57cb88c219a). Copyright (c) 2026 Leonxlnx and Strada contributors. Retain the [full MIT copyright and permission notice](../visual-fidelity/kit/public/THIRD_PARTY_NOTICES.txt) with distributions. The build ships this notice plus the rainforest credits at `/THIRD_PARTY_NOTICES.txt`. The [file ledger](../visual-fidelity/ledger.json) records the exact upstream and adapted hashes. Preparation verifies the reviewed bytes locally. No write to the upstream checkout is required.

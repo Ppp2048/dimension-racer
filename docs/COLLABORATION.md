@@ -2,7 +2,7 @@
 
 ## First checkout
 
-The GitHub repository is private. Accept repository access using your own GitHub account. Use the HTTPS remote with the Git credential manager or GitHub CLI. Never put a token into the URL. Install Git, Git LFS, Node 24 and a current desktop browser. Blender is needed only to author or inspect native files. Follow the [root setup](../README.md) and run the checks below from the repository root.
+The GitHub repository is public. Use your own GitHub account for contributions. Use the HTTPS remote with the Git credential manager or GitHub CLI. Never put a token into the URL. Install Git, Git LFS, Node 24 and a current desktop browser. Blender is needed only to author or inspect native files. Follow the [root setup](../README.md) and run the checks below from the repository root.
 
 ```sh
 git remote -v

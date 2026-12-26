@@ -1,0 +1,329 @@
+{
+  "stepMs": 950,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "version": "158.0.8127.108",
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "log": [
+    [
+      "request",
+      "valdora",
+      59
+    ],
+    [
+      "dimension:ready",
+      "valdora",
+      13030
+    ],
+    [
+      "driving",
+      "valdora",
+      13214
+    ],
+    [
+      "loop:paint",
+      "valdora",
+      13214
+    ],
+    [
+      "loop:key",
+      "valdora",
+      13478
+    ],
+    [
+      "loop:warm",
+      "valdora",
+      18266
+    ],
+    [
+      "request",
+      "celestial",
+      18275
+    ],
+    [
+      "longest frame ms",
+      "valdora",
+      350
+    ],
+    [
+      "loop:exit",
+      "valdora",
+      28749
+    ],
+    [
+      "dimension:ready",
+      "celestial",
+      49681
+    ],
+    [
+      "driving",
+      "celestial",
+      49994
+    ],
+    [
+      "loop:paint",
+      "celestial",
+      49995
+    ],
+    [
+      "loop:warm",
+      "celestial",
+      52851
+    ],
+    [
+      "request",
+      "glitched",
+      52855
+    ],
+    [
+      "longest frame ms",
+      "celestial",
+      151
+    ],
+    [
+      "loop:exit",
+      "celestial",
+      60250
+    ],
+    [
+      "dimension:ready",
+      "glitched",
+      63816
+    ],
+    [
+      "driving",
+      "glitched",
+      66001
+    ],
+    [
+      "loop:paint",
+      "glitched",
+      66001
+    ],
+    [
+      "loop:warm",
+      "glitched",
+      68014
+    ],
+    [
+      "request",
+      "paper",
+      68019
+    ],
+    [
+      "longest frame ms",
+      "glitched",
+      567
+    ],
+    [
+      "loop:exit",
+      "glitched",
+      76656
+    ],
+    [
+      "dimension:ready",
+      "paper",
+      83076
+    ],
+    [
+      "loop:paint",
+      "paper",
+      83185
+    ],
+    [
+      "driving",
+      "paper",
+      83198
+    ],
+    [
+      "loop:warm",
+      "paper",
+      86030
+    ],
+    [
+      "request",
+      "ages",
+      86034
+    ],
+    [
+      "longest frame ms",
+      "paper",
+      183
+    ],
+    [
+      "loop:exit",
+      "paper",
+      90170
+    ],
+    [
+      "dimension:ready",
+      "ages",
+      123814
+    ],
+    [
+      "driving",
+      "ages",
+      123890
+    ],
+    [
+      "loop:paint",
+      "ages",
+      123890
+    ],
+    [
+      "driving",
+      "wilds",
+      150109
+    ],
+    [
+      "loop:forest",
+      "ages",
+      150109
+    ],
+    [
+      "loop:warm",
+      "wilds",
+      151878
+    ],
+    [
+      "request",
+      "valdora",
+      151885
+    ],
+    [
+      "longest frame ms",
+      "wilds",
+      1383
+    ],
+    [
+      "loop:exit",
+      "wilds",
+      161537
+    ],
+    [
+      "dimension:ready",
+      "valdora",
+      173384
+    ],
+    [
+      "driving",
+      "valdora",
+      176514
+    ],
+    [
+      "loop:paint",
+      "valdora",
+      176514
+    ]
+  ],
+  "errors": [],
+  "tasks": [
+    "LONG /valdora/ 1797848402083 459 self",
+    "LONG /valdora/ 1797848402732 311 self",
+    "LONG /valdora/ 1797848403977 217 self",
+    "LONG /valdora/ 1797848404207 321 self",
+    "LONG /valdora/ 1797848404530 274 self",
+    "LONG /valdora/ 1797848404805 422 self",
+    "LONG /valdora/ 1797848405448 243 self",
+    "LONG /valdora/ 1797848405692 231 self",
+    "LONG /valdora/ 1797848405951 864 self",
+    "LONG /valdora/ 1797848407168 1222 self",
+    "LONG /valdora/ 1797848409081 256 self",
+    "LONG /valdora/ 1797848409466 331 self",
+    "LONG /valdora/ 1797848411203 230 self",
+    "LONG /valdora/ 1797848412774 1342 self",
+    "LONG /valdora/ 1797848418786 194 self",
+    "LONG /valdora/ 1797848419049 187 self",
+    "LONG /valdora/ 1797848419237 195 self",
+    "LONG /valdora/ 1797848419436 187 self",
+    "LONG /valdora/ 1797848419850 327 self",
+    "LONG /valdora/ 1797848420180 219 self",
+    "LONG /valdora/ 1797848420472 199 self",
+    "LONG /valdora/ 1797848420672 192 self",
+    "LONG /valdora/ 1797848420948 208 self",
+    "LONG /valdora/ 1797848422111 226 self",
+    "LONG /celestial/ 1797848421643 1003 self",
+    "LONG /valdora/ 1797848422480 203 self",
+    "LONG /celestial/ 1797848422931 304 self",
+    "LONG /celestial/ 1797848423329 612 self",
+    "LONG /valdora/ 1797848423781 193 self",
+    "LONG /valdora/ 1797848424056 225 self",
+    "LONG /celestial/ 1797848425405 916 self",
+    "LONG /valdora/ 1797848426201 184 self",
+    "LONG /valdora/ 1797848427846 199 self",
+    "LONG /valdora/ 1797848428224 208 self",
+    "LONG /valdora/ 1797848428594 209 self",
+    "LONG /celestial/ 1797848426416 1229 self",
+    "LONG /celestial/ 1797848427647 1434 self",
+    "LONG /celestial/ 1797848429415 438 self",
+    "LONG /celestial/ 1797848429858 1920 self",
+    "LONG /celestial/ 1797848432302 382 self",
+    "LONG /celestial/ 1797848432697 718 self",
+    "LONG /celestial/ 1797848434196 261 self",
+    "LONG /celestial/ 1797848436144 183 self",
+    "LONG /celestial/ 1797848436850 481 self",
+    "LONG /celestial/ 1797848438128 215 self",
+    "LONG /celestial/ 1797848441472 507 self",
+    "LONG /celestial/ 1797848442578 328 self",
+    "LONG /celestial/ 1797848443376 385 self",
+    "LONG /valdora/ 1797848443826 268 self",
+    "LONG /celestial/ 1797848445230 5502 self",
+    "LONG /glitched/ 1797848454987 1136 self",
+    "LONG /glitched/ 1797848456417 352 self",
+    "LONG /glitched/ 1797848457322 471 self",
+    "LONG /glitched/ 1797848457912 584 self",
+    "LONG /glitched/ 1797848460999 475 self",
+    "LONG /glitched/ 1797848463524 1474 self",
+    "LONG /glitched/ 1797848468487 187 self",
+    "LONG /paper/ 1797848470076 884 self",
+    "LONG /paper/ 1797848471721 251 self",
+    "LONG /glitched/ 1797848471967 567 self",
+    "LONG /paper/ 1797848472337 1649 self",
+    "LONG /paper/ 1797848474644 691 self",
+    "LONG /paper/ 1797848478093 311 self",
+    "LONG /paper/ 1797848478417 274 self",
+    "LONG /paper/ 1797848478704 332 self",
+    "LONG /paper/ 1797848479049 481 self",
+    "LONG /paper/ 1797848479587 433 self",
+    "LONG /paper/ 1797848480054 413 self",
+    "LONG /paper/ 1797848480480 869 self",
+    "LONG /paper/ 1797848483588 838 self",
+    "LONG /ages/ 1797848487875 552 self",
+    "LONG /ages/ 1797848488658 402 self",
+    "LONG /ages/ 1797848490735 1155 self",
+    "LONG /ages/ 1797848492983 299 self",
+    "LONG /ages/ 1797848493752 361 self",
+    "LONG /ages/ 1797848494128 411 self",
+    "LONG /ages/ 1797848494546 631 self",
+    "LONG /ages/ 1797848495186 396 self",
+    "LONG /ages/ 1797848495591 625 self",
+    "LONG /ages/ 1797848496216 234 self",
+    "LONG /ages/ 1797848496708 356 self",
+    "LONG /ages/ 1797848500461 265 self",
+    "LONG /ages/ 1797848503243 1206 self",
+    "LONG /ages/ 1797848504799 522 self",
+    "LONG /ages/ 1797848509145 636 self",
+    "LONG /ages/ 1797848511347 297 self",
+    "LONG /ages/ 1797848511645 236 self",
+    "LONG /ages/ 1797848514115 10917 self",
+    "LONG /ages/ 1797848528785 1383 self",
+    "LONG /ages/ 1797848530851 863 self",
+    "LONG /ages/ 1797848531986 502 self",
+    "LONG /valdora/ 1797848554331 946 self",
+    "LONG /valdora/ 1797848555430 220 self",
+    "LONG /valdora/ 1797848555696 356 self",
+    "LONG /valdora/ 1797848557656 382 self",
+    "LONG /valdora/ 1797848558067 601 self",
+    "LONG /valdora/ 1797848558669 701 self",
+    "LONG /valdora/ 1797848559370 638 self",
+    "LONG /valdora/ 1797848560785 281 self",
+    "LONG /valdora/ 1797848561067 364 self",
+    "LONG /valdora/ 1797848561464 1409 self",
+    "LONG /valdora/ 1797848563619 948 self",
+    "LONG /valdora/ 1797848565935 442 self",
+    "LONG /valdora/ 1797848569694 323 self",
+    "LONG /valdora/ 1797848572537 2358 self"
+  ]
+}

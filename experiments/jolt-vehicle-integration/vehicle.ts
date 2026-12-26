@@ -6,6 +6,7 @@ export const mounts=[-1.33,1.33].flatMap(z=>[-.8,.8].map(x=>v(x,0,z)));
 type Pose={p:Vector3;q:Quaternion;velocity:Vector3;spin:Vector3};
 export interface Physics {
   read():Pose;
+  correct?(pose:Pose,transform:boolean):void;
   reset(p:Vector3,yaw:number):void;
   ray(p:Vector3):{length:number;normal:Vector3}|undefined;
   push(impulse:Vector3,point:Vector3):void;

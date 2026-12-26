@@ -1,0 +1,82 @@
+#pit{position:fixed;inset:0;z-index:20;color:#f4f8ff;display:flex;flex-direction:column;justify-content:space-between;padding:5vh 5vw 9vh;background:linear-gradient(#040812bb,transparent 28%,transparent 62%,#030609ea);touch-action:none;cursor:grab;user-select:none;font:600 14px Arial,sans-serif}
+#pit header,#pit footer{display:flex;align-items:center;gap:1.1em;height:auto;padding:0;margin:0;text-transform:uppercase;letter-spacing:.18em;border:none}
+#pit header b{font:italic 1000 29px Arial;letter-spacing:-.11em;border-right:1px solid #ffffff52;padding-right:20px}
+#pit i,#pit small{color:#ff5140;font:700 12px monospace;letter-spacing:.17em}
+#pit button{width:auto;height:auto;background:none;color:inherit;font:inherit;text-transform:uppercase;border:0;cursor:pointer;letter-spacing:.09em}
+#pit button[data-listen]{margin-left:auto;display:flex;align-items:center;justify-content:center;gap:8px;font:650 12px "Segoe UI",Arial;min-height:36px;padding:5px 13px;border:1px solid #ffffff52;background:#090f17db;border-radius:5px;white-space:nowrap}
+#pit button[data-listen][aria-pressed=true]{border-color:#ff6550;background:#4e1a14;color:#fff}
+#pit button[data-listen]:hover,#pit button[data-listen]:focus-visible{color:#fff;border-color:#9adcfc}
+#pit button[data-listen][aria-pressed=false]:is(:hover,:focus-visible){background:#162c40}
+#pit button[data-listen]:disabled{opacity:.6}
+@media(max-width:980px){#pit button[data-listen]{font-size:10px;padding-inline:8px}#pit button[data-listen] svg{display:none}}
+#pit .pitTitle{white-space:nowrap}
+@media(max-width:600px){#pit .pitTitle{display:none}#pit small a{white-space:nowrap}}
+@media(max-width:389px){#pit button[data-listen]{margin-left:0}#pit header{justify-content:space-between}}
+@media(min-width:651px) and (max-width:980px){#pit header{gap:10px;font-size:12px}#pit header button[data-lights],#pit header button[data-back]{padding-inline:6px;font-size:10px}}
+#pit button[data-lights]{display:flex;align-items:center;gap:7px;font-size:11px;padding:5px 8px;border:1px solid #ffffff44}
+#pit button[data-lights][aria-pressed=true]{color:#92eaff;border-color:currentColor;background:#0c2433}
+#pit button[data-back]{font-size:11px}
+#pit button[data-ignite]{background:#f43d2c;display:flex;align-items:center;gap:16px;padding:17px 23px;clip-path:polygon(0 0,100% 0,100% 76%,94% 100%,0 100%);font-weight:800;min-height:61px}
+#pit button:hover,#pit button:focus-visible{background:white;color:#131517}
+#pit button span{font-size:23px;margin-left:14px}
+#pit kbd{border:1px solid;border-radius:4px;padding:4px 8px;font:inherit}
+#pit footer{justify-content:space-between;align-items:end}
+#pit h2{font:italic 950 clamp(22px,4.2vw,78px)/1 Arial,sans-serif;margin:.18em 0 0;letter-spacing:-.045em}
+#pit .orbitHint{position:absolute;bottom:3vh;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#bdc5d2}
+#pit.fired{cursor:default;background-color:#090c10;transition:background-color .44s 1s}
+#pit.fired>*{opacity:0;transition:opacity .35s}
+#pit.away{opacity:0;transition:opacity .45s;pointer-events:none}
+@media(max-width:650px) and (orientation:portrait){#pit footer{flex-direction:column;align-items:start}#pit header{font-size:11px;gap:8px}#pit header b{padding-right:10px}#pit button[data-back]{font-size:9px}}
+@media(max-height:500px){#pit button[data-ignite]{min-height:40px;padding:6px 14px}#pit footer{gap:6px}#pit h2{font-size:4vw}#pit small,#pit .orbitHint{font-size:9px}}
+@media(max-width:560px){#pit button[data-lights]{font-size:0;gap:0;padding:2px 5px}#pit header{letter-spacing:.09em}}
+@media(max-width:389px){#pit header b,#pit header i{display:none}}
+
+#pit{background:linear-gradient(180deg,#030609de,transparent 21%,transparent 67%,#030509ed);font-family:"Segoe UI",Arial,sans-serif}
+#pit header,#pit footer{position:static;background:none;box-shadow:none}
+#pit button[data-back],#pit button[data-lights]{font-size:12px;font-weight:650;min-height:36px}
+#pit button[data-lights]{background:#090f17db;border-radius:5px;padding-inline:13px}
+#pit button[data-lights]:hover,#pit button[data-lights]:focus-visible{color:#fff;border-color:#9adcfc}
+#pit button[data-ignite]{font:800 clamp(13px,1vw,18px) "Segoe UI",Arial,sans-serif;letter-spacing:.09em;background:linear-gradient(112deg,#ff482e,#e02015)}
+#pit button[data-ignite]:hover,#pit button[data-ignite]:focus-visible{background:white;color:#161b21}
+#pit small{display:flex;align-items:center;gap:1.05em;color:#fff;font-size:11px}
+#pit small:before{content:"";width:36px;height:11px;transform:skewX(-27deg);background:repeating-linear-gradient(90deg,#ff4730 0 7px,transparent 7px 11px)}
+#pit h2{font-family:Arial,sans-serif;margin-top:.22em}
+#pit .orbitHint{font-size:10px;color:#ced1d7}
+@media(max-width:650px){#pit header{gap:9px}#pit button[data-lights]{font-size:0;gap:0;padding-inline:7px}#pit button[data-back]{font-size:10px}#pit footer{gap:12px}#pit small{font-size:9px}#pit button[data-ignite]{min-height:47px;font-size:11px;padding:10px 18px}}
+@media(max-height:500px){#pit footer{align-items:center}#pit h2{font-size:clamp(16px,3.75vw,32px)}#pit .orbitHint{font-size:8px}#pit{padding:3vh 4vw 8vh}}
+
+#pit .changeCar{position:absolute;top:47%;transform:translateY(-50%);height:60px;width:46px;border-radius:7px;border:1px solid #ffffff55;background:#080e16a8;color:white;font:300 44px/42px Arial;letter-spacing:0;padding:0 0 5px}
+#pit .changeCar:is(:hover,:focus-visible){color:white;border-color:#ff6554;background:#da3321}
+#pit .changeCar:disabled{cursor:wait;opacity:.46}
+#pit .prev{left:2.5vw}
+#pit .next{right:2.5vw}
+#pit [data-selector]{cursor:ew-resize}
+#pit [data-number]{color:#fa6558;font-variant-numeric:tabular-nums}
+@media(max-width:650px){#pit .changeCar{width:34px;height:44px;top:32%;font-size:32px}#pit .orbitHint{font-size:9px;letter-spacing:.08em}#pit h2{font-size:clamp(18px,5.8vw,30px)}}
+@media(max-height:480px){#pit .changeCar{width:35px;height:42px;font-size:30px}#pit .orbitHint{bottom:1.5vh}}
+
+#pit .fleet{display:flex;align-items:center;gap:3px;margin-top:4px;flex-wrap:wrap}
+#pit .fleet button{padding:0;width:clamp(23px,2.45vw,41px);height:28px;transform:skew(-18deg);background:transparent}
+#pit .fleet button:after{content:"";display:block;height:4px;background:#e0ebff63}
+#pit .fleet button:is(:hover,:focus-visible):after{background:white}
+#pit .fleet button[aria-pressed=true]:after{background:#ff4b38;box-shadow:0 0 9px #ff381788}
+#pit .fleet a{color:#d7dee9;font:11px Arial;text-transform:none;letter-spacing:.02em;margin-left:10px}
+#pit button[data-ignite]{flex-shrink:0}
+#pit [data-selector]{max-width:100%}
+#pit h2{font-size:clamp(18px,3.7vw,70px);text-wrap:balance}
+@media(max-width:650px){#pit h2{font-size:clamp(18px,5.5vw,29px)}#pit .fleet a{margin-left:0}}
+@media(max-height:480px){#pit .fleet{margin-top:0}#pit .fleet button{height:20px}#pit h2{font-size:3vw}}
+#pit .orbitHint{display:flex;align-items:center;justify-content:center;gap:18px;bottom:1.5vh;pointer-events:none}
+#pit .orbitHint span{width:130px}
+#pit .lens{display:flex;align-items:center;pointer-events:auto;background:#080e16ce;border:1px solid #ffffff40;border-radius:8px;overflow:hidden}
+#pit .lens button{display:grid;place-items:center;height:34px;width:38px;padding:0;font:500 20px Arial}
+#pit .lens button[data-lens=fit]{font:700 11px monospace;letter-spacing:.04em;width:46px}
+#pit .lens button:is(:hover,:focus-visible){background:#f43d2c;color:white}
+#pit.fired .lens{pointer-events:none}
+@media(max-width:760px),(max-height:550px){#pit .orbitHint span{display:none}#pit .orbitHint{bottom:auto;top:calc(5vh + 52px)}}
+@media(max-height:500px) and (orientation:landscape){#pit .orbitHint{top:auto;bottom:2vh}#pit .lens button{height:29px;width:30px}}
+
+
+#pit .fleet button[data-pending]:after{background:#b9ecff;box-shadow:0 0 9px #8bdcff88}
+#pit button[data-ignite][data-waiting]{cursor:progress;position:relative;background:#192333ea;color:white}
+#pit button[data-ignite][data-waiting]:after{content:"";position:absolute;left:0;bottom:0;height:4px;background:#ff553c;width:var(--progress);transition:width .14s ease}

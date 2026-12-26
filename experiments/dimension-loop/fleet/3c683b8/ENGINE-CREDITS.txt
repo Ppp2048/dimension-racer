@@ -1,0 +1,44 @@
+Dimension SP | Engine recording credits
+Edited excerpts from engine and exhaust recordings on Wikimedia Commons.
+Two one-second selections per car were downmixed, filtered, level-matched, crossfaded at the loop boundary and resampled. Runtime pitch and mix vary with engine speed and load. Start offsets in seconds.
+The named creators retain ownership. No endorsement is implied.
+
+nocturne | Toyota Supra A80 | Fabio Rojas Pichardo | [18.5, 4.4]
+https://commons.wikimedia.org/wiki/File:Toyota_Supra_(A80)_-_engine_and_exhaust_sound_(YouTube_YlRjnMnHRO4).opus
+https://www.youtube.com/watch?v=YlRjnMnHRO4
+CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+
+carbon | McLaren P1 twin-turbo V8 | Alfisti J | [83.4, 92.4]
+https://commons.wikimedia.org/wiki/File:McLaren_P1_-_engine_and_exhaust_sound_(YouTube_M1xuT1ue10c).opus
+https://www.youtube.com/watch?v=M1xuT1ue10c
+CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+
+fastback | 2021 Ford Mustang Mach 1 | LSX632 Performance | [19, 9.2]
+https://commons.wikimedia.org/wiki/File:Ford_Mustang_Mach_1_(2021)_-_engine_and_exhaust_sound_(YouTube_HydyGJGAOrw).opus
+https://www.youtube.com/watch?v=HydyGJGAOrw
+CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+
+amg | Mercedes-AMG GT with Fi Exhaust | FiExhaust | [21.4, 29.9]
+https://commons.wikimedia.org/wiki/File:Mercedes-Benz_AMG_GT_with_Fi_Exhaust_-_engine_and_exhaust_sound_(YouTube_7gjJqa_xtV0).opus
+https://www.youtube.com/watch?v=7gjJqa_xtV0
+CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+
+daytona | Ferrari Daytona SP3 with NOVITEC exhaust | NOVITEC | [255, 283]
+https://commons.wikimedia.org/wiki/File:Ferrari_Daytona_SP3_with_Novitec_exhaust_-_engine_and_exhaust_sound_(YouTube_owXTB3BlLX4).opus
+https://www.youtube.com/watch?v=owXTB3BlLX4
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+zonda | Pagani Huayra | TvdL Films | [60.1, 57]
+https://commons.wikimedia.org/wiki/File:Pagani_Huayra_-_engine_and_exhaust_sound_(YouTube_FbglaI_pVV8).opus
+https://www.youtube.com/watch?v=FbglaI_pVV8
+CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+
+hybrid | 2017 Acura NSX hybrid | Javier Mota | [277.3, 245.4]
+https://commons.wikimedia.org/wiki/File:Acura_NSX_(2017)_-_engine_and_exhaust_sound_(YouTube_R2wOxxoxE5s).opus
+https://www.youtube.com/watch?v=R2wOxxoxE5s
+CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+
+aventador | Lamborghini Aventador | Super Cars for you | [40.32, 336.7]
+https://commons.wikimedia.org/wiki/File:Lamborghini_Aventador_-_engine_and_exhaust_sound_(YouTube_oMKxhIcSmZs).opus
+https://www.youtube.com/watch?v=oMKxhIcSmZs
+CC BY 3.0 https://creativecommons.org/licenses/by/3.0/

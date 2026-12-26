@@ -1,0 +1,122 @@
+#grid{
+  --margin:clamp(32px,5vw,108px);
+  position:fixed;inset:0;z-index:5;isolation:isolate;color:#fff;
+  background:#040910 url(/skyline.jpg) center 55%/cover no-repeat;
+  display:grid;grid-template-rows:auto 1fr auto;align-items:center;
+  padding:clamp(20px,4.9vh,64px) var(--margin);
+  font:600 15px/1.2 "Segoe UI",Arial,sans-serif;
+}
+#grid[hidden],#grid [hidden]{display:none}
+#grid:before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(0deg,#02060de6,transparent 24%),linear-gradient(90deg,#04091275,transparent 58%),linear-gradient(180deg,#0309126e,transparent 20%)}
+#grid :is(header,footer,nav,.tools,.choice div,.tour,button,label,#keys div){display:flex;align-items:center}
+#grid :is(header,footer,label,#keys div){justify-content:space-between}
+#grid button{border:none;padding:0;min-height:40px;justify-content:center;gap:10px;touch-action:manipulation;transition:color .15s,background .15s,transform .18s}
+#grid button:hover{color:#ff7150}
+#grid svg:not(h1 svg,.emblem){fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;width:23px;height:23px}
+#grid .tour{font-size:12px;letter-spacing:.23em;text-transform:uppercase;font-weight:700}
+#grid .emblem{width:68px;padding-right:19px;margin-right:19px;border-right:1px solid #fff6;box-sizing:content-box}
+#grid .tools{gap:24px;text-shadow:0 1px 4px #000}
+#grid #sound{min-width:40px}
+#sound[aria-pressed=true] .mute,#sound[aria-pressed=false] .waves{display:none}
+#grid h1{width:min(42vw,78vh,768px);margin:0 0 clamp(28px,6vh,70px);line-height:0;filter:drop-shadow(0 4px 18px #02050b50)}
+#grid .launch{margin-left:2.2vw;justify-self:start}
+#grid nav{gap:12px;margin-left:.7vw;transform:skewX(-13deg)}
+#grid nav button{border-radius:4px;height:clamp(54px,7.6vh,78px)}
+#grid nav :is(span,svg){transform:skewX(13deg)}
+#grid #start{background:#ff4b31;color:white;justify-content:space-between;padding:0 1.35em;
+  font:italic 900 clamp(16px,1.38vw,24px)/1 Arial,sans-serif;width:clamp(216px,19.5vw,342px);
+  text-transform:uppercase;letter-spacing:.05em}
+#grid #start span{white-space:nowrap}
+#grid #start svg{width:32px;stroke-width:2.4}
+#grid #start:hover{background:#fff;color:#0c1015;transform:translateY(-2px)}
+#grid #settings{aspect-ratio:1;background:#11182696;border:1px solid #ffffff70}
+#grid #settings:hover{background:#101522;border-color:currentColor}
+#grid :focus-visible{outline:3px solid #ffbc89;outline-offset:5px}
+#grid .choice small{display:block;color:#c8cfdb;font:700 11px/1.4 Arial;letter-spacing:.19em;margin:0 0 5px}
+#grid .choice b{color:#ff7855;margin-left:7px;letter-spacing:.12em}
+#grid .choice:last-child{text-align:right}
+#grid .choice div{gap:18px;margin-inline:-10px}
+#grid .choice output{font:700 clamp(18px,1.56vw,28px)/1 Arial;letter-spacing:-.035em}
+#grid .choice button{width:32px}
+#grid .choice button:before{content:"";width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(-135deg)}
+#grid .choice button:last-child:before{transform:rotate(45deg)}
+#grid dialog{width:min(428px,92vw);border:1px solid #ffffff35;border-radius:12px;padding:28px;background:#0c131eee;backdrop-filter:blur(20px);color:white}
+#grid dialog::backdrop{background:#01061290}
+#grid h2{margin:0 0 20px;font-size:25px;letter-spacing:-.04em}
+#grid form{position:absolute;right:20px;top:20px}
+#grid form button{width:40px}
+#grid :is(label,#keys div){padding:13px 0;border-top:1px solid #fff2}
+#grid :is(kbd,select){font:600 14px Arial;color:white;background:#1c2a3e;border:1px solid #fff3;border-radius:5px;padding:7px 12px}
+#grid input{accent-color:#ff5032;width:20px;height:20px}
+.film-title,#grid.garage-load h1{display:none}
+#grid.garage-load .film-title{display:grid;justify-items:start;gap:1.4vh;margin-bottom:5vh;text-shadow:0 3px 20px #050813aa}
+.film-title small{color:#c4e6ff;font:700 clamp(10px,1vw,16px) monospace;letter-spacing:.2em}
+.film-title strong{font:1000 italic min(5vw,9vh)/1 "Segoe UI",Arial,sans-serif;letter-spacing:-.055em}
+.film-title strong span{color:#ff543c}
+.film-title b{font-size:clamp(14px,1.5vw,26px);letter-spacing:.36em}
+#grid.garage-load #preparing{font:700 12px monospace;letter-spacing:.2em;text-transform:uppercase}
+@media(orientation:portrait){.film-title strong{font-size:9vw}}
+#grid #preparing{font-weight:600;margin:0;letter-spacing:.06em}
+#grid #preparing:before{content:"";display:inline-block;vertical-align:middle;margin-right:14px;width:19px;height:19px;border:3px solid #fff4;border-top-color:#ff5636;border-radius:50%;animation:precession 1s linear infinite}
+#grid.busy :is(footer,.tools,nav){visibility:hidden;pointer-events:none}
+#grid.busy nav{position:absolute}
+@media(max-aspect-ratio: 5/4){
+  #grid{background-position:74% 50%}
+  #grid .launch{align-self:start;margin-top:8vh;margin-left:0}
+  #grid h1{width:min(65vw,55vh);margin-bottom:4vh}
+  #grid:before{background:linear-gradient(0deg,#05102ba3,transparent 25%),linear-gradient(155deg,#06162aac,transparent 64%)}
+}
+@media(max-width:650px) and (orientation:portrait){
+  #grid{--margin:6vw;padding-block:3vh;background-position:70% 50%}
+  #grid:before{background:linear-gradient(#050b1d7a,#050b1d5c 27%,transparent 48%,transparent 68%,#050b1d9c 91%)}
+  #grid .tour{font-size:10px}
+  #grid .emblem{width:46px;padding-right:11px;margin-right:11px}
+  #grid #controls span{display:none}
+  #grid .tools{gap:10px}
+  #grid .launch{margin-top:5vh}
+  #grid h1{width:min(83vw,43vh);margin-bottom:3vh}
+  #grid nav button{height:46px}
+  #grid #start{width:185px;font-size:14px}
+  #grid footer{flex-direction:column;align-items:stretch;gap:1.2vh}
+  #grid .choice{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left}
+  #grid .choice div{gap:2px;margin:0 -8px 0 0}
+  #grid .choice small{font-size:9px;max-width:70px;text-align:left;margin:0}
+  #grid .choice b{display:none}
+  #grid .choice:last-child small{max-width:50px}
+  #grid .choice output{min-width:min(44vw,196px);text-align:center}
+  #grid .choice button{width:34px;height:44px}
+  #grid .choice output{font-size:clamp(12px,4vw,18px);white-space:nowrap}
+}
+@media(max-height:550px) and (orientation:landscape){
+  #grid{padding-block:10px;--margin:4vw}
+  #grid h1{width:min(40vw,75vh);margin-bottom:5vh}
+  #grid .choice small{margin:0;font-size:9px}
+  #grid nav button{height:42px}
+  #grid #start{width:188px;font-size:14px}
+  #grid .choice output{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){#grid *{transition:none!important;animation:none!important}}
+
+#grid #model{text-align:center;max-width:36vw;white-space:normal;text-wrap:balance}
+#grid .choice button{flex-shrink:0}
+@media(max-width:700px){#grid #model{font-size:clamp(12px,3.4vw,16px);max-width:46vw}}
+
+#opening{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0}
+.showreel #opening{opacity:1}
+.showreel #grid{background:none}
+.showreel aside:not(.failed){
+  background:linear-gradient(90deg,#0816339e,transparent 64%),linear-gradient(0deg,#030a1e82,transparent 28%);
+  place-content:center start;justify-items:start;padding-left:7vw;text-shadow:0 2px 18px #010412
+}
+.showreel aside .orrery{display:none}
+@media(min-aspect-ratio:5/4){
+  #grid:before{background:linear-gradient(0deg,#030a1ea1,transparent 23%),linear-gradient(90deg,#09122282,#0b183443 36%,transparent 58%),linear-gradient(180deg,#050e2059,transparent 16%)}
+}
+@media(max-aspect-ratio:5/4){#opening{object-position:75% 50%}}
+@media(max-aspect-ratio:4/5){
+  #opening{object-position:center}
+  body:not(.showreel) #grid{background-image:url(/skyline-portrait.jpg);background-position:center}
+}
+#grid :is(.tour,.choice,.tools,#preparing){text-shadow:0 1px 5px #050c1f,0 0 16px #030a20a1}
+#grid h1{filter:drop-shadow(0 4px 12px #05091da8)}

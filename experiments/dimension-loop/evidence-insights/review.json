@@ -1,0 +1,70 @@
+{
+  "chrome": "159.0.8154.108",
+  "results": [
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "frames": 186,
+      "callbackHz": 41,
+      "p95": 34,
+      "longest": 300,
+      "diameter": 172.796875,
+      "gears": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "box": [
+        "0px",
+        "none",
+        "rgba(0, 0, 0, 0)"
+      ],
+      "sections": [
+        [
+          0,
+          0,
+          226,
+          1,
+          300
+        ]
+      ]
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "frames": 177,
+      "callbackHz": 39,
+      "p95": 50,
+      "longest": 83,
+      "diameter": 216,
+      "gears": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "box": [
+        "0px",
+        "none",
+        "rgba(0, 0, 0, 0)"
+      ],
+      "sections": [
+        [
+          0,
+          0,
+          213,
+          1,
+          83
+        ]
+      ]
+    }
+  ],
+  "errors": []
+}

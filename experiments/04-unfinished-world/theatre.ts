@@ -87,7 +87,14 @@ export async function theatre(scene:T.Scene,pass:Pass,kit:Kit,paper:T.Material){
  const dragon=new T.Group()
  scene.add(dragon)
  const head=piece('Dragon',dragon)
- head.position.z=2.2;head.scale.setScalar(1.23)
+ const festival=!!kit.Crown
+ head.position.z=2.2;head.scale.setScalar(festival?1.31:1.23)
+ if(festival){
+   piece('Crown',head)
+   const lacquer=paper.clone() as T.MeshStandardMaterial
+   lacquer.color.setHex(0xeb4423)
+   head.material=lacquer
+ }
  const feet=[-1,1].flatMap(side=>[0,1].map(i=>{
    const upper=piece('Fold',dragon),claw=piece('Fold',upper)
    upper.position.set(side*.82,-.32,-i*2.9)
@@ -95,17 +102,29 @@ export async function theatre(scene:T.Scene,pass:Pass,kit:Kit,paper:T.Material){
    claw.position.set(0,0,1.27);claw.rotation.x=-1.43;claw.scale.set(.82,.83,.71)
    return {upper,side,i}
  }))
- const body=Array.from({length:15},()=>new T.Object3D())
+ const body=Array.from({length:festival?24:15},()=>new T.Object3D())
  const folds=new T.InstancedMesh(kit.Fold,paper,body.length)
  folds.frustumCulled=false;folds.castShadow=folds.receiveShadow=true
  dragon.add(folds)
+ const scales=festival?new T.InstancedMesh(kit.Scutes,paper,body.length):null
+ if(scales){
+   folds.setColorAt(0,new T.Color(0xff482a))
+   for(let i=1;i<body.length;i++)folds.setColorAt(i,new T.Color(i%3?0xcc2419:0xff951d))
+   scales.frustumCulled=false;scales.receiveShadow=true;dragon.add(scales)
+ }
  const wings=[-1,1].map(side=>{
    const shoulder=new T.Group()
-   shoulder.scale.x=side;dragon.add(shoulder)
+   shoulder.scale.x=side*(festival?.66:1);dragon.add(shoulder)
    const arm=piece('Fan',shoulder),sail=piece('Sail',arm)
    sail.position.set(3,0,.7)
    return {arm,sail}
  })
+ if(festival){
+   const gilt=paper.clone() as T.MeshStandardMaterial
+   gilt.color.setHex(0xffba49)
+   for(const {arm,sail} of wings){arm.material=head.material;sail.material=gilt}
+   for(const {upper} of feet)upper.material=gilt
+ }
  const up=new T.Vector3(0,1,0)
  function update(s:number,time:number,car:T.Vector3){
    impact(s,time)
@@ -134,13 +153,15 @@ export async function theatre(scene:T.Scene,pass:Pass,kit:Kit,paper:T.Material){
    }
    dragon.visible=s>1760&&s<2190
    if(!dragon.visible)return null
-   const f=smooth(1850,2080,s),beat=time*4.7,arc=Math.sin(f*Math.PI)
-   const x=56*(f-.5),ahead=1965-s+22*(.5-f)
+   const f=festival?smooth(1800,2100,s):smooth(1850,2080,s),beat=time*4.7,arc=Math.sin(f*Math.PI)
+   const x=(festival?85:56)*(f-.5),ahead=1965-s+22*(.5-f)
    const row=pass.rows[1965]
-   dragon.position.set(x,4.84+3.24*arc+.33*Math.sin(beat),22*(f-.5)).applyAxisAngle(up,-row.a).add(row.p)
+   const altitude=festival?7.4+5.2*arc:4.84+3.24*arc
+   dragon.position.set(x,altitude+.33*Math.sin(beat),22*(f-.5)).applyAxisAngle(up,-row.a).add(row.p)
    dragon.rotation.set(-.13+.26*f,-row.a+1.18,-.045*Math.cos(beat*.5),'YXZ')
-   dragon.scale.setScalar(1.52)
+   dragon.scale.setScalar(festival?2.14:1.52)
    head.rotation.set(.21+.09*Math.sin(beat),-.46+.16*Math.cos(beat*.51),0)
+   if(festival)head.rotation.y-=.21*(1-f)
    for(const {upper,side,i} of feet)upper.rotation.set(1.77+.21*Math.sin(beat+i),side*.34,side*.12)
    for(const {arm,sail} of wings){
       arm.rotation.z=.41+.33*Math.sin(beat)
@@ -148,13 +169,21 @@ export async function theatre(scene:T.Scene,pass:Pass,kit:Kit,paper:T.Material){
       sail.rotation.y=.14+.17*Math.cos(beat)
    }
    for(let i=0;i<body.length;i++){
-     const link=body[i],phase=beat*.8-i*.64,k=i/14
+     const link=body[i],phase=beat*(festival?.54:.8)-i*(festival?.41:.64),k=i/(body.length-1)
      link.position.set(k*1.78*Math.sin(phase),.4*Math.cos(phase)+k,1.8-i*1.17)
      link.rotation.set(.22*Math.sin(phase),.62*k*Math.cos(phase),.12*Math.sin(phase))
      link.scale.set(1.19-k,.91-.74*k,1)
+     if(scales){
+       link.position.x=2.1*k*Math.sin(phase)
+       link.position.y=.65*Math.cos(phase)+k*(1.7+1.2*Math.cos(phase))
+       link.rotation.y=.73*k*Math.cos(phase)
+       link.scale.z=1.19
+     }
      link.updateMatrix();folds.setMatrixAt(i,link.matrix)
+     scales?.setMatrixAt(i,link.matrix)
    }
    folds.instanceMatrix.needsUpdate=true
+   if(scales)scales.instanceMatrix.needsUpdate=true
    return {x,ahead,above:dragon.position.y-car.y,wing:wings[0].sail.rotation.z,tail:body[14].position.x,
      blend:smooth(1875,1932,s)*(1-smooth(1971,2022,s))}
  }

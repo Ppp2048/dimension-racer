@@ -1,0 +1,539 @@
+{
+  "chrome": "158.0.8127.108",
+  "host": "Windows 11 Home Single Language",
+  "cpuModel": "12th Gen Intel(R) Core(TM) i7-1255U",
+  "ram": 16874135552,
+  "headless": false,
+  "width": 1920,
+  "height": 1080,
+  "adaptive": false,
+  "ridge": {
+    "from": 2210,
+    "to": 2970,
+    "ticks": 2573,
+    "intervals": 412,
+    "fps": 19.252156521901654,
+    "frameMs": [
+      50,
+      67.40000000000873,
+      83.69999999999709,
+      84.5
+    ],
+    "minContacts": 4,
+    "maxOffset": 2.9823739389375445,
+    "minKmh": 104.7955120602359,
+    "maxImpact": 0
+  },
+  "passage": {
+    "from": 2698,
+    "to": 2740,
+    "ticks": 140,
+    "intervals": 30,
+    "fps": 26.096033402922625,
+    "frameMs": [
+      33.39999999999418,
+      50.40000000000873,
+      50.5,
+      50.5
+    ],
+    "minContacts": 4,
+    "maxOffset": 0.11209102839190936,
+    "minKmh": 127.20310879169361,
+    "maxImpact": 0
+  },
+  "edges": [
+    "lost-ages/mouth",
+    "living-wilds/pass-0",
+    "living-wilds/pass-1",
+    "living-wilds/pass-2",
+    "living-wilds/pass-3",
+    "living-wilds/pass-4",
+    "living-wilds/pass-5",
+    "living-wilds/pass-6",
+    "living-wilds/pass-7",
+    "living-wilds/pass-8",
+    "human/pass-9"
+  ],
+  "crossings": [
+    {
+      "id": "living-wilds/pass-0",
+      "tick": 473,
+      "delta": 0.297447204589844,
+      "speed": 35.69035932080268
+    },
+    {
+      "id": "human/pass-9",
+      "tick": 10125,
+      "delta": 0.4230011349120519,
+      "speed": 50.76322706360908
+    }
+  ],
+  "portalTicks": [
+    10009,
+    10013,
+    10019,
+    10023,
+    10029,
+    10035,
+    10041,
+    10045,
+    10051,
+    10058,
+    10061,
+    10067,
+    10071,
+    10075,
+    10081,
+    10087,
+    10093,
+    10100,
+    10103,
+    10107,
+    10113,
+    10117,
+    10124,
+    10127,
+    10134,
+    10139,
+    10147,
+    10155,
+    10159,
+    10165,
+    10171,
+    10177,
+    10183,
+    10187,
+    10193,
+    10199,
+    10208,
+    10214,
+    10217,
+    10223,
+    10229,
+    10235,
+    10241,
+    10247,
+    10253,
+    10259,
+    10263,
+    10269,
+    10277,
+    10283,
+    10289,
+    10295,
+    10301,
+    10307,
+    10313,
+    10317,
+    10322,
+    10328,
+    10331,
+    10335,
+    10339,
+    10343,
+    10347,
+    10352,
+    10353,
+    10359,
+    10361
+  ],
+  "worstGaps": [
+    {
+      "ms": 250,
+      "tick": 495,
+      "next": 525
+    },
+    {
+      "ms": 116.39999999999418,
+      "tick": 6113,
+      "next": 6127
+    },
+    {
+      "ms": 116.39999999999418,
+      "tick": 6347,
+      "next": 6361
+    },
+    {
+      "ms": 115.30000000000291,
+      "tick": 6842,
+      "next": 6855
+    },
+    {
+      "ms": 100.39999999999418,
+      "tick": 6823,
+      "next": 6835
+    },
+    {
+      "ms": 100.19999999999709,
+      "tick": 6803,
+      "next": 6815
+    },
+    {
+      "ms": 100.09999999999854,
+      "tick": 9,
+      "next": 21
+    },
+    {
+      "ms": 100,
+      "tick": 963,
+      "next": 975
+    }
+  ],
+  "portalFrameMs": [
+    50,
+    66.60000000000582,
+    67.29999999998836,
+    67.29999999998836
+  ],
+  "seconds": 96.4327,
+  "intervals": 2026,
+  "fps": 21.00947085376641,
+  "frameMs": [
+    49.90000000000873,
+    67,
+    83.69999999999709,
+    250
+  ],
+  "over50": 718,
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "ready": 1273.5,
+  "startMs": 14137.899999976158,
+  "stream": {
+    "station": 3880.485703275688,
+    "edge": "human/pass-9",
+    "spray": {
+      "emitted": [
+        6133,
+        6121,
+        2266,
+        2269
+      ],
+      "bounces": 8532,
+      "grains": 0,
+      "plumes": 0,
+      "wetness": 1
+    },
+    "grove": {
+      "root0": 401,
+      "palm": 1348,
+      "fern1": 228,
+      "blade1": 924,
+      "moss3": 325,
+      "moss4": 329,
+      "fern0": 690,
+      "moss2": 332,
+      "fern3": 696,
+      "fern2": 249,
+      "blade0": 953,
+      "moss0": 309,
+      "stump0": 89,
+      "moss5": 325,
+      "moss1": 329,
+      "snag0": 111,
+      "elder1": 36,
+      "tangle": 210,
+      "ivy": 1226,
+      "drape": 555,
+      "fig2": 36,
+      "fig1": 40,
+      "fig0": 25,
+      "elder0": 29,
+      "elder2": 27,
+      "column": 40,
+      "lion": 24,
+      "pylon": 7,
+      "lintel": 2,
+      "carving": 2,
+      "frieze": 2,
+      "vault": 12,
+      "arcade": 8,
+      "voussoir": 8,
+      "pier": 6,
+      "shrine": 11,
+      "guardian": 6,
+      "braid1": 3,
+      "braid0": 8,
+      "braid2": 5,
+      "bloom": 36,
+      "wall": 16,
+      "temple": 3,
+      "garden": 36,
+      "citadel": 2,
+      "crown": 2,
+      "thicket": 360,
+      "anden0": 100,
+      "kancha0": 40,
+      "anden1": 80,
+      "flight": 27,
+      "kancha1": 18,
+      "sunHall": 6,
+      "spine1": 33,
+      "spine0": 35,
+      "recess": 14,
+      "corbel": 7,
+      "solarGate": 2,
+      "crossing": 1
+    },
+    "readyMs": 12673.799999952316,
+    "warmMs": 9531.899999976158,
+    "retired": false,
+    "geometries": 390,
+    "textures": 67,
+    "programs": 120,
+    "worker": true,
+    "pending": 0,
+    "busy": false,
+    "misses": 12,
+    "chunks": [
+      "living-wilds/2048/77e3b7a/human/pass-9/42",
+      "living-wilds/2048/77e3b7a/human/pass-9/43",
+      "living-wilds/2048/77e3b7a/human/pass-9/44",
+      "living-wilds/2048/77e3b7a/human/pass-9/45",
+      "living-wilds/2048/77e3b7a/human/pass-9/46",
+      "living-wilds/2048/77e3b7a/human/pass-9/47",
+      "living-wilds/2048/77e3b7a/human/pass-9/48",
+      "living-wilds/2048/77e3b7a/apron/49",
+      "living-wilds/2048/77e3b7a/apron/50",
+      "living-wilds/2048/77e3b7a/apron/51",
+      "living-wilds/2048/77e3b7a/apron/52",
+      "living-wilds/2048/77e3b7a/apron/53",
+      "living-wilds/2048/77e3b7a/apron/54",
+      "living-wilds/2048/77e3b7a/apron/55",
+      "living-wilds/2048/77e3b7a/apron/56",
+      "living-wilds/2048/77e3b7a/apron/57",
+      "living-wilds/2048/77e3b7a/apron/58",
+      "living-wilds/2048/77e3b7a/apron/59",
+      "living-wilds/2048/77e3b7a/apron/60"
+    ],
+    "resolve": [
+      1920,
+      1080
+    ],
+    "output": [
+      1920,
+      1080
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "scale": 1
+  },
+  "vehicle": {
+    "ticks": 11570,
+    "peakKmh": 276.6198926127768,
+    "rms": 0.18061000819766201,
+    "peakYaw": 0.42229628562927246,
+    "peakSlip": 1.0965924643681622,
+    "brakeM": 32.87434200191184,
+    "impact": 0,
+    "recoveries": 0,
+    "tickUs": 343.34485732798134
+  },
+  "digest": "d0a2aee69cb94442b5fdba281d120d73ceffa570f19a317446556018cb2d24c8",
+  "lateShaders": [],
+  "programCalls": 360,
+  "duringRun": 0,
+  "apiMs": [
+    0,
+    0.09999996423721313,
+    0.10000002384185791,
+    184.80000001192093
+  ],
+  "cpu": {
+    "shadow": {
+      "count": 232,
+      "ms": [
+        4.199999988079071,
+        6.799999952316284,
+        12.800000011920929,
+        68.19999998807907
+      ]
+    },
+    "mirror": {
+      "count": 638,
+      "ms": [
+        7.900000035762787,
+        15.300000011920929,
+        18.19999998807907,
+        27.69999998807907
+      ]
+    },
+    "reflections": {
+      "count": 633,
+      "ms": [
+        1.5999999642372131,
+        3,
+        4.300000011920929,
+        181.4000000357628
+      ]
+    }
+  },
+  "calls": [
+    246,
+    417,
+    530,
+    566
+  ],
+  "triangles": [
+    1770046,
+    2694338,
+    3010804,
+    3293528
+  ],
+  "geometries": [
+    374,
+    396,
+    397,
+    397
+  ],
+  "textures": [
+    67,
+    67,
+    67,
+    67
+  ],
+  "heap": [
+    189525231,
+    233221740,
+    243758317,
+    247445490
+  ],
+  "queue": [
+    0,
+    0,
+    31,
+    31
+  ],
+  "workerBusy": [
+    0,
+    1,
+    1,
+    1
+  ],
+  "chunks": [
+    19,
+    19,
+    19,
+    19
+  ],
+  "programs": [
+    120,
+    120,
+    120,
+    120
+  ],
+  "internalW": [
+    1920,
+    1920,
+    1920,
+    1920
+  ],
+  "internalH": [
+    1080,
+    1080,
+    1080,
+    1080
+  ],
+  "returned": {
+    "station": 3880.485703275688,
+    "edge": "human/pass-9",
+    "spray": {
+      "emitted": [
+        6133,
+        6121,
+        2266,
+        2269
+      ],
+      "bounces": 8532,
+      "grains": 0,
+      "plumes": 0,
+      "wetness": 1
+    },
+    "grove": {
+      "root0": 401,
+      "palm": 1348,
+      "fern1": 228,
+      "blade1": 924,
+      "moss3": 325,
+      "moss4": 329,
+      "fern0": 690,
+      "moss2": 332,
+      "fern3": 696,
+      "fern2": 249,
+      "blade0": 953,
+      "moss0": 309,
+      "stump0": 89,
+      "moss5": 325,
+      "moss1": 329,
+      "snag0": 111,
+      "elder1": 36,
+      "tangle": 210,
+      "ivy": 1226,
+      "drape": 555,
+      "fig2": 36,
+      "fig1": 40,
+      "fig0": 25,
+      "elder0": 29,
+      "elder2": 27,
+      "column": 40,
+      "lion": 24,
+      "pylon": 7,
+      "lintel": 2,
+      "carving": 2,
+      "frieze": 2,
+      "vault": 12,
+      "arcade": 8,
+      "voussoir": 8,
+      "pier": 6,
+      "shrine": 11,
+      "guardian": 6,
+      "braid1": 3,
+      "braid0": 8,
+      "braid2": 5,
+      "bloom": 36,
+      "wall": 16,
+      "temple": 3,
+      "garden": 36,
+      "citadel": 2,
+      "crown": 2,
+      "thicket": 360,
+      "anden0": 100,
+      "kancha0": 40,
+      "anden1": 80,
+      "flight": 27,
+      "kancha1": 18,
+      "sunHall": 6,
+      "spine1": 33,
+      "spine0": 35,
+      "recess": 14,
+      "corbel": 7,
+      "solarGate": 2,
+      "crossing": 1
+    },
+    "readyMs": 12673.799999952316,
+    "warmMs": 9531.899999976158,
+    "retired": true,
+    "geometries": 210,
+    "textures": 13,
+    "programs": 25,
+    "worker": false,
+    "pending": 0,
+    "busy": false,
+    "misses": 12,
+    "chunks": [],
+    "resolve": [
+      1920,
+      1080
+    ],
+    "output": [
+      1920,
+      1080
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "scale": 1
+  }
+}
