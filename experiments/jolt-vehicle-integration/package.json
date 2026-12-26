@@ -1,0 +1,13 @@
+{
+  "name": "dimension-racer-jolt-drive",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5197 --strictPort",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5198 --strictPort",
+    "test": "npm run build && node --test drive.test.mjs && node browser.mjs",
+    "measure": "npm run build && node browser.mjs --measure"
+  },
+  "dependencies": { "jolt-physics": "1.1.2" }
+}

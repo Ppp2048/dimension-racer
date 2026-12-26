@@ -1,0 +1,144 @@
+{
+  "os": "Windows 11 Home Single Language",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-1255U",
+  "ram": 16874135552,
+  "chrome": "158.0.8127.108",
+  "runs": [
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "seconds": 88.7833,
+      "frames": 4692,
+      "fps": 52.84777655257239,
+      "frameMs": [
+        16.69999999999709,
+        33.400000000001455,
+        33.599999999998545
+      ],
+      "longestMs": 50,
+      "over50": 0,
+      "mainMs": [
+        9.199999988079071,
+        15.200000017881393,
+        20.099999994039536
+      ],
+      "tickUs": [
+        300.00001192092896,
+        800.000011920929,
+        1199.999988079071
+      ],
+      "calls": [
+        168,
+        190,
+        195
+      ],
+      "triangles": [
+        794466,
+        958610,
+        1008674
+      ],
+      "heapBytes": [
+        94752298,
+        110346729,
+        114749856
+      ],
+      "loadMs": 4152,
+      "initMs": 6328.9000000059605,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vehicle": {
+        "ticks": 10653,
+        "peakKmh": 301.61536194465884,
+        "rms": 0.17277067055819295,
+        "peakYaw": 0.4223007261753082,
+        "peakSlip": 1.096593095824732,
+        "brakeM": 61.431166590101405,
+        "impact": 0,
+        "recoveries": 0,
+        "tickUs": 386.2104571717206
+      },
+      "edges": [
+        "living-wilds/pass-0",
+        "living-wilds/pass-1",
+        "living-wilds/pass-2",
+        "living-wilds/pass-3",
+        "living-wilds/pass-4",
+        "living-wilds/pass-5",
+        "living-wilds/pass-6",
+        "living-wilds/pass-7",
+        "living-wilds/pass-8",
+        "living-wilds/pass-9"
+      ],
+      "digest": "b5503b1a05d3021f3e5663b2fe94d56ac06946d89e846ad7d503302a7dc831ca"
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "seconds": 88.7831,
+      "frames": 3775,
+      "fps": 42.51935334540019,
+      "frameMs": [
+        16.89999999999418,
+        33.60000000000218,
+        34
+      ],
+      "longestMs": 183.40000000000873,
+      "over50": 17,
+      "mainMs": [
+        12.300000011920929,
+        17.19999998807907,
+        21.299999982118607
+      ],
+      "tickUs": [
+        400.0000059604645,
+        1000,
+        1299.9999821186066
+      ],
+      "calls": [
+        168,
+        190,
+        195
+      ],
+      "triangles": [
+        795742,
+        958610,
+        1008674
+      ],
+      "heapBytes": [
+        93745582,
+        107615985,
+        110631611
+      ],
+      "loadMs": 1676.5,
+      "initMs": 1854.300000011921,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vehicle": {
+        "ticks": 10653,
+        "peakKmh": 301.61536194465884,
+        "rms": 0.17277067055819295,
+        "peakYaw": 0.4223007261753082,
+        "peakSlip": 1.096593095824732,
+        "brakeM": 61.431166590101405,
+        "impact": 0,
+        "recoveries": 0,
+        "tickUs": 452.0604523635074
+      },
+      "edges": [
+        "living-wilds/pass-0",
+        "living-wilds/pass-1",
+        "living-wilds/pass-2",
+        "living-wilds/pass-3",
+        "living-wilds/pass-4",
+        "living-wilds/pass-5",
+        "living-wilds/pass-6",
+        "living-wilds/pass-7",
+        "living-wilds/pass-8",
+        "living-wilds/pass-9"
+      ],
+      "digest": "b5503b1a05d3021f3e5663b2fe94d56ac06946d89e846ad7d503302a7dc831ca"
+    }
+  ]
+}

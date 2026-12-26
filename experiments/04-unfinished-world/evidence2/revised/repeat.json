@@ -1,0 +1,364 @@
+[
+  {
+    "start": {
+      "station": 93.23725128173828,
+      "edge": "unfinished-world/plate-1",
+      "dimension": "unfinished-world",
+      "state": "driving",
+      "tick": 474,
+      "locks": 35,
+      "events": [
+        "glitched-reality/90→unfinished-world/90"
+      ],
+      "encounter": null,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "build": {
+        "wheels": 1,
+        "chassis": 1,
+        "shell": 1
+      },
+      "props": {
+        "tools": [
+          {
+            "hit": -1,
+            "burst": false,
+            "y": -0.3099999999999996
+          },
+          {
+            "hit": -1,
+            "burst": false,
+            "y": -0.3099999999999996
+          }
+        ],
+        "strokes": [
+          10224,
+          9360,
+          0,
+          0
+        ],
+        "ball": [
+          -4.510000228881836,
+          6.199999809265137,
+          0
+        ],
+        "spin": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "contact": 4,
+      "size": [
+        1280,
+        720
+      ],
+      "camera": "Chase",
+      "memory": {
+        "geometries": 192,
+        "textures": 21
+      },
+      "calls": 135,
+      "triangles": 526252,
+      "audio": "off",
+      "rig": {
+        "triangles": 463826,
+        "lit": true,
+        "brake": false,
+        "head": 2,
+        "tail": 4,
+        "axle": [
+          0.35799998927116394,
+          0.35799998927116394,
+          0.3419999866485596,
+          0.3419999866485596
+        ],
+        "steer": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "spin": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "speed": 35.11043518492159,
+      "finished": false
+    },
+    "end": {
+      "station": 3880.122491151468,
+      "edge": "lost-ages/plate-13",
+      "dimension": "lost-ages",
+      "state": "driving",
+      "tick": 7572,
+      "locks": 144,
+      "events": [
+        "glitched-reality/90→unfinished-world/90",
+        "unfinished-world/3840→lost-ages/3840"
+      ],
+      "encounter": null,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "build": {
+        "wheels": 1,
+        "chassis": 1,
+        "shell": 1
+      },
+      "props": {
+        "tools": [
+          {
+            "hit": 908,
+            "burst": false,
+            "y": 14.293846764235584
+          },
+          {
+            "hit": 986,
+            "burst": false,
+            "y": -0.3099999999999996
+          }
+        ],
+        "strokes": [
+          10224,
+          9360,
+          0,
+          0
+        ],
+        "ball": [
+          4.899999618530273,
+          1.5094467401504517,
+          0
+        ],
+        "spin": [
+          0,
+          0,
+          0.4198189079761505,
+          0.907607913017273
+        ]
+      },
+      "contact": 4,
+      "size": [
+        1280,
+        720
+      ],
+      "camera": "Chase",
+      "memory": {
+        "geometries": 200,
+        "textures": 21
+      },
+      "calls": 142,
+      "triangles": 552160,
+      "audio": "off",
+      "rig": {
+        "triangles": 463826,
+        "lit": true,
+        "brake": false,
+        "head": 2,
+        "tail": 4,
+        "axle": [
+          0.34705280232429503,
+          0.3470570056438447,
+          0.34645283389091497,
+          0.34645693945884704
+        ],
+        "steer": [
+          0,
+          0,
+          -3.7357253936195394e-7,
+          -3.7357253936195394e-7
+        ],
+        "spin": [
+          0.30228569608116374,
+          0.30228569608116374,
+          2.7632311345928713,
+          2.7632311345928713
+        ]
+      },
+      "speed": 81.33361828114981,
+      "finished": true
+    }
+  },
+  {
+    "start": {
+      "station": 93.23725128173828,
+      "edge": "unfinished-world/plate-1",
+      "dimension": "unfinished-world",
+      "state": "driving",
+      "tick": 474,
+      "locks": 35,
+      "events": [
+        "glitched-reality/90→unfinished-world/90"
+      ],
+      "encounter": null,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "build": {
+        "wheels": 1,
+        "chassis": 1,
+        "shell": 1
+      },
+      "props": {
+        "tools": [
+          {
+            "hit": -1,
+            "burst": false,
+            "y": -0.3099999999999996
+          },
+          {
+            "hit": -1,
+            "burst": false,
+            "y": -0.3099999999999996
+          }
+        ],
+        "strokes": [
+          10224,
+          9360,
+          0,
+          0
+        ],
+        "ball": [
+          -4.510000228881836,
+          6.199999809265137,
+          0
+        ],
+        "spin": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "contact": 4,
+      "size": [
+        1280,
+        720
+      ],
+      "camera": "Chase",
+      "memory": {
+        "geometries": 192,
+        "textures": 21
+      },
+      "calls": 135,
+      "triangles": 526252,
+      "audio": "off",
+      "rig": {
+        "triangles": 463826,
+        "lit": true,
+        "brake": false,
+        "head": 2,
+        "tail": 4,
+        "axle": [
+          0.35799998927116394,
+          0.35799998927116394,
+          0.3419999866485596,
+          0.3419999866485596
+        ],
+        "steer": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "spin": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "speed": 35.11043518492159,
+      "finished": false
+    },
+    "end": {
+      "station": 3880.122491151468,
+      "edge": "lost-ages/plate-13",
+      "dimension": "lost-ages",
+      "state": "driving",
+      "tick": 7572,
+      "locks": 144,
+      "events": [
+        "glitched-reality/90→unfinished-world/90",
+        "unfinished-world/3840→lost-ages/3840"
+      ],
+      "encounter": null,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "build": {
+        "wheels": 1,
+        "chassis": 1,
+        "shell": 1
+      },
+      "props": {
+        "tools": [
+          {
+            "hit": 908,
+            "burst": false,
+            "y": 14.293846764235584
+          },
+          {
+            "hit": 986,
+            "burst": false,
+            "y": -0.3099999999999996
+          }
+        ],
+        "strokes": [
+          10224,
+          9360,
+          0,
+          0
+        ],
+        "ball": [
+          4.899999618530273,
+          1.5094467401504517,
+          0
+        ],
+        "spin": [
+          0,
+          0,
+          0.4198189079761505,
+          0.907607913017273
+        ]
+      },
+      "contact": 4,
+      "size": [
+        1280,
+        720
+      ],
+      "camera": "Chase",
+      "memory": {
+        "geometries": 200,
+        "textures": 21
+      },
+      "calls": 142,
+      "triangles": 552160,
+      "audio": "off",
+      "rig": {
+        "triangles": 463826,
+        "lit": true,
+        "brake": false,
+        "head": 2,
+        "tail": 4,
+        "axle": [
+          0.34705280232429503,
+          0.3470570056438447,
+          0.34645283389091497,
+          0.34645693945884704
+        ],
+        "steer": [
+          0,
+          0,
+          -3.7357253936195394e-7,
+          -3.7357253936195394e-7
+        ],
+        "spin": [
+          0.30228569608116374,
+          0.30228569608116374,
+          2.7632311345928713,
+          2.7632311345928713
+        ]
+      },
+      "speed": 81.33361828114981,
+      "finished": true
+    }
+  }
+]

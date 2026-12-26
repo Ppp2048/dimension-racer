@@ -1,0 +1,236 @@
+{
+  "cpu": "12th Gen Intel(R) Core(TM) i7-1255U",
+  "os": "Windows 11 Home Single Language",
+  "ram": 16874135552,
+  "chrome": "158.0.8127.108",
+  "runs": [
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "seconds": 88.7997,
+      "frames": 2790,
+      "fps": 31.419025064273864,
+      "frameMs": [
+        33.29999999998836,
+        50.10000000000218,
+        83.40000000000146,
+        1083.3999999999942
+      ],
+      "over50": 163,
+      "tickUs": [
+        399.9999761581421,
+        1099.9999940395355,
+        2599.9999940395355,
+        37800.00001192093
+      ],
+      "loadMs": 1511.199999988079,
+      "initMs": 16578.69999998808,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vehicle": {
+        "ticks": 10653,
+        "peakKmh": 301.61536194465884,
+        "rms": 0.17277067055819295,
+        "peakYaw": 0.4223007261753082,
+        "peakSlip": 1.096593095824732,
+        "brakeM": 61.431166590101405,
+        "impact": 0,
+        "recoveries": 0,
+        "tickUs": 473.83835541634653
+      },
+      "edges": [
+        "human/pass-0",
+        "human/pass-1",
+        "human/pass-2",
+        "human/pass-3",
+        "human/pass-4",
+        "human/pass-5",
+        "human/pass-6",
+        "human/pass-7",
+        "human/pass-8",
+        "human/pass-9"
+      ],
+      "digest": "b5503b1a05d3021f3e5663b2fe94d56ac06946d89e846ad7d503302a7dc831ca",
+      "stream": {
+        "station": 3880.6007376339476,
+        "builds": 189,
+        "released": 184,
+        "chunks": [
+          34,
+          35,
+          38,
+          37,
+          36
+        ],
+        "kits": [
+          "Pietra",
+          "Falesia",
+          "Argine",
+          "Stradali",
+          "Sottobosco",
+          "Ivy",
+          "Lago",
+          "Segnali",
+          "Passo"
+        ],
+        "failed": "",
+        "pending": 0,
+        "peak": 2,
+        "retired": false,
+        "geometries": 254,
+        "textures": 29
+      },
+      "calls": [
+        264,
+        333,
+        359,
+        366
+      ],
+      "triangles": [
+        1160557,
+        1592086,
+        1603642,
+        1624121
+      ],
+      "geometries": [
+        300,
+        331,
+        331,
+        331
+      ],
+      "textures": [
+        29,
+        30,
+        30,
+        30
+      ],
+      "heapBytes": [
+        140956229,
+        172439528,
+        178856462,
+        183244711
+      ],
+      "chunks": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "seconds": 88.78320000000001,
+      "frames": 2705,
+      "fps": 30.467475828760392,
+      "frameMs": [
+        33.30000000000291,
+        50.19999999999709,
+        67.59999999999127,
+        166.59999999999854
+      ],
+      "over50": 207,
+      "tickUs": [
+        400.0000059604645,
+        1199.999988079071,
+        2199.999988079071,
+        19000
+      ],
+      "loadMs": 1855.8999999761581,
+      "initMs": 6489,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vehicle": {
+        "ticks": 10653,
+        "peakKmh": 301.61536194465884,
+        "rms": 0.17277067055819295,
+        "peakYaw": 0.4223007261753082,
+        "peakSlip": 1.096593095824732,
+        "brakeM": 61.431166590101405,
+        "impact": 0,
+        "recoveries": 0,
+        "tickUs": 486.41697178253554
+      },
+      "edges": [
+        "human/pass-0",
+        "human/pass-1",
+        "human/pass-2",
+        "human/pass-3",
+        "human/pass-4",
+        "human/pass-5",
+        "human/pass-6",
+        "human/pass-7",
+        "human/pass-8",
+        "human/pass-9"
+      ],
+      "digest": "b5503b1a05d3021f3e5663b2fe94d56ac06946d89e846ad7d503302a7dc831ca",
+      "stream": {
+        "station": 3880.6007376339476,
+        "builds": 189,
+        "released": 184,
+        "chunks": [
+          34,
+          35,
+          38,
+          37,
+          36
+        ],
+        "kits": [
+          "Pietra",
+          "Falesia",
+          "Argine",
+          "Stradali",
+          "Sottobosco",
+          "Ivy",
+          "Lago",
+          "Segnali",
+          "Passo"
+        ],
+        "failed": "",
+        "pending": 0,
+        "peak": 2,
+        "retired": false,
+        "geometries": 254,
+        "textures": 29
+      },
+      "calls": [
+        263,
+        334,
+        359,
+        366
+      ],
+      "triangles": [
+        1156495,
+        1579730,
+        1602678,
+        1624121
+      ],
+      "geometries": [
+        300,
+        331,
+        331,
+        333
+      ],
+      "textures": [
+        29,
+        30,
+        30,
+        30
+      ],
+      "heapBytes": [
+        133787863,
+        169146133,
+        187748851,
+        192168220
+      ],
+      "chunks": [
+        9,
+        9,
+        9,
+        9
+      ]
+    }
+  ]
+}

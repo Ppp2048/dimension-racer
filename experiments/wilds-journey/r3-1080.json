@@ -1,0 +1,445 @@
+{
+  "chrome": "158.0.8127.108",
+  "host": "Windows 11 Home Single Language",
+  "cpuModel": "12th Gen Intel(R) Core(TM) i7-1255U",
+  "ram": 16874135552,
+  "headless": false,
+  "width": 1920,
+  "height": 1080,
+  "adaptive": false,
+  "edges": [
+    "lost-ages/mouth",
+    "living-wilds/pass-0",
+    "living-wilds/pass-1",
+    "living-wilds/pass-2",
+    "living-wilds/pass-3",
+    "living-wilds/pass-4",
+    "living-wilds/pass-5",
+    "living-wilds/pass-6",
+    "living-wilds/pass-7",
+    "living-wilds/pass-8",
+    "human/pass-9"
+  ],
+  "crossings": [
+    {
+      "id": "living-wilds/pass-0",
+      "tick": 473,
+      "delta": 0.297447204589844,
+      "speed": 35.69035932080268
+    },
+    {
+      "id": "human/pass-9",
+      "tick": 9460,
+      "delta": 0.595743101776336,
+      "speed": 71.48846733997264
+    }
+  ],
+  "portalTicks": [
+    9343,
+    9349,
+    9355,
+    9361,
+    9367,
+    9374,
+    9380,
+    9384,
+    9391,
+    9397,
+    9403,
+    9409,
+    9414,
+    9419,
+    9426,
+    9431,
+    9436,
+    9441,
+    9448,
+    9453,
+    9459,
+    9465,
+    9514,
+    9516,
+    9520,
+    9526,
+    9531,
+    9538,
+    9542,
+    9547,
+    9552,
+    9559,
+    9563,
+    9567,
+    9573,
+    9577,
+    9582,
+    9588,
+    9592,
+    9594,
+    9597,
+    9601,
+    9606,
+    9612,
+    9616,
+    9617,
+    9622,
+    9624,
+    9627,
+    9632,
+    9636,
+    9639,
+    9642,
+    9643,
+    9645,
+    9647,
+    9651,
+    9653,
+    9658,
+    9660,
+    9664,
+    9667,
+    9670,
+    9674,
+    9676,
+    9679,
+    9684,
+    9685,
+    9689,
+    9691,
+    9696,
+    9698
+  ],
+  "worstGaps": [
+    {
+      "ms": 400.6999999999971,
+      "tick": 9465,
+      "next": 9514
+    },
+    {
+      "ms": 300,
+      "tick": 0,
+      "next": 35
+    },
+    {
+      "ms": 150.79999999999927,
+      "tick": 1172,
+      "next": 1190
+    },
+    {
+      "ms": 149.90000000000146,
+      "tick": 488,
+      "next": 506
+    },
+    {
+      "ms": 116.5,
+      "tick": 190,
+      "next": 204
+    },
+    {
+      "ms": 99.90000000000146,
+      "tick": 6116,
+      "next": 6127
+    },
+    {
+      "ms": 84.30000000000291,
+      "tick": 5246,
+      "next": 5256
+    },
+    {
+      "ms": 83.79999999999563,
+      "tick": 4260,
+      "next": 4270
+    }
+  ],
+  "portalFrameMs": [
+    33.5,
+    50.89999999999418,
+    400.6999999999971,
+    400.6999999999971
+  ],
+  "seconds": 89.0175,
+  "intervals": 1965,
+  "fps": 22.074311230937738,
+  "frameMs": [
+    49.80000000000291,
+    66.90000000000146,
+    83.20000000000073,
+    400.6999999999971
+  ],
+  "over50": 646,
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "ready": 1231.5,
+  "startMs": 8370.199999988079,
+  "stream": {
+    "station": 3880.4322888354354,
+    "edge": "human/pass-9",
+    "grove": {
+      "root0": 401,
+      "palm": 1180,
+      "fern1": 228,
+      "blade1": 924,
+      "moss3": 325,
+      "moss4": 329,
+      "fern0": 690,
+      "moss2": 332,
+      "fern3": 696,
+      "fern2": 249,
+      "blade0": 953,
+      "moss0": 309,
+      "stump0": 89,
+      "moss5": 325,
+      "moss1": 329,
+      "snag0": 111,
+      "elder1": 36,
+      "tangle": 134,
+      "ivy": 1090,
+      "drape": 555,
+      "fig2": 36,
+      "fig1": 40,
+      "fig0": 25,
+      "elder0": 29,
+      "elder2": 27,
+      "column": 40,
+      "lion": 24,
+      "pylon": 7,
+      "lintel": 2,
+      "carving": 2,
+      "frieze": 2,
+      "vault": 12,
+      "arcade": 8,
+      "voussoir": 8,
+      "pier": 6,
+      "shrine": 11,
+      "guardian": 6,
+      "braid1": 3,
+      "braid0": 8,
+      "braid2": 5,
+      "bloom": 36,
+      "wall": 16,
+      "temple": 3,
+      "garden": 36,
+      "citadel": 2,
+      "crown": 2,
+      "thicket": 164
+    },
+    "readyMs": 7473.800000011921,
+    "warmMs": 5278.899999976158,
+    "retired": false,
+    "geometries": 367,
+    "textures": 66,
+    "programs": 100,
+    "worker": true,
+    "pending": 0,
+    "busy": false,
+    "misses": 6,
+    "chunks": [
+      "living-wilds/2048/8944b76e/human/pass-9/42",
+      "living-wilds/2048/8944b76e/human/pass-9/43",
+      "living-wilds/2048/8944b76e/human/pass-9/44",
+      "living-wilds/2048/8944b76e/human/pass-9/45",
+      "living-wilds/2048/8944b76e/human/pass-9/46",
+      "living-wilds/2048/8944b76e/human/pass-9/47",
+      "living-wilds/2048/8944b76e/human/pass-9/48",
+      "living-wilds/2048/8944b76e/apron/49",
+      "living-wilds/2048/8944b76e/apron/50",
+      "living-wilds/2048/8944b76e/apron/51",
+      "living-wilds/2048/8944b76e/apron/52",
+      "living-wilds/2048/8944b76e/apron/53",
+      "living-wilds/2048/8944b76e/apron/54",
+      "living-wilds/2048/8944b76e/apron/55",
+      "living-wilds/2048/8944b76e/apron/56",
+      "living-wilds/2048/8944b76e/apron/57",
+      "living-wilds/2048/8944b76e/apron/58",
+      "living-wilds/2048/8944b76e/apron/59",
+      "living-wilds/2048/8944b76e/apron/60"
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "scale": 1
+  },
+  "vehicle": {
+    "ticks": 10681,
+    "peakKmh": 297.38608115016234,
+    "rms": 0.18151546778396754,
+    "peakYaw": 0.42229628562927246,
+    "peakSlip": 1.0965924643681622,
+    "brakeM": 61.43117061018272,
+    "impact": 0,
+    "recoveries": 0,
+    "tickUs": 185.05757879132736
+  },
+  "digest": "0aa8d9cd996565808e57385700c49ddda9c79f6d997db52fcad0f73d27975c50",
+  "programCalls": 300,
+  "duringRun": 15,
+  "apiMs": [
+    0,
+    0.09999996423721313,
+    0.19999998807907104,
+    38.19999998807907
+  ],
+  "cpu": {
+    "shadow": {
+      "count": 366,
+      "ms": [
+        2.400000035762787,
+        5.399999976158142,
+        8,
+        53.5
+      ]
+    },
+    "mirror": {
+      "count": 1967,
+      "ms": [
+        5.800000011920929,
+        10.300000011920929,
+        13.400000035762787,
+        394.10000002384186
+      ]
+    },
+    "reflections": {
+      "count": 1880,
+      "ms": [
+        1,
+        2.399999976158142,
+        3.600000023841858,
+        126
+      ]
+    }
+  },
+  "calls": [
+    416,
+    577,
+    596,
+    643
+  ],
+  "triangles": [
+    2275390,
+    3084696,
+    3376785,
+    3563429
+  ],
+  "geometries": [
+    362,
+    371,
+    373,
+    373
+  ],
+  "textures": [
+    66,
+    66,
+    66,
+    66
+  ],
+  "heap": [
+    197384181,
+    229258340,
+    240777587,
+    246615343
+  ],
+  "queue": [
+    0,
+    0,
+    32,
+    32
+  ],
+  "workerBusy": [
+    0,
+    0,
+    1,
+    1
+  ],
+  "chunks": [
+    19,
+    19,
+    19,
+    19
+  ],
+  "programs": [
+    99,
+    100,
+    100,
+    100
+  ],
+  "internalW": [
+    1920,
+    1920,
+    1920,
+    1920
+  ],
+  "internalH": [
+    1080,
+    1080,
+    1080,
+    1080
+  ],
+  "returned": {
+    "station": 3880.4322888354354,
+    "edge": "human/pass-9",
+    "grove": {
+      "root0": 401,
+      "palm": 1180,
+      "fern1": 228,
+      "blade1": 924,
+      "moss3": 325,
+      "moss4": 329,
+      "fern0": 690,
+      "moss2": 332,
+      "fern3": 696,
+      "fern2": 249,
+      "blade0": 953,
+      "moss0": 309,
+      "stump0": 89,
+      "moss5": 325,
+      "moss1": 329,
+      "snag0": 111,
+      "elder1": 36,
+      "tangle": 134,
+      "ivy": 1090,
+      "drape": 555,
+      "fig2": 36,
+      "fig1": 40,
+      "fig0": 25,
+      "elder0": 29,
+      "elder2": 27,
+      "column": 40,
+      "lion": 24,
+      "pylon": 7,
+      "lintel": 2,
+      "carving": 2,
+      "frieze": 2,
+      "vault": 12,
+      "arcade": 8,
+      "voussoir": 8,
+      "pier": 6,
+      "shrine": 11,
+      "guardian": 6,
+      "braid1": 3,
+      "braid0": 8,
+      "braid2": 5,
+      "bloom": 36,
+      "wall": 16,
+      "temple": 3,
+      "garden": 36,
+      "citadel": 2,
+      "crown": 2,
+      "thicket": 164
+    },
+    "readyMs": 7473.800000011921,
+    "warmMs": 5278.899999976158,
+    "retired": true,
+    "geometries": 210,
+    "textures": 13,
+    "programs": 25,
+    "worker": false,
+    "pending": 0,
+    "busy": false,
+    "misses": 6,
+    "chunks": [],
+    "size": [
+      1920,
+      1080
+    ],
+    "scale": 1
+  }
+}

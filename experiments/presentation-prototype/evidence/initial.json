@@ -1,0 +1,43 @@
+{
+  "time": "2026-12-16T17:06:10.462Z",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-1255U",
+  "ramGiB": 15.715263366699219,
+  "os": "Windows 11 Home Single Language",
+  "chrome": "158.0.8127.108",
+  "samples": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "mean": 62.65593750000001,
+      "fps": 15.960179352515471,
+      "p95": 100.20000000000073,
+      "mainPercent": 24.36972227571264,
+      "over25": 317,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "speed": 14.411426564059358,
+      "world": "living-wilds",
+      "elapsed": 21.691666666666077,
+      "junctions": 2,
+      "position": 236.67561210714263,
+      "score": 436,
+      "crash": 0
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "mean": 55.27961432506887,
+      "fps": 18.089851244611665,
+      "p95": 83.30000000000109,
+      "mainPercent": 26.16991895091301,
+      "over25": 356,
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "speed": 15.710769029416747,
+      "world": "living-wilds",
+      "elapsed": 21.924999999999397,
+      "junctions": 2,
+      "position": 240.44702999679012,
+      "score": 440,
+      "crash": 0
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+[
+  {
+    "station": 46.02576446533203,
+    "spray": {
+      "emitted": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bounces": 0,
+      "grains": 0,
+      "plumes": 0,
+      "wetness": 1
+    },
+    "size": [
+      1178,
+      662
+    ],
+    "output": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "station": 149.2768096923828,
+    "spray": {
+      "emitted": [
+        126,
+        126,
+        44,
+        44
+      ],
+      "bounces": 120,
+      "grains": 159,
+      "plumes": 35,
+      "wetness": 1
+    },
+    "size": [
+      1104,
+      621
+    ],
+    "output": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "station": 191.0261688232422,
+    "spray": {
+      "emitted": [
+        246,
+        246,
+        84,
+        84
+      ],
+      "bounces": 274,
+      "grains": 183,
+      "plumes": 35,
+      "wetness": 1
+    },
+    "size": [
+      1008,
+      567
+    ],
+    "output": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "station": 215.23875427246094,
+    "spray": {
+      "emitted": [
+        315,
+        315,
+        108,
+        108
+      ],
+      "bounces": 362,
+      "grains": 193,
+      "plumes": 34,
+      "wetness": 1
+    },
+    "size": [
+      1008,
+      567
+    ],
+    "output": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "station": 230.40328979492188,
+    "spray": {
+      "emitted": [
+        357,
+        357,
+        122,
+        122
+      ],
+      "bounces": 416,
+      "grains": 198,
+      "plumes": 37,
+      "wetness": 1
+    },
+    "size": [
+      1008,
+      567
+    ],
+    "output": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "station": 247.61195373535156,
+    "spray": {
+      "emitted": [
+        407,
+        407,
+        139,
+        139
+      ],
+      "bounces": 478,
+      "grains": 199,
+      "plumes": 45,
+      "wetness": 1
+    },
+    "size": [
+      1008,
+      567
+    ],
+    "output": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "station": 285.46673583984375,
+    "spray": {
+      "emitted": [
+        472,
+        472,
+        159,
+        159
+      ],
+      "bounces": 611,
+      "grains": 96,
+      "plumes": 18,
+      "wetness": 1
+    },
+    "size": [
+      971,
+      546
+    ],
+    "output": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "station": 338.0345153808594,
+    "spray": {
+      "emitted": [
+        597,
+        597,
+        203,
+        203
+      ],
+      "bounces": 723,
+      "grains": 218,
+      "plumes": 49,
+      "wetness": 1
+    },
+    "size": [
+      971,
+      546
+    ],
+    "output": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "station": 414.60858154296875,
+    "spray": {
+      "emitted": [
+        640,
+        640,
+        215,
+        215
+      ],
+      "bounces": 864,
+      "grains": 0,
+      "plumes": 0,
+      "wetness": 1
+    },
+    "size": [
+      971,
+      546
+    ],
+    "output": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "station": 656.3669889935059,
+    "spray": {
+      "emitted": [
+        798,
+        798,
+        268,
+        268
+      ],
+      "bounces": 1069,
+      "grains": 0,
+      "plumes": 0,
+      "wetness": 1
+    },
+    "size": [
+      971,
+      546
+    ],
+    "output": [
+      1920,
+      1080
+    ]
+  }
+]

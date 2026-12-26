@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handling Lab · Dimension Racer</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css"></head>
+<body>
+<canvas></canvas>
+<div id="setup">
+<header><div class="brand"><i></i> DIMENSION RACER</div><span class="tag">TEST FACILITY &nbsp; / &nbsp; 04</span></header>
+<main>
+<div class="eyebrow"><b></b> VEHICLE DYNAMICS</div>
+<h1>Handling Lab<span>.</span></h1>
+<div class="line"><label>Configuration</label><small>JOLT &nbsp; / &nbsp; 120 Hz</small></div>
+<div class="pair" id="modes"><button data-mode="A" aria-pressed="true"><em>A</em>Baseline</button><button data-mode="B" aria-pressed="false"><em>B</em>Progressive</button></div>
+<label for="section">Test track</label>
+<select id="section"></select>
+<div class="pair choices"><label>Camera<select id="view"></select></label><label>Units<select id="units"><option>km/h</option><option>mph</option></select></label></div>
+<div class="line"><label for="source">Driver</label><button id="import" class="link">↑ Import trace</button><input type="file" id="file" accept=".json" hidden></div>
+<select id="source"><option value="live">Free drive</option><option value="preset">Controlled replay</option></select>
+<div class="line"><label for="backend">Audio engine</label><button class="link mix">Mixer</button></div>
+<select id="backend"><option value="worklet">Flat-six · AudioWorklet</option><option value="original">Original · Layered samples</option><option value="off">Off · Performance test</option></select>
+<div class="pair"><button id="start" class="primary" disabled>Preparing car…</button><button id="results" disabled>Compare</button></div>
+<div id="note" role="status"></div>
+</main>
+<aside><div class="eyebrow">01 &nbsp; / &nbsp; TEST VEHICLE</div><strong id="vehicle">Porsche 911 Turbo S</strong><small>1,200 KG &nbsp; / &nbsp; AWD &nbsp; / &nbsp; 6 CYL</small></aside>
+<footer><button class="link help">⌨ &nbsp; Controls</button><span id="gpu"></span><a href="/THIRD_PARTY_NOTICES.txt" target="_blank">Credits ↗</a></footer>
+</div>
+<section id="race" hidden>
+<div id="bar"><div><em id="badge"></em><strong id="config"></strong><div id="route"></div></div><div id="clock"></div><button id="pause">Ⅱ &nbsp; Pause</button></div>
+<button id="cycle">Chase · C</button><div id="status"></div><div id="metrics"></div>
+<div id="speed"><strong>0</strong> <span id="unit">km/h</span> <em>N</em></div>
+<div id="hints">WASD &nbsp; Drive &nbsp;·&nbsp; Q / E &nbsp; Look &nbsp;·&nbsp; B &nbsp; Rear &nbsp;·&nbsp; R &nbsp; Recover &nbsp;·&nbsp; F &nbsp; Assist &nbsp;·&nbsp; Esc &nbsp; Compare</div>
+<div id="touch"><button data-key="KeyA">◀</button><button data-key="KeyD">▶</button><button data-key="ShiftLeft">N₂O</button><button data-key="KeyS">Brake</button><button data-key="KeyW">Gas</button></div>
+</section>
+<dialog id="panel">
+<div class="eyebrow" id="reason"></div><h2>Run comparison</h2>
+<div id="table"></div><p id="match"></p>
+<div class="pair"><button id="againA">Restart A</button><button id="againB">Restart B</button></div>
+<div class="pair"><button class="primary" id="resume">Resume</button><button id="home">Setup</button></div>
+<div class="line"><button class="link help">Controls</button><button class="link mix">Audio mixer</button></div>
+</dialog>
+<dialog id="mixer"><h2>Audio mixer</h2><div id="sliders"></div><button class="primary close">Done</button></dialog>
+<dialog id="keys"><h2>Controls</h2><p>W / S or ↑ / ↓ &nbsp; Accelerate, brake, reverse<br>A / D or ← / → &nbsp; Steer<br>Space &nbsp; Handbrake · Shift &nbsp; Nitro<br>1–4 &nbsp; Route · M &nbsp; Route map · F &nbsp; Assist<br>R &nbsp; Recover · C &nbsp; Next camera · Q/E &nbsp; Look · B &nbsp; Rear<br>L &nbsp; Lights<br>V &nbsp; Mute · Esc &nbsp; Pause and compare</p><p>Gamepad · Left stick, triggers, A for handbrake, RB for nitro, X to recover, Y for camera and D-pad for routes.</p><button class="primary close">Done</button></dialog>
+<dialog id="map"><h2>Route map</h2><svg viewBox="0 0 360 240"></svg><p></p><button class="primary close">Back to run</button></dialog>
+<script type="module" src="./main.ts"></script></body></html>

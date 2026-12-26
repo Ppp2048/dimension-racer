@@ -1,0 +1,197 @@
+{
+  "chrome": "158.0.8127.108",
+  "host": "Windows 11 Home Single Language",
+  "cpu": {
+    "shadow": {
+      "count": 372,
+      "ms": [
+        2.400000035762787,
+        4.300000011920929,
+        6.5,
+        31
+      ]
+    },
+    "mirror": {
+      "count": 3706,
+      "ms": [
+        5.199999988079071,
+        9.900000035762787,
+        12.800000011920929,
+        36.40000003576279
+      ]
+    },
+    "reflections": {
+      "count": 3252,
+      "ms": [
+        0.8999999761581421,
+        2,
+        2.800000011920929,
+        503.39999997615814
+      ]
+    }
+  },
+  "ram": 16874135552,
+  "headless": false,
+  "width": 1280,
+  "height": 720,
+  "adaptive": false,
+  "seconds": 88.7996,
+  "intervals": 3704,
+  "fps": 41.711899603151366,
+  "frameMs": [
+    16.799999999999272,
+    49.900000000001455,
+    50.29999999999927,
+    100.09999999999127
+  ],
+  "over50": 92,
+  "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A8) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "ready": 1134.3999999761581,
+  "startMs": 8610.300000011921,
+  "stream": {
+    "station": 3880.6007376339476,
+    "edge": "human/pass-9",
+    "readyMs": 7038.400000035763,
+    "warmMs": 5086.699999988079,
+    "retired": false,
+    "geometries": 347,
+    "textures": 49,
+    "programs": 75,
+    "worker": true,
+    "pending": 0,
+    "busy": false,
+    "misses": 10,
+    "chunks": [
+      "human/2048/e6c5ab4a/human/pass-9/42",
+      "human/2048/e6c5ab4a/human/pass-9/43",
+      "human/2048/e6c5ab4a/human/pass-9/44",
+      "human/2048/e6c5ab4a/human/pass-9/45",
+      "human/2048/e6c5ab4a/human/pass-9/46",
+      "human/2048/e6c5ab4a/human/pass-9/47",
+      "human/2048/e6c5ab4a/human/pass-9/48",
+      "human/2048/e6c5ab4a/apron/49",
+      "human/2048/e6c5ab4a/apron/50",
+      "human/2048/e6c5ab4a/apron/51",
+      "human/2048/e6c5ab4a/apron/52",
+      "human/2048/e6c5ab4a/apron/53",
+      "human/2048/e6c5ab4a/apron/54",
+      "human/2048/e6c5ab4a/apron/55",
+      "human/2048/e6c5ab4a/apron/56",
+      "human/2048/e6c5ab4a/apron/57",
+      "human/2048/e6c5ab4a/apron/58",
+      "human/2048/e6c5ab4a/apron/59",
+      "human/2048/e6c5ab4a/apron/60"
+    ],
+    "size": [
+      1280,
+      720
+    ],
+    "scale": 1
+  },
+  "vehicle": {
+    "ticks": 10653,
+    "peakKmh": 301.61536194465884,
+    "rms": 0.17277067055819295,
+    "peakYaw": 0.4223007261753082,
+    "peakSlip": 1.096593095824732,
+    "brakeM": 61.431166590101405,
+    "impact": 0,
+    "recoveries": 0,
+    "tickUs": 254.9422694564056
+  },
+  "digest": "b5503b1a05d3021f3e5663b2fe94d56ac06946d89e846ad7d503302a7dc831ca",
+  "programCalls": 225,
+  "duringRun": 6,
+  "apiMs": [
+    0,
+    0.10000002384185791,
+    0.19999998807907104,
+    106.79999995231628
+  ],
+  "calls": [
+    407,
+    558,
+    588,
+    592
+  ],
+  "triangles": [
+    1881954,
+    2534260,
+    2612981,
+    2648155
+  ],
+  "geometries": [
+    345,
+    350,
+    351,
+    351
+  ],
+  "textures": [
+    49,
+    49,
+    49,
+    49
+  ],
+  "heap": [
+    181439413,
+    199031151,
+    203587273,
+    206195177
+  ],
+  "queue": [
+    0,
+    0,
+    32,
+    32
+  ],
+  "workerBusy": [
+    0,
+    0,
+    1,
+    1
+  ],
+  "chunks": [
+    19,
+    19,
+    19,
+    19
+  ],
+  "programs": [
+    75,
+    75,
+    75,
+    75
+  ],
+  "internalW": [
+    1280,
+    1280,
+    1280,
+    1280
+  ],
+  "internalH": [
+    720,
+    720,
+    720,
+    720
+  ],
+  "returned": {
+    "station": 3880.6007376339476,
+    "edge": "human/pass-9",
+    "readyMs": 7038.400000035763,
+    "warmMs": 5086.699999988079,
+    "retired": true,
+    "geometries": 210,
+    "textures": 13,
+    "programs": 26,
+    "worker": false,
+    "pending": 0,
+    "busy": false,
+    "misses": 10,
+    "chunks": [],
+    "size": [
+      1280,
+      720
+    ],
+    "scale": 1
+  }
+}

@@ -1,0 +1,44 @@
+// Width and station are in metres. Vary courses and joints independently,
+// then let the dirt track break through in patches rather than regular rows.
+  float lines=0.;
+  vec2 trail=uv+vec2(shape.r-.5,shape.g-.5)*.21+(rock.rg-.5)*.048;
+  float row=floor(trail.y*1.49);
+  float seed=hash21(vec2(row,3.71));
+  vec2 coursing=trail*vec2(.81+.49*seed,1.49)+vec2(seed*13.,0.);
+  vec2 cell=floor(coursing);
+  vec2 edge=fract(coursing)-.5;
+  float variation=hash21(cell);
+  float distEdge=.5-max(abs(edge.x),abs(edge.y));
+  distEdge-=.34*max(0.,abs(edge.x)+abs(edge.y)-.86);
+  float joint=distEdge+.063*fine+.024*(variation-.5);
+  float aa=min(.18,fwidth(joint)*.53);
+  float slab=smoothstep(.009-aa,.039+aa,joint);
+  float silt=texture2D(humus,uv*.31).g;
+  vec3 mud=texture2D(humus,uv*.376+shape.xy*.07).rgb;
+  vec3 mineral=texture2D(slabMap,uv*.29+variation*.19).rgb;
+  float bed=.44+.19*sin(.021*d+.85)+.18*sin(.052*d)+.62*large+.36*fine;
+  float temple=max(1.-smoothstep(24.,66.,abs(d-405.)),1.-smoothstep(35.,74.,abs(d-1470.)));
+  float span=1.-smoothstep(120.,146.,abs(d-640.));
+  float intact=clamp(bed+.31*max(span,temple)+.21*(variation-.5),0.,1.);
+  float tracks=1.-smoothstep(.13,.48,abs(lane-.95+large*.45));
+  float cover=smoothstep(.27,.62,intact-.21*tracks-.39*shoulder);
+  float paving=cover*slab;
+  vec3 clay=vec3(.22,.144,.083)*(.54+grit.b*.86+fine*.38)+mud*.52;
+  vec3 stone=vec3(.324,.312,.265)*(.56+variation*.38+fine*.5)+mineral*.6;
+  vec3 base=mix(clay,stone,paving);
+  float seam=(1.-slab)*cover;
+  float growth=smoothstep(.07,.34,silt+.25*shoulder+.12*seam-.12*tracks);
+  base=mix(base,vec3(.074,.104,.027)*(1.+fine),growth*(seam+.86*shoulder)*.78);
+  base*=max(.24,1.-seam*.37-.32*moisture-.15*tracks-.13*shoulder);
+  vec2 bevel=sign(edge)*step(abs(edge.yx),abs(edge.xy))*(1.-smoothstep(.016,.088,joint))*slab*cover;
+  base*=1.+dot(bevel,vec2(.22,.28));
+  puddle*=.49*(1.-.82*seam);
+  rough=clamp(rough+.24-.16*paving,.16,.95);
+  float borderFade=smoothstep(3.09,4.44,lane+.24*fine+.46*large)*(1.-span);
+  base=mix(base,vec3(.094,.076,.032)+mud*.51+fine*.074,borderFade);
+  base*=1.27;
+  // Break up regular courses with silt and small accumulations in low joints.
+  float gritMask=smoothstep(.18,.52,(1.-slab)*.17+tracks*.21+large*.42+fine*.43+mud.g*.76);
+  base=mix(base,clay*(.81+mineral.g),.67*gritMask);
+  base*=clamp(.83+.86*silt+.29*fine,.65,1.26);
+  float occlusion=1.-.03*shoulder;

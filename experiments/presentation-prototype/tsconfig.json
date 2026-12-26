@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "types": ["vite/client"], "allowImportingTsExtensions": true },
+  "include": ["*.ts"],
+  "exclude": ["playwright.config.ts", "tests"]
+}
