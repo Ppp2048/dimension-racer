@@ -122,6 +122,8 @@ function sheet(id){
 const select=$('select'),room=$('input'),output=$('output')
 for(const [id,label] of Object.entries(fleet))select.add(new Option(label,id))
 room.value=(params.get('room')||'').slice(0,16)
+// Playing online waits for a later release. Build with VITE_ROOMS=1 to bring the room codes back.
+if(!import.meta.env.DEV&&import.meta.env.VITE_ROOMS!=='1'){room.value='';room.hidden=$('#join').hidden=true}
 let car,width,length,height,current,version=0,mode='orbit',lights=false,dirty=true
 function frame(view){
   if(!car)return

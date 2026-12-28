@@ -5,6 +5,7 @@ Use Node 24. Install the parent experiment's dependencies with `npm ci`, then ru
 - Run `npm run relay` in one terminal and `npm run dev` in another.
 - Open [the garage](http://127.0.0.1:5271/). Drag to orbit, scroll to zoom, use the arrow keys or vehicle list, and inspect the front wheel or isolated cabin where available. Driver opens a seated dashboard view inside the full car. Listen plays the two recorded layers and shows the donor in the credit link.
 - **Drive solo** launches the selected model. All nine cars start in Alpine Pass on port 5198, or in any world picked from the map.
+- Built games hide the room code and **Join drive** until online play is released. Build with `VITE_ROOMS=1` to show them. The development server always does.
 - For a shared local drive use the same room code and starting world in two windows and select **Join drive**. The relay only shares poses between clients in the same world. Rooms are case insensitive, have eight slots, and expire on the last disconnect.
 - Run `npm test` for socket isolation and peer-state tests, `npm run build` for a static build and `npm run verify` against the running preview for the loading screen, model selection and room URL checks. The last check ends at navigation. Test actual driving separately.
 
