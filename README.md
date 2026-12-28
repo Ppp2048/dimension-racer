@@ -5,6 +5,7 @@ Drift Delirium version of the game, built on the `cars` branch. It is separate f
 
 - **Main folder:** [experiments/04-lost-ages](experiments/04-lost-ages/README.md) holds Lost Ages, the [garage](experiments/04-lost-ages/garage/README.md) and everything the worlds share.
 - **The other five worlds:** [connections](experiments/04-lost-ages/connections) holds our changes. Check out each branch at the commit in `pins.json`, run `git lfs pull` there and in this branch, then run `python3 connections/install.py WORLD CHECKOUT` from the main folder.
+- **The finished game:** [drift-delirium-site](drift-delirium-site/README.md) holds the built site, ready to publish.
 - **Ports:** the Lost Ages README lists the build commands and preview ports.
 - **Credits:** engine recordings, car models and the MIT-licensed road project are credited in `public/ENGINE-CREDITS.txt`, `public/NOTICES.txt` and `public/ZONDA-CREDITS.txt`.
 
