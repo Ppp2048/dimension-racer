@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto'
 import {cpSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,rmSync,statSync,writeFileSync,existsSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {extname,join,resolve} from 'node:path'
+import {packer} from './meshes.mjs'
 const run=promisify(execFile),here=import.meta.dirname
 const out=resolve(process.argv[2]||'site-build'),root=resolve(process.argv[3]||join(here,'../../../..'))
 if(existsSync(out)&&readdirSync(out).length)throw Error('Choose an empty folder: '+out)
@@ -52,8 +53,17 @@ writeFileSync(join(pad,'index.html'),readFileSync(join(here,'../garage/phone.htm
 cpSync(join(here,'../series/direct.js'),join(pad,'direct.js'))
 cpSync(join(here,'../series/fonts/barlow-condensed-latin-800-italic.woff2'),join(pad,'font.woff2'))
 for(const name of readdirSync(pad).filter(n=>!n.startsWith('._')))put.push(['/pad/'+name,join(pad,name),statSync(join(pad,name)).size])
-for(const [url,file] of put){mkdirSync(join(out,'client',url,'..'),{recursive:true});cpSync(file,join(out,'client',url))}
+// Models are stored packed. series/own-process.mjs gives every world the means to read them.
+const packModel=await packer(join(root,apps.desert[0],'package.json'))
+let saved=0
+for(const item of put){
+ const [url,file]=item,to=join(out,'client',url)
+ mkdirSync(join(to,'..'),{recursive:true})
+ if(!url.endsWith('.glb')){cpSync(file,to);continue}
+ const bytes=packModel(readFileSync(file))
+ writeFileSync(to,bytes);saved+=item[2]-bytes.length;item[2]=bytes.length
+}
 mkdirSync(join(out,'server'),{recursive:true})
 writeFileSync(join(out,'server/index.js'),readFileSync(join(here,'worker.js'),'utf8').replace('const aliases={}',()=>'const aliases='+JSON.stringify(aliases)))
 const mb=put.reduce((n,p)=>n+p[2],0)/1e6
-console.log(put.length+' files, '+mb.toFixed(0)+' MB, '+Object.keys(aliases).length+' repeats left out, biggest '+(Math.max(...put.map(p=>p[2]))/1e6).toFixed(1)+' MB')
+console.log(put.length+' files, '+mb.toFixed(0)+' MB, '+Object.keys(aliases).length+' repeats left out, '+(saved/1e6).toFixed(0)+' MB saved on models, biggest '+(Math.max(...put.map(p=>p[2]))/1e6).toFixed(1)+' MB')
