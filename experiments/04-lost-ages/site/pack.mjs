@@ -21,6 +21,9 @@ const apps={
 const shared={VITE_GARAGE_URL:'/',VITE_ALPINE_URL:'/alpine/',VITE_CELESTIAL_URL:'/celestial/',VITE_GLITCH_URL:'/glitch/',
  VITE_PAPER_URL:'/paper/',VITE_LOST_AGES_URL:'/desert/',VITE_WILDS_URL:'/wilds/',VITE_PHONE_RELAY:'direct'}
 const temp=mkdtempSync(join(tmpdir(),'drift-site-'))
+// Leave nothing behind, also when a build fails or is stopped.
+process.on('exit',()=>rmSync(temp,{recursive:true,force:true}))
+for(const signal of ['SIGINT','SIGTERM','SIGHUP'])process.on(signal,()=>process.exit(1))
 const build=async([id,[dir,...args]])=>{
  const cwd=join(root,dir),env={...process.env,...shared}
  if(id==='glitch')env.VITE_LOST_AGES_URL='/paper/' // Its black hole opens onto the Unfinished World.
@@ -32,7 +35,8 @@ for(let i=0;i<list.length;i+=3)await Promise.all(list.slice(i,i+3).map(build))
 const seen=new Map(),aliases={},put=[]
 for(const [id] of list)for(const name of readdirSync(join(temp,id),{recursive:true})){
  const file=join(temp,id,name)
- if(!statSync(file).isFile()||name.endsWith('.map'))continue
+ // Hidden files are settings, or the ._ companions macOS leaves on some drives.
+ if(!statSync(file).isFile()||name.endsWith('.map')||/(^|[\\/])\./.test(name))continue
  const url=(id==='garage'?'/':'/'+id+'/')+name.replaceAll('\\','/'),bytes=readFileSync(file)
  if(bytes.length>=25*1024*1024)throw Error('Over the 25 MB limit for one file: '+url)
  if(!['.html','.js','.mjs','.css'].includes(extname(name))&&bytes.length>20000){
@@ -47,10 +51,9 @@ const pad=join(temp,'pad');mkdirSync(pad)
 writeFileSync(join(pad,'index.html'),readFileSync(join(here,'../garage/phone.html'),'utf8').replace('<html ','<html data-direct ').replaceAll('/font.woff2','./font.woff2'))
 cpSync(join(here,'../series/direct.js'),join(pad,'direct.js'))
 cpSync(join(here,'../series/fonts/barlow-condensed-latin-800-italic.woff2'),join(pad,'font.woff2'))
-for(const name of readdirSync(pad))put.push(['/pad/'+name,join(pad,name),statSync(join(pad,name)).size])
+for(const name of readdirSync(pad).filter(n=>!n.startsWith('._')))put.push(['/pad/'+name,join(pad,name),statSync(join(pad,name)).size])
 for(const [url,file] of put){mkdirSync(join(out,'client',url,'..'),{recursive:true});cpSync(file,join(out,'client',url))}
 mkdirSync(join(out,'server'),{recursive:true})
 writeFileSync(join(out,'server/index.js'),readFileSync(join(here,'worker.js'),'utf8').replace('const aliases={}',()=>'const aliases='+JSON.stringify(aliases)))
-rmSync(temp,{recursive:true})
 const mb=put.reduce((n,p)=>n+p[2],0)/1e6
 console.log(put.length+' files, '+mb.toFixed(0)+' MB, '+Object.keys(aliases).length+' repeats left out, biggest '+(Math.max(...put.map(p=>p[2]))/1e6).toFixed(1)+' MB')

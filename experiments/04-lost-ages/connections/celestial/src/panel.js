@@ -64,6 +64,12 @@ export function menu({get,mode,launch,savePhoto,change,resume,format,skip}) {
     if(key==='pause'){
       row('continue','play','Resume',resume)
       if(drive.finale?.phase==='clip')row('skip','play','Skip cinematic',skip)
+      if(type==='Story'){
+        row('restart','restart','Restart chapter',()=>launch('Story'))
+        row('settings','settings','Settings',()=>show('settings'))
+        row('help','help','Controls',()=>show('help'))
+        row('free','drive','Leave the story',()=>{const url=new URL(location.href);url.searchParams.delete('story');location.assign(url)})
+      }else{
       row('switch','car','Change car',()=>panel.querySelector('.sp-feature').click(),cars[model].replace('Porsche ',''))
       row('route','route','Route map',()=>show('route'),dist(LENGTH))
       if(saved>5&&saved<LENGTH-10&&Math.abs(saved-drive.s)>10)row('saved','spot','Saved drive',()=>launch('Tour',saved),dist(saved))
@@ -75,6 +81,7 @@ export function menu({get,mode,launch,savePhoto,change,resume,format,skip}) {
       row('help','help','Controls',()=>show('help'))
       row('restart','restart',type==='Tour'?'Restart drive':'Restart '+type.toLowerCase(),()=>launch(type))
       if(type!=='Tour')row('home','drive','Free drive',()=>launch('Tour'))
+      }
     }else if(key==='route'){
       add('<div class="meta">Elevation &nbsp; / &nbsp; '+dist(LENGTH)+'</div><canvas id="profile" width="840" height="190" aria-label="Elevation and sector markers"></canvas>')
       const points=stops.slice(0,-1)

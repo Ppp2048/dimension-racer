@@ -1,0 +1,20 @@
+/* Only the speed, the pulse and the voices stay on screen. */
+body.sp-story :is(#radar,.navBlock,#courseArrow,#driveType,progress,#cycle){display:none!important}
+body.sp-story canvas:first-of-type{transition:filter .5s}
+body.sp-story[data-story=flat]>canvas{filter:grayscale(1) brightness(.6)}
+body.sp-story[data-story=page] #hud{opacity:0!important}
+/* On white paper the voices are written, not projected: each on its own strip of the same paper. */
+body.sp-story #story :is(.line,.ask,.beat){color:#1b1a1d;text-shadow:none;background:none}
+body.sp-story[data-room] #story .beat b{opacity:0}
+body.sp-story #story .line.on span,body.sp-story #story .ask span{background:#f5f2ea;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.16em .55em;box-shadow:0 1px 0 #0002,0 6px 18px #0002}
+body.sp-story #story .line b{color:#4a4744;text-shadow:none}
+body.sp-story #story .ask kbd{color:#1b1a1d;border-color:#1b1a1d;background:#f5f2ea}
+body.sp-story[data-story=page] #story .ask{opacity:0!important}
+#story .page{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;background:#0d0c0b}
+#story .page.on{opacity:1}
+/* Over the photograph the words are light again. */
+
+/* No dark bands over a white page. */
+body.sp-story #hud{background:none}
+body.sp-story:is([data-story=shot],[data-story=pale]) #hud{opacity:0!important}
+body.sp-story #hud{transition:opacity .3s}

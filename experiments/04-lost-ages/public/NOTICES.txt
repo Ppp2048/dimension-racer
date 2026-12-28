@@ -387,3 +387,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Story voices
+The voices, thunder and crash sounds in the story were made with ElevenLabs. https://elevenlabs.io
+Voices: Gudiya (Purba), Kabir (Raju), Samar (Vijay), Shweta (Tara) and Devrath (Chakri) from the ElevenLabs voice library.
+
+Spare voices were made with Kokoro-82M by hexgrad, used under the Apache License 2.0.
+https://huggingface.co/hexgrad/Kokoro-82M

@@ -1,0 +1,21 @@
+/* Only the speed, the pulse and the voices stay on screen. */
+body.sp-story :is(.navBlock,#timing,#map,#driveType,#reveal){display:none!important}
+body.sp-story #game{transition:filter .5s}
+body.sp-story[data-story=flat] #game{filter:grayscale(1) brightness(.55)}
+body.sp-story:is([data-story=shot],[data-story=dark],[data-story=pale],[data-story=tape]) header{opacity:0}
+body.sp-story[data-story=tape] :is(#hud,#sp-streaks){opacity:0}
+body.sp-story[data-story=shot] #story .ask{opacity:0!important}
+body.sp-story:has(#panel[open]) #story{visibility:hidden}
+/* Nine seconds, in figures that do not dance about. */
+body.sp-story #story .ask kbd{font-variant-numeric:tabular-nums}
+#story .nine{position:absolute;left:0;right:0;top:clamp(22px,4.4vh,44px);margin:0;text-align:center;opacity:0;transition:opacity .25s;color:#f4f1ea;pointer-events:none}
+#story .nine b{display:block;font-weight:500;font-size:clamp(17px,1.5vw,24px);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+#story .nine span{display:block;margin-top:.5em;font-size:clamp(14px,1.15vw,18px);opacity:0}
+#story .nine.on{opacity:.85}
+/* When time runs back the clock is the biggest thing on the screen. */
+#story .nine.back{top:38vh;opacity:1;transition:none}
+#story .nine.back b{font-size:clamp(64px,10vw,168px);line-height:1;letter-spacing:0;text-shadow:.02em 0 rgba(255,70,60,.55),-.02em 0 rgba(90,190,255,.5)}
+#story .nine.back span{opacity:1}
+#story .nine.past b{color:#ffbf42}
+body.sp-story[data-story=dark] #story .nine{opacity:0}
+@media (prefers-reduced-motion:reduce){body.sp-story #game{transition:none}}

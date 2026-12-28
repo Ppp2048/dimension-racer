@@ -2,7 +2,7 @@ import * as T from 'three'
 import {calmly,pause} from '../series/patient.js'
 import {rangeSteps} from './ranges.js'
 import {surface} from './geology.js'
-import {frame,LENGTH} from './route.js'
+import {frame,LENGTH,STORY} from './route.js'
 import {crags,wards,shrines} from './asgard.js'
 
 // Close silhouettes use real scan UVs. Between the outcrops a stratified,
@@ -32,7 +32,7 @@ export async function escarpments(scene,scans,withRanges=true){
       mesh.scale.set(w,h,d)
       mesh.receiveShadow=true
       // Low rock hides behind the balustrade in the marble, until the last bend.
-      mesh.userData.unreflected=geometry!==high&&at<2560
+      mesh.userData.unreflected=geometry!==high&&at<LENGTH-440
       if(material===moss){
         // Sample only the underlying formation. Loose stones never stack
         // on earlier instances, and gaps in the scan stay empty.
@@ -146,7 +146,7 @@ function fracture(scene,rocks,moss,cliff){
   const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
   const tr=new T.Object3D()
   for(let start=0;start<LENGTH;start+=300){
-    const ruins=start>=1250&&start<2250
+    const ruins=start>=1250&&start<2250||STORY&&start>=2650&&start<3450
     const group=new T.Group(),batches=shapes.map(()=>[])
     for(let i=0;i<(ruins?54:5);i++){
       const s=start+rand()*300

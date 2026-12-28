@@ -115,6 +115,7 @@ function cut(points:P[],id:Part,thick=.09,rim:Part='edge'){
   }
   return g
 }
+type Pose={back?:T.Vector3,stir?:number,beat?:number,fold?:number,gape?:number,look?:number,nod?:number,open?:number}
 const LINKS=17,GAP=1.34,SIZE=1.62
 export function dragon(scene:T.Scene,pass:Pass){
   const map=drawn(),board=new T.MeshStandardMaterial({map,roughness:.95,side:T.DoubleSide,fog:false,emissive:0xffffff,emissiveMap:map,emissiveIntensity:.42})
@@ -138,12 +139,13 @@ export function dragon(scene:T.Scene,pass:Pass){
   const jagged=(n:number,size:(i:number)=>number):P[]=>[[0,.05],...Array.from({length:n},(_,i)=>[[i/n*2.5+.02,0],[(i+.62)/n*2.5,-size(i)],[(i+.96)/n*2.5,0]] as P[]).flat(),[2.5,.05]]
   const upper=jagged(7,i=>[.20,.27,.24,.32,.28,.62,.42][i]),lower=jagged(7,i=>[.17,.23,.20,.27,.24,.52,.34][i])
   const curve=(rings:[number,number,number,number?][],id:Part)=>box(rings,true,id)
+  const eyes:T.Mesh[]=[]
   for(const x of [-1,1]){
     const fangs=piece(cut(upper,'tooth',.09,'tooth'),head,x*.52,-.17,-.95);fangs.rotation.y=Math.PI/2+x*.085
     const under=piece(cut(lower.map(([u,v])=>[u,-v] as P).reverse(),'tooth',.09,'tooth'),jaw,x*.43,.09,-.60);under.rotation.y=Math.PI/2+x*.085
     // Narrow almond eyes, set back under a brow that hangs over them.
     const socket=piece(cut([[-.50,-.02],[-.20,-.20],[.24,-.17],[.52,.12],[.18,.24],[-.24,.17]],'plain',.05),head,x*.665,.33,-1.00);socket.rotation.set(0,x*(Math.PI/2+.20),0);socket.scale.set(x*1.35,1.5,1)
-    const eye=piece(cut([[-.36,-.05],[-.14,-.145],[.16,-.12],[.38,.08],[.12,.165],[-.17,.11]],'eye',.10),head,x*.69,.33,-1.00);eye.rotation.copy(socket.rotation);eye.scale.set(x*1.3,1.45,1)
+    const eye=eyes[eyes.length]=piece(cut([[-.36,-.05],[-.14,-.145],[.16,-.12],[.38,.08],[.12,.165],[-.17,.11]],'eye',.10),head,x*.69,.33,-1.00);eye.rotation.copy(socket.rotation);eye.scale.set(x*1.3,1.45,1)
     const brow=piece(curve([[-.92,.05,.05,-.20],[-.55,.13,.11,-.08],[0,.20,.16,.05],[.55,.17,.15,.17],[1.10,.03,.03,.34]],'horn'),head,x*.60,.60,-.95);brow.rotation.y=x*.20;brow.position.y=.68
     // Long horns swept back and up, smaller ones below, spikes on the cheek.
     const horn=piece(curve([[-.15,.23,.22,-.05],[.45,.20,.19,.20],[1.10,.16,.15,.46],[1.85,.12,.11,.60],[2.60,.07,.07,.56],[3.25,.012,.012,.40]],'horn'),head,x*.42,.58,.20);horn.rotation.y=x*.27
@@ -189,7 +191,8 @@ export function dragon(scene:T.Scene,pass:Pass){
   head.scale.setScalar(SIZE*1.22)
   const points=Array.from({length:LINKS+1},()=>new T.Vector3()),probe=new T.Vector3(),last=new T.Vector3(),dir=new T.Vector3(),side=new T.Vector3(),up=new T.Vector3(0,1,0)
   const basis=new T.Matrix4(),q=new T.Quaternion(),top=new T.Vector3()
-  return {root,focus:points[3],update(s:number,time:number){
+  const wake:T.Vector3[]=[]
+  return {root,head,jaw,eyes,focus:points[3],update(s:number,time:number){
     const flight=flights.find(f=>s>f.from&&s<f.to)
     root.visible=!!flight
     if(!flight)return null
@@ -204,25 +207,48 @@ export function dragon(scene:T.Scene,pass:Pass){
       while(step>=left&&n<=LINKS){points[n].lerpVectors(last,probe,left/step);last.copy(points[n]);step-=left;left=link;n++}
       left-=step;last.copy(probe)
     }
-    // Paper flutters: a wave runs from the shoulders to the tail.
+    // Which way the road runs here.
     side.set(Math.cos(row(s).a),0,Math.sin(row(s).a))
-    points.forEach((p,i)=>{const k=.12+i/LINKS;p.y+=.55*k*Math.sin(time*3.1-i*.55)+(i<9?.22*Math.sin(time*6.2):0);p.addScaledVector(side,.95*k*Math.sin(time*2.2-i*.42))})
+    return dress(time)
+  },
+  /** Fly wherever the head is told to go; the body follows in its wake. For the story. */
+  chase(to:T.Vector3,time:number,{back,stir=1,beat=1,fold=1,gape,look=1,nod=0,open=1}:Pose={}){
+    root.visible=true
+    const link=GAP*SIZE
+    if(!wake.length||wake[0].distanceTo(to)>30){wake.length=0;for(let i=0;i<110;i++)wake.push(to.clone().addScaledVector(back??dir.set(0,0,1),i*.4))}
+    else if(wake[0].distanceTo(to)>.3){const p=wake.length>240?wake.pop()!:new T.Vector3();wake.unshift(p.copy(to))}
+    points[0].copy(to);last.copy(to)
+    let left=link,n=1
+    for(let i=0;i<wake.length&&n<=LINKS;i++){
+      let step=wake[i].distanceTo(last)
+      while(step>=left&&n<=LINKS){points[n].lerpVectors(last,wake[i],left/step);last.copy(points[n]);step-=left;left=link;n++}
+      left-=step;last.copy(wake[i])
+    }
+    for(;n<=LINKS;n++)points[n].copy(points[n-1]).addScaledVector(dir.subVectors(points[n-1],points[Math.max(0,n-2)]).normalize(),link)
+    side.subVectors(points[0],points[4]).cross(up).normalize()
+    return dress(time,{stir,beat,fold,gape,look,nod,open})
+  },
+  forget(){wake.length=0;root.visible=false}}
+  function dress(time:number,{stir=1,beat:quick=1,fold=1,gape,look:turn=1,nod=0,open=1}:Pose={}){
+    // Paper flutters: a wave runs from the shoulders to the tail.
+    points.forEach((p,i)=>{const k=(.12+i/LINKS)*stir;p.y+=.55*k*Math.sin(time*3.1-i*.55)+(i<9?.22*stir*Math.sin(time*6.2):0);p.addScaledVector(side,.95*k*Math.sin(time*2.2-i*.42))})
     const orient=(o:T.Object3D,from:T.Vector3,to:T.Vector3,roll:number)=>{
       dir.subVectors(from,to).normalize();basis.lookAt(top.set(0,0,0),dir.clone(),up);o.quaternion.setFromRotationMatrix(basis)
       o.quaternion.multiply(q.setFromAxisAngle(top.set(0,0,1),roll))
     }
-    const bank=.28*Math.sin(time*2.2)
+    const bank=.28*stir*Math.sin(time*2.2)
     for(let i=0;i<LINKS;i++){links[i].position.lerpVectors(points[i],points[i+1],.5);orient(links[i],points[i],points[i+1],bank*(1-i/LINKS))}
     head.position.copy(points[0]);orient(head,points[0],points[1],bank*.5)
     // It looks round at the driver when it is in front.
     const look=.40
-    head.quaternion.multiply(q.setFromEuler(new T.Euler(-.40+.08*Math.sin(time*3.1),look*1.35*Math.sin(time*.75+.4),.12*Math.sin(time*1.7))))
+    head.quaternion.multiply(q.setFromEuler(new T.Euler(-.40*turn+nod+.08*stir*Math.sin(time*3.1),turn*look*1.35*Math.sin(time*.75+.4),.12*stir*Math.sin(time*1.7))))
     head.translateZ(-.72*SIZE)
     const roar=Math.max(0,Math.sin(time*1.25))**3
-    jaw.rotation.x=.13+.46*roar
-    const beat=time*6.2
+    jaw.rotation.x=gape===undefined?.13+.46*roar:.02+.62*gape
+    for(const e of eyes)e.scale.y=1.45*open
+    const beat=time*6.2*quick
     for(const {shoulder,mesh,rest} of wings){
-      shoulder.rotation.z=shoulder.scale.x*(.20+.52*Math.sin(beat));shoulder.rotation.y=shoulder.scale.x*-.10
+      const hand=Math.sign(shoulder.scale.x);shoulder.rotation.z=hand*(.20+.52*stir*Math.sin(beat)+.95*(1-fold));shoulder.scale.set(hand*(.45+.55*fold),1,1);shoulder.rotation.y=hand*-.10
       // Board bends late at the tips, like the real thing.
       const p=mesh.geometry.attributes.position as T.BufferAttribute,bend=.052*Math.sin(beat-1.05)-.010
       for(let i=0;i<p.count;i++){const x=rest[i*3];p.setZ(i,rest[i*3+2]+bend*x*x*.62)}
@@ -231,5 +257,5 @@ export function dragon(scene:T.Scene,pass:Pass){
     for(const {hip,side,i} of legs)hip.rotation.set(.75+.22*Math.sin(beat*.5+i+side),0,side*.18)
     ;[0,5,11,LINKS-1].forEach((i,j)=>{strings[j].position.copy(points[i]);strings[j].position.y+=35+.8;strings[j].rotation.z=.02*Math.sin(time*2+i)})
     return points[3]
-  }}
+  }
 }

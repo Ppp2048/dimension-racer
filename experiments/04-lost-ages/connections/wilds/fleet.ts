@@ -5,6 +5,7 @@ import {loadCar} from './desert-car.js'
 import {survey} from './instruments.js'
 import {cinema} from './series/cinema.js'
 import {shots} from './series/shots.js'
+import {STORY,tale} from './story/on.js'
 import type {Vehicle} from '../jolt-vehicle-integration/vehicle.ts'
 
 export const names={porsche:'Porsche 911 Turbo S',gt:'Velocity',car:'Obsidian',rift:'Rift 88',kestrel:'Kestrel 27',vesper:'Vesper 09',nocturne:'Toyota GR Supra Widebody',fastback:'1969 Ford Mustang Mach 1',carbon:'Koenigsegg Carbon',zonda:'Pagani Zonda R',aventador:'Lamborghini Aventador Roadster',amg:'Mercedes-AMG GT3',hybrid:'All-Terrain Hybrid Concept',daytona:'Ferrari Daytona SP3'}
@@ -41,8 +42,8 @@ export function frameCar(camera:T.PerspectiveCamera,car:T.Group,seconds:number,i
     }else camera.position.y+=lift
     camera.updateMatrixWorld()
   }
-  if(d&&index<=1)direct(camera,car,seconds,looking||!!match,d)
-  if(sitting(index===4&&!look?.rear,camera,{look:-(look?.angle||0),dt:seconds})){match=undefined;return}
+  if(d&&index<=1&&!STORY)direct(camera,car,seconds,looking||!!match,d)
+  if(sitting(index===4&&!look?.rear&&!tale.api?.outside,camera,{look:-(look?.angle||0),dt:seconds})){match=undefined;return}
   if(!match)return
   if(index!==match.view||index===4||looking||match.age>2.5){match=undefined;return}
   const {lens,age}=match

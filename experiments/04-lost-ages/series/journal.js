@@ -52,6 +52,7 @@ const root=typeof window==='undefined'||window===top
 let book=typeof window==='undefined'?clean():read()
 function save(){
  const text=JSON.stringify(book)
+ if(globalThis.document?.body?.classList.contains('sp-story'))return // the story keeps its own score
  try{localStorage.setItem(key,text)}catch{}
  document.cookie=key+'='+encodeURIComponent(text)+'; path=/; max-age=31536000; samesite=lax'
 }

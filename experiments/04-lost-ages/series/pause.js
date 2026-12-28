@@ -20,9 +20,10 @@ function garage(){
   if(set)return new URL(set,location.href)
   return /^(localhost|127\.0\.0\.1)$/.test(location.hostname)?new URL('http://127.0.0.1:5271/'):null
 }
-function visitGarage(home){
+// to: 'worlds' opens the world picker, 'home' the opening screen.
+function leave(home,to){
   const car=document.body.dataset.vehicle
-  home.searchParams.set('worlds','1')
+  home.searchParams.set(to,'1')
   const unit=[...document.querySelectorAll('#units,#unit')].find(e=>e.tagName==='SPAN')
   if(unit)home.searchParams.set('metric',/mph/i.test(unit.textContent)?'0':'1')
   if(Object.hasOwn(fleet,car))home.searchParams.set('vehicle',car)
@@ -41,6 +42,7 @@ const icons={
   settings:'M3 6h4m4 0h10M3 12h11m4 0h3M3 18h5m4 0h9M7 4h4v4H7Zm7 6h4v4h-4Zm-6 6h4v4H8Z',
   controls:'M2 5h20v14H2ZM6 9h1m4 0h1m4 0h1M7 15h10',
   restart:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+  home:'M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-6h4v6',
   back:'M20 12H4m8-8-8 8 8 8'
 }
 // Driving help, and the worlds whose physics each one changes.
@@ -118,13 +120,14 @@ export function tourPanel(panel,stage,enabled,swap,own){
     menu(){
       row('resume','Resume',own?.resume||native.resume)
       if(swap)row('car','Change car',()=>chooseCar(stage,current,swap),'')
-      if(home)row('world','Change world',()=>visitGarage(home)).classList.add('sp-travel')
+      if(home)row('world','Change world',()=>leave(home,'worlds')).classList.add('sp-travel')
       if(own?.map||native.map)row('map','Route map',own?.map?()=>go('map'):native.map)
       if(own?.photo||native.photo)row('photo','Photo mode',own?.photo?()=>go('photo'):native.photo)
       if(canPhone)row('phone','Phone controller',openPhone,phoneLink().phone?'On':'')
       row('settings','Settings',()=>go('settings'))
       row('controls','Controls',own?.controls?()=>go('controls'):native.controls)
       row('restart','Restart',own?.restart||native.restart)
+      if(home)row('home','Quit to home',()=>leave(home,'home'))
       const tile=document.createElement(swap?'button':'div')
       if(swap){tile.type='button';tile.onclick=()=>chooseCar(stage,current,swap)}
       tile.className='sp-feature'

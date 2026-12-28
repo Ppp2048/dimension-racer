@@ -9,7 +9,7 @@ import collection from '../art/fleet/collection.json'
 import extras from '../art/fleet/extra.json'
 import {fleet} from './fleet.js'
 import {specs} from '../series/specs.js'
-import {address,art,worlds} from '../series/worlds.js'
+import {address,art,chapters,worlds} from '../series/worlds.js'
 import {canPhone,localGame,openPhone,phoneCode,phoneLink} from '../series/phone.js'
 import {curtain} from '../series/loading.js'
 import {closeTitle,openTitle,titleOpen} from './title.js'
@@ -283,11 +283,12 @@ $('#light').onclick=()=>{lights=!lights;illuminate()}
 addEventListener('keydown',e=>{
   if(titleOpen()||e.target.matches('select,input')||map.open||document.getElementById('sp-phone'))return
   if(e.key==='Enter'&&!e.target.matches('button,a'))return travel()
+  if(e.key==='Escape')return goHome()
   if(e.key==='ArrowRight')step(1)
   if(e.key==='ArrowLeft')step(-1)
 })
 let leaving=false
-function drive(code,world){
+function drive(code,world,story=0){
   // From the opening screen a drive can start before the garage has finished loading.
   if(leaving||!titleOpen()&&(!car||current!==select.value))return
   leaving=true
@@ -295,9 +296,10 @@ function drive(code,world){
   clearTimeout(dismiss)
   silence()
   if(map.open)map.close()
-  curtain(world,select.value)
+  curtain(world,select.value,story)
   closeTitle()
   const url=address(world,select.value,code,import.meta.env,metric,phoneCode())
+  if(story)url.searchParams.set('story',story)
   requestAnimationFrame(()=>requestAnimationFrame(()=>location.assign(url)))
 }
 // A published game has no other kind of room, so its codes are always online ones.
@@ -389,6 +391,19 @@ try{preferred||=localStorage.getItem('sp-selection')}catch{}
 const first=Object.hasOwn(fleet,preferred)?preferred:'carbon'
 choose(first).then(()=>{if(params.has('worlds')&&current)travel()})
 // Players coming back from a world go straight to the garage.
-if(!['vehicle','worlds','garage'].some(p=>params.has(p)))openTitle({car:fleet[first],tour:()=>drive(roomCode(),'alpine'),world:travel})
+// How far the story has come. A world with an address of its own sends it along.
+let chapter=Number(params.get('chapter'))||0
+try{const was=JSON.parse(localStorage.getItem('drift-delirium/story'));if(chapter>(was?.chapter||0))localStorage.setItem('drift-delirium/story',JSON.stringify({...was,chapter}));chapter=Math.max(chapter,was?.chapter||0)}catch{}
+const home=car=>openTitle({car:fleet[car],next:Math.min(chapter+1,chapters.length),story:n=>drive('',chapters[n-1].world,n),tour:()=>drive(roomCode(),'alpine'),world:travel})
+if(params.has('home')||!['vehicle','worlds','garage'].some(p=>params.has(p)))home(first)
+// Leaving a world lands here once. Loading the page again should not depend on how you came.
+if(params.has('home')){for(const p of ['home','vehicle','chapter'])params.delete(p);history.replaceState(history.state,'',location.pathname+(params.size?'?'+params:''))}
+// The car on show here is the one that Story, the tour and every world start with.
+function goHome(){
+  if(titleOpen()||leaving)return
+  silence()
+  home(select.value)
+}
+$('#home').onclick=goHome
 
 addEventListener('pageshow',event=>{if(event.persisted){leaving=false;document.getElementById('sp-loading')?.remove();$('#boot').classList.add('done');progressCard()}})

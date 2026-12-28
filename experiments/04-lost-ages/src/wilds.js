@@ -1,3 +1,4 @@
+import {LOAD,HOLD,PAINT} from '../series/gate.js'
 // Keep the rainforest paused and hidden until the existing mouth collider
 // accepts the car. No menu, second start button or simulation behind the sand.
 export function wildsGate(destination,model){
@@ -39,7 +40,7 @@ export function wildsGate(destination,model){
     frame.inert=true
     frame.allow='autoplay; fullscreen'
     frame.referrerPolicy='origin'
-    ready=waitFor('dimension:ready',45000)
+    ready=waitFor('dimension:ready',LOAD)
     loaded=false
     ready.then(ok=>{if(ok)loaded=true})
     frame.src=url.href
@@ -59,8 +60,8 @@ export function wildsGate(destination,model){
       entering=false
       return false
     }
-    // Even a cold or unreachable preview must return to the restart menu.
-    const deadline=setTimeout(()=>cancelWait?.(),20000)
+    // The car has already driven on through the tunnel meanwhile. After this the forest is opened directly.
+    const deadline=setTimeout(()=>cancelWait?.(),HOLD)
     const available=await ready
     clearTimeout(deadline)
     if(!available)return fail()
@@ -74,7 +75,7 @@ export function wildsGate(destination,model){
       }
       for(const name of events)addEventListener(name,release,true)
     }
-    const presented=waitFor('dimension:presented',4500)
+    const presented=waitFor('dimension:presented',PAINT)
     const held=[...keys].filter(k=>/^(Arrow(Left|Right|Up|Down)|Key[WASD]|Space)$/.test(k))
     frame.inert=false
     frame.focus()

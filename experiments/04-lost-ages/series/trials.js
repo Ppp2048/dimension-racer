@@ -76,6 +76,8 @@ function lettering(){
   return t
 }
 let words
+// Neither zones nor boards count in the story, so neither is there.
+const telling=new URLSearchParams(globalThis.location?.search).has('story')
 /** Paint each drift zone: a marked start, lit edges and a chequered finish.
  *  @param {any} scene
  *  @param {(s:number,offset:number)=>{x:number,y:number,z:number}} at
@@ -100,7 +102,7 @@ export function driftZones(scene,at,spots,{half=4,offset=0,layer=0,tint=0xff3f86
             gl_FragColor=vec4(c,a*(1.-smoothstep(130.,260.,far)));${tail}
           }`
       }))
-      m.name='Drift zone';m.layers.set(layer);m.renderOrder=3;m.frustumCulled=false
+      m.name='Drift zone';m.visible=!telling;m.layers.set(layer);m.renderOrder=3;m.frustumCulled=false
       scene.add(m)
     }
     const wide=Math.min(half,3)
@@ -176,7 +178,7 @@ export function hide(scene,at,spots,world,{width=1.6,layer=0,glow=0,coat}={}){
     }
     root.name='Hidden board'
     root.traverse(o=>{o.layers.set(layer);if(o.isMesh)o.castShadow=o.receiveShadow=true})
-    root.visible=!found(world,index)
+    root.visible=!telling&&!found(world,index)
     scene.add(root)
     boards.push({index,world,s,offset,root,width,front,scene,layer,bits:null,age:0,
       along:new Vector3(b.x-a.x,0,b.z-a.z).normalize(),side:0})

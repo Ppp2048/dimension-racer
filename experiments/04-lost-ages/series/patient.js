@@ -70,7 +70,12 @@ export async function calmly(steps){
 // Several loaders ask at once. Serve them in turn.
 let queue=Promise.resolve()
 export function settle(r,t){
-  if(!patient){r.initTexture(t);return Promise.resolve()}
+  // Behind the loading screen only the large ones matter: they would freeze its film.
+  if(!patient){
+    const i=t.image
+    if(!(i instanceof HTMLImageElement)||i.naturalWidth*i.naturalHeight<1e6){r.initTexture(t);return Promise.resolve()}
+    return upload(r,t)
+  }
   const mine=queue.then(()=>upload(r,t))
   queue=mine.catch(()=>{})
   return mine
@@ -84,7 +89,7 @@ async function upload(r,t){
     const flip=t.flipY
     let ready
     try{
-      ready=await createImageBitmap(await (await fetch(image.src)).blob(),{
+      ready=await createImageBitmap(await (await fetch(image.src,{cache:'force-cache'})).blob(),{
         imageOrientation:flip?'flipY':'none',premultiplyAlpha:t.premultiplyAlpha?'premultiply':'none',colorSpaceConversion:'none'})
     }catch{}
     if(ready&&ready.width===image.naturalWidth&&ready.height===image.naturalHeight){

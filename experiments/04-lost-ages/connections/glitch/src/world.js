@@ -16,7 +16,8 @@ import {bends,driftZones,hide,hideaways} from '../series/trials.js'
 import {arches,pulse} from './encounters.js'
 import {singularity} from './singularity.js'
 import {fracture,localTime,distortion} from './fracture.js'
-import {photograph,brightness} from '../series/surroundings.js'
+import {photographCalmly,brightness} from '../series/surroundings.js'
+import {STORY} from './story/on.js'
 
 export async function createWorld(canvas){
   const r=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})
@@ -57,19 +58,19 @@ export async function createWorld(canvas){
   await rest(r)
   const fall=await ruins(scene)
   await rest(r)
-  const hole=singularity(scene),stream=await fracture(scene,center,stone.scene)
+  const hole=singularity(scene),stream=await fracture(scene,center,stone.scene,camera)
   const corona=new T.PointLight(0xff9c5a,0,170,1.6)
   scene.add(corona)
   corona.position.copy(center)
   await rest(r)
-  const finish=optics(r,scene,camera)
+  const finish=optics(r,scene,camera,STORY)
   // Cars hover just above the current, so raise the strips to meet them.
   const deck=(s,x)=>{const p=frame(s,x);p.y+=.12;return p}
   // A strip launches the car through every arch.
   lay(scene,deck,arches.map(a=>a.s-52),{width:4.6,length:12,tint:0xffa63d})
-  driftZones(scene,deck,bends(420,ROAD-450,curvature,{run:170}),{half:4.6})
+  if(!STORY)driftZones(scene,deck,bends(420,ROAD-450,curvature,{run:170}),{half:4.6})
   // The field pushes cars off the last three metres, so stay inside it.
-  hide(scene,deck,hideaways(200,ROAD-330,curvature,s=>Math.min(9,halfWidth(s)-2.6)),'glitch',{glow:.25})
+  if(!STORY)hide(scene,deck,hideaways(200,ROAD-330,curvature,s=>Math.min(9,halfWidth(s)-2.6)),'glitch',{glow:.25})
 
   await rest(r)
   function pose(car,d,dt,brake,limited){
@@ -86,25 +87,25 @@ export async function createWorld(canvas){
     car.update(d.speed,d.steer,brake,dt)
   }
   // The storm, the low sun and the blue current, as the paint will see them.
-  photograph(r,scene,place(420,0,1.3),cars.map(c=>c.root))
+  await photographCalmly(r,scene,place(420,0,1.3),cars.map(c=>c.root))
   const rivalsFleet=cars.splice(3,2)
   let last=0
   rivalsFleet.forEach(c=>c.root.userData.rival=true)
   function draw(d,input,dt,time,view,model,{mode,photo,rivals,limited}){
     const {s,offset,speed}=d
     const t=localTime(time,limited)
-    const power=ramp(s,ROAD-395,ROAD-140)
+    const story=draw.story,power=Math.max(ramp(s,ROAD-395,ROAD-140),story?.hole??0)
     const fly=ramp(s,ROAD,LENGTH)
     const collapse=ramp(s,ROAD-270,LENGTH-20)
     phase.value=t
-    hole(center,10+5*collapse,t,power,limited)
+    hole(story?.heart??center,story?.wide??10+5*collapse,t,power,limited)
     stream(limited?0:t,power,collapse)
     fall(s,t,limited)
     corona.intensity=power*880
     sun.intensity=2.84-power*1.26
     fill.intensity=.84-power*.46
     scene.environmentIntensity=.22-power*.13
-    brightness(2-power*1.2)
+    brightness(STORY?3.1-power*1.5:2-power*1.2)
     cars.forEach(c=>c.root.visible=false)
     rivalsFleet.forEach(c=>c.root.visible=false)
     const car=cars[model]
@@ -116,6 +117,8 @@ export async function createWorld(canvas){
       rivalsFleet[i].root.visible=true
       pose(rivalsFleet[i],rival,dt,false,limited)
     })
+    // The story puts its own people on the road first, then points the camera at them.
+    story?.cast(dt,time,car.root)
     const wide=view===1,driver=view>=2
     const target=place(s+9,offset*.91,1.18)
     const bend=Math.abs(Math.sin(frame(s+7).h-frame(s-7).h))
@@ -167,7 +170,8 @@ export async function createWorld(canvas){
       fill.intensity+=afterglow*.72
     }
     camera.lookAt(target)
-    director.apply(camera,{s,car:car.root.position,forward:place(s+6,0,0).sub(place(s-2,0,0)),dt,ready:mode==='play'&&!driver&&fly===0&&s<CAPTURE-60&&!(d.thunder&&time<1.3)})
+    director.apply(camera,{s,car:car.root.position,forward:place(s+6,0,0).sub(place(s-2,0,0)),dt,ready:!story&&mode==='play'&&!driver&&fly===0&&s<CAPTURE-60&&!(d.thunder&&time<1.3)})
+    const shot=story?.view(camera,car.root)
     // Keep the camera relative to the last full-size car. Once the car
     // tumbles into the singularity its local frame is no longer a driving view.
     if(mode==='play'&&fly===0&&s>CAPTURE-100&&(!driver||s<=CAPTURE||!d.lens)){
@@ -176,21 +180,23 @@ export async function createWorld(canvas){
         rotation:q.multiply(camera.quaternion).toArray(),fov:camera.fov}
     }
     if(d.finished&&d.lens)d.lens.exitFov=camera.fov
-    const inside=car.sit?.(view===3&&mode==='play'&&s<CAPTURE&&!(d.thunder&&time<1.3&&!limited),camera,{dt})
+    const inside=car.sit?.(view===3&&!shot&&mode==='play'&&s<CAPTURE&&!(d.thunder&&time<1.3&&!limited),camera,{dt})
     if(!inside)camera.updateProjectionMatrix()
     const {fold,slip}=distortion(time,limited||mode!=='play',ramp(s,CAPTURE-15,ROAD))
     canvas.style.opacity=String(1-ramp(fly,.83,1))
-    reflect(camera,s,power,limited,collapse,fold,offset,speed,slip,time)
+    const seen=story?.seen
+    reflect(camera,seen??s,power,limited,collapse,fold,seen?0:offset,seen?0:speed,slip,time)
     const spill=limited||mode!=='play'?0:pulse(s)
     fill.intensity+=spill*.7
     if(mode==='play'&&arches.some(a=>last<a.s&&s>=a.s&&s-last<25))dispatchEvent(new CustomEvent('sp-whoosh',{detail:.8}))
     last=s
-    finish(limited?0:speed,limited?0:fly,Math.max(afterglow,spill*.3))
+    finish(shot||limited?0:speed,limited?0:fly,Math.max(afterglow,spill*.3),story?.lens)
   }
   draw.prepare=garage(cars,car=>{
     car.root.traverse(mesh=>mesh.castShadow=false)
     scene.add(car.root)
   })
+  draw.stage={cars:[...cars,...rivalsFleet].map(c=>c.root),scene,camera,renderer:r,loadCar,center,corona,well:scene.getObjectByName('Singularity')}
   // Ready the first view behind the previous world. See series/patient.js.
   draw.calmly=step=>prepareCalmly(r,scene,step)
   return draw

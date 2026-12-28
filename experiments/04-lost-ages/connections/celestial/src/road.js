@@ -3,7 +3,8 @@ import { guardRail } from './guard-rail.js'
 import * as T from 'three'
 import {reflecting} from './reflection.js'
 import { Reflector } from 'three/addons/objects/Reflector.js'
-import { LENGTH, HALF_WIDTH, frame } from './route.js'
+import { LENGTH, HALF_WIDTH, STORY, frame } from './route.js'
+import { GAP, slabs } from './story/fracture.js'
 import { buildBalustrade } from './balustrade.js'
 
 function pavement(textures, mirror, enabled, scan, tour) {
@@ -59,7 +60,7 @@ function pavement(textures, mirror, enabled, scan, tour) {
     shader.uniforms.pavement = u.tDiffuse
     shader.uniforms.reflectivityScale = enabled
     shader.vertexShader = 'uniform mat4 reflectionMatrix; varying vec4 refUV;\n'+shader.vertexShader.replace(
-      '#include <project_vertex>', '#include <project_vertex>\nrefUV = reflectionMatrix * vec4(position,1.);')
+      '#include <project_vertex>', '#include <project_vertex>\nrefUV = reflectionMatrix * modelMatrix * vec4(position,1.);')
     shader.fragmentShader = 'uniform sampler2D pavement; uniform float reflectivityScale; varying vec4 refUV;\n'+shader.fragmentShader.replace(
       '#include <opaque_fragment>', `
         vec2 uvRoad = refUV.xy / refUV.w;
@@ -72,7 +73,7 @@ function pavement(textures, mirror, enabled, scan, tour) {
         float light = (.11+.41*fresnel+.12*metalnessFactor)*nearFade*polish;
         // Filter the planar reflection by surface roughness. Smooth veins
         // retain the highlights while diffuse stone catches a soft streak.
-        float rain=smoothstep(2804.,2866.,(vMapUv.y-.5)*12.);
+        float rain=smoothstep(${STEEL_START+32}.,${STEEL_START+94}.,(vMapUv.y-.5)*12.);
         vec3 wet=textureLod(pavement,uvRoad,rain*(1.1+roughnessFactor*3.65)).rgb;
         light=mix(light,.12+.32*fresnel,steel);
         // The last span lies beneath the storm front. Attenuate the
@@ -81,7 +82,7 @@ function pavement(textures, mirror, enabled, scan, tour) {
         outgoingLight+=steel*vec3(.032,.043,.053)*(.64+.36*wear.x);
         outgoingLight = mix(outgoingLight,wet,light*reflectivityScale);
         float joint=1.-smoothstep(.015,.19,6.-bank);
-        float plinth=exp(-abs((vMapUv.y-.5)*12.-2958.)*.54)*smoothstep(4.25,6.,bank);
+        float plinth=exp(-abs((vMapUv.y-.5)*12.-${STEEL_START+186}.)*.54)*smoothstep(4.25,6.,bank);
         outgoingLight*=1.-rain*(.36*joint+.47*plinth+.11*edge);
         outgoingLight+=rain*wet*(.028+fresnel*.089)*nearFade*reflectivityScale;
         #include <opaque_fragment>`)
@@ -108,7 +109,9 @@ function extrusion(scene, material, profiles, deck = false, parapet = false) {
         if (deck) uvs.push(w/12+.5, s/12+.5)
         else uvs.push(.68+.066*((Math.abs(w)-6)+y*.27),.64+.045*(1-Math.cos(s*1.76)))
       }
-      if (s !== first) indices.push(i-stride, i+1-stride, i, i+1-stride, i+1, i)
+      // The Fracture is laid as loose slabs instead. Keep the count, so the sliding draw range still fits.
+      const open = STORY && s > GAP.from && s <= GAP.to
+      if (s !== first) indices.push(...open ? [i,i,i,i,i,i] : [i-stride, i+1-stride, i, i+1-stride, i+1, i])
     }
   }
   const geo = new T.BufferGeometry()
@@ -199,6 +202,7 @@ export function layRoad(scene, textures, world, scan) {
     guardRail(scene),
     buildBalustrade(scene,textures.road)
   ]
+  if (STORY) update.push(slabs(deck,scene,textures,{marble,edges,gold},{stone,gilt,cap,trim}))
   for (const refresh of update) refresh(0)
 
   return (renderer,camera,point,enable,isTour,driving=true) => {

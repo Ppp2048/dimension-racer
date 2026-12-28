@@ -2,6 +2,7 @@ import {reversing} from '../series/pedals.js'
 import {telemetry} from '../series/tour.js'
 import {keyFull} from '../series/fullscreen.js'
 import {withPad} from '../series/phone.js'
+import {open} from '../series/gate.js'
 import {waiting,arrive,unavailable,carryThrottle,silenceTrail} from './arrival.js'
 import {crossingFrame} from './crossing-frame.js'
 import { DefaultLoadingManager } from 'three'
@@ -13,6 +14,7 @@ import { CAPTURE } from './course.js'
 import { instruments } from './instruments.js'
 import { menu } from './panel.js'
 import { grid, raceStep } from './race.js'
+import {STORY} from './story/on.js'
 
 const $=id=>document.getElementById(id)
 const game=$('game'),panel=$('panel'),sound=new Sound()
@@ -38,7 +40,7 @@ if(arriving.get('arrival')==='crossing'){
 }
 let drive,type='Tour',mode='loading',draw,hud,notice=0,times=[],rivals=[],improved=false
 let best=read('incursion.best',0),saved=read('incursion.drive',0),photo=0,preview=0,dirty=true,time=0,previous=0
-let lastSave=0
+let lastSave=0,story=null
 function format(seconds) {
   const ms=Math.round(seconds*1000)
   return String(Math.floor(ms/60000)).padStart(2,'0')+':'+
@@ -87,6 +89,7 @@ function setMode(next){
     if(panel.open)panel.close()
     if(active&&type==='Tour'&&!drive.thunder)crossing.prepare(prefs)
   }
+  story?.pause(next!=='play')
   audio()
   dirty=true
 }
@@ -94,7 +97,8 @@ function activateAudio(){
   if(!prefs.muted&&!sound.master)sound.start()
   else if(sound.ctx?.state==='suspended')sound.ctx.resume().catch(()=>{})
 }
-function launch(event='Tour',s=0){
+function launch(event=story?'Story':'Tour',s=0,replay=false){
+  if(event==='Story'&&!replay&&!s&&story?.begun){setMode('play');story.open();return}
   drive={...createDrive(),s,origin:s,offset:event==='Tour'&&s===0?1.62:0}
   time=0
   delete document.body.dataset.landing
@@ -105,7 +109,7 @@ function launch(event='Tour',s=0){
   lastSave=s
   $('reveal').textContent=''
   setMode('play')
-  if(event!=='Tour')flash(event==='Race'?'Rift race · 3 cars':'Time trial · 6 sectors')
+  if(event!=='Tour'&&event!=='Story')flash(event==='Race'?'Rift race · 3 cars':'Time trial · 6 sectors')
 }
 const rank=()=>1+rivals.filter(r=>r.s>drive.s).length
 function render(dt=0,input={}){
@@ -136,6 +140,7 @@ document.addEventListener('keydown',e=>{
   const key=e.code
   if(!active||e.ctrlKey||e.metaKey||e.altKey||panel.open)return
   if(mode==='transfer'){keys.add(key);return}
+  if(story?.busy)return void activateAudio()
   if(key==='Space'||key.startsWith('Arrow'))e.preventDefault()
   if(e.repeat)return
   if(key==='Escape'){e.preventDefault();show();return}
@@ -181,8 +186,10 @@ function tick(now){
   const dt=Math.min(.25,Math.max(0,(now-previous)/1000))
   previous=now
   if(mode==='play'){
-    time+=dt
-    const input=readInput(),hits=drive.hits,before=drive.s
+    time+=story?dt*story.rate:dt
+    let input=readInput()
+    if(story)input=story.input(input)
+    const hits=drive.hits,before=drive.s
     // Hold the exit vector through the iris, keeping real key and pointer
     // releases in the input sets for the first fully controllable frame.
     if(drive.thunder)sound.landing(time)
@@ -195,7 +202,8 @@ function tick(now){
       delete document.body.dataset.landing
       crossing.prepare(prefs)
     }
-    step(drive,input,dt)
+    step(drive,input,story?dt*story.rate:dt)
+    story?.update(dt)
     if(drive.started)raceStep(rivals,dt)
     sound.update(drive,input)
     if(type==='Trial'&&hits!==drive.hits)flash('Edge strike  +1.5 s')
@@ -203,7 +211,7 @@ function tick(now){
       times.push(drive.elapsed)
       flash('Split 0'+times.length+'   '+format(drive.elapsed))
     }
-    if(before<CAPTURE&&drive.s>=CAPTURE)flash('Gravitational capture')
+    if(!story&&before<CAPTURE&&drive.s>=CAPTURE)flash('Gravitational capture')
     if(drive.s-lastSave>=60)saveDrive()
     notice-=dt
     if(notice<=0&&$('reveal').textContent)$('reveal').textContent=''
@@ -227,6 +235,7 @@ async function transfer(){
   document.body.dataset.mode=mode
   const entered=await crossing.enter(prefs,drive,keys,fingers,sound)
   if(!entered){
+    if(await open('paper',import.meta.env))return
     show('finish')
     $('heading').textContent='Next course unavailable'
     requestAnimationFrame(tick)
@@ -249,6 +258,13 @@ async function boot(){
   catch(error){if(waiting)throw error;prefs.model=0}
   preview=prefs.model
   document.body.dataset.vehicle=vehicles[prefs.model]
+  if(STORY&&!waiting){
+    sound.story=true
+    const {chapter}=await import('./story/chapter.js')
+    story=draw.story=await chapter({sound,prefs,stage:draw.stage,wake:activateAudio,show,vehicles,
+      get drive(){return drive},get time(){return time},set time(t){time=t},
+      launch(s,speed){launch('Story',s,true);Object.assign(drive,{speed,started:true,gear:4})}})
+  }
   $('loadMessage').textContent='Starting at Refraction'
   bar.value=100
   if(waiting){
@@ -277,7 +293,8 @@ async function boot(){
     render()
   }else{
     active=true
-    launch()
+    if(story)story.open()
+    else launch()
   }
   requestAnimationFrame(now=>{previous=now;tick(now)})
 }

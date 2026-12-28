@@ -16,6 +16,7 @@ import { buildLandmarks, loadFigure } from './landmarks.js'
 import {asset} from './assets.js'
 import { optics } from './optics.js'
 import { frame,curvature } from './course.js'
+import { STORY } from './route.js'
 import {lay,straights} from '../series/strips.js'
 import {bends,driftZones,hide,hideaways} from '../series/trials.js'
 import {flock} from '../series/flocks.js'
@@ -137,8 +138,10 @@ export async function createWorld(canvas,video,vehicle=null) {
   await rest(renderer)
   // Leave the storm and the scripted finale clear.
   lay(divide,frame,straights(170,START-330,curvature),{width:3.6,tint:0x1f6dff,plate:.95})
+  if(!STORY){
   driftZones(divide,frame,bends(260,START-420,curvature),{half:4.9})
   hide(divide,frame,hideaways(200,START-330,curvature,()=>4.3),'celestial')
+  }
   // White doves with gilded wings rest on the wind beside the causeway.
   flock(divide,frame,[[215,-15,4],[640,16,5],[1090,-16,4],[1530,17,6],[2010,-17,5],[2440,15,4]],{count:26,size:1.7,body:0xf6f1ff,tip:0xe0a83c})
   rivals.forEach(c=>c.root.userData.rival=true)
@@ -156,7 +159,7 @@ export async function createWorld(canvas,video,vehicle=null) {
   // turns would set the material up again for each, in every pass.
   scene.traverse(o=>{if(o.material?.blending===T.AdditiveBlending)o.material.forceSinglePass=true})
   const finish=optics(renderer,scene,camera,video)
-  const target=new T.Vector3()
+  const target=new T.Vector3(),focus=new T.Vector3()
   const director=cinema(shots.celestial)
   const place=(s,x,y=0)=>{
     const p=frame(s,x)
@@ -187,6 +190,8 @@ export async function createWorld(canvas,video,vehicle=null) {
       rival.update(r.speed,r.steer,false,dt)
       if(Math.abs(r.s-s)<4.55&&Math.abs(r.offset-offset)<2.18)rival.root.visible=false
     })
+    // The story puts its own people on the road first, then points the camera at them.
+    const story=draw.story,seen=story?.cast(dt,time,car.root)??s
     const brake=Boolean(input.brake||input.handbrake)
     brakeGlow.intensity=brake?1.06:.17
     const framing=drive.finale&&options.mode==='play'?ramp(drive.finale.time,0,LEAD):0
@@ -201,9 +206,9 @@ export async function createWorld(canvas,video,vehicle=null) {
     if(drive.wheels)delete drive.wheels
     scene.environmentIntensity=.75-.66*tempest-.32*spill
     weather.update(time,tempest)
-    const crossing=landmarks(s,time,options.tour)
-    cities(s,time)
-    cliffs(s)
+    const crossing=landmarks(seen,time,options.tour)
+    cities(seen,time)
+    cliffs(seen)
     ash({...p,s},time)
     const shadow=sun.shadow.camera
     const radius=drive.finale?53:44
@@ -211,7 +216,9 @@ export async function createWorld(canvas,video,vehicle=null) {
       Object.assign(shadow,{left:-radius,right:radius,top:radius,bottom:-radius})
       shadow.updateProjectionMatrix()
     }
-    sun.target.position.copy(car.root.position)
+    if(seen===s)focus.copy(car.root.position)
+    else focus.copy(frame(seen))
+    sun.target.position.copy(focus)
     sun.color.set(0xffd096).lerp(stormLight,tempest)
     sun.position.copy(sun.target.position).add(new T.Vector3(23,19,-43))
     const portrait=camera.aspect<1
@@ -250,16 +257,18 @@ export async function createWorld(canvas,video,vehicle=null) {
     camera.rotateZ(options.limited||options.mode!=='play'?0:-drive.steer*speed*.00032)
     if(entry&&entry.view===view&&options.mode==='play')entry.match(camera,car.root)
     const road=place(s+6,0,0).sub(place(s-2,0,0))
-    director.apply(camera,{s,car:car.root.position,forward:road,dt,ready:(!options.mode||options.mode==='play')&&view<2&&!framing})
-    const inside=car.sit?.(view===3&&(!options.mode||options.mode==='play')&&!framing,camera,{dt})
+    director.apply(camera,{s,car:car.root.position,forward:road,dt,ready:!story&&(!options.mode||options.mode==='play')&&view<2&&!framing})
+    const shot=story?.view(camera,car.root)
+    const inside=car.sit?.(view===3&&!shot&&(!options.mode||options.mode==='play')&&!framing,camera,{dt})
     if(!inside)camera.updateProjectionMatrix()
     car.illuminate?.(camera,sun,fill,scene.fog,time,s,tempest,flash)
     const driving=!options.mode||options.mode==='play'
     distance(scene,camera.position)
     trim(car.root,driving)
-    reflect(renderer,camera,{...p,s},true,options.tour,driving)
+    reflect(renderer,camera,seen===s?{...p,s}:{...frame(seen),s:seen},true,options.tour,driving)
     polish(car,s,offset)
-    finish(options.limited||options.mode&&options.mode!=='play'?0:speed,crossing,flash,tempest,car.root,model===0?framing:0,veil)
+    if(story)finish.bodies?.(story.bodies(car.root))
+    finish(shot||options.limited||options.mode&&options.mode!=='play'?0:speed,crossing,flash,tempest,car.root,model===0?framing:0,veil)
   }
   draw.prepare=garage(fleet,car=>{scene.add(car.root);polish.decorate(car)})
   // Ready the first view behind the previous world. See series/patient.js.
@@ -267,6 +276,7 @@ export async function createWorld(canvas,video,vehicle=null) {
     await prepareCalmly(renderer,scene,()=>{polish.again();step()})
     polish.again()
   }
+  draw.stage={scene,divide,camera,renderer,textures,figure,polish,loadCar}
   draw.vehicleName=fleet[0].root.name
   return draw
 }

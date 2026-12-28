@@ -38,7 +38,7 @@ if not film.is_file() or film.stat().st_size < 1000000:
 files[Path('series/loading/film.mp4')] = film
 files[Path(assets)/'ENGINE-CREDITS.txt'] = project/'public/ENGINE-CREDITS.txt'
 files[Path('series/fonts/LICENSE.txt')] = project/'series/fonts/LICENSE.txt'
-shared = ['pedals.js','lamps.js','brand.js','direct.js','phone.js','qr.js','swap.js','pause.js','pause.css','roster.js','recordings.js','renderer.js','surroundings.js','cinema.js','prefs.js','shots.js','cars.js','physics.js','steady.js','fullscreen.js','road-voice.js','road-car.js','road-cars.js','session.js','damage.js','dynamics.js','instruments.js','online.js','tour.js','strips.js','flocks.js','journal.js','skills.js','trials.js','air.js','worlds.js','specs.js','loading.js','loading.css','patient.js','own-process.mjs']
+shared = ['pedals.js','lamps.js','brand.js','direct.js','phone.js','qr.js','swap.js','pause.js','pause.css','roster.js','recordings.js','renderer.js','surroundings.js','cinema.js','prefs.js','shots.js','cars.js','physics.js','steady.js','rhythm.js','tiles.js','fullscreen.js','road-voice.js','road-car.js','road-cars.js','session.js','damage.js','dynamics.js','instruments.js','online.js','tour.js','strips.js','flocks.js','journal.js','skills.js','trials.js','air.js','worlds.js','specs.js','loading.js','loading.css','patient.js','own-process.mjs']
 if world in ('paper','wilds','alpine'):
     shared.extend(['tyres.mjs','route-audio.mjs'])
 if world in ('glitch','celestial'):
@@ -50,6 +50,11 @@ for name in shared:
 # The cabins: their code, and one model for each of the nine cars.
 for src in (project/'series/cabin').glob('*.js'):
     files[Path('series/cabin')/src.name] = src
+# The story's voices, screen and pulse, for the worlds that have a chapter.
+if world in ('alpine','celestial','glitch','paper','desert','wilds'):
+    for src in (project/'series/story').iterdir():
+        if src.suffix in ('.js','.css'):
+            files[Path('series/story')/src.name] = src
 cabins = list((project/'public/cabins').glob('*.bin'))
 if len(cabins) != 9:
     sys.exit('Missing cabins in public')

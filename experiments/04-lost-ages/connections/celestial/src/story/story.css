@@ -1,0 +1,18 @@
+/* Only the speed, the pulse and the voices stay on screen. */
+body.sp-story :is(.navBlock,#timing,#map,#driveType,#reveal){display:none!important}
+body.sp-story[data-story=flat] #game{filter:grayscale(1) brightness(.55)}
+body.sp-story #game{transition:filter .5s}
+body.sp-story[data-story=shot] header,body.sp-story[data-story=dark] header,body.sp-story[data-story=pale] header{opacity:0}
+/* White stone behind white words needs a little more shadow than a night road does. */
+body.sp-story #story .line{text-shadow:0 1px 2px #000d,0 0 10px #000b,0 0 26px #0008}
+body.sp-story #story .line b{text-shadow:0 1px 2px #000,0 0 9px #000c}
+body.sp-story:has(#panel[open]) #story{visibility:hidden}
+@media (prefers-reduced-motion:reduce){body.sp-story #game{transition:none}}
+body.sp-story[data-story=shot] #story .ask{opacity:0!important}
+
+/* The name, once, in the corner, while you look at the car. */
+#story .who{position:absolute;left:clamp(28px,5vw,84px);bottom:clamp(96px,17vh,180px);margin:0;color:#fbfaf6;opacity:0;transform:translateX(-14px);transition:opacity .3s,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#story .who b{display:block;font-size:clamp(44px,6.2vw,104px);font-weight:800;font-style:italic;line-height:.95;text-shadow:0 2px 24px rgba(10,12,30,.45)}
+#story .who span{display:block;margin-top:.5em;font-size:clamp(15px,1.3vw,21px);text-shadow:0 1px 10px rgba(10,12,30,.7)}
+#story .who.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#story .who{transition:none;transform:none}}

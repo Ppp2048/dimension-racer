@@ -4,6 +4,7 @@ import {tunnels,clamp} from './route.js'
 import {departure,forwardMount,vehiclePacket} from './crossing-car.js'
 import {bridge} from './crossing.js'
 import {crossingFrame} from './crossing-frame.js'
+import {open} from '../series/gate.js'
 
 const [mouth,exit]=tunnels[2]
 export function tunnelStep(s,before){
@@ -35,6 +36,7 @@ export function thirdTunnel(app,destination){
       limited:app.reducedMotion.matches||!p.motion
     },app.input,app.game.car).catch(()=>{link.cancel();return false})
     if(!entered){
+      if(await open('celestial',import.meta.env))return
       app.ready=true
       app.last=app.step=0
       app.audio.sleep(document.hidden)

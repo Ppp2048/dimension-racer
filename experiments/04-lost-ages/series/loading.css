@@ -1,6 +1,6 @@
 @font-face{font-family:'SP Condensed';font-style:italic;font-weight:800;font-display:swap;src:url('./fonts/barlow-condensed-latin-800-italic.woff2') format('woff2')}
 /* The garage and every world share this screen, so moving between them reads as one. */
-#sp-loading{--in:clamp(22px,4vw,96px);--gold:#ffbd40;--tone:var(--gold);position:fixed;inset:0;z-index:60;overflow:hidden;background:#07090d;color:#fff;transition:opacity .5s ease;font:italic 800 clamp(16px,1.35vw,30px)/1.25 "SP Condensed","Barlow Condensed",Barlow,system-ui}
+#sp-loading{--in:clamp(22px,4vw,96px);--gold:#ffbd40;--tone:var(--gold);position:fixed;inset:0;z-index:61;overflow:hidden;background:#07090d;color:#fff;transition:opacity .5s ease;font:italic 800 clamp(16px,1.35vw,30px)/1.25 "SP Condensed","Barlow Condensed",Barlow,system-ui}
 #sp-loading[data-world=celestial]{--tone:#a9bcff}
 #sp-loading[data-world=glitch]{--tone:#ff7d4d}
 #sp-loading[data-world=paper]{--tone:#f4f2ec}
@@ -46,6 +46,7 @@
 @keyframes sp-down{from{transform:translateX(-105vw)}}
 @keyframes sp-car{from{transform:translateX(40vw)}}
 @keyframes sp-ask{50%{background:#fff}}
-@media(max-width:900px),(max-aspect-ratio:1/1){#sp-loading li:not(.here) span{display:none}.sp-l-car div{display:none}.sp-l-title strong{white-space:normal;font-size:min(17vw,16vh)}}
+.sp-l-title strong[data-long]{font-size:min(6.6vw,15vh)}
+@media(max-width:900px),(max-aspect-ratio:1/1){#sp-loading li:not(.here) span{display:none}.sp-l-car div{display:none}.sp-l-title strong{white-space:normal;font-size:min(17vw,16vh)}.sp-l-title strong[data-long]{font-size:min(12vw,11vh)}}
 @media(max-height:520px){.sp-l-title{bottom:calc(var(--in) + 5.8em)}.sp-l-tip{font-size:1em}.sp-l-car img{width:120px}}
 @media(prefers-reduced-motion:reduce){#sp-loading,#sp-loading *{animation:none!important;transition:none}}

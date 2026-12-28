@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {STORY} from './story/on.js'
 import {CROSSING,GIRTH,PACE,camel,caravans,height} from './desert.js'
 
 const scale=GIRTH,stride=1.32
@@ -70,7 +71,7 @@ export function walker(scene,gltf,grain){
           // Loose hair at the outline catches the sun from behind.
           float edge=pow(1.-abs(dot(normal,normalize(vViewPosition))),3.);
           float rim=pow(clamp(dot(-normalize(vViewPosition),mat3(viewMatrix)*normalize(vec3(-170.,81.,-245.))),0.,1.),2.);
-          outgoingLight+=edge*(.10+rim)*vec3(.50,.25,.09)*${pack?'.25':'.8'};
+          outgoingLight+=edge*(.10+rim)*vec3(.50,.25,.09)*${pack?'.25':STORY?'(.12+.5*smoothstep(46.,12.,length(vViewPosition)))':'.8'};
           #include <opaque_fragment>
         `)
       }
@@ -110,7 +111,8 @@ export function walker(scene,gltf,grain){
       const pace=stride*(1+.03*Math.sin(k*5.1)),t=walked/scale/pace+k*.37
       cycle.value=t*Math.PI*2
       root.position.set(x,h,-s)
-      const slope=(height(x+2*ax,s+2*as)-height(x-2*ax,s-2*as))/4
+      // On a dune the back stays nearly level and the legs do the climbing.
+      const slope=(height(x+2*ax,s+2*as)-height(x-2*ax,s-2*as))/4*(STORY?.34:1)
       root.quaternion.setFromAxisAngle(up,Math.atan2(as,ax)).multiply(quarter.setFromAxisAngle(lean,Math.atan(slope)))
       const moving=which?d.walks?.[which]>0&&d.walks[which]<46:d.walkTime>0
       for(let i=0;i<4;i++){
@@ -162,7 +164,7 @@ function tracks(scene,grain,most){
       void main(){
         float cover=texture2D(noise,screen*.43+dust.yz).g;
         float r=length(screen-.5);
-        gl_FragColor=vec4(.52,.301,.15,dust.x*(.3+cover)*(1.-smoothstep(.07,.47,r)));
+        gl_FragColor=vec4(${STORY?'.31,.170,.082':'.52,.301,.15'},dust.x*${STORY?'.55*':''}(.3+cover)*(1.-smoothstep(.07,.47,r)));
       }`
   }),count)
   // The shader reads this even before the first contact is recorded.

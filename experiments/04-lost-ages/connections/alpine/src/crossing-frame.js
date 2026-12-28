@@ -1,5 +1,6 @@
 // Match the existing Celestial Divide arrival protocol. Preload one world
 // near the third tunnel, never during the opening drive.
+import {LOAD,HOLD,within} from '../series/gate.js'
 export function crossingFrame(destination,getVehicle){
   let pending
   function cancel(){
@@ -38,7 +39,7 @@ export function crossingFrame(destination,getVehicle){
         if(event.data?.type==='dimension:failed')finish(false)
         if(event.data?.type==='dimension:ready')finish(true)
       }
-      const timeout=setTimeout(()=>finish(false),45000)
+      const timeout=setTimeout(()=>finish(false),LOAD)
       window.addEventListener('message',receive)
       frame.onerror=()=>finish(false)
     })
@@ -53,9 +54,7 @@ export function crossingFrame(destination,getVehicle){
     // At the gate already: ask the next world to stop loading politely.
     const nag=setInterval(()=>frame.contentWindow?.postMessage({type:'dimension:hurry'},origin),150)
     frame.contentWindow?.postMessage({type:'dimension:hurry'},origin)
-    let timeout
-    const available=await Promise.race([ready,new Promise(done=>{timeout=setTimeout(()=>done(false),4500)})])
-    clearTimeout(timeout)
+    const available=await within(ready,HOLD)
     clearInterval(nag)
     if(!available){
       cancel()

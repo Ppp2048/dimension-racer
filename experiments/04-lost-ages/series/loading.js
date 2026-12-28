@@ -1,8 +1,10 @@
 import {logo} from './brand.js'
 import './loading.css'
-import {address,art,worlds} from './worlds.js'
+import {address,art,chapters,worlds} from './worlds.js'
 import {fleet} from './roster.js'
 import {specs} from './specs.js'
+import {keepBeat} from './rhythm.js'
+if(typeof document!=='undefined')keepBeat()
 
 // One loading screen for the whole tour. It only watches the world's own
 // loader, so a slow asset or an error still reads exactly as that world means.
@@ -53,7 +55,7 @@ const probes={
  }
 }
 // One look for every wait: the garage puts it up on the way out and the next world carries on from it.
-export function curtain(id,car){
+export function curtain(id,car,story=0){
  const world=worlds.find(w=>w.id===id),here=worlds.indexOf(world),root=document.createElement('div')
  root.id='sp-loading'
  root.dataset.world=id
@@ -61,8 +63,9 @@ export function curtain(id,car){
  root.innerHTML='<img class="sp-l-still" alt=""><div class="sp-l-shade"></div><div class="sp-l-brand">'+logo()+'</div><div class="sp-l-car"><img alt=""><div><strong></strong><span></span></div></div><div class="sp-l-title"><strong><b></b><b aria-hidden="true"></b></strong><p></p></div><div class="sp-l-foot"><p class="sp-l-tip"></p><button type="button" hidden>Press any key to drive</button><span class="sp-l-count">0%</span><ol></ol></div>'
  const q=s=>root.querySelector(s)
  q('.sp-l-still').src=art(id)
- for(const b of root.querySelectorAll('.sp-l-title b'))b.textContent=world.name
- q('.sp-l-title p').textContent=world.line
+ for(const b of root.querySelectorAll('.sp-l-title b'))b.textContent=chapters[story-1]?.name??world.name
+ q('.sp-l-title strong').toggleAttribute('data-long',q('.sp-l-title b').textContent.length>18)
+ q('.sp-l-title p').textContent=chapters[story-1]?'Story, chapter '+chapters[story-1].number:world.line
  // The tour as one road in six parts. This world's part fills while it loads.
  worlds.forEach((w,i)=>{
   const li=document.createElement('li')
@@ -102,7 +105,7 @@ function open(id){
  const covered=probe===probes.cover,go=params.has('go')
  // Without ?go these two worlds keep their own title page.
  if(covered&&!go)return
- const screen=curtain(id,params.get('vehicle')),{root,q}=screen
+ const screen=curtain(id,params.get('vehicle'),id==='alpine'&&params.has('story')?1:chapters[params.get('story')-1]?.world===id?+params.get('story'):0),{root,q}=screen
  document.documentElement.classList.add('sp-booting')
  const began=performance.now()
  let shown=0,asking=false,closed=false,previous=began
@@ -150,9 +153,10 @@ function open(id){
  }
  requestAnimationFrame(tick)
 }
-// A world waiting inside the tour stays hidden, so it needs no screen.
+// A world waiting inside the tour stays hidden, so it needs no screen. One that a
+// gate had to open directly is on its own, even inside the tour.
 const id=document.documentElement.dataset.spWorld
-if(id&&window===top)open(id)
+if(id&&(window===top||!new URLSearchParams(location.search).has('journey')))open(id)
 // The last portal leads back to Alpine whichever world the drive began in.
 // Alpine answers for itself, because it already holds the page.
 if(id&&id!=='alpine'&&window===top)addEventListener('message',event=>{

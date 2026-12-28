@@ -1,5 +1,6 @@
 import {finish} from '../series/patient.js'
 import * as T from 'three'
+import {STORY} from './route.js'
 
 // The ridgeline bends away from the road, with sharp folds crossing its spine.
 // Use global sample coordinates to join independently culled sections.
@@ -98,7 +99,7 @@ export function* rangeSteps(scene,surface){
   for(const side of [-1,1]){
     let previous
     const blocks=[]
-    for(let block=-10;block<3;block++){
+    for(let block=STORY?-16:-10;block<3;block++){
       const positions=[],indices=[]
       yield
       for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){

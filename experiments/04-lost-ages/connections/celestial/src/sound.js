@@ -56,7 +56,13 @@ export class Sound {
       return
     }
 
-    const bus=engineBus(this.ctx,this.master)
+    // The story lowers the car and the wind while someone speaks. Voices go beside them, not through them.
+    let out=this.master
+    if(this.story){
+      this.world=this.ctx.createGain();this.world.connect(this.master);out=this.world
+      this.fx=this.ctx.createGain();this.fx.gain.value=1.45;this.fx.connect(this.master)
+    }
+    const bus=engineBus(this.ctx,out)
     try {
       await this.ctx.audioWorklet.addModule(asset('engine-worklet.js'))
       const motor = new AudioWorkletNode(this.ctx, 'dimension-motor', {

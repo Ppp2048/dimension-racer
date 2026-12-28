@@ -6,6 +6,7 @@ import {patience} from '../series/patient.js'
 import {cinematic} from './cinematic.js'
 import {START,approach,fallback} from './finale.js'
 import {entryPose} from './entry.js'
+import {open} from '../series/gate.js'
 import {waiting,arrive,unavailable,carryThrottle,incomingVehicle,presented} from './arrival.js'
 import {crossingFrame} from './crossing-frame.js'
 import { DefaultLoadingManager } from 'three'
@@ -17,6 +18,7 @@ import { loadAtlas } from './atlas.js'
 import { instruments } from './instruments.js'
 import { menu,cars } from './panel.js'
 import { grid, raceStep } from './race.js'
+import { STORY } from './route.js'
 
 const $=id=>document.getElementById(id)
 const game=$('game'),panel=$('panel'),sound=new Sound()
@@ -41,7 +43,7 @@ if(arriving.get('arrival')==='crossing'){
   for(const option of ['metric','limited','muted'])prefs[option]=arriving.get(option)==='1'
   if(requested<0&&/^[0-2]$/.test(arriving.get('car')))prefs.model=Number(arriving.get('car'))
 }
-let drive,type='Tour',mode='loading',draw,hud,notice=0,times=[],rivals=[],improved=false
+let story,drive,type='Tour',mode='loading',draw,hud,notice=0,times=[],rivals=[],improved=false
 let best=read('best',0),saved=read('drive',0),photo=0,preview=0,dirty=true,time=0,previous=0
 let lastSave=0
 function format(seconds) {
@@ -93,13 +95,15 @@ function setMode(next){
     if(active&&type==='Tour')crossing.prepare(prefs)
   }
   audio()
+  if(story)story.pause(next!=='play')
   dirty=true
 }
 function activateAudio(){
   if(!prefs.muted&&!sound.master)sound.start($('film'))
   else if(sound.ctx?.state==='suspended')sound.ctx.resume().catch(()=>{})
 }
-function launch(event='Tour',s=0,replay=false){
+function launch(event=story?'Story':'Tour',s=0,replay=false){
+  if(event==='Story'&&!replay&&!s&&story?.begun){setMode('play');story.open();return}
   if(event==='Tour')s=Math.min(s,START-1)
   drive={...createDrive(),s,origin:s,offset:0}
   movie.reset()
@@ -112,7 +116,7 @@ function launch(event='Tour',s=0,replay=false){
   lastSave=s
   $('reveal').textContent=''
   setMode('play')
-  if(event!=='Tour')flash(event==='Race'?'Road race · 3 cars':'Time trial · 4 sectors')
+  if(event!=='Tour'&&event!=='Story')flash(event==='Race'?'Road race · 3 cars':'Time trial · 4 sectors')
 }
 const rank=()=>1+rivals.filter(r=>r.s>drive.s).length
 function render(dt=0,input={}){
@@ -153,6 +157,7 @@ document.addEventListener('keydown',e=>{
     activateAudio()
     return
   }
+  if(story?.busy)return void activateAudio()
   if(key==='KeyC')change('view',(prefs.view+1)%4)
   if(key==='KeyR'&&drive.started&&!drive.finale){recover(drive);flash(type==='Trial'?'Recovered +3 s':'Recovered')}
   if(key==='KeyH'&&!matchMedia('(pointer:coarse)').matches)document.body.classList.toggle('clean')
@@ -192,8 +197,9 @@ function tick(now){
   if(mode==='play'){
     if(drive.finale?.phase!=='clip')time+=dt
     let input=readInput()
+    if(story)input=story.input(input)
     const hits=drive.hits
-    if(type==='Tour'&&drive.started&&drive.s>=START){
+    if(!story&&type==='Tour'&&drive.started&&drive.s>=START){
       if(!drive.finale){
         document.body.dataset.finale='true'
         for(const k of keys)if(k!=='KeyW'&&k!=='ArrowUp')keys.delete(k)
@@ -207,7 +213,8 @@ function tick(now){
         return
       }
       if(drive.finale.phase==='fallback')fallback(drive,dt)
-    }else step(drive,input,dt)
+    }else step(drive,input,story?dt*story.rate:dt)
+    if(story)story.update(dt)
     if(drive.started)raceStep(rivals,dt)
     sound.update(drive,input)
     if(type==='Trial'&&hits!==drive.hits)flash('Rail strike  +1.5 s')
@@ -240,6 +247,7 @@ async function transfer(){
   audio()
   const entered=await crossing.enter(prefs,drive,keys,fingers,$('film'),()=>sound.clearTrail()).catch(()=>false)
   if(!entered){
+    if(await open('glitch',import.meta.env))return
     movie.reset()
     show('finish')
     $('heading').textContent='Next course unavailable'
@@ -269,6 +277,12 @@ async function boot(){
   catch(error){if(waiting)throw error;prefs.model=0}
   preview=prefs.model
   document.body.dataset.vehicle=vehicles[prefs.model]
+  if(STORY&&!waiting){
+    sound.story=true
+    const {chapter}=await import('./story/chapter.js')
+    story=draw.story=await chapter({sound,prefs,stage:draw.stage,wake:activateAudio,show,vehicles,
+      get drive(){return drive},launch(s,speed){launch('Story',s,true);Object.assign(drive,{speed,started:true})}})
+  }
   $('loadMessage').textContent='Starting at Celestial Divide'
   bar.value=100
   if(waiting){
@@ -292,7 +306,8 @@ async function boot(){
     presented()
   }else{
     active=true
-    launch()
+    if(story)story.open()
+    else launch()
   }
   requestAnimationFrame(now=>{previous=now;tick(now)})
 }

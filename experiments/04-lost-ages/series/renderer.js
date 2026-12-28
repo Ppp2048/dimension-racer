@@ -10,6 +10,8 @@ import {cabin} from './cabin/index.js'
 import {worlds} from './worlds.js'
 import {lampRig} from './lamps.js'
 
+// Chapters three to six show the cars close by, in strong light.
+const indoors=/^[3-6]$/.test(new URLSearchParams(globalThis.location?.search||'').get('story')||'')
 // Shared physical material and axle rig. Each world supplies its actual light
 // probes, exposure and placement, including Alpine's dynamic reflection map.
 export function vehicleRig(root,model,world,loadCar){
@@ -36,6 +38,8 @@ export function vehicleRig(root,model,world,loadCar){
     if(m.name==='Glass'&&m.transparent)m.depthWrite=false
     if(m.name==='Lens'){m.transparent=true;m.opacity=.21;m.depthWrite=false}
   })
+  // Seen from outside, a cabin is a dark room: the roof keeps the sky off the seats.
+  if(indoors)root.traverse(o=>{for(const m of o.isMesh?[o.material].flat():[])if(/^(Seat centre|Piping|Saddle thread|Dashboard insert|Composite inlay|Satin bezel|Carbon leather|Switch legends|Knurled anodised metal|Driver information|Media)$/.test(m.name)&&!m.userData.indoors){m.userData.indoors=true;m.color.multiplyScalar(.16);m.envMapIntensity*=.2;if(m.emissiveIntensity)m.emissiveIntensity*=.5}})
   coat(root)
   let cluster,net,follow,travel=0,pitch=0,roll=0
   // Everything the springs carry. Wheels and brakes stay on the road.

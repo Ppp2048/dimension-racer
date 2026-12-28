@@ -1,6 +1,7 @@
 // The outgoing course owns exactly one pending destination. Its successor
 // cannot preload another course until it actually becomes the active view.
 import {vehicles} from './garage.js'
+import {LOAD,HOLD,within} from '../series/gate.js'
 export function crossingFrame(destination,arrival){
   let pending
   function prepare({model,limited}){
@@ -41,7 +42,7 @@ export function crossingFrame(destination,arrival){
           finish(true)
         }
       }
-      const timeout=setTimeout(()=>finish(false),45000)
+      const timeout=setTimeout(()=>finish(false),LOAD)
       window.addEventListener('message',receive)
       frame.onerror=()=>finish(false)
       frame.oncancel=()=>finish(false)
@@ -58,7 +59,7 @@ export function crossingFrame(destination,arrival){
     // At the gate already: ask the next world to stop loading politely.
     const nag=setInterval(()=>frame.contentWindow?.postMessage({type:'dimension:hurry'},new URL(url).origin),150)
     frame.contentWindow?.postMessage({type:'dimension:hurry'},new URL(url).origin)
-    const available=await ready
+    const available=await within(ready,HOLD)
     clearInterval(nag)
     if(!available){
       pending.cancel()

@@ -2,6 +2,7 @@ Drift Delirium | Engine recording credits
 Edited excerpts from engine and exhaust recordings on Wikimedia Commons.
 Two one-second selections per car were downmixed, filtered, level-matched, crossfaded at the loop boundary and resampled. Runtime pitch and mix vary with engine speed and load. Start offsets in seconds.
 The named creators retain ownership. No endorsement is implied.
+The home screen song uses the daytona and aventador recordings below, pitched, for its engine swells.
 
 nocturne | Toyota Supra A80 | Fabio Rojas Pichardo | [18.5, 4.4]
 https://commons.wikimedia.org/wiki/File:Toyota_Supra_(A80)_-_engine_and_exhaust_sound_(YouTube_YlRjnMnHRO4).opus

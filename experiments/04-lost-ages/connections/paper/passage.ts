@@ -1,5 +1,6 @@
 // Tour messages are accepted only from the embedding world that loaded us.
 import type {Lens} from './garage'
+import {LOAD,HOLD,PAINT} from './series/gate.js'
 export type Entry={
   motor?:MessagePort,touches?:string[],lateral?:number,along?:number,steer?:number,slip?:number,offset?:number,heading?:number,
   rpm?:number,gear?:number,travel?:number,lens?:Lens,held:string[],throttle:boolean,speed:number,metric:boolean,muted:boolean,view:number}
@@ -65,7 +66,7 @@ export function clockGate(destination:string|undefined,limited:boolean,index:num
       if(e.data?.type==='dimension:failed')finish(false)
     }
     cancel=()=>finish(false)
-    const timer=setTimeout(cancel,45000)
+    const timer=setTimeout(cancel,LOAD)
     frame.onerror=cancel
     window.addEventListener('message',receive)
     frame.src=url.href
@@ -78,7 +79,7 @@ export function clockGate(destination:string|undefined,limited:boolean,index:num
       if(forwarded.delete(key))send({type:'dimension:release',key})
     },
     async cross(snapshot:()=>Entry){
-      const deadline=setTimeout(cancel,8000)
+      const deadline=setTimeout(cancel,HOLD)
       // At the gate already: ask the next world to stop loading politely.
       const nag=setInterval(()=>send({type:'dimension:hurry'}),150)
       send({type:'dimension:hurry'})
@@ -104,7 +105,7 @@ export function clockGate(destination:string|undefined,limited:boolean,index:num
           if(e.data?.type==='dimension:presented')finish(true)
           if(e.data?.type==='dimension:failed')finish(false)
         }
-        const timer=setTimeout(()=>finish(false),4500)
+        const timer=setTimeout(()=>finish(false),PAINT)
         window.addEventListener('message',receive)
       })
       send({type:'dimension:enter',...data},motor?[motor]:[])

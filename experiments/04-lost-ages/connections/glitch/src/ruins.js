@@ -2,6 +2,8 @@ import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {frame,ramp} from './course.js'
 import {arches,REACH} from './encounters.js'
+import {STORY} from './story/on.js'
+import {dress,fluted,maps} from './story/stone.js'
 
 // Branch radius is conserved across splits. Merge the twigs once so the
 // moving fossil is a single draw, even when there are hundreds of branches.
@@ -59,7 +61,7 @@ function crumble(material,{height,cracks}){
       .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
       float vein=abs(cloud(vBody*${(13/height).toFixed(3)}+fine*.35)-.5);
       float hot=(1.-smoothstep(0.,.018,vein))*smoothstep(.42,.7,broad)*${cracks.toFixed(2)};
-      totalEmissiveRadiance+=vec3(2.6,.5,.09)*(hot+1.5*exp(-root*52.));`)
+      totalEmissiveRadiance+=vec3(2.6,.5,.09)*(hot+${STORY?'.8*exp(-root*88.)':'1.5*exp(-root*52.)'});`)
   }
   material.customProgramCacheKey=()=>'crumble-'+height.toFixed(3)
   return material
@@ -72,11 +74,17 @@ export async function ruins(scene){
   texture.colorSpace=T.SRGBColorSpace
   texture.repeat.set(2,4)
   const ember=new T.MeshBasicMaterial({color:new T.Color(2.6,.42,.085)})
-  const tree=fossil(random),pillar=column()
+  const tree=fossil(random),pillar=STORY?fluted():column()
   tree.computeBoundingBox()
-  const surface={map:texture,bumpMap:texture}
+  const surface=STORY?{}:{map:texture,bumpMap:texture},photos=STORY&&await maps()
   const material=crumble(new T.MeshStandardMaterial({...surface,color:0x9b8b84,bumpScale:5,roughness:.92}),{height:tree.boundingBox.max.y,cracks:.75})
   const bronze=crumble(new T.MeshStandardMaterial({...surface,color:0xcdbda6,bumpScale:4,roughness:.8,metalness:0}),{height:12.8,cracks:.9})
+  if(STORY){
+    // The columns are the causeway's own marble. The trees have been stone for longer.
+    bronze.color.setHex(0xd8d0c4);bronze.roughness=.62
+    dress(bronze,photos,{scale:.30,fine:1.5,bump:.55,stain:.62})
+    dress(material,photos,{scale:.42,fine:2.1,bump:1.3,tone:[.92,.86,.82]})
+  }
   const veil=new T.ShaderMaterial({
     uniforms:{clock:{value:0},shown:{value:0},hole:{value:0}},
     transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,

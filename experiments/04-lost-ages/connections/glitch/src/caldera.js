@@ -1,4 +1,7 @@
 import * as T from 'three'
+import {STORY} from './story/on.js'
+import {starlight} from './story/glow.js'
+import {tile} from '../series/tiles.js'
 import {SimplexNoise} from 'three/addons/math/SimplexNoise.js'
 
 // A continuous eroded basin gives the suspended rock a surface to break from.
@@ -8,7 +11,7 @@ export function caldera(scene,uniforms,rock,normal){
   let seed=7345
   const simplex=new SimplexNoise({random:()=> (seed=seed*16807%2147483647)/2147483647})
   const n=(x,z)=>simplex.noise(x,z)
-  const cells=matchMedia('(pointer:coarse)').matches?208:336
+  const cells=matchMedia('(pointer:coarse)').matches?208:STORY?500:336
   const stride=cells+1,step=2420/cells
   const g=new T.PlaneGeometry(2420,2420,cells,cells).rotateX(-Math.PI/2)
   const p=g.attributes.position,shade=new Float32Array(p.count*2)
@@ -30,13 +33,20 @@ export function caldera(scene,uniforms,rock,normal){
       weight=.41+.59*r
     }
     const saddle=1-.62*smooth(-z,230,590)*(1-smooth(Math.abs(x+245),135,470))
-    p.setY(i,-112+range*(76+chain*saddle*(44+peaks*129+ridge*86))+ridge*19)
+    // Closer to: gullies that rain cut down the faces, and beds that stand out of them.
+    let cut=0
+    if(STORY){
+      const g1=1-Math.abs(n(a*.0125+31,b*.0125)),g2=1-Math.abs(n(a*.031,b*.031+17)),up=range*(76+chain*saddle*(44+peaks*129+ridge*86))
+      const bed=up*.062+1.1*n(a*.006,b*.006+7),f=bed-Math.floor(bed)
+      cut=range*(-21*g1*g1*g1*g1-9*g2*g2*g2+16.1*(smooth(f,.55,.95)-f)*.62)*Math.min(1,up/60)
+    }
+    p.setY(i,cut-112+range*(76+chain*saddle*(44+peaks*129+ridge*86))+ridge*19)
   }
   const sun=uniforms.sunDir.value
   for(let i=0;i<p.count;i++){
     const h=p.getY(i)
     let block=0
-    for(let j=1;j<82;j++){
+    for(let j=1;j<(STORY?122:82);j++){
       const col=i%stride+Math.round(j*sun.x),row=Math.floor(i/stride)+Math.round(j*sun.z)
       if(col>=stride||row<0)break
       block=Math.max(block,(p.getY(row*stride+col)-h-j*step*sun.y)/(6+j*.35))
@@ -68,7 +78,7 @@ export function caldera(scene,uniforms,rock,normal){
     fragmentShader:`
       varying vec3 p,n;
       varying vec2 occlusion;
-      uniform sampler2D stone,grain,wear;
+      uniform sampler2D stone,grain,wear;${STORY?starlight:''}
       uniform vec3 sunDir;
       uniform float dusk,phase,collapse;
       vec3 dx,dy;
@@ -118,7 +128,19 @@ export function caldera(scene,uniforms,rock,normal){
         // Blue sky from above, and warm light off the sunlit ground below.
         vec3 stoneColor=detail*mix(vec3(.80,.68,.66),vec3(.70,.70,.76),tone*.6+.4*vein);
         vec3 ambient=vec3(.17,.24,.42)*(.62+.38*nn.y)+vec3(.21,.105,.06)*max(0.,.55-nn.y)*(.35+.65*occlusion.x);
-        vec3 c=stoneColor*(ambient+vec3(3.6,1.65,.82)*light)*occlusion.y*(.62+.38*smoothstep(.1,.42,mass));
+        ${STORY?`{
+          // Broken stone, not a printed one: finer cracks close by, more depth between light and dark.
+          vec2 e0;vec3 chip=face(one,.23,bend,e0);float close=1.-smoothstep(90.,420.,dist);
+          nn=normalize(nn+lift(one,e0)*.7*close);
+          float g=dot(stoneColor,vec3(.33));stoneColor=mix(vec3(g),stoneColor,.62)*mix(1.,.86+.26*chip.g,close);
+          stoneColor=(stoneColor*stoneColor*2.3+stoneColor*.24)*vec3(1.02,.96,.95);
+          light=max(0.,dot(nn,sunDir))*occlusion.x;
+        }
+        ambient=vec3(.085,.122,.21)*(.50+.50*nn.y)+vec3(.24,.11,.055)*max(0.,.62-nn.y)*(.3+.7*occlusion.x)*(1.-.6*night);
+        ambient+=fromStar(p,nn)*3.4*(.35+.65*occlusion.y);
+        // The big shapes first: buttresses that stand out catch the light, gullies between them hold the dark.
+        stoneColor*=mix(.50,1.22,smoothstep(.12,.52,mass))*mix(.72,1.12,vein);`:''}
+        vec3 c=stoneColor*(ambient+vec3(3.6,1.65,.82)*light${STORY?'*mix(1.,.5,night)':''})*occlusion.y*(.62+.38*smoothstep(.1,.42,mass));
         float forward=pow(max(0.,dot(dir,sunDir)),9.);
         float dust=texture2D(wear,p.xz*.0022+vec2(phase*.003,0.)).g;
         float low=1.-smoothstep(-76.,64.,p.y+dust*31.);
@@ -131,5 +153,6 @@ export function caldera(scene,uniforms,rock,normal){
       }`
   }))
   mesh.name='Basin'
-  scene.add(mesh)
+  // Once the star starts pulling, the ground is no longer where its points say.
+  scene.add(tile(mesh,2420/8,{loose:()=>uniforms.collapse.value>.15}))
 }

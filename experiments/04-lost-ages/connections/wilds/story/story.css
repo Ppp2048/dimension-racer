@@ -1,0 +1,36 @@
+/* Only the speed, the pulse and the voices stay on screen. */
+body.sp-story :is(#courseArrow,#radar,.navBlock,#status,#metrics,#driveType,#cycle,#drift){display:none!important}
+body.sp-story #race{transition:opacity .3s}
+body.sp-story:is([data-story=shot],[data-story=pale],[data-story=room]) #race{opacity:0!important}
+/* Rain light: a little less colour, a little more depth than on a clear day here. */
+body.sp-story>canvas{filter:saturate(.86) contrast(1.05)}
+body.sp-story[data-story=flat]>canvas{filter:grayscale(1) brightness(.55)}
+/* This world has a .line and a canvas of its own. */
+#story .beat canvas{position:static;inset:auto;width:clamp(130px,15vw,236px);height:44px}
+#story .line{display:block;margin:0}
+#story .beat b{font-size:inherit}
+#story .end small,#story .open small{letter-spacing:0}
+#story .page{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;background:#0b0c0a}
+#story .page.on{opacity:1}
+body.sp-story[data-story=room] #story :is(.beat,.ask){opacity:0}
+/* The last gate: two pedals, and no words. */
+#story .pedals{position:absolute;inset:auto 5vw 56vh;display:flex;justify-content:space-between;align-items:flex-end;opacity:0;transition:opacity .35s}
+#story .pedals::before{content:'';position:absolute;inset:-60vh -5vw -56vh;z-index:-1;background:radial-gradient(62% 74% at 50% 52%,#0000 42%,#050805b8)}
+#story .pedals.on{opacity:1}
+#story .pedals span{display:grid;justify-items:center;gap:14px}
+#story .pedals svg{width:clamp(64px,7vw,116px);height:auto;overflow:visible;filter:drop-shadow(0 2px 14px #000a)}
+#story .pedals kbd{min-width:2em;padding:.28em .5em;border-radius:5px;background:#f4f1ea;color:#15140f;text-align:center;font:600 clamp(15px,1.15vw,19px)/1.2 var(--read)}
+#story .pedals .edge{fill:#0b120c73;stroke:#f4f1ea;stroke-width:2.4}
+#story .pedals .grip{stroke:#f4f1ea;stroke-width:2.4;stroke-linecap:round;opacity:.75}
+#story .pedals .full{fill:#f4f1ea;opacity:.88}
+@media (pointer:coarse){#story .pedals{bottom:38vh}#story .pedals kbd{display:none}}
+/* The people in it, one page each. */
+#story .credits{position:absolute;inset:0;color:#1d1c1a}
+#story .credits figure{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;gap:clamp(28px,5vw,96px);opacity:0;transition:opacity .24s}
+/* One page is gone before the next one is there. */
+#story .credits .on{opacity:1;transition:opacity .4s .3s}
+#story .credits img{width:min(36vw,560px);height:auto;box-shadow:0 1px 1px #0002,0 18px 44px -12px #3a2f1c52;transform:rotate(-1.4deg)}
+#story .credits figure:nth-child(even) img{transform:rotate(1.2deg)}
+#story .credits figcaption{width:min(34vw,520px)}
+#story .credits b{display:block;font:italic 800 clamp(44px,5.6vw,92px)/.95 var(--loud)}
+#story .credits span{display:block;margin-top:.7em;font:500 clamp(18px,1.6vw,26px)/1.4 var(--read)}

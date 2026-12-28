@@ -3,6 +3,8 @@ import {watchfires} from './watchfires.js'
 import {weatheredBox,erodedShadow} from './erosion.js'
 import {torches,torchAt} from './passage.js'
 import {height,river,temples,bridges,objects,END} from './desert.js'
+import {STORY} from './story/on.js'
+import {cornice,dressed,papyrus} from './story/light.js'
 
 // Draw repeated masonry in local batches so the shadow and colour passes
 // can discard whole courtyards. Dimensions below are in world metres.
@@ -18,7 +20,10 @@ export function valley(scene,stone,bronze,noise){
   const shaft=new T.LatheGeometry([[1.12,0],[1.12,.08],[.91,.095],[.87,.13],[.87,.16],
     [.94,.19],[.84,.25],[.77,.74],[.8,.76],[.8,.79],[.75,.8],[.88,.85],[1.32,.94],
     [1.32,.965],[1,.973],[1,1],[0,1]].map(a=>new T.Vector2(...a)),18)
-  const debris=new T.DodecahedronGeometry(1,0)
+  const debris=new T.DodecahedronGeometry(1,0),stems=STORY&&papyrus(),flare=STORY&&cornice()
+  // The chapter's builders draw their own numbers, so everything else stays where it was.
+  let other=4217
+  const kit={box,stone,rnd:()=>(other=other*16807%2147483647)/2147483647,flare}
   const gilt=new T.CylinderGeometry(1,1,1,32).rotateX(Math.PI/2)
   const dark=new T.MeshStandardMaterial({color:0x37231b,roughness:1})
   const trunk=new T.CylinderGeometry(.65,1,1,8)
@@ -52,14 +57,18 @@ export function valley(scene,stone,bronze,noise){
     tmp.updateMatrix()
     batches.get(id).rows.push([tmp.matrix.clone(),new T.Color().setScalar(tint)])
   }
+  Object.assign(kit,{dark,wood:bark})
   const slab=(x,y,s,w,h,d,t=1)=>instance(box,stone,x,y,s,w,h,d,t)
   for(const {type,x,s,halfX:w,halfS:l,top} of temples){
     const base=height(x,s)
     if(type==='Column'){
       const broken=rnd()<.35
       const h=broken?3+rnd()*6:top+1
-      instance(shaft,stone,x,base-2,s,1.77,h,1.77,.86+rnd()*.32)
-      if(!broken){
+      instance(stems&&!broken?stems:shaft,stone,x,base-2,s,1.77,h,1.77,.86+rnd()*.32)
+      if(stems&&!broken){
+        slab(x,base+h-1.55,s,4.1,.9,4.1,.95)
+        slab(x,base+h-.55,s,4.5,1.5,5.4,.82)
+      }else if(!broken){
         slab(x,base+h-1.6,s,4.6,1,4.6)
         slab(x,base+h-.17,s,4.2,2,5,.79)
       }
@@ -71,6 +80,7 @@ export function valley(scene,stone,bronze,noise){
     for(const [dy,out,h,c] of [[-1.85,.84,.38,.52],[-.9,.87,1.4,1.1],[0,.91,.4,.82]])
       slab(x,top+dy,s,2*w*out,h,2*l*out,c)
     if(pier)continue
+    if(STORY&&w>24&&top>30)dressed(instance,kit,x,s,w*2,H,l*2,top-H,Math.sign(x),{ruin:.35,windows:false})
     // Battered piers frame a deep light well. The giant shields above
     // the old settlements have recessed ventilation slots high out of the sand.
     const z=s-l*.81
@@ -103,7 +113,8 @@ export function valley(scene,stone,bronze,noise){
       instance(taper,stone,x,top+3,s,t,9,9,.76)
       slab(x,top+6.1,s-4,t*.55,.74,.62,.13)
     }else{
-      instance(gilt,bronze,x,top-5.7,s-l*.97,2.6,2.6,.68)
+      instance(gilt,bronze,x,top-5.7,s-l*(STORY?1.09:.97),2.6,2.6,.68)
+      if(STORY){instance(gilt,stone,x,top-5.7,s-l*1.06,3.05,3.05,.8,1.1);for(const k of [1.7,.8])instance(gilt,k>1?dark:bronze,x,top-5.7,s-l*1.09-.36-.1*(2-k),k,k,.12,.8)}
     }
   }
   for(const [s,gap,y] of bridges){
@@ -286,6 +297,7 @@ export function valley(scene,stone,bronze,noise){
       const dx=x+side*(j%2)*54,at=s+j*28
       instance(taper,stone,dx,rise*.5,at,76,rise,52,.68+j*.047)
       slab(dx,rise,at,66,2.4,43,.42)
+      if(STORY)dressed(instance,kit,dx,at,76,rise,52,0,side,{ruin:.3})
       if(j%2===0){
         const peak=rise*(.07+.19*Math.abs(Math.cos(j*47+at)))
         instance(taper,stone,dx,rise+peak*.43,at,43,peak,34,.79)
@@ -332,8 +344,10 @@ export function valley(scene,stone,bronze,noise){
   for(let i=0;i<43;i++){
     const s=END-82+i*2
     const h=height(0,s),pitch=Math.atan((height(0,s+1)-height(0,s-1))/2)
-    for(let j=-2;j<=2;j++)instance(box,stone,j*3.2,h-.215,s,3.19,.5,2.01/Math.cos(pitch),.93+rnd()*.2,pitch)
-    for(const sign of [-1,1])instance(box,bronze,sign*7.6,h+.03,s,.22,.09,2.05/Math.cos(pitch),1,pitch)
+    // In the story the desert has begun to take the first of it back, a stone here and a stone there.
+    const under=j=>STORY?Math.max(0,.30-.021*i+.13*Math.sin(j*2.7+i*1.9)+.07*Math.sin(j*5.1-i*.8)):0
+    for(let j=-2;j<=2;j++)instance(box,stone,j*3.2,h-.215-under(j),s,3.19,.5,2.01/Math.cos(pitch),.93+rnd()*.2,pitch)
+    for(const sign of [-1,1])instance(box,bronze,sign*7.6,h+.03-under(sign*2.4)*1.1,s,.22,.09,2.05/Math.cos(pitch),1,pitch)
   }
   // The oasis is deliberately the only patch of living green.
   for(let i=0;i<90;i++){
@@ -410,6 +424,24 @@ export function valley(scene,stone,bronze,noise){
     shader.fragmentShader='varying vec2 channel;uniform float clock;uniform sampler2D waves;\n'+shader.fragmentShader.replace('#include <normal_fragment_maps>',`
       vec2 wave=texture2D(waves,channel*vec2(.039,.29)+clock*.041).rg-.5;
       normal=normalize(normal+vec3(wave.x,0.,wave.y)*.17);`)
+  }
+  if(STORY)water.onBeforeCompile=shader=>{
+    // Shallow and brown at the edge, deep further out, and a mirror for the evening the lower you look across it.
+    Object.assign(shader.uniforms,{clock,waves:{value:noise}})
+    shader.vertexShader='varying vec3 lake;varying float bank;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nlake=position;bank=1.-abs(uv.x*2.-1.);')
+    shader.fragmentShader='varying vec3 lake;varying float bank;uniform float clock;uniform sampler2D waves;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+      vec2 a=lake.xz,g=(texture2D(waves,a*vec2(.031,.012)+clock*vec2(.011,.006)).rg-.5)*.10+(texture2D(waves,a.yx*vec2(.12,.055)-clock*vec2(.021,.013)).rg-.5)*.055+(texture2D(waves,a*vec2(.41,.23)+clock*.05).rg-.5)*.030;
+      vec3 look=normalize(lake-cameraPosition);float away=length(lake-cameraPosition);g*=1./(1.+away*.006);
+      vec3 n=normalize(vec3(g.x,1.,g.y)),up=reflect(look,n);up.y=abs(up.y);
+      vec3 sunAt=vec3(-.5501,.2621,-.7929);float face=pow(1.-clamp(dot(-look,n),0.,1.),5.)*.94+.06,near=max(dot(up,sunAt),0.);
+      vec3 sky=mix(vec3(.62,.345,.150),vec3(.115,.098,.100),smoothstep(.02,.55,up.y))*(.72+.56*texture2D(waves,up.xz/(up.y+.35)*.11+clock*.001).g)+vec3(1.,.55,.20)*pow(near,14.)*.75;
+      vec3 deep=mix(vec3(.150,.088,.042),vec3(.026,.036,.031),smoothstep(.02,.42,bank));
+      float shade=.45+.55*clamp(dot(reflectedLight.directDiffuse,vec3(6.)),0.,1.);
+      outgoingLight=mix(deep*shade,sky*(.6+.4*shade),face)+vec3(2.6,1.5,.62)*pow(near,900.)*shade;
+      // Foam and silt where it meets the sand.
+      float rim=smoothstep(.055,.0,bank+.05*(texture2D(waves,a*.21+clock*.01).g-.5));
+      outgoingLight=mix(outgoingLight,vec3(.235,.135,.066)*shade,rim*.85);
+      #include <opaque_fragment>`)
   }
   const bed=new T.PlaneGeometry(1,1,1,315).rotateX(-Math.PI*.5)
   const v=bed.attributes.position

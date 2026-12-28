@@ -1,8 +1,10 @@
+import {STORY} from './story/on.js'
 import {reversing} from '../series/pedals.js'
 import {telemetry} from '../series/tour.js'
 import {tourPanel} from '../series/pause.js'
 import {withPad} from '../series/phone.js'
 import {fleet as activeCars} from '../series/roster.js'
+import {open} from '../series/gate.js'
 import {waiting,arrive,unavailable,carryTouches,presented} from './arrival.js'
 import {DefaultLoadingManager} from 'three'
 import {wildsGate} from './wilds.js'
@@ -17,13 +19,14 @@ const fleet={porsche:'Porsche 911 Turbo S',gt:'Velocity',car:'Obsidian',rift:'Ri
 const choice=params.get('vehicle')
 let model=Object.hasOwn(fleet,choice)?choice:Object.keys(fleet)[Number(params.get('car'))]||'porsche'
 document.body.dataset.vehicle=model
-let gate=wildsGate(import.meta.env.VITE_WILDS_URL,model)
+let gate=STORY?null:wildsGate(import.meta.env.VITE_WILDS_URL,model),story=null
 const limited=params.has('limited')?params.get('limited')==='1':matchMedia('(prefers-reduced-motion: reduce)').matches
 const sound=new Sound(),keys=new Set(),touches=new Map(),panel=$('panel')
 let drive=start(),draw,hud,wide=false,previous=0,muted=params.get('muted')==='1',metric=params.get('metric')!=='0'
 const playing=()=>document.body.dataset.mode==='play'
 const clear=()=>{keys.clear();touches.clear()}
 function audio(){
+  story?.pause(!playing())
   $('sound').classList.toggle('muted',muted)
   sound.setMuted(muted||!playing())
   if(!muted&&playing()){
@@ -32,11 +35,12 @@ function audio(){
   }
 }
 function resume(s){
-  if(s!==undefined){drive=restart(s);sound.reset(s)}
+  if(s!==undefined&&!story){drive=restart(s);sound.reset(s)}
   clear()
   panel.close()
   document.body.dataset.mode='play'
   audio()
+  if(story&&s!==undefined)story.open()
 }
 function garage(area,info){
   const label=document.createElement('label')
@@ -58,7 +62,7 @@ function garage(area,info){
       model=next
       document.body.dataset.vehicle=model
       gate?.cancel()
-      gate=wildsGate(import.meta.env.VITE_WILDS_URL,model)
+      if(!story)gate=wildsGate(import.meta.env.VITE_WILDS_URL,model)
       draw(drive,0,false,wide)
       info.textContent=help
     }catch{
@@ -80,11 +84,12 @@ function nextView(){
 }
 function restart(s){return Object.assign(start(s),{bonnet:drive?.bonnet})}
 function menu(){
-  if(!draw||!playing())return
+  if(!draw||!playing()||story?.busy)return
   clear()
   const end=drive.finished
   document.body.dataset.mode=end?'finish':'pause'
   sound.setMuted(true)
+  story?.pause(true)
   $('heading').textContent=end?'Beyond the veil':'Lost Ages'
   $('identity').textContent='05   /   Egypt'
   const area=$('content')
@@ -125,7 +130,7 @@ $('sound').onclick=()=>{muted=!muted;audio()}
 addEventListener('keydown',e=>{
   if(!playing()||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return
   if(e.code==='Escape'){e.preventDefault();menu();return}
-  if(e.code==='KeyR')drive=restart(stages.findLast(([s])=>s<=drive.s)?.[0]||0)
+  if(e.code==='KeyR'&&!story)drive=restart(stages.findLast(([s])=>s<=drive.s)?.[0]||0)
   if(e.code==='KeyC'){
     nextView()
   }
@@ -147,15 +152,18 @@ function tick(now){
   previous=now
   if(playing()||leaving&&draw){
     const held=k=>keys.has(k)||Array.from(touches.values()).includes(k)
-    const input=withPad({throttle:held('ArrowUp')||held('KeyW'),brake:held('ArrowDown')||held('KeyS'),handbrake:held('Space'),reverse:reversing(),
+    let input=withPad({throttle:held('ArrowUp')||held('KeyW'),brake:held('ArrowDown')||held('KeyS'),handbrake:held('Space'),reverse:reversing(),
       steer:Number(held('ArrowRight')||held('KeyD'))-Number(held('ArrowLeft')||held('KeyA'))})
     // Drive on through the tunnel until the forest is ready, then into it.
     const early=gate&&!leaving&&!gate.loaded&&drive.s>END+20
     if(early){waited+=dt;if(waited>.25)gate.hurry()}else waited=0
-    drive.hold=leaving||early&&waited<22
-    step(drive,input,dt)
+    drive.hold=leaving||early&&waited<22||!!story
+    if(story)input=story.input(input)
+    const slow=story?dt*story.rate:dt
+    step(drive,input,slow)
+    story?.update(dt)
     telemetry.metric=metric
-    draw(drive,dt,input.brake||input.handbrake,wide)
+    draw(drive,slow,input.brake||input.handbrake,wide)
     hud(drive,metric);sound.update(drive,input)
     if(gate&&drive.s>END-1900)gate.prepare()
     if(drive.finished){
@@ -171,6 +179,7 @@ async function transfer(){
   const entered=await gate.enter(drive,keys,touches,{muted,metric,limited,view:drive.bonnet===2?3:drive.bonnet?2:Number(wide),lens:drive.lens,gear:drive.gear,rpm:drive.rpm})
   leaving=false
   if(!entered){
+    if(await open('wilds',import.meta.env))return
     drive.finished=true
     document.body.dataset.mode='play'
     menu()
@@ -188,6 +197,13 @@ async function boot(){
   hud=instruments()
   draw=await kingdom($('game'),model,limited)
   let entrySpeed=23
+  if(STORY&&!waiting){
+    sound.story=true
+    const {chapter}=await import('./story/chapter.js')
+    story=draw.story=await chapter({sound,stage:draw.stage,wake:audio,vehicle:()=>model,
+      prefs:{get muted(){return muted},get metric(){return metric}},get drive(){return drive},
+      launch(s,speed,x=0){drive=Object.assign(restart(s),{speed,vs:speed,x,hold:true});sound.reset(s)}})
+  }
   if(waiting){
     // Compile and draw behind the outgoing world before signalling readiness.
     await draw.calmly(()=>draw(drive,0,false,wide))
@@ -222,6 +238,7 @@ async function boot(){
     hud(drive,metric)
     if(params.get('arrival')==='paper')presented()
   }
+  story?.open()
   requestAnimationFrame(now=>{previous=now;tick(now)})
 }
 boot().catch(e=>{unavailable();console.error(e);$('loadMessage').textContent='Could not load the valley'})

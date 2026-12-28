@@ -4,6 +4,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {HDRLoader} from 'three/addons/loaders/HDRLoader.js'
 import {passage} from './passage.js'
 import {steady} from '../series/steady.js'
+import {sparse,thin} from '../series/tiles.js'
 import {objects,END,height,mouthOpen,CROSSING} from './desert.js'
 import {loadCar} from './car.js'
 import {lay} from '../series/strips.js'
@@ -12,7 +13,7 @@ import {flock} from '../series/flocks.js'
 import {pyramids} from './pyramids.js'
 import {valley} from './valley.js'
 import {erode} from './erosion.js'
-import {photograph,brightness} from '../series/surroundings.js'
+import {coat,photographCalmly,brightness} from '../series/surroundings.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {exposure} from './exposure.js'
 import {walker} from './walker.js'
@@ -20,6 +21,9 @@ import {cinema} from '../series/cinema.js'
 import {shots} from '../series/shots.js'
 import {wind} from './wind.js'
 import {strongholds,wake} from './erg.js'
+import {STORY} from './story/on.js'
+import {dustyAir,wideShadow} from './story/light.js'
+if(STORY)dustyAir()
 
 function bakeHorizon(){
   return new Promise((resolve,reject)=>{
@@ -95,6 +99,8 @@ function sculptedSand({grid,width},map,normalMap){
   }
   // Tile the desert so the frustum rejects the valley behind the driver.
   const valley=new T.Group()
+  // Far tiles use every second or fourth point inside, and all of them along the rim.
+  const levels=[2,4].map(n=>new T.BufferAttribute(new Uint16Array(sparse(120,100,n)),1))
   for(let k=-1;k<=Math.ceil(END/200);k++)for(let j=-2;j<2;j++){
     const g=new T.PlaneGeometry(240,200,120,100).rotateX(-Math.PI/2).translate(120+240*j,0,-100-200*k)
     const {position:p,uv,normal}=g.attributes
@@ -113,6 +119,8 @@ function sculptedSand({grid,width},map,normalMap){
     const patch=new T.Mesh(g,material)
     patch.receiveShadow=true
     patch.userData.s=100+200*k
+    patch.userData.x=120+240*j
+    patch.userData.levels=[g.index,...levels]
     valley.add(patch)
   }
   return valley
@@ -147,7 +155,7 @@ function sandstone(material,stone,grain,blocks=false,erosion=stone){
       diffuseColor.rgb*=.75+.45*stains;
       float course=fract(vStone.y*.72+.035*weathering);
       float groove=(1.-smoothstep(.002,.027,abs(course-.5)))*(1.-smoothstep(.018,.19,fwidth(vStone.y)));
-      diffuseColor.rgb*=(.22+rock*1.21+.41*weathering)*(1.-.24*groove);
+      diffuseColor.rgb*=(.22+rock*1.21+.41*weathering)*(1.-.24*groove${STORY&&blocks?'*(1.-.75*smoothstep(60.,260.,vViewPosition.z))':''});
       diffuseColor.rgb*=mix(.62,1.,smoothstep(-1.,4.,vStone.y));
       #ifdef USE_INSTANCING
         vec2 face=vec2(vStone.x+vStone.z,vStone.y);
@@ -166,7 +174,7 @@ function sandstone(material,stone,grain,blocks=false,erosion=stone){
         float blockId=floor(face.x*.21+batch*.46+.5);
         float fleck=fract(sin(batch*73.1+blockId*67.3)*1874.39);
         float side=1.-w.y;
-        diffuseColor.rgb*=mix(.70,1.36,bleed)*mix(1.,.70+.58*fleck+.24*exposedLip,side)*(1.-.52*cut*side);
+        diffuseColor.rgb*=mix(.70,1.36,bleed)*mix(1.,.70+.58*fleck+.24*exposedLip${STORY?'*(1.-smoothstep(60.,240.,vViewPosition.z))':''},side)*(1.-.52*cut*side);
         // Whole beds of a softer quarry, dark rain tracks below the ledges,
         // pale fresh stone where a corner has gone, and sand on every shelf.
         float bedding=texture2D(erosion,vec2(.013,vStone.y*.021)).g;
@@ -174,7 +182,12 @@ function sandstone(material,stone,grain,blocks=false,erosion=stone){
         float tears=texture2D(erosion,vec2(face.x*.19,face.y*.012)).r;
         diffuseColor.rgb*=1.-.42*side*smoothstep(.52,.78,tears);
         diffuseColor.rgb*=1.+vBroken*(.20+.35*scour);
-        float settled=smoothstep(.62,.9,vNorm.y)*smoothstep(.22,.5,salt*.6+scour*.5);
+${STORY?`        // The great walls have lost whole sheets of their facing, and rain has cut gullies down the rest.
+        float sheet=texture2D(erosion,face*vec2(.0068,.0053)+.3).g*.65+texture2D(erosion,face*.031).r*.35;
+        float gone=smoothstep(.40,.47,sheet)*side,gully=texture2D(erosion,vec2(face.x*.052,face.y*.0035)).g;
+        diffuseColor.rgb*=mix(vec3(1.),vec3(.60,.54,.50)*(.75+.7*scour),gone*.85);
+        diffuseColor.rgb*=1.-.38*side*smoothstep(.36,.20,gully);
+`:''}        float settled=smoothstep(.62,.9,vNorm.y)*smoothstep(.22,.5,salt*.6+scour*.5);
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.63,.36,.18),settled*.78);
       #endif
     `).replace('#include <color_fragment>',`
@@ -275,10 +288,13 @@ function hewn(rock,grain,block,joints,span=1){
   return m
 }
 // Full carving nearby, a lighter copy beyond.
+const specks=new Map()
 export function carved(source,name,material,reach){
   const o=new T.LOD()
-  for(const [suffix,from] of [['',0],['_far',reach]]){
+  for(const [suffix,from] of [['',0],['_far',reach],...reach<400?[['_far',640]]:[]]){
     const m=source.getObjectByName(name+suffix).clone()
+    // At this distance a statue is a hundred pixels tall and stands in dust.
+    if(from===640){if(!specks.has(name))specks.set(name,thin(m.geometry,.5));m.geometry=specks.get(name)}
     m.material=material;m.castShadow=m.receiveShadow=true
     o.addLevel(m,from,.06)
   }
@@ -325,6 +341,11 @@ function monuments(scene,gltf,noise,shapes,forest,rock,grain,block,joints){
     obj.rotation.y=o.rot
     obj.scale.setScalar(o.scale)
     scene.add(obj)
+  }
+  // Kings the height of a tower guard the outer citadels, up to their knees in sand.
+  if(STORY)for(const [x,s,h] of [[-315,475,171],[312,1355,208],[-342,1910,152],[327,2260,189],[-314,3127,236]])for(const k of [-1,1]){
+    const side=Math.sign(x),o=carved(source,k>0?'Pharaoh':'PharaohB',old,270)
+    o.position.set(x-side*50,-9,-(s-6+k*17));o.rotation.y=-side*Math.PI/2;o.scale.setScalar(h/72);scene.add(o)
   }
   // The slab at the back of the mouth is gone. The tunnel starts there.
   const portal=hewn(rock,grain,block,joints,1.7),before=portal.onBeforeCompile
@@ -456,6 +477,7 @@ export async function kingdom(canvas,model,limited){
   sun.name='LGT_Key_Sunset'
   ambient.name='LGT_Fill_SandAndSky'
   scene.add(sun,sun.target,ambient)
+  const broad=STORY?wideShadow(scene):null
   sun.castShadow=true
   sun.shadow.mapSize.setScalar(mobile?1536:2048)
   Object.assign(sun.shadow.camera,{left:-112,right:112,bottom:-112,top:112,near:2,far:690})
@@ -482,11 +504,11 @@ export async function kingdom(canvas,model,limited){
   await rest(r)
   scene.add(terrain,car.root)
   // No road here. Wide strips mark the line through the open sand.
-  lay(scene,(s,x)=>({x,y:height(x,s),z:-s}),[170,560,1080,1600,2160,2500],{width:7,length:13,tint:0xa8661c,plate:.34,metal:0xe0b566,lamp:0xd8a870})
+  lay(scene,(s,x)=>({x,y:height(x,s),z:-s}),STORY?[1640]:[170,560,1080,1600,2160,2500],{width:7,length:13,tint:0xa8661c,plate:.34,metal:0xe0b566,lamp:0xd8a870})
   const dune=(s,x)=>({x,y:height(x,s),z:-s})
-  driftZones(scene,dune,[{s:1250,run:190},{s:2200,run:190}],{half:10,reach:70})
+  if(!STORY)driftZones(scene,dune,[{s:1250,run:190},{s:2200,run:190}],{half:10,reach:70})
   // Each board stands behind a statue, out of sight from the crossing.
-  hide(scene,dune,[{s:249,offset:-48},{s:404,offset:-42},{s:1235,offset:-45},{s:1836,offset:-54},{s:2727,offset:38}],'desert',{width:2.2})
+  if(!STORY)hide(scene,dune,[{s:249,offset:-48},{s:404,offset:-42},{s:1235,offset:-45},{s:1836,offset:-54},{s:2727,offset:38}],'desert',{width:2.2})
   // Sacred ibis: pale bodies and black wing tips.
   flock(scene,(s,x)=>({x,y:height(x,s),z:-s}),[[265,-20,6],[700,18,7],[1190,-19,6],[1680,20,5],[2060,-18,5],[2560,19,7]],{count:20,size:1.8,body:0xc79a62,tip:0x15110f,flap:7,spread:11})
   // Update the contact shadows during travel and near animated geometry.
@@ -500,8 +522,9 @@ export async function kingdom(canvas,model,limited){
   await rest(r)
   const forts=strongholds(scene,()=>carved(gltf.scene,'Fort',fortStone,560))
   await rest(r)
-  const beneath=wake(scene,terrain.children[0].material,noise)
-  const film=exposure(r,scene,camera,noise,mobile,limited)
+  // The thing under the sand, and the eclipse, belong to free drive.
+  const beneath=STORY?()=>0:wake(scene,terrain.children[0].material,noise)
+  const film=exposure(r,scene,camera,noise,mobile,limited,STORY?(await import('./story/lens.js')).lens():null)
   const animate=wind(scene,noise,mobile)
   await rest(r)
   // Gold dust overhead and lit sand all round: that is what the paint mirrors.
@@ -510,7 +533,7 @@ export async function kingdom(canvas,model,limited){
   sun.position.set(-170,81,mirror.z-245);sun.target.position.set(0,0,mirror.z)
   scene.updateMatrixWorld()
   r.shadowMap.needsUpdate=true
-  photograph(r,scene,mirror,[car.root])
+  await photographCalmly(r,scene,mirror,[car.root])
   const look=new T.Vector3()
   const lampGlow=new T.Color(0xffb468),tunnelDust=new T.Color(0x1d1c14),tunnelStone=new T.Color(0x55524b)
   const eclipseLight=new T.Color(0xff8151),eclipseDust=new T.Color(0xa6553b)
@@ -534,7 +557,15 @@ export async function kingdom(canvas,model,limited){
     if(d.paperLens&&time===0&&Number.isFinite(d.paperLens.travel))car.setTravel(d.paperLens.travel)
     car.damage?.sync(d)
     car.update(speed,d.steer,brake,dt)
-    for(const patch of terrain.children)patch.visible=Math.abs(s-patch.userData.s)<970
+    // The story puts its own people on the sand first, then points the camera at them.
+    const story=draw.story
+    story?.cast(dt,time,car.root)
+    for(const patch of terrain.children){
+      const {s:at,x:side,levels}=patch.userData,gap=Math.hypot(Math.max(0,Math.abs(s-at)-100),Math.max(0,Math.abs(x-side)-120))
+      patch.visible=Math.abs(s-at)<970
+      const now=levels.indexOf(patch.geometry.index),want=gap>(now>1?430:450)?2:gap>(now>0?210:230)?1:0
+      if(now!==want)patch.geometry.setIndex(levels[want])
+    }
     // The shadow box glides with the car by whole shadow pixels. In larger
     // steps the shadow of a pyramid arrived all at once, in smaller ones edges crawl.
     spot.set(x,0,-s-28)
@@ -549,7 +580,7 @@ export async function kingdom(canvas,model,limited){
     air.clock.value=time
     air.gust.value=storm
     const shadowBand=T.MathUtils.smoothstep(Math.sin(s*.0057+x*.004+time*.038-.39),.06,1)
-    const eclipse=1-T.MathUtils.smoothstep(Math.abs(s-1750),51,176)
+    const eclipse=story?0:1-T.MathUtils.smoothstep(Math.abs(s-1750),51,176)
     air.eclipse.value=eclipse
     air.orbit.value=T.MathUtils.clamp((s-1750)*.00045,-.1,.1)
     sun.color.setHex(0xffb673).lerp(eclipseLight,eclipse*.87)
@@ -573,6 +604,14 @@ export async function kingdom(canvas,model,limited){
       scene.fog.color.lerp(tunnelDust,shade)
       scene.fog.density*=1-.6*shade
     }else{ambient.color.setHex(0xb9a89c);ambient.groundColor.setHex(0xb8693a)}
+    story?.light?.({sun,ambient,fog:scene.fog,scene})
+    if(broad){
+      broad(s)
+      // With the storm standing over the valley there is less light in the dust, too.
+      scene.fog.color.multiplyScalar(1-.52*film.lens.front.value.y)
+      // Shade here is lit by the open sky, so it is a little cooler than the sand.
+      if(!shade){ambient.color.setHex(0x9fa9bd);ambient.groundColor.setHex(0x9a5c36)}
+    }
     // Nothing of the desert can be seen from in here.
     const deep=s>END+26
     terrain.visible=dome.visible=!deep
@@ -612,8 +651,9 @@ export async function kingdom(canvas,model,limited){
         camera.fov=T.MathUtils.lerp(camera.fov,lens.fov,weight)
       }
     }
-    director.apply(camera,{s,car:car.root.position,forward:nose.set(fx,0,-fs),dt,ready:!d.bonnet&&!d.finished&&d.started!==false})
-    if(!car.sit?.(d.bonnet===2&&!d.finished,camera,{dt}))camera.updateProjectionMatrix()
+    director.apply(camera,{s,car:car.root.position,forward:nose.set(fx,0,-fs),dt,ready:!story&&!d.bonnet&&!d.finished&&d.started!==false})
+    const shot=story?.view(camera,car.root)
+    if(!car.sit?.(d.bonnet===2&&!d.finished&&!shot,camera,{dt}))camera.updateProjectionMatrix()
     animate(d,dt,limited)
     film(d)
     if(d.finished){
@@ -631,5 +671,6 @@ export async function kingdom(canvas,model,limited){
     await rehearse(r,()=>{r.shadowMap.needsUpdate=true;step()})
     r.shadowMap.needsUpdate=true
   }
-  return Object.assign(draw,{changeVehicle,calmly:ready})
+  const stage=STORY?{coat,scene,renderer:r,camera,loadCar,noise,statues:gltf.scene,carved,hewn:(...a)=>hewn(...maps.slice(2),...a),sand:terrain.children[0].material,lens:film.lens,maps}:undefined
+  return Object.assign(draw,{changeVehicle,calmly:ready,stage})
 }

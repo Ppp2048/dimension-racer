@@ -5,7 +5,7 @@ import {smooth} from '../strada-adoption/playable/pass/route'
 // small one draws the car. They are real objects lying over the drawing, so
 // the lens leaves them lit instead of turning them into strokes.
 type Road=(s:number,x:number)=>{x:number,y:number,z:number}
-function build(){
+export function build(){
  const made:T.Material[]=[]
  const coat=(color:number,roughness:number,metalness=0,flatShading=false)=>{
    const m=new T.MeshStandardMaterial({color,roughness,metalness,flatShading,fog:false})

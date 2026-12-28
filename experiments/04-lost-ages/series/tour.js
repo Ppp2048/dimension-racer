@@ -48,7 +48,7 @@ function merge(items){
  let changed=false
  for(const item of items)if(valid.has(item)&&!earned.has(item)){earned.add(item);changed=true}
  if(!changed)return
- try{localStorage.setItem(key,JSON.stringify([...earned]))}catch{}
+ if(!document.body.classList.contains('sp-story'))try{localStorage.setItem(key,JSON.stringify([...earned]))}catch{}
  counts().forEach((n,i)=>{
   if(n===goals[i]&&prev[i]<n&&badge){
    badge.textContent='★ '+awards[i][0]
@@ -89,7 +89,7 @@ export function pauseNitro(){
  if(panel)panel.style.opacity=streaks.style.opacity='0'
 }
 function controls(){
- streaks=document.createElement('canvas')
+ streaks=document.createElement('canvas');streaks.id='sp-streaks'
  streaks.width=480;streaks.height=270
  streaks.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;opacity:0;mix-blend-mode:screen'
  pen=streaks.getContext('2d')
@@ -101,7 +101,7 @@ function controls(){
  meter=panel.lastChild
  meter.style.cssText='display:block;height:3px;margin-top:7px;background:#ffffff2e;transform:skewX(-24deg);overflow:hidden'
  meter.firstChild.style.cssText='display:block;height:100%;background:linear-gradient(90deg,#3f7bff,#8fe6ff);transform-origin:0 0'
- badge=document.createElement('div')
+ badge=document.createElement('div');badge.id='sp-badge'
  badge.setAttribute('role','status')
  badge.style.cssText='position:fixed;top:31%;left:0;width:100%;text-align:center;color:#fff0ba;text-shadow:0 1px 5px #000;pointer-events:none;z-index:5;font:bold 16px system-ui'
  document.body.append(streaks,panel,badge)

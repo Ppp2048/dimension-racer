@@ -10,7 +10,7 @@ export const CROSSING=882
 // Camels stand 3.4 m tall and walk in strings. The first string crosses the
 // road, and walkerX is its last animal. The others keep to the sand beside it.
 export const PACE=2.2,GIRTH=1.5,TRIGGER=205
-export const walkerX=d=>-13.2+PACE*d.walkTime
+export const walkerX=d=>-13.2+PACE*d.walkTime-(d.walkLag||0)
 export const caravans=[
   {s:CROSSING,x:0,along:[1,0],places:[0,4.9,9.9,31,36.2,41]},
   {s:640,x:23,along:[0,-1],places:[0,5.2,10.1,15.4,20.3],wait:300},

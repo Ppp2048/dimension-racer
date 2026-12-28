@@ -59,9 +59,20 @@ export class Sound {
       this.sand.Q.value=.55
       this.roar=this.ctx.createGain()
       this.roar.gain.value=0
-      source.connect(this.sand).connect(this.roar).connect(this.master)
+      source.connect(this.sand).connect(this.roar)
+      // The story lowers the car and the wind while someone speaks. Voices go beside them, not through them.
+      let last=this.master
+      if(this.story){
+        this.world=this.ctx.createGain();this.world.connect(this.master)
+        this.fx=this.ctx.createGain();this.fx.gain.value=1.95;this.fx.connect(this.master)
+        // A shout over a storm is still never louder than a loudspeaker can go. The trim undoes the browser's make-up gain.
+        const top=this.ctx.createDynamicsCompressor(),even=this.ctx.createGain()
+        top.threshold.value=-3;top.knee.value=0;top.ratio.value=20;top.attack.value=.001;top.release.value=.09;even.gain.value=.84
+        this.master.connect(top).connect(even);last=even
+      }
+      this.roar.connect(this.world??this.master)
       source.start()
-      this.master.connect(filter).connect(this.ctx.destination)
+      last.connect(filter).connect(this.ctx.destination)
       await this.ctx.resume()
     } catch {
       return
@@ -70,7 +81,7 @@ export class Sound {
     // The source motor stays live. This context only adds local sand,
     // wind and gate sounds when a driving session is already audible.
     if(this.motor)return
-    const bus=engineBus(this.ctx,this.master)
+    const out=this.world??this.master,bus=engineBus(this.ctx,out)
     try {
       await this.ctx.audioWorklet.addModule(asset('engine-worklet.js'))
       const motor = new AudioWorkletNode(this.ctx, 'dimension-motor', {
@@ -81,7 +92,7 @@ export class Sound {
       delay.delayTime.value=.098
       this.echo=this.ctx.createGain()
       this.echo.gain.value=0
-      bus.mix.connect(delay).connect(this.echo).connect(this.master)
+      bus.mix.connect(delay).connect(this.echo).connect(out)
       const returnGain=this.ctx.createGain()
       returnGain.gain.value=.47
       delay.connect(returnGain).connect(delay)

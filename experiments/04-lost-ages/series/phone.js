@@ -10,9 +10,10 @@ import {gameLink} from './direct.js'
 */
 const doc=globalThis.document,CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 const outer=!doc||window===window.parent
-const relay=import.meta.env?.VITE_PHONE_RELAY||'ws://127.0.0.1:5273'
-// A relay runs beside a local game. A published one names its own, or 'direct' when its site only introduces the two.
 export const localGame=/^(localhost|127\.0\.0\.1)$/.test(globalThis.location?.hostname||'')
+// A relay runs beside a local game, also a packed one: no phone can open an address that only this computer knows.
+// A published game names its own relay, or 'direct' when its site only introduces the two.
+const relay=!localGame&&import.meta.env?.VITE_PHONE_RELAY||'ws://127.0.0.1:5273'
 export const canPhone=localGame||!!import.meta.env?.VITE_PHONE_RELAY
 const keys={pause:'Escape',back:'Escape',ok:'Enter',up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight',camera:'KeyC',reset:'KeyR',sound:'KeyM',look:'KeyB'}
 let link={state:'off',page:'',phone:false},socket,code,retry,tries=0

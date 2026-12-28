@@ -1,5 +1,7 @@
 import * as T from 'three'
 import {frame,ROAD} from './course.js'
+import {STORY} from './story/on.js'
+import {boulder,dress,maps} from './story/stone.js'
 
 // All transforms derive from this single nonmonotonic clock. Neither
 // physics nor the timer can inherit a negative timestep from the effects.
@@ -19,22 +21,25 @@ async function strata(id){
   }))
   return new T.MeshStandardMaterial({map,normalMap,roughnessMap,color:0x998a81})
 }
-export async function fracture(scene,center,kit){
+export async function fracture(scene,center,kit,camera){
   let seed=71
   const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
-  const [rock,cliff]=await Promise.all([strata('rock_moss_set_01'),strata('mountainside')])
+  const [rock,cliff]=STORY?await maps().then(m=>[dress(new T.MeshStandardMaterial({color:0x8f8a88}),m,{scale:.33,fine:1.3,bump:1.2}),dress(new T.MeshStandardMaterial({color:0x9a908c}),m,{scale:.55,fine:2.6,bump:1.3})])
+    :await Promise.all([strata('rock_moss_set_01'),strata('mountainside')])
   // This scan is far darker than the cliffs around it. Bring the two together.
-  rock.color.multiplyScalar(2.1)
-  rock.emissive.set(0x6f6aa6)
-  rock.emissiveMap=rock.map
-  rock.emissiveIntensity=.32
+  if(!STORY){
+    rock.color.multiplyScalar(2.1)
+    rock.emissive.set(0x6f6aa6)
+    rock.emissiveMap=rock.map
+    rock.emissiveIntensity=.32
+  }
   const pieces=[]
   const path=[]
   for(let s=0;s<ROAD;s+=5)path.push(frame(s))
   // Each fault sheds several sizes of aggregate. Reserve the entire road
   // width below each fault.
   const stations=[[91,1],[207,-1],[565,-1],[840,1],[1050,-1],[1240,1],[1430,1],[1520,-1]]
-  const ledges=new T.InstancedMesh(kit.getObjectByName('mountainside_0').geometry,cliff,stations.length*2)
+  const ledges=new T.InstancedMesh(STORY?boulder(9,26,5.3,4.4):kit.getObjectByName('mountainside_0').geometry,cliff,stations.length*2)
   const o=new T.Object3D()
   const locations=[]
   let k=0
@@ -61,17 +66,24 @@ export async function fracture(scene,center,kit){
     }
   }
   const count=220
-  const stream=new T.InstancedMesh(kit.getObjectByName('rock_moss_set_01_3').geometry,rock,count+pieces.length)
+  const stream=new T.InstancedMesh(STORY?boulder(12,6,.95,1.05):kit.getObjectByName('rock_moss_set_01_3').geometry,rock,count+pieces.length)
   stream.frustumCulled=false
   scene.add(stream,ledges)
+  const ahead=new T.Vector3(),gap=new T.Vector3()
   return (t,power,collapse)=>{
     let i=0
+    camera.getWorldDirection(ahead)
     for(const {p,v,size,angle} of pieces){
       const f=.5-.5*Math.cos(t*.65+p.y*.086)
       o.position.copy(p).addScaledVector(v,f)
       const pull=collapse**(2+angle*.19)
       o.position.lerp(center,pull)
       o.position.y+=Math.sin(pull*Math.PI)*28
+      // Stones behind you, or smaller than two pixels, are left out.
+      if(collapse===0){
+        gap.copy(o.position).sub(camera.position);const away=gap.length()
+        if(size<away*.0009||gap.dot(ahead)<-12)continue
+      }
       o.rotation.set(f*angle,.16+angle,angle*f)
       o.scale.set(size*.89,size*.66,size).multiplyScalar(1-pull)
       o.updateMatrix();stream.setMatrixAt(i++,o.matrix)
@@ -89,16 +101,17 @@ export async function fracture(scene,center,kit){
       ledges.setMatrixAt(i,o.matrix)
     })
     ledges.instanceMatrix.needsUpdate=true
-    stream.count=pieces.length+(power>0?count:0)
-    for(;i<stream.count;i++){
-      const q=1-((i*.61803399+t*.164)%1)
+    stream.count=i+(power>0?count:0)
+    // Each of these keeps its own number, whoever is left out above.
+    for(let k=i,n=pieces.length;k<stream.count;k++,n++){
+      const q=1-((n*.61803399+t*.164)%1)
       const r=4+q*q*81
-      const a=i*1.71239-q*8.7
-      o.position.set(Math.cos(a)*r,Math.sin(a)*r*.47,r*.36+4*Math.sin(i)).add(center)
-      o.rotation.set(a+i,a,a*.5)
-      const size=power*(.21+Math.sin(i)*.17)*Math.min(1,(1-q)*6)*r*.057
+      const a=n*1.71239-q*8.7
+      o.position.set(Math.cos(a)*r,Math.sin(a)*r*.47,r*.36+4*Math.sin(n)).add(center)
+      o.rotation.set(a+n,a,a*.5)
+      const size=power*(.21+Math.sin(n)*.17)*Math.min(1,(1-q)*6)*r*.057
       o.scale.set(size*1.6,size,size*.85)
-      o.updateMatrix();stream.setMatrixAt(i,o.matrix)
+      o.updateMatrix();stream.setMatrixAt(k,o.matrix)
     }
     stream.instanceMatrix.needsUpdate=true
   }

@@ -54,7 +54,13 @@ export class Sound {
       return
     }
 
-    const bus=engineBus(this.ctx,this.master)
+    // The story lowers the car while someone speaks. Voices go beside it, not through it.
+    let out=this.master
+    if(this.story){
+      this.world=this.ctx.createGain();this.world.connect(this.master);out=this.world
+      this.fx=this.ctx.createGain();this.fx.gain.value=1.45;this.fx.connect(this.master)
+    }
+    const bus=engineBus(this.ctx,out)
     try {
       await this.ctx.audioWorklet.addModule(asset('engine-worklet.js'))
       const motor = new AudioWorkletNode(this.ctx, 'dimension-motor', {
@@ -65,7 +71,7 @@ export class Sound {
       delay.delayTime.value=.098
       this.echo=this.ctx.createGain()
       this.echo.gain.value=0
-      bus.mix.connect(delay).connect(this.echo).connect(this.master)
+      bus.mix.connect(delay).connect(this.echo).connect(out)
       const returnGain=this.ctx.createGain()
       returnGain.gain.value=.47
       delay.connect(returnGain).connect(delay)
@@ -143,7 +149,7 @@ export class Sound {
 
   update(d, input) {
     this.echo?.gain.setTargetAtTime(ramp(d.s,CAPTURE-130,CAPTURE+40)*.54,this.ctx.currentTime,.17)
-    if(this.master&&this.previous<CAPTURE&&d.s>=CAPTURE)this.thunder()
+    if(!this.story&&this.master&&this.previous<CAPTURE&&d.s>=CAPTURE)this.thunder()
     this.previous=d.s
     this.send?.({
       rpm: d.rpm,

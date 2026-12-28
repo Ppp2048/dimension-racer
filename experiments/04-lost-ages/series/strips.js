@@ -158,6 +158,7 @@ export function lay(scene,at,spots,{width=3.4,length=10,layer=0,tint=0x35c8ff,pl
   }
 }
 
+const telling=new URLSearchParams(globalThis.location?.search).has('story')
 // A line of light across the lane between two slim beams. Nothing to hit.
 function trap(scene,at,s,offset,layer){
   const flash={value:0},half=offset?2.1:4.2
@@ -192,6 +193,7 @@ function trap(scene,at,s,offset,layer){
       }`
   }))
   mesh.name='Speed trap'
+  mesh.visible=!telling // these belong to free drive
   mesh.layers.set(layer)
   mesh.renderOrder=3
   mesh.frustumCulled=false

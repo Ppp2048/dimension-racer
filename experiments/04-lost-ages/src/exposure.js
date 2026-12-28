@@ -1,22 +1,24 @@
 import {rehearse as calmly} from '../series/patient.js'
 import * as T from 'three'
-import {air,airGLSL} from '../series/air.js'
+import {air,airGLSL,airStory} from '../series/air.js'
 import {FullScreenQuad} from 'three/addons/postprocessing/Pass.js'
 
 // The black-hole capture ends in darkness. The opening in this pass samples
 // the *live* forward camera, including movement and the selected vehicle.
 // On ordinary visits the lens is inactive. Resets do not replay the arrival.
-export function exposure(renderer,scene,camera,dust,mobile,limited){
+export function exposure(renderer,scene,camera,dust,mobile,limited,story=null){
   const hdr=renderer.extensions.has('EXT_color_buffer_float')
   const plate=new T.WebGLRenderTarget(1,1,{
     type:hdr?T.HalfFloatType:T.UnsignedByteType,
     samples:mobile?2:4,depthTexture:new T.DepthTexture(1,1),generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter
   })
   const resolution=new T.Vector2()
-  const sky=air(renderer,scene,camera,plate,{contact:1,beams:.4,lamps:.4,crisp:.5,haze:.0016,shade:[.2,.11,.07],bounce:1.5,head:.3})
+  const sky=air(renderer,scene,camera,plate,{contact:1,beams:.4,lamps:.4,crisp:.5,haze:.0016,shade:[.2,.11,.07],bounce:1.5,head:.3,
+    // Headlamps hardly show in this sun. They come up in the storm and in the tunnel.
+    ...story&&{rich:true,haze:.0009,bounce:.62,beams:.5,shade:[.11,.105,.12],head:()=>.035+.27*Math.min(1,uniforms.wind.value*1.6+uniforms.front.value.z+(camera.position.z<-3225?1:0))}})
   const uniforms={...sky.uniforms,
     frame:{value:plate.texture},dust:{value:dust},aspect:{value:1},
-    clock:{value:0},wind:{value:0},exitTime:{value:1},velocity:{value:0}
+    clock:{value:0},wind:{value:0},exitTime:{value:1},velocity:{value:0},...story?.uniforms
   }
   const final=new FullScreenQuad(new T.ShaderMaterial({
     uniforms,depthWrite:false,depthTest:false,
@@ -26,7 +28,8 @@ export function exposure(renderer,scene,camera,dust,mobile,limited){
       varying vec2 coord;
       uniform sampler2D frame,dust;
       uniform float clock,wind,aspect,exitTime,velocity;
-      ${airGLSL}
+      ${story?airStory:airGLSL}
+      ${story?.head??''}
       vec3 sampleAt(vec2 p,float lod){return textureLod(frame,p,lod).rgb;}
       void main(){
         vec2 axis=coord-vec2(.5,.54);
@@ -58,11 +61,14 @@ export function exposure(renderer,scene,camera,dust,mobile,limited){
         vec3 c=sampleAt(uv,0.);
         float streak=edge*velocity*.021;
         if(streak>.0003){
-          c+=sampleAt(uv-axis*streak,.25)+sampleAt(uv-axis*streak*.44,.12);
-          c/=3.;
+          ${story?`// Many small steps: three left copies of every lamp on the sand.
+          float dither=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))));
+          for(int i=0;i<9;i++)c+=sampleAt(uv-axis*streak*(float(i)+dither)/9.,.3);
+          c/=10.;`:`c+=sampleAt(uv-axis*streak,.25)+sampleAt(uv-axis*streak*.44,.12);
+          c/=3.;`}
         }
         c=breathe(c,uv);
-        // Broad scattered skylight and local flare around bright sand.
+${story?.air??''}        // Broad scattered skylight and local flare around bright sand.
         vec3 veil=sampleAt(uv,5.5);
         vec3 halo=sampleAt(uv,3.15);
         c+=max(veil-.34,vec3(0.))*.073+max(halo-.67,vec3(0.))*.09;
@@ -71,12 +77,12 @@ export function exposure(renderer,scene,camera,dust,mobile,limited){
         // Bounce from open sand reaches into shade. Bright areas stay put.
         c*=1.+.34*exp(-lum*9.);
         lum=dot(c,vec3(.2126,.7152,.0722));
-        c=mix(vec3(lum),c,1.05);
-        c*=mix(vec3(1.0,.93,.88),vec3(1.06,.975,.86),smoothstep(.025,.54,lum));
+        c=mix(vec3(lum),c,${story?'1.0':'1.05'});
+        c*=${story?'mix(vec3(.86,.97,1.13),vec3(1.05,.985,.89),smoothstep(.015,.40,lum))':'mix(vec3(1.0,.93,.88),vec3(1.06,.975,.86),smoothstep(.025,.54,lum))'};
         c=pow(max(c,vec3(.0001)),vec3(1.13));
         c=mix(c,vec3(.62,.31,.13)*.5,wind*.2);
         c=mix(c*vec3(.94,.84,.91),c,smoothstep(.08,.89,exitTime));
-        gl_FragColor=vec4(c*opening+shell,1.);
+${story?.tone??''}        gl_FragColor=vec4(c*opening+shell,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
         float grain=fract(52.982*fract(dot(gl_FragCoord.xy+fract(clock)*61.,vec2(.06711056,.00583715))));
@@ -114,9 +120,12 @@ export function exposure(renderer,scene,camera,dust,mobile,limited){
     renderer.setRenderTarget(plate)
     renderer.render(scene,camera)
     sky.render()
+    story?.before?.(renderer,uniforms,resolution)
+    renderer.setRenderTarget(null)
     final.render(renderer)
   }
   // Behind another world, take the whole valley a few objects at a time.
+  film.lens=uniforms
   film.calmly=async()=>{await calmly(renderer,rehearse);warm=true}
   return film
 }

@@ -117,7 +117,12 @@ export function optics(renderer,scene,camera,video) {
         }
       }`
   }))
-  return (speed,gate,blast,storm,car,coat,veil=0)=>{
+  /** Story shots stand close to the cars: tell the bounced light where they are. */
+  const bodies=list=>{
+    uniforms.airEase.value=list.length?1:0
+    uniforms.airBody.value.forEach((v,i)=>{const o=list[i];if(!o)v.set(0,0,0,0);else{const p=o.position.clone();p.y+=.6;p.applyMatrix4(camera.matrixWorldInverse);v.set(p.x,p.y,p.z,3.5)}})
+  }
+  const finish=(speed,gate,blast,storm,car,coat,veil=0)=>{
     uniforms.emergence.value=veil
     uniforms.storm.value=storm
     uniforms.blast.value=blast
@@ -132,4 +137,6 @@ export function optics(renderer,scene,camera,video) {
     if(storm)match.update(camera,car,coat)
     quad.render(renderer)
   }
+  finish.bodies=bodies
+  return finish
 }

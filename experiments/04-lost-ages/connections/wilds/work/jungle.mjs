@@ -1,3 +1,4 @@
+import {STORY} from '../story/on.js'
 import {visibility} from '../light-meter.mjs'
 import {entry} from '../entry.ts'
 import {corridor} from './env/road.js'
@@ -33,6 +34,31 @@ export function createView(scene,r,camera,cameras,car,shade,lights){
      m.onBeforeCompile=function(shader,renderer){
        originals.get(m)[0].call(this,shader,renderer)
        shader.uniforms.valdoraCube=g.u.probe;shader.uniforms.travel=g.u.odometer
+       // In the story the trees throw their shade over the cars as well, and the lacquer
+       // holds a sharp picture of the gaps in the leaves above it.
+       if(STORY){
+         for(const k of ['shadeDepth','shadeVP','shadeLast','shadeLastVP','shadeHistory'])shader.uniforms[k]=g.u[k]
+         shader.uniforms.sunWay=g.u.sun
+         shader.vertexShader='varying vec3 leafAt;\n'+shader.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n leafAt=(modelMatrix*vec4(transformed,1.)).xyz;')
+         shader.fragmentShader=`varying vec3 leafAt;uniform highp sampler2DShadow shadeDepth,shadeLast;uniform mat4 shadeVP,shadeLastVP;uniform float shadeHistory;uniform vec3 sunWay;
+           float leafy(highp sampler2DShadow m,mat4 vp){
+             vec3 q=(vp*vec4(leafAt+sunWay*2.6,1.)).xyz*.5+.5;if(max(abs(q.x-.5),abs(q.y-.5))>.49||q.z>=1.)return .4;
+             float s=0.;for(int i=0;i<4;i++)s+=texture(m,q+vec3((i%2==0?-.0003:.0003),(i<2?-.0003:.0003),0.));return s*.25;
+           }
+           `+shader.fragmentShader.replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+           float dapple=leafy(shadeDepth,shadeVP);if(shadeHistory>0.)dapple=mix(dapple,leafy(shadeLast,shadeLastVP),shadeHistory);
+           reflectedLight.directDiffuse*=.10+.90*dapple;reflectedLight.directSpecular*=.06+.94*dapple;`)
+           .replace('#include <opaque_fragment>',`
+           {vec3 eyeward=normalize(vViewPosition);float rim=pow(1.-saturate(dot(eyeward,normal)),4.);
+            vec3 leaves=min(textureLod(valdoraCube,inverseTransformDirection(reflect(-eyeward,normal),viewMatrix),1.2).rgb,vec3(1.6));
+            leaves=pow(leaves,vec3(1.55))*2.1;
+            outgoingLight+=leaves*mix(.045,.40,rim)*(1.-smoothstep(.38,.85,roughnessFactor))*(.6+.4*dapple);
+            // Lacquer keeps its own colour under all that green.
+            float most=max(max(diffuseColor.r,diffuseColor.g),diffuseColor.b),least=min(min(diffuseColor.r,diffuseColor.g),diffuseColor.b);
+            vec3 own=diffuseColor.rgb/max(most,.001);float light=dot(outgoingLight,vec3(.333));
+            outgoingLight=mix(outgoingLight,own*light*mix(1.,1.85,(most-least)/max(most,.001)),.36*step(.3,metalnessFactor)*smoothstep(.02,.10,most-least));}
+           #include <opaque_fragment>`)
+       }
        shader.fragmentShader='uniform samplerCube valdoraCube; uniform float travel;\n'+shader.fragmentShader
          .replace('#include <opaque_fragment>',`
            // The forest has no sky picture of its own, so the body takes its
@@ -44,15 +70,15 @@ export function createView(scene,r,camera,cameras,car,shade,lights){
            float grazing=pow(1.-saturate(dot(facing,normal)),5.);
            vec3 mirror=mix(vec3(.04),diffuseColor.rgb,metalnessFactor);
            mirror+=(max(vec3(1.-roughnessFactor),mirror)-mirror)*grazing;
-           outgoingLight+=canopy*mirror*(1.-.55*roughnessFactor)*1.15+diffuseColor.rgb*(1.-metalnessFactor)*shaded*.4;
-           outgoingLight+=canopy*(.035+.55*grazing)*step(.3,metalnessFactor)*(1.-roughnessFactor);
+           outgoingLight+=canopy*mirror*(1.-.55*roughnessFactor)*${STORY?'.80':'1.15'}+diffuseColor.rgb*(1.-metalnessFactor)*shaded*.4;
+           outgoingLight+=canopy*(${STORY?'.012+.10':'.035+.55'}*grazing)*step(.3,metalnessFactor)*(1.-roughnessFactor);
            #include <opaque_fragment>
            float wave=exp(-abs(travel-3090.)*.074);
            vec3 glow=travel<3090.?vec3(.046,.94,.48):vec3(.14,.63,1.);
            gl_FragColor.rgb+=glow*wave*(.08+.63*pow(1.-abs(dot(normal,normalize(vViewPosition))),2.));
            gl_FragColor.a=.04;`)
      }
-     m.customProgramCacheKey=()=> 'valdora-flow'
+     m.customProgramCacheKey=()=> 'valdora-flow'+(STORY?'-story':'')
      m.needsUpdate=true
    })
  }
@@ -178,11 +204,11 @@ export function createView(scene,r,camera,cameras,car,shade,lights){
     g.grove.update(s.d,entry.progress,car,g.look.enabled||studio)
     key.position.copy(u.sun.value)
     key.color.setRGB(...u.keyLight.value.toArray())
-    key.intensity=2.4*(1-.93*u.under.value)
+    key.intensity=(STORY?5.2:2.4)*(1-.93*u.under.value)
     fill.color.setRGB(...u.bounce.value.toArray())
     fill.groundColor.copy(fill.color).multiplyScalar(.63)
     // Leaf-scattered light keeps the car readable below the closed canopy.
-    fill.intensity=2.9*(1-.4*u.under.value)
+    fill.intensity=(STORY?2.6:2.9)*(1-.4*u.under.value)
     const measured=adapt&&timer.begin()
     try{g.draw(s,clock)}finally{if(measured)timer.end()}
     if(!adapt)return
@@ -190,10 +216,10 @@ export function createView(scene,r,camera,cameras,car,shade,lights){
     last=now
     if(dt>.157||!dt)return
     sample.seconds+=dt;sample.steady++
-    if(dt<.025)sample.fast++
-    if(dt>.03)sample.lag++
+    if(dt<.018)sample.fast++
+    if(dt>.022)sample.lag++
     if(sample.seconds>.7){
-      const next=nextScale(scale,plan,sample,45,timer.cost())
+      const next=nextScale(scale,plan,sample,60,timer.cost())
       if(next!==scale)budget(next)
       sample.seconds=sample.steady=sample.fast=sample.lag=0
     }

@@ -11,6 +11,7 @@ import {dragon} from './dragon'
 import {shots} from './series/shots.js'
 import {patient,rehearse,rest,settleScene} from './series/patient.js'
 import {receiver,clockGate} from './passage'
+import {open} from './series/gate.js'
 import * as T from 'three'
 import { Session,type Sample } from '../strada-adoption/playable/session'
 import { Cameras,views } from '../strada-adoption/playable/pass/camera'
@@ -24,7 +25,8 @@ import {instruments} from './instruments.js'
 import {enterRift,arrival as settle,clockMotion} from './continuity'
 import './cockpit.css'
 import { city } from './city'
-import { lens } from './lens'
+import { ink,lens } from './lens'
+import {STORY} from './story/on.js'
 import { pencils } from './pencil'
 import {assembly} from './assembly'
 import { bindBook, gate, plates } from './journey'
@@ -36,12 +38,13 @@ const scene=new T.Scene(),camera=new T.PerspectiveCamera(49,1,.15,520)
 const canvas=document.querySelector('canvas')!
 const renderer=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'})
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
-const shoot=lens(renderer)
+const tale=STORY?ink():undefined
+const shoot=lens(renderer,tale)
 const gl=renderer.getContext(),debug=gl.getExtension('WEBGL_debug_renderer_info')
 const gpu=debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):'unknown'
 let limited=query.get('limited')==='1',muted=query.get('muted')==='1'
 const link=receiver(query)
-const tour=!!link||query.get('tour')==='1'
+const tour=!STORY&&(!!link||query.get('tour')==='1')
 let next:ReturnType<typeof clockGate>
 const held=new Set<string>()
 let motor:MessagePort|undefined
@@ -82,12 +85,15 @@ const onRoad=(s:number,x:number)=>{
   const i=Math.max(0,Math.min(pass.rows.length-2,Math.floor(s))),r=pass.rows[i],n=pass.rows[i+1],t=s-i
   return {x:r.p.x+(n.p.x-r.p.x)*t+Math.cos(r.a)*x,y:r.p.y+(n.p.y-r.p.y)*t+x*r.b,z:r.p.z+(n.p.z-r.p.z)*t+Math.sin(r.a)*x}
 }
+// Boosts, drift zones, hidden boards and birds belong to free drive.
+if(!STORY){
 lay(scene,onRoad,straights(170,3560,(s:number)=>pass.rows[Math.round(s)].k,{height:(s:number)=>onRoad(s,0).y}),{tint:0xff5a36})
 const bend=(s:number)=>pass.rows[Math.round(s)].k
 driftZones(scene,onRoad,bends(420,2620,bend),{half:3.9,tint:0x1f54d6})
 hide(scene,onRoad,hideaways(300,3560,bend,()=>3.35),'paper')
 // Folded cranes. The first flocks bring some life to the blank opening pages.
 flock(scene,onRoad,[[260,-13,3],[430,14,4],[790,-14,5],[1290,15,5],[1830,-15,6],[2460,12,9],[3080,-12,9]],{count:20,size:1.9,body:0xd23a22,tip:0x2b1a16,flap:7})
+}
 const hand=pencils(scene,onRoad)
 document.body.dataset.vehicle=model
 canvas.setAttribute('aria-label',names[model]+' through Unfinished World')
@@ -129,6 +135,52 @@ silhouette.position.set(0,-.12,0)
 silhouette.castShadow=true
 car.root.add(silhouette)
 const read=()=>journey.cursor(drive)
+// The story shares this world's own car, road and light. See story/chapter.js.
+let story:any
+const bus:{ctx?:AudioContext,world?:GainNode,fx?:GainNode}={}
+function tellSound(){
+  const ctx=sound.context,out=(sound as any).output as GainNode|undefined
+  if(!ctx||!out||bus.ctx===ctx)return
+  // The car goes through a gain of its own, so that voices can be heard over it.
+  bus.ctx=ctx;bus.world=ctx.createGain();bus.fx=ctx.createGain()
+  // Engine, dragon and voices can land together; this keeps the sum clean.
+  const top=ctx.createDynamicsCompressor(),even=ctx.createGain();top.threshold.value=-3;top.knee.value=0;top.ratio.value=20;top.attack.value=.002;top.release.value=.12;even.gain.value=.82
+  top.connect(even).connect(ctx.destination)
+  out.disconnect();out.connect(bus.world).connect(top);bus.fx.connect(top)
+}
+const me={s:0,offset:0,yaw:0,speed:0,lateral:0,steer:0,upright:1}
+function telling(){
+  const row=(s:number)=>pass.rows[Math.max(0,Math.min(pass.rows.length-1,Math.round(s)))]
+  return {scene,camera,pass,tale,drive,session,bus,me,road:onRoad,at:row,stage,
+    get car(){return car},get muted(){return muted},get view(){return cams.index},get dragon(){return beast??=dragon(scene,pass)},
+    look(){const s=read().station,m=clockMotion(drive.car,row(s));Object.assign(me,{s,offset:m.offset,yaw:m.heading,speed:drive.car.speed,lateral:m.lateral,steer:m.steer,upright:new T.Vector3(0,1,0).applyQuaternion(drive.car.pose.q).y});return me},
+    /** Put your car on the road, already moving. */
+    launch(s:number,offset:number,speed:number){
+      const i=plates.filter(p=>p[0]<=s).length-1,d=drive as any,r=row(s),yaw=Math.PI-r.a
+      d.enter(d.course.lanes[i]);d.place(s-plates[i][0])
+      const p=onRoad(s,offset);drive.car.reset(new T.Vector3(p.x,p.y,p.z),yaw)
+      enterRift(drive.car,session.run.motor,{speed,held:[],gear:speed>34?4:speed>20?3:2,rpm:4200} as any)
+      snap=true;acc=0;this.look()
+    },
+    /** A push, in metres a second along and across the road. */
+    kick(along:number,across:number,lift=0){
+      const r=row(read().station),a=drive.car
+      a.engine.push(new T.Vector3(Math.sin(r.a)*along+Math.cos(r.a)*across,lift,-Math.cos(r.a)*along+Math.sin(r.a)*across).multiplyScalar(1200),a.pose.p);a.pose=a.engine.read()
+    },
+    /** Hands on the wheel: turns the car towards a rate of turn, to the right, in radians a second. */
+    steady(rate:number,k:number){
+      const a=drive.car,{p,q,spin}=a.pose,need=(rate+spin.y)*k*1200*.8
+      const nose=new T.Vector3(0,0,1).applyQuaternion(q),right=new T.Vector3(-1,0,0).applyQuaternion(q).multiplyScalar(need)
+      a.engine.push(right,p.clone().add(nose));a.engine.push(right.clone().negate(),p.clone().sub(nose));a.pose=a.engine.read()
+    },
+    recut(){snap=true},
+    async copy(){
+      const twin=await paperCar(model)
+      twin.root.traverse(o=>{if(o instanceof T.Mesh){o.castShadow=false;if(o.material instanceof T.MeshStandardMaterial)o.material.envMap=reflection}})
+      const box=silhouette.clone();box.castShadow=true;twin.root.add(box);scene.add(twin.root);return twin
+    },
+    shade(){const o=shade.clone();o.material=shade.material.clone();o.material.uniforms.weight.value=.85;scene.add(o);return o}}
+}
 let state:'cover'|'driving'|'paused'|'finished'|'crossing'='cover',assist=true,recover=false
 scale=steady(resize,()=>state==='driving')
 let clock=0,last=0,acc=0,snap=true,auto=arrival,disposed=false,encounter:ReturnType<typeof stage.update>=null
@@ -143,6 +195,7 @@ shots.paper.forEach((q:any)=>{if(q.subject==='dragon')q.subject=(out:T.Vector3)=
 const director=cinema(shots.paper),toward=new T.Vector3()
 function render(seconds:number){
   const d=read(),s=d.station,time=drive.tick*dt,a=drive.car
+  const seat=cams.index;if(story?.seat)cams.index=4
   const view=cams.position(camera,drive,seconds,snap)
   snap=false;telemetry.metric=metric;car.update(a,seconds);car.root.visible=view.visible
   const r=pass.rows[Math.round(s)]
@@ -156,7 +209,8 @@ function render(seconds:number){
   shade.position.y=r.p.y+r.g*(s-Math.round(s))+offset*r.b+.039
   shade.material.uniforms.weight.value=(.65+.35*build.shell)*(1-smooth(.76,1.78,a.pose.p.y-shade.position.y))
   shade.rotation.set(-Math.PI/2+r.g,-r.a,r.b,'YXZ')
-  encounter=stage.update(s,time,a.pose.p,arrival,cams.look.enabled)
+  encounter=stage.update(s,time,a.pose.p,arrival,cams.look.enabled||!!story?.wide)
+  if(story?.wide&&scene.fog instanceof T.Fog){scene.fog.near=500;scene.fog.far=1200}
   // The big cardboard dragon takes over from the small folded one.
   small??=scene.children.find(o=>o.children.some(c=>c instanceof T.InstancedMesh&&c.instanceMatrix.count===15))
   if(small)small.visible=false
@@ -171,15 +225,21 @@ function render(seconds:number){
     camera.fov+=12*k;camera.updateProjectionMatrix()
   }
   beast??=dragon(scene,pass)
-  beast.update(s,time)
-  if(cams.index<=1&&director.apply(camera,{s,car:a.pose.p,forward:toward.set(Math.sin(r.a),0,-Math.cos(r.a)),dt:seconds,ready:!cams.look.enabled}))camera.updateProjectionMatrix()
+  if(story)shade.material.uniforms.weight.value*=story.body
+  else beast.update(s,time)
+  if(!story&&cams.index<=1&&director.apply(camera,{s,car:a.pose.p,forward:toward.set(Math.sin(r.a),0,-Math.cos(r.a)),dt:seconds,ready:!cams.look.enabled}))camera.updateProjectionMatrix()
   const flash=arrival?1-smooth(90,received?150:117,s):smooth(81,90,s)*(1-smooth(90,112,s))
   el('flash').style.opacity=String(Math.max(flash,smooth(gate-22,gate+1,s)))
   el('hud').style.opacity=String(1-smooth(gate-18,gate+1,s))
   // The car is drawn as it travels: its outline first, then the shading.
   car.sit(view.interior,camera,{look:-cams.look.angle,dt:seconds})
- hand.update(s,time,car.root,view.interior)
-  shoot(scene,camera,s,car.root,smooth(100,980,s),limited,hand.marks)
+  if(story){
+    cams.index=seat
+    if(story.view(camera,view.interior))car.sit(false,camera,{})
+    camera.updateProjectionMatrix();camera.updateMatrixWorld()
+    if(story.outside)for(const o of glass)o.visible=true
+  }else hand.update(s,time,car.root,view.interior)
+  shoot(scene,camera,s,car.root,smooth(100,980,s),limited,story?undefined:hand.marks)
   dashboard.update(a,s,metric,engineRPM(),session.run.motor.gear,assist,muted)
   el('cycle').title=views[cams.index]+' · C'
   document.querySelector('progress')!.value=s
@@ -222,6 +282,7 @@ function start(entry?:import('./passage').Entry){
   }
   el('cover').hidden=true;el('hud').hidden=false
   state='driving';reset()
+  story?.open()
 }
 async function replaceCar(id:keyof typeof names){
  const replacement=await paperCar(id)
@@ -266,6 +327,7 @@ const own={
 }
 function pause(kind='Paused'){
  if(dialog.open)return
+ if(story?.over)return
  if(state==='driving'){state=session.finished?'finished':'paused';clearInput();sound.pause();motor?.postMessage({muted:true});reset()}
  dialog.querySelector('h2')!.textContent=kind
  el('resume').textContent=state==='cover'?'Back':'Resume'
@@ -367,6 +429,7 @@ async function leave(){
    muted,metric,view:cams.index===4?3:Math.min(2,cams.index),gear:session.run.motor.gear,rpm:engineRPM(),lens:car.lens(camera)
  }))
  if(!ok){
+   if(await open('desert',import.meta.env))return
    motor?.postMessage({close:true})
    sound.pause()
    el('hud').hidden=true
@@ -380,6 +443,7 @@ async function leave(){
  renderer.forceContextLoss()
 }
 function handoff(url:string|undefined=import.meta.env.VITE_LOST_AGES_URL){
+ if(STORY)return
  if(tour&&url&&!sent){
    const d=read()
    if(d.station>=2350&&!next)next=clockGate(url,limited,index,model)
@@ -407,7 +471,7 @@ function frame(now:number){
  const elapsed=next&&document.hasFocus()&&!document.hidden?Math.min(gap,.1):gap
  if(elapsed>2&&drive.tick>0)return pause()
  if(elapsed>2){last=now;return}
- acc+=elapsed
+ acc+=elapsed*(story?.rate??1)
  let live=controls.read(command)
  if(inherited.has('ArrowUp'))live.gas=1
  if(inherited.has('ArrowDown'))live.gas=-1
@@ -416,9 +480,13 @@ function frame(now:number){
  if(inherited.has('ArrowLeft'))live.turn=1
  if(inherited.has('ArrowRight'))live.turn=-1
  if(auto&&(read().station>102||live.gas||live.turn))auto=false
+ if(story){tellSound();live=story.input(live,elapsed)}
+ let steps=0
  while(acc>=dt&&!session.finished){
-   step(auto?session.preset():{...live,assist,recover,choice:-1});acc-=dt
+   step(auto?session.preset():{...live,assist:story?true:assist,recover,choice:-1});acc-=dt;steps++
  }
+ // The story moves by the time the car has really been given, so nothing trembles next to it.
+ story?.update(steps*dt,elapsed)
  if(pacer.present(now,0)||read().dimension==='lost-ages')render(elapsed)
  if(motor){
    const m=session.run.motor
@@ -494,6 +562,7 @@ if(patient){
 }
 // Warm the first frame before starting the simulation on a cross-page transfer.
 // Compile distinct shader families off the visible page without a second target.
+if(STORY)story=await (await import('./story/chapter.js')).chapter(telling())
 renderer.setScissorTest(true)
 renderer.setScissor(0,0,1,1)
 car.parked()
@@ -508,6 +577,7 @@ for(const s of [37,138,240,350,470,670,1240,1420,1640,1930,2140,3020,3780]){
   else shoot(scene,camera,s)
 }
 construct(1000)
+if(story)for(let i=0;i<3;i++){story.warm(i<2);if(i<2){car.root.position.copy(pass.rows[1420].p);camera.position.copy(pass.rows[1420].p);camera.position.y+=3;camera.lookAt(pass.rows[1440].p);stage.update(1420,0,pass.rows[1420].p);shoot(scene,camera,1420,car.root,1)}}
 renderer.setScissorTest(false)
 if(arrival){
   el('cover').hidden=true

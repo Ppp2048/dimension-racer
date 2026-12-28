@@ -1,0 +1,11 @@
+/* Only the speed, the pulse and the voices stay on screen. */
+body.sp-story :is(.navBlock,#timing,#map,#driveType,#reveal){display:none!important}
+body.sp-story #game{transition:filter .5s}
+body.sp-story[data-story=flat] #game{filter:grayscale(1) brightness(.55)}
+body.sp-story:is([data-story=shot],[data-story=dark],[data-story=pale]) header{opacity:0}
+body.sp-story[data-story=shot] #story .ask{opacity:0!important}
+body.sp-story:has(#panel[open]) #story{visibility:hidden}
+/* A voice on the wind has no name in front of it, and stands on the side it comes from. */
+#story[data-wind] .line b{display:none}
+#story[data-wind] .line{transform:translateX(var(--from,0));width:min(36vw,560px);padding-inline:1.4em;color:#ffe9c9}
+@media (prefers-reduced-motion:reduce){body.sp-story #game{transition:none}}
